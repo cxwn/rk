@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="820" viewBox="0 0 1240 820" font-family="Microsoft YaHei, 微软雅黑, PingFang SC, sans-serif">
+  <rect x="0" y="0" width="1240" height="820" fill="#ffffff"/>
+  <text x="620" y="42" text-anchor="middle" font-size="27" font-weight="bold" fill="#1f2937">六种存储硬件：保存方式、断电表现与典型用途</text>
+  <text x="620" y="70" text-anchor="middle" font-size="15" fill="#64748b">SRAM · DRAM · NVRAM · Flash · EPROM · Disk</text>
+
+  <!-- SRAM -->
+  <rect x="20" y="100" width="380" height="265" rx="15" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="210" y="139" text-anchor="middle" font-size="25" font-weight="bold" fill="#1d4ed8">SRAM</text>
+  <text x="210" y="165" text-anchor="middle" font-size="14" fill="#475569">静态随机存取存储器</text>
+  <rect x="65" y="188" width="120" height="76" rx="9" fill="#ffffff" stroke="#60a5fa"/>
+  <text x="125" y="239" text-anchor="middle" font-size="34" font-weight="bold" fill="#2563eb">0 / 1</text>
+  <text x="285" y="208" text-anchor="middle" font-size="17" font-weight="bold" fill="#1e40af">自锁开关</text>
+  <text x="285" y="235" text-anchor="middle" font-size="14" fill="#334155">通电保持</text>
+  <text x="285" y="257" text-anchor="middle" font-size="14" fill="#334155">无需定期刷新</text>
+  <rect x="55" y="286" width="310" height="34" rx="17" fill="#dbeafe"/>
+  <text x="210" y="309" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e40af">易失：断电丢失</text>
+  <text x="210" y="346" text-anchor="middle" font-size="15" fill="#334155">典型用途：CPU Cache</text>
+
+  <!-- DRAM -->
+  <rect x="430" y="100" width="380" height="265" rx="15" fill="#fff7ed" stroke="#f97316" stroke-width="1.5"/>
+  <text x="620" y="139" text-anchor="middle" font-size="25" font-weight="bold" fill="#c2410c">DRAM</text>
+  <text x="620" y="165" text-anchor="middle" font-size="14" fill="#475569">动态随机存取存储器</text>
+  <rect x="475" y="188" width="105" height="80" rx="5" fill="#ffffff" stroke="#fb923c"/>
+  <rect x="478" y="227" width="99" height="38" fill="#bae6fd"/>
+  <text x="527" y="252" text-anchor="middle" font-size="15" fill="#075985">电荷</text>
+  <text x="695" y="208" text-anchor="middle" font-size="17" font-weight="bold" fill="#9a3412">小水桶</text>
+  <text x="695" y="235" text-anchor="middle" font-size="14" fill="#334155">电荷慢慢泄漏</text>
+  <text x="695" y="257" text-anchor="middle" font-size="14" fill="#334155">需要定期刷新</text>
+  <rect x="465" y="286" width="310" height="34" rx="17" fill="#ffedd5"/>
+  <text x="620" y="309" text-anchor="middle" font-size="15" font-weight="bold" fill="#9a3412">易失：断电丢失</text>
+  <text x="620" y="346" text-anchor="middle" font-size="15" fill="#334155">典型用途：主存（内存）</text>
+
+  <!-- NVRAM -->
+  <rect x="840" y="100" width="380" height="265" rx="15" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="1030" y="139" text-anchor="middle" font-size="25" font-weight="bold" fill="#15803d">NVRAM</text>
+  <text x="1030" y="165" text-anchor="middle" font-size="14" fill="#475569">非易失随机存取存储器</text>
+  <rect x="885" y="188" width="115" height="80" rx="8" fill="#ffffff" stroke="#4ade80"/>
+  <line x1="885" y1="215" x2="1000" y2="215" stroke="#4ade80"/>
+  <line x1="885" y1="241" x2="1000" y2="241" stroke="#4ade80"/>
+  <rect x="1015" y="199" width="48" height="58" rx="5" fill="#dcfce7" stroke="#22c55e"/>
+  <rect x="1029" y="192" width="20" height="8" fill="#22c55e"/>
+  <text x="1039" y="237" text-anchor="middle" font-size="24" font-weight="bold" fill="#15803d">+</text>
+  <text x="1125" y="208" text-anchor="middle" font-size="16" font-weight="bold" fill="#15803d">后备保障</text>
+  <text x="1125" y="235" text-anchor="middle" font-size="14" fill="#334155">随机存取</text>
+  <text x="1125" y="257" text-anchor="middle" font-size="14" fill="#334155">多种实现方式</text>
+  <rect x="875" y="286" width="310" height="34" rx="17" fill="#dcfce7"/>
+  <text x="1030" y="309" text-anchor="middle" font-size="15" font-weight="bold" fill="#166534">非易失：断电保留</text>
+  <text x="1030" y="346" text-anchor="middle" font-size="15" fill="#334155">配置、状态或特殊内存数据</text>
+
+  <!-- Flash -->
+  <rect x="20" y="390" width="380" height="265" rx="15" fill="#faf5ff" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="210" y="429" text-anchor="middle" font-size="25" font-weight="bold" fill="#7e22ce">Flash</text>
+  <text x="210" y="455" text-anchor="middle" font-size="14" fill="#475569">闪存</text>
+  <rect x="65" y="478" width="120" height="80" rx="8" fill="#ffffff" stroke="#c084fc"/>
+  <line x1="65" y1="505" x2="185" y2="505" stroke="#c084fc"/>
+  <line x1="65" y1="531" x2="185" y2="531" stroke="#c084fc"/>
+  <text x="285" y="498" text-anchor="middle" font-size="17" font-weight="bold" fill="#7e22ce">块式档案柜</text>
+  <text x="285" y="525" text-anchor="middle" font-size="14" fill="#334155">电信号擦写</text>
+  <text x="285" y="547" text-anchor="middle" font-size="14" fill="#334155">通常按块擦除</text>
+  <rect x="55" y="576" width="310" height="34" rx="17" fill="#f3e8ff"/>
+  <text x="210" y="599" text-anchor="middle" font-size="15" font-weight="bold" fill="#7e22ce">非易失：断电保留</text>
+  <text x="210" y="636" text-anchor="middle" font-size="15" fill="#334155">SSD、U 盘、存储卡、固件</text>
+
+  <!-- EPROM -->
+  <rect x="430" y="390" width="380" height="265" rx="15" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="620" y="429" text-anchor="middle" font-size="25" font-weight="bold" fill="#b45309">EPROM</text>
+  <text x="620" y="455" text-anchor="middle" font-size="14" fill="#475569">可擦除可编程只读存储器</text>
+  <rect x="475" y="482" width="120" height="72" rx="8" fill="#ffffff" stroke="#fbbf24"/>
+  <rect x="505" y="495" width="60" height="35" rx="5" fill="#e0f2fe" stroke="#38bdf8"/>
+  <text x="535" y="519" text-anchor="middle" font-size="13" fill="#0369a1">擦除窗</text>
+  <circle cx="680" cy="499" r="19" fill="#fde68a" stroke="#f59e0b"/>
+  <line x1="680" y1="470" x2="680" y2="475" stroke="#f59e0b" stroke-width="3"/>
+  <line x1="650" y1="499" x2="657" y2="499" stroke="#f59e0b" stroke-width="3"/>
+  <line x1="703" y1="499" x2="710" y2="499" stroke="#f59e0b" stroke-width="3"/>
+  <text x="700" y="535" text-anchor="middle" font-size="14" fill="#334155">紫外线照射</text>
+  <text x="700" y="557" text-anchor="middle" font-size="14" fill="#334155">通常整片擦除</text>
+  <rect x="465" y="576" width="310" height="34" rx="17" fill="#fef3c7"/>
+  <text x="620" y="599" text-anchor="middle" font-size="15" font-weight="bold" fill="#92400e">非易失：断电保留</text>
+  <text x="620" y="636" text-anchor="middle" font-size="15" fill="#334155">早期固件、嵌入式程序</text>
+
+  <!-- Disk -->
+  <rect x="840" y="390" width="380" height="265" rx="15" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="1030" y="429" text-anchor="middle" font-size="25" font-weight="bold" fill="#334155">Disk</text>
+  <text x="1030" y="455" text-anchor="middle" font-size="14" fill="#475569">磁盘 / 磁记录盘片存储</text>
+  <circle cx="940" cy="518" r="45" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+  <circle cx="940" cy="518" r="13" fill="#ffffff" stroke="#64748b"/>
+  <circle cx="940" cy="518" r="4" fill="#64748b"/>
+  <line x1="940" y1="518" x2="976" y2="487" stroke="#475569" stroke-width="5"/>
+  <rect x="971" y="480" width="16" height="12" rx="3" fill="#475569"/>
+  <text x="1100" y="498" text-anchor="middle" font-size="17" font-weight="bold" fill="#334155">旋转唱片 + 磁头</text>
+  <text x="1100" y="525" text-anchor="middle" font-size="14" fill="#334155">利用磁状态记录</text>
+  <text x="1100" y="547" text-anchor="middle" font-size="14" fill="#334155">容量大、属于外存</text>
+  <rect x="875" y="576" width="310" height="34" rx="17" fill="#e2e8f0"/>
+  <text x="1030" y="599" text-anchor="middle" font-size="15" font-weight="bold" fill="#334155">非易失：断电保留</text>
+  <text x="1030" y="636" text-anchor="middle" font-size="15" fill="#334155">典型代表：HDD 机械硬盘</text>
+
+  <!-- 易错提醒 -->
+  <rect x="20" y="685" width="1200" height="52" rx="10" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="620" y="718" text-anchor="middle" font-size="15" fill="#9a3412">分类可能交叉：NVRAM 与 Flash 都涉及非易失特性，六项是教材列举的硬件代表，并非严格互斥</text>
+  <rect x="20" y="752" width="1200" height="48" rx="10" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="620" y="783" text-anchor="middle" font-size="16" font-weight="bold" fill="#166534">EPROM：紫外线、通常整片擦；Flash：电信号、按块擦；Disk：磁记录外存</text>
+</svg>

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="900" viewBox="0 0 1240 900" font-family="Microsoft YaHei, 微软雅黑, PingFang SC, sans-serif">
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1240" height="900" fill="#ffffff"/>
+  <text x="620" y="42" text-anchor="middle" font-size="27" font-weight="bold" fill="#1f2937">存储术语一张图：SRAM、DRAM、Cache、内存与外存</text>
+  <text x="620" y="70" text-anchor="middle" font-size="15" fill="#64748b">先理解保存数据的原理，再看它们在存储体系中的位置</text>
+
+  <!-- SRAM 卡片 -->
+  <rect x="30" y="95" width="570" height="400" rx="16" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6"/>
+  <text x="315" y="133" text-anchor="middle" font-size="23" font-weight="bold" fill="#1d4ed8">SRAM：静态随机存取存储器</text>
+  <text x="315" y="162" text-anchor="middle" font-size="15" fill="#475569">像“自锁开关”：通电时稳住 0/1，无需定期刷新</text>
+  <g>
+    <rect x="75" y="195" width="130" height="112" rx="10" fill="#ffffff" stroke="#60a5fa" stroke-width="1.5"/>
+    <text x="140" y="252" text-anchor="middle" font-size="38" font-weight="bold" fill="#2563eb">0</text>
+    <text x="140" y="287" text-anchor="middle" font-size="14" fill="#475569">自锁保持</text>
+    <rect x="250" y="195" width="130" height="112" rx="10" fill="#ffffff" stroke="#60a5fa" stroke-width="1.5"/>
+    <text x="315" y="252" text-anchor="middle" font-size="38" font-weight="bold" fill="#2563eb">1</text>
+    <text x="315" y="287" text-anchor="middle" font-size="14" fill="#475569">自锁保持</text>
+    <rect x="425" y="195" width="130" height="112" rx="10" fill="#ffffff" stroke="#60a5fa" stroke-width="1.5"/>
+    <text x="490" y="252" text-anchor="middle" font-size="38" font-weight="bold" fill="#2563eb">1</text>
+    <text x="490" y="287" text-anchor="middle" font-size="14" fill="#475569">自锁保持</text>
+  </g>
+  <text x="315" y="339" text-anchor="middle" font-size="15" fill="#334155">触发器保持状态：像开关卡住，不用反复“补水”</text>
+  <text x="315" y="369" text-anchor="middle" font-size="15" fill="#166534">优点：速度很快，不需要周期性刷新</text>
+  <text x="315" y="397" text-anchor="middle" font-size="15" fill="#9a3412">代价：晶体管较多、集成度较低、成本较高</text>
+  <rect x="110" y="415" width="410" height="34" rx="17" fill="#dbeafe"/>
+  <text x="315" y="438" text-anchor="middle" font-size="16" font-weight="bold" fill="#1e40af">典型用途：CPU Cache（高速缓存）</text>
+  <text x="315" y="478" text-anchor="middle" font-size="15" font-weight="bold" fill="#b91c1c">静态 ≠ 永久保存：断电后数据仍会丢失</text>
+
+  <!-- DRAM 卡片 -->
+  <rect x="640" y="95" width="570" height="400" rx="16" fill="#fff7ed" stroke="#f97316" stroke-width="1.6"/>
+  <text x="925" y="133" text-anchor="middle" font-size="23" font-weight="bold" fill="#c2410c">DRAM：动态随机存取存储器</text>
+  <text x="925" y="162" text-anchor="middle" font-size="15" fill="#475569">像“小水桶”：电荷会慢慢泄漏，需要定期刷新</text>
+  <g>
+    <rect x="690" y="205" width="110" height="105" rx="5" fill="#ffffff" stroke="#fb923c" stroke-width="1.5"/>
+    <rect x="693" y="246" width="104" height="61" fill="#bae6fd"/>
+    <text x="745" y="282" text-anchor="middle" font-size="17" fill="#075985">电荷</text>
+    <rect x="860" y="205" width="110" height="105" rx="5" fill="#ffffff" stroke="#fb923c" stroke-width="1.5"/>
+    <rect x="863" y="261" width="104" height="46" fill="#bae6fd"/>
+    <text x="915" y="290" text-anchor="middle" font-size="17" fill="#075985">电荷</text>
+    <rect x="1030" y="205" width="110" height="105" rx="5" fill="#ffffff" stroke="#fb923c" stroke-width="1.5"/>
+    <rect x="1033" y="275" width="104" height="32" fill="#bae6fd"/>
+    <text x="1085" y="298" text-anchor="middle" font-size="15" fill="#075985">电荷</text>
+  </g>
+  <text x="925" y="339" text-anchor="middle" font-size="15" fill="#334155">刷新就是“补水”：在电荷漏完前重新恢复状态</text>
+  <text x="925" y="369" text-anchor="middle" font-size="15" fill="#166534">优点：集成度高、容量容易做大、成本较低</text>
+  <text x="925" y="397" text-anchor="middle" font-size="15" fill="#9a3412">特点：需要刷新，速度相对 SRAM 较慢</text>
+  <rect x="720" y="415" width="410" height="34" rx="17" fill="#ffedd5"/>
+  <text x="925" y="438" text-anchor="middle" font-size="16" font-weight="bold" fill="#9a3412">典型用途：主存（内存条）</text>
+  <text x="925" y="478" text-anchor="middle" font-size="15" font-weight="bold" fill="#b91c1c">刷新需要通电：断电后数据同样会丢失</text>
+
+  <!-- 存储层次 -->
+  <text x="30" y="540" font-size="22" font-weight="bold" fill="#1f2937">它们在存储体系中的位置</text>
+  <text x="1210" y="540" text-anchor="end" font-size="15" fill="#64748b">越往右：速度通常降低，容量通常增大，单位成本降低</text>
+  <g>
+    <rect x="30" y="580" width="190" height="145" rx="14" fill="#1e3a8a"/>
+    <text x="125" y="630" text-anchor="middle" font-size="26" font-weight="bold" fill="#ffffff">CPU</text>
+    <text x="125" y="664" text-anchor="middle" font-size="15" fill="#dbeafe">运算与控制</text>
+    <text x="125" y="692" text-anchor="middle" font-size="14" fill="#dbeafe">发出数据请求</text>
+
+    <rect x="280" y="580" width="230" height="145" rx="14" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="395" y="619" text-anchor="middle" font-size="20" font-weight="bold" fill="#1d4ed8">Cache 高速缓存</text>
+    <text x="395" y="651" text-anchor="middle" font-size="15" fill="#334155">常用数据放在手边</text>
+    <text x="395" y="679" text-anchor="middle" font-size="16" font-weight="bold" fill="#1d4ed8">通常使用 SRAM</text>
+    <text x="395" y="706" text-anchor="middle" font-size="13" fill="#64748b">小抽屉：快而小</text>
+
+    <rect x="570" y="580" width="230" height="145" rx="14" fill="#ffedd5" stroke="#f97316" stroke-width="1.5"/>
+    <text x="685" y="619" text-anchor="middle" font-size="21" font-weight="bold" fill="#c2410c">主存 / 内存</text>
+    <text x="685" y="651" text-anchor="middle" font-size="15" fill="#334155">当前程序与数据</text>
+    <text x="685" y="679" text-anchor="middle" font-size="16" font-weight="bold" fill="#c2410c">通常使用 DRAM</text>
+    <text x="685" y="706" text-anchor="middle" font-size="13" fill="#64748b">办公桌：正在使用</text>
+
+    <rect x="860" y="580" width="350" height="145" rx="14" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5"/>
+    <text x="1035" y="619" text-anchor="middle" font-size="21" font-weight="bold" fill="#15803d">外存 / 辅存</text>
+    <text x="1035" y="651" text-anchor="middle" font-size="15" fill="#334155">长期保存文件和程序</text>
+    <text x="1035" y="679" text-anchor="middle" font-size="16" font-weight="bold" fill="#15803d">SSD / U 盘 / 磁盘</text>
+    <text x="1035" y="706" text-anchor="middle" font-size="13" fill="#64748b">档案室：容量大、断电保留</text>
+
+    <line x1="230" y1="652" x2="270" y2="652" stroke="#64748b" stroke-width="1.8" marker-start="url(#arrowBlue)" marker-end="url(#arrowBlue)"/>
+    <line x1="520" y1="652" x2="560" y2="652" stroke="#64748b" stroke-width="1.8" marker-start="url(#arrowBlue)" marker-end="url(#arrowBlue)"/>
+    <line x1="810" y1="652" x2="850" y2="652" stroke="#64748b" stroke-width="1.8" marker-start="url(#arrowBlue)" marker-end="url(#arrowBlue)"/>
+  </g>
+
+  <rect x="30" y="755" width="1180" height="52" rx="10" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="620" y="788" text-anchor="middle" font-size="16" fill="#9a3412">手机参数例子：8GB 运行内存 ≈ DRAM 工作台；256GB 机身存储 ≈ Flash 档案柜</text>
+  <rect x="30" y="825" width="1180" height="50" rx="10" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="620" y="857" text-anchor="middle" font-size="17" font-weight="bold" fill="#166534">记住：Cache 不是外存；内存不是硬盘；SRAM 和 DRAM 断电都会丢数据</text>
+</svg>

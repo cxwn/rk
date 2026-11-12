@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="820" viewBox="0 0 1240 820" font-family="Microsoft YaHei, 微软雅黑, PingFang SC, sans-serif">
+  <rect x="0" y="0" width="1240" height="820" fill="#ffffff"/>
+  <text x="620" y="42" text-anchor="middle" font-size="27" font-weight="bold" fill="#1f2937">处理器、指令集、总线与接口：一张图建立直觉</text>
+  <text x="620" y="70" text-anchor="middle" font-size="15" fill="#64748b">芯片干什么、听懂什么，部件之间又怎样传递信息</text>
+
+  <!-- 四类处理器 -->
+  <rect x="20" y="95" width="285" height="260" rx="15" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <rect x="97" y="120" width="130" height="58" rx="9" fill="#2563eb"/>
+  <text x="162" y="158" text-anchor="middle" font-size="27" font-weight="bold" fill="#ffffff">CPU</text>
+  <text x="162" y="211" text-anchor="middle" font-size="21" font-weight="bold" fill="#1d4ed8">全能主管</text>
+  <text x="162" y="242" text-anchor="middle" font-size="15" fill="#334155">通用计算 + 系统控制</text>
+  <text x="162" y="274" text-anchor="middle" font-size="14" fill="#475569">复杂逻辑、任务调度</text>
+  <rect x="50" y="303" width="225" height="32" rx="16" fill="#dbeafe"/>
+  <text x="162" y="325" text-anchor="middle" font-size="14" fill="#1e40af">关键词：通用、控制</text>
+
+  <rect x="325" y="95" width="285" height="260" rx="15" fill="#faf5ff" stroke="#a855f7" stroke-width="1.5"/>
+  <rect x="402" y="120" width="130" height="58" rx="9" fill="#9333ea"/>
+  <text x="467" y="158" text-anchor="middle" font-size="27" font-weight="bold" fill="#ffffff">GPU</text>
+  <text x="467" y="211" text-anchor="middle" font-size="21" font-weight="bold" fill="#7e22ce">并行团队</text>
+  <text x="467" y="242" text-anchor="middle" font-size="15" fill="#334155">大量核心做相似计算</text>
+  <text x="467" y="274" text-anchor="middle" font-size="14" fill="#475569">图形渲染、深度学习</text>
+  <rect x="355" y="303" width="225" height="32" rx="16" fill="#f3e8ff"/>
+  <text x="467" y="325" text-anchor="middle" font-size="14" fill="#7e22ce">关键词：众核、并行</text>
+
+  <rect x="630" y="95" width="285" height="260" rx="15" fill="#ecfeff" stroke="#06b6d4" stroke-width="1.5"/>
+  <rect x="707" y="120" width="130" height="58" rx="9" fill="#0891b2"/>
+  <text x="772" y="158" text-anchor="middle" font-size="27" font-weight="bold" fill="#ffffff">DSP</text>
+  <text x="772" y="211" text-anchor="middle" font-size="21" font-weight="bold" fill="#0e7490">信号专家</text>
+  <text x="772" y="242" text-anchor="middle" font-size="15" fill="#334155">实时处理数字信号</text>
+  <text x="772" y="274" text-anchor="middle" font-size="14" fill="#475569">音频、通信、雷达</text>
+  <rect x="660" y="303" width="225" height="32" rx="16" fill="#cffafe"/>
+  <text x="772" y="325" text-anchor="middle" font-size="14" fill="#155e75">关键词：信号、实时</text>
+
+  <rect x="935" y="95" width="285" height="260" rx="15" fill="#fff7ed" stroke="#f97316" stroke-width="1.5"/>
+  <rect x="1012" y="120" width="130" height="58" rx="9" fill="#ea580c"/>
+  <text x="1077" y="158" text-anchor="middle" font-size="25" font-weight="bold" fill="#ffffff">FPGA</text>
+  <text x="1077" y="211" text-anchor="middle" font-size="21" font-weight="bold" fill="#c2410c">可拼电路</text>
+  <text x="1077" y="242" text-anchor="middle" font-size="15" fill="#334155">硬件逻辑可编程重构</text>
+  <text x="1077" y="274" text-anchor="middle" font-size="14" fill="#475569">定制加速、原型验证</text>
+  <rect x="965" y="303" width="225" height="32" rx="16" fill="#ffedd5"/>
+  <text x="1077" y="325" text-anchor="middle" font-size="14" fill="#9a3412">关键词：重构、定制</text>
+
+  <!-- 指令集 -->
+  <rect x="20" y="385" width="560" height="275" rx="15" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="300" y="422" text-anchor="middle" font-size="21" font-weight="bold" fill="#334155">ISA：CPU 能看懂的“操作菜单”</text>
+  <text x="300" y="450" text-anchor="middle" font-size="14" fill="#64748b">指令集体系结构规定指令、格式、寄存器和寻址方式等</text>
+  <rect x="65" y="475" width="470" height="55" rx="10" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="300" y="510" text-anchor="middle" font-size="19" font-weight="bold" fill="#475569">ADD　 LOAD　 STORE　 BRANCH</text>
+  <rect x="55" y="552" width="225" height="68" rx="10" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="167" y="580" text-anchor="middle" font-size="18" font-weight="bold" fill="#1d4ed8">CISC：复杂指令集</text>
+  <text x="167" y="606" text-anchor="middle" font-size="15" fill="#334155">典型代表：x86</text>
+  <rect x="320" y="552" width="225" height="68" rx="10" fill="#f0fdf4" stroke="#22c55e"/>
+  <text x="432" y="580" text-anchor="middle" font-size="18" font-weight="bold" fill="#15803d">RISC：精简指令集</text>
+  <text x="432" y="606" text-anchor="middle" font-size="15" fill="#334155">典型代表：ARM、Power</text>
+  <text x="300" y="644" text-anchor="middle" font-size="14" font-weight="bold" fill="#b91c1c">ISA 是规则，不是某一颗具体芯片</text>
+
+  <!-- 总线与接口 -->
+  <rect x="600" y="385" width="620" height="275" rx="15" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="910" y="422" text-anchor="middle" font-size="21" font-weight="bold" fill="#334155">总线与接口：路、车站和交通规则</text>
+  <text x="910" y="450" text-anchor="middle" font-size="14" fill="#64748b">总线强调传输通路，接口强调双方如何连接和交互</text>
+  <rect x="620" y="475" width="180" height="70" rx="10" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="710" y="504" text-anchor="middle" font-size="17" font-weight="bold" fill="#1d4ed8">内总线</text>
+  <text x="710" y="529" text-anchor="middle" font-size="14" fill="#475569">芯片园区内部道路</text>
+  <rect x="820" y="475" width="180" height="70" rx="10" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="910" y="504" text-anchor="middle" font-size="17" font-weight="bold" fill="#1d4ed8">系统总线</text>
+  <text x="910" y="529" text-anchor="middle" font-size="14" fill="#475569">主机内部主干道</text>
+  <rect x="1020" y="475" width="180" height="70" rx="10" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="1110" y="504" text-anchor="middle" font-size="17" font-weight="bold" fill="#1d4ed8">外部总线</text>
+  <text x="1110" y="529" text-anchor="middle" font-size="14" fill="#475569">连接外设的公路</text>
+  <rect x="620" y="568" width="275" height="52" rx="10" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="757" y="600" text-anchor="middle" font-size="15" fill="#334155">接口 = 车站 + 连接规范</text>
+  <rect x="925" y="568" width="275" height="52" rx="10" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="1062" y="600" text-anchor="middle" font-size="15" fill="#334155">桥 = 不同道路间的转换站</text>
+  <text x="910" y="644" text-anchor="middle" font-size="14" fill="#475569">协议 = 交通规则　　I/O = 输入 / 输出</text>
+
+  <!-- CPU 内部 -->
+  <rect x="20" y="690" width="1200" height="100" rx="15" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="45" y="724" font-size="18" font-weight="bold" fill="#15803d">CPU 内部：</text>
+  <text x="180" y="724" text-anchor="middle" font-size="16" font-weight="bold" fill="#166534">ALU</text>
+  <text x="180" y="754" text-anchor="middle" font-size="15" fill="#334155">负责“算”</text>
+  <text x="445" y="724" text-anchor="middle" font-size="16" font-weight="bold" fill="#166534">CU</text>
+  <text x="445" y="754" text-anchor="middle" font-size="15" fill="#334155">负责“指挥”</text>
+  <text x="735" y="724" text-anchor="middle" font-size="16" font-weight="bold" fill="#166534">Register 寄存器</text>
+  <text x="735" y="754" text-anchor="middle" font-size="15" fill="#334155">手边便签，临时放数</text>
+  <text x="1040" y="724" text-anchor="middle" font-size="16" font-weight="bold" fill="#166534">MMU</text>
+  <text x="1040" y="754" text-anchor="middle" font-size="15" fill="#334155">翻译地址并检查权限</text>
+</svg>

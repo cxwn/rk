@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="930" viewBox="0 0 1240 930" font-family="Microsoft YaHei, 微软雅黑, PingFang SC, sans-serif">
+  <defs>
+    <marker id="arrowGray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1240" height="930" fill="#ffffff"/>
+  <text x="620" y="42" text-anchor="middle" font-size="27" font-weight="bold" fill="#1f2937">两组关键辨析：时间调度方式与多机组织方式</text>
+  <text x="620" y="70" text-anchor="middle" font-size="15" fill="#64748b">先分清“成批、轮流、守时”，再分清“独立共享、统一协同”</text>
+
+  <text x="20" y="112" font-size="21" font-weight="bold" fill="#334155">一、批处理、分时、实时：任务怎样被处理</text>
+
+  <!-- 批处理对比卡 -->
+  <rect x="20" y="135" width="390" height="345" rx="15" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="215" y="175" text-anchor="middle" font-size="22" font-weight="bold" fill="#1d4ed8">批处理：收齐再办</text>
+  <text x="215" y="204" text-anchor="middle" font-size="14" fill="#475569">作业排队，成批执行，通常不交互</text>
+  <rect x="45" y="240" width="90" height="50" rx="7" fill="#ffffff" stroke="#60a5fa"/>
+  <text x="90" y="271" text-anchor="middle" font-size="15" fill="#1d4ed8">作业 1</text>
+  <rect x="45" y="300" width="90" height="50" rx="7" fill="#ffffff" stroke="#60a5fa"/>
+  <text x="90" y="331" text-anchor="middle" font-size="15" fill="#1d4ed8">作业 2</text>
+  <rect x="45" y="360" width="90" height="50" rx="7" fill="#ffffff" stroke="#60a5fa"/>
+  <text x="90" y="391" text-anchor="middle" font-size="15" fill="#1d4ed8">作业 3</text>
+  <line x1="150" y1="325" x2="200" y2="325" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowGray)"/>
+  <rect x="210" y="280" width="170" height="90" rx="12" fill="#dbeafe" stroke="#3b82f6"/>
+  <text x="295" y="316" text-anchor="middle" font-size="17" font-weight="bold" fill="#1e40af">系统集中处理</text>
+  <text x="295" y="346" text-anchor="middle" font-size="14" fill="#334155">最后取得结果</text>
+  <text x="215" y="449" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e40af">目标：吞吐量、资源利用率</text>
+
+  <!-- 分时对比卡 -->
+  <rect x="425" y="135" width="390" height="345" rx="15" fill="#faf5ff" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="620" y="175" text-anchor="middle" font-size="22" font-weight="bold" fill="#7e22ce">分时：轮流来办</text>
+  <text x="620" y="204" text-anchor="middle" font-size="14" fill="#475569">时间片很短，用户都能及时交互</text>
+  <g text-anchor="middle" font-size="16" font-weight="bold">
+    <rect x="450" y="245" width="50" height="55" rx="5" fill="#e9d5ff"/>
+    <text x="475" y="280" fill="#6b21a8">A</text>
+    <rect x="505" y="245" width="50" height="55" rx="5" fill="#f3e8ff"/>
+    <text x="530" y="280" fill="#6b21a8">B</text>
+    <rect x="560" y="245" width="50" height="55" rx="5" fill="#e9d5ff"/>
+    <text x="585" y="280" fill="#6b21a8">C</text>
+    <rect x="615" y="245" width="50" height="55" rx="5" fill="#f3e8ff"/>
+    <text x="640" y="280" fill="#6b21a8">A</text>
+    <rect x="670" y="245" width="50" height="55" rx="5" fill="#e9d5ff"/>
+    <text x="695" y="280" fill="#6b21a8">B</text>
+    <rect x="725" y="245" width="50" height="55" rx="5" fill="#f3e8ff"/>
+    <text x="750" y="280" fill="#6b21a8">C</text>
+  </g>
+  <text x="620" y="330" text-anchor="middle" font-size="14" fill="#64748b">时间不断推进 →</text>
+  <rect x="465" y="356" width="310" height="48" rx="10" fill="#f3e8ff"/>
+  <text x="620" y="386" text-anchor="middle" font-size="15" fill="#7e22ce">单 CPU 微观交替，宏观同时推进</text>
+  <text x="620" y="449" text-anchor="middle" font-size="15" font-weight="bold" fill="#7e22ce">目标：多用户、公平、交互及时</text>
+
+  <!-- 实时对比卡 -->
+  <rect x="830" y="135" width="390" height="345" rx="15" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="1025" y="175" text-anchor="middle" font-size="22" font-weight="bold" fill="#b91c1c">实时：到期前必须办</text>
+  <text x="1025" y="204" text-anchor="middle" font-size="14" fill="#475569">逻辑结果正确，产生时间也必须正确</text>
+  <rect x="860" y="245" width="120" height="58" rx="9" fill="#ffffff" stroke="#ef4444"/>
+  <text x="920" y="281" text-anchor="middle" font-size="16" fill="#b91c1c">事件发生</text>
+  <line x1="990" y1="274" x2="1040" y2="274" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowGray)"/>
+  <rect x="1050" y="245" width="140" height="58" rx="9" fill="#fee2e2" stroke="#ef4444"/>
+  <text x="1120" y="281" text-anchor="middle" font-size="16" fill="#b91c1c">及时响应</text>
+  <rect x="875" y="335" width="300" height="62" rx="10" fill="#fee2e2"/>
+  <text x="1025" y="362" text-anchor="middle" font-size="16" font-weight="bold" fill="#b91c1c">Deadline（截止时间）</text>
+  <text x="1025" y="385" text-anchor="middle" font-size="14" fill="#334155">硬实时超时可能直接失败</text>
+  <text x="1025" y="449" text-anchor="middle" font-size="15" font-weight="bold" fill="#b91c1c">目标：及时、可靠、可预测</text>
+
+  <text x="20" y="525" font-size="21" font-weight="bold" fill="#334155">二、网络、分布式：多台电脑怎样组织</text>
+
+  <!-- 网络组织 -->
+  <rect x="20" y="550" width="580" height="280" rx="15" fill="#ecfeff" stroke="#06b6d4" stroke-width="1.5"/>
+  <text x="310" y="590" text-anchor="middle" font-size="22" font-weight="bold" fill="#0e7490">网络：各机独立 + 联网共享</text>
+  <g>
+    <rect x="60" y="620" width="140" height="55" rx="8" fill="#ffffff" stroke="#06b6d4"/>
+    <text x="130" y="644" text-anchor="middle" font-size="14" fill="#155e75">电脑 A</text>
+    <text x="130" y="664" text-anchor="middle" font-size="12" fill="#64748b">自己的 OS</text>
+    <rect x="240" y="620" width="140" height="55" rx="8" fill="#ffffff" stroke="#06b6d4"/>
+    <text x="310" y="644" text-anchor="middle" font-size="14" fill="#155e75">电脑 B</text>
+    <text x="310" y="664" text-anchor="middle" font-size="12" fill="#64748b">自己的 OS</text>
+    <rect x="420" y="620" width="140" height="55" rx="8" fill="#ffffff" stroke="#06b6d4"/>
+    <text x="490" y="644" text-anchor="middle" font-size="14" fill="#155e75">电脑 C</text>
+    <text x="490" y="664" text-anchor="middle" font-size="12" fill="#64748b">自己的 OS</text>
+    <line x1="130" y1="681" x2="130" y2="706" stroke="#0891b2" stroke-width="1.6"/>
+    <line x1="310" y1="681" x2="310" y2="706" stroke="#0891b2" stroke-width="1.6"/>
+    <line x1="490" y1="681" x2="490" y2="706" stroke="#0891b2" stroke-width="1.6"/>
+    <rect x="55" y="712" width="510" height="48" rx="10" fill="#cffafe" stroke="#06b6d4"/>
+    <text x="310" y="742" text-anchor="middle" font-size="15" font-weight="bold" fill="#155e75">共享文件、打印机、目录与用户服务</text>
+  </g>
+  <text x="310" y="798" text-anchor="middle" font-size="15" fill="#334155">你仍会意识到：自己在访问“另一台机器”的资源</text>
+
+  <!-- 分布式组织 -->
+  <rect x="630" y="550" width="590" height="280" rx="15" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="925" y="590" text-anchor="middle" font-size="22" font-weight="bold" fill="#15803d">分布式：多机协同 + 统一透明</text>
+  <rect x="675" y="618" width="500" height="52" rx="10" fill="#bbf7d0" stroke="#22c55e"/>
+  <text x="925" y="650" text-anchor="middle" font-size="16" font-weight="bold" fill="#166534">用户看到的：一个整体逻辑系统</text>
+  <g>
+    <line x1="745" y1="676" x2="745" y2="706" stroke="#22c55e" stroke-width="1.6"/>
+    <line x1="925" y1="676" x2="925" y2="706" stroke="#22c55e" stroke-width="1.6"/>
+    <line x1="1105" y1="676" x2="1105" y2="706" stroke="#22c55e" stroke-width="1.6"/>
+    <rect x="675" y="712" width="140" height="50" rx="8" fill="#ffffff" stroke="#22c55e"/>
+    <text x="745" y="743" text-anchor="middle" font-size="14" fill="#166534">协同节点 A</text>
+    <rect x="855" y="712" width="140" height="50" rx="8" fill="#ffffff" stroke="#22c55e"/>
+    <text x="925" y="743" text-anchor="middle" font-size="14" fill="#166534">协同节点 B</text>
+    <rect x="1035" y="712" width="140" height="50" rx="8" fill="#ffffff" stroke="#22c55e"/>
+    <text x="1105" y="743" text-anchor="middle" font-size="14" fill="#166534">协同节点 C</text>
+  </g>
+  <text x="925" y="798" text-anchor="middle" font-size="15" fill="#334155">用户不必关心：资源在哪、任务由哪台机器执行</text>
+
+  <rect x="20" y="855" width="1200" height="52" rx="11" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="620" y="888" text-anchor="middle" font-size="16" font-weight="bold" fill="#9a3412">再记两组：微型 = 个人通用电脑；嵌入式 = 设备内部专用。微型不是功能小，嵌入式不必然硬实时</text>
+</svg>
