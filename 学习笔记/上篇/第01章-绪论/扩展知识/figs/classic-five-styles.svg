@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="840" viewBox="0 0 1240 840" font-family="Microsoft YaHei, 微软雅黑, PingFang SC, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#4b5563"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#3b82f6"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#22c55e"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ef4444"/>
+    </marker>
+    <marker id="arrowOrange2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#f97316"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1240" height="840" fill="#ffffff"/>
+  <text x="620" y="42" text-anchor="middle" font-size="26" font-weight="bold" fill="#1f2937">Shaw 与 Garlan 经典五大类架构风格总览</text>
+  <text x="620" y="68" text-anchor="middle" font-size="15" fill="#6b7280">数据流 · 调用/返回 · 独立构件 · 虚拟机 · 仓库（以数据为中心）</text>
+
+  <!-- 卡片1：数据流 -->
+  <rect x="20" y="90" width="380" height="350" rx="14" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="210" y="124" text-anchor="middle" font-size="20" font-weight="bold" fill="#1d4ed8">数据流 Data Flow</text>
+  <text x="210" y="150" text-anchor="middle" font-size="13" fill="#4b5563">比喻：传送带流水线，数据逐站加工</text>
+  <rect x="32" y="220" width="96" height="40" rx="8" fill="#bfdbfe" stroke="#3b82f6"/>
+  <text x="80" y="245" text-anchor="middle" font-size="13" fill="#1e3a8a">过滤器1</text>
+  <rect x="162" y="220" width="96" height="40" rx="8" fill="#bfdbfe" stroke="#3b82f6"/>
+  <text x="210" y="245" text-anchor="middle" font-size="13" fill="#1e3a8a">过滤器2</text>
+  <rect x="292" y="220" width="96" height="40" rx="8" fill="#bfdbfe" stroke="#3b82f6"/>
+  <text x="340" y="245" text-anchor="middle" font-size="13" fill="#1e3a8a">过滤器3</text>
+  <line x1="131" y1="240" x2="157" y2="240" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+  <line x1="261" y1="240" x2="287" y2="240" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+  <text x="145" y="230" text-anchor="middle" font-size="10" fill="#1d4ed8">管道</text>
+  <text x="275" y="230" text-anchor="middle" font-size="10" fill="#1d4ed8">管道</text>
+  <text x="210" y="308" text-anchor="middle" font-size="12" fill="#4b5563">子风格：批处理、管道-过滤器</text>
+  <text x="210" y="392" text-anchor="middle" font-size="12.5" fill="#374151">批处理：数据完整、整体传递</text>
+  <text x="210" y="416" text-anchor="middle" font-size="12.5" fill="#374151">管道-过滤器：数据流式传递</text>
+
+  <!-- 卡片2：调用/返回 -->
+  <rect x="420" y="90" width="380" height="350" rx="14" fill="#fff7ed" stroke="#f97316" stroke-width="1.5"/>
+  <text x="610" y="124" text-anchor="middle" font-size="20" font-weight="bold" fill="#c2410c">调用/返回 Call &amp; Return</text>
+  <text x="610" y="150" text-anchor="middle" font-size="13" fill="#4b5563">比喻：上级派任务，下级办完交回结果</text>
+  <rect x="545" y="176" width="130" height="40" rx="8" fill="#fed7aa" stroke="#f97316"/>
+  <text x="610" y="201" text-anchor="middle" font-size="14" fill="#7c2d12">主程序</text>
+  <rect x="450" y="290" width="110" height="38" rx="8" fill="#ffedd5" stroke="#f97316"/>
+  <text x="505" y="314" text-anchor="middle" font-size="13" fill="#7c2d12">子程序A</text>
+  <rect x="660" y="290" width="110" height="38" rx="8" fill="#ffedd5" stroke="#f97316"/>
+  <text x="715" y="314" text-anchor="middle" font-size="13" fill="#7c2d12">子程序B</text>
+  <path d="M 570 219 L 570 248 L 505 248 L 505 285" fill="none" stroke="#f97316" stroke-width="1.5" marker-end="url(#arrowOrange2)"/>
+  <path d="M 650 219 L 650 248 L 715 248 L 715 285" fill="none" stroke="#f97316" stroke-width="1.5" marker-end="url(#arrowOrange2)"/>
+  <text x="610" y="352" text-anchor="middle" font-size="11" fill="#4b5563">子风格：主程序/子程序、面向对象、层次型、C/S</text>
+  <text x="610" y="392" text-anchor="middle" font-size="12.5" fill="#374151">分而治之，调用后控制返回调用者</text>
+  <text x="610" y="416" text-anchor="middle" font-size="12.5" fill="#374151">两层 C/S 胖客户，三层 C/S 瘦客户</text>
+
+  <!-- 卡片3：独立构件 -->
+  <rect x="820" y="90" width="380" height="350" rx="14" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="1010" y="124" text-anchor="middle" font-size="19" font-weight="bold" fill="#15803d">独立构件 Independent Components</text>
+  <text x="1010" y="150" text-anchor="middle" font-size="13" fill="#4b5563">比喻：小区公告栏，住户各看各的</text>
+  <rect x="856" y="176" width="80" height="34" rx="8" fill="#dcfce7" stroke="#22c55e"/>
+  <text x="896" y="198" text-anchor="middle" font-size="13" fill="#14532d">构件A</text>
+  <rect x="970" y="176" width="80" height="34" rx="8" fill="#dcfce7" stroke="#22c55e"/>
+  <text x="1010" y="198" text-anchor="middle" font-size="13" fill="#14532d">构件B</text>
+  <rect x="1084" y="176" width="80" height="34" rx="8" fill="#dcfce7" stroke="#22c55e"/>
+  <text x="1124" y="198" text-anchor="middle" font-size="13" fill="#14532d">构件C</text>
+  <line x1="896" y1="213" x2="896" y2="247" stroke="#22c55e" stroke-width="1.5"/>
+  <line x1="1010" y1="213" x2="1010" y2="247" stroke="#22c55e" stroke-width="1.5"/>
+  <line x1="1124" y1="213" x2="1124" y2="247" stroke="#22c55e" stroke-width="1.5"/>
+  <rect x="870" y="250" width="280" height="36" rx="8" fill="#bbf7d0" stroke="#22c55e" stroke-width="2"/>
+  <text x="1010" y="274" text-anchor="middle" font-size="13" font-weight="bold" fill="#14532d">消息 / 事件总线</text>
+  <text x="1010" y="322" text-anchor="middle" font-size="12" fill="#4b5563">构件不直接通信，只与总线交互（发布/订阅）</text>
+  <text x="1010" y="392" text-anchor="middle" font-size="12.5" fill="#374151">进程通信：命名过程 + 消息传递</text>
+  <text x="1010" y="416" text-anchor="middle" font-size="12.5" fill="#374151">事件系统：隐式调用，不知谁响应</text>
+
+  <!-- 卡片4：虚拟机 -->
+  <rect x="230" y="460" width="380" height="350" rx="14" fill="#faf5ff" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="420" y="494" text-anchor="middle" font-size="20" font-weight="bold" fill="#7e22ce">虚拟机 Virtual Machine</text>
+  <text x="420" y="520" text-anchor="middle" font-size="13" fill="#4b5563">比喻：随身翻译官，把自定义语言逐句翻译执行</text>
+  <rect x="270" y="556" width="300" height="36" rx="8" fill="#f3e8ff" stroke="#a855f7"/>
+  <text x="420" y="580" text-anchor="middle" font-size="13" fill="#581c87">自定义语言 / 规则（被解释的程序）</text>
+  <line x1="420" y1="595" x2="420" y2="620" stroke="#4b5563" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="270" y="626" width="300" height="40" rx="8" fill="#e9d5ff" stroke="#a855f7" stroke-width="2"/>
+  <text x="420" y="651" text-anchor="middle" font-size="14" font-weight="bold" fill="#581c87">解释引擎（虚拟机）</text>
+  <line x1="420" y1="669" x2="420" y2="692" stroke="#4b5563" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="270" y="696" width="300" height="36" rx="8" fill="#f3e8ff" stroke="#a855f7"/>
+  <text x="420" y="720" text-anchor="middle" font-size="13" fill="#581c87">硬件 / 运行平台</text>
+  <text x="420" y="752" text-anchor="middle" font-size="12.5" fill="#374151">解释器：仿真硬件执行，效率较低</text>
+  <text x="420" y="776" text-anchor="middle" font-size="12.5" fill="#374151">规则系统：规则集 + 解释器 + 工作内存</text>
+
+  <!-- 卡片5：仓库（以数据为中心） -->
+  <rect x="630" y="460" width="380" height="350" rx="14" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="820" y="494" text-anchor="middle" font-size="20" font-weight="bold" fill="#b91c1c">仓库 Repository（以数据为中心）</text>
+  <text x="820" y="520" text-anchor="middle" font-size="13" fill="#4b5563">比喻：中央资料室，大家围着它读写</text>
+  <rect x="775" y="540" width="90" height="34" rx="8" fill="#fee2e2" stroke="#ef4444"/>
+  <text x="820" y="562" text-anchor="middle" font-size="13" fill="#7f1d1d">构件C</text>
+  <line x1="820" y1="577" x2="820" y2="589" stroke="#ef4444" stroke-width="1.5" marker-end="url(#arrowRed)"/>
+  <path d="M 750 610 v 54 a 70 16 0 0 0 140 0 v -54" fill="#fecaca" stroke="#ef4444" stroke-width="1.5"/>
+  <ellipse cx="820" cy="610" rx="70" ry="16" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="820" y="644" text-anchor="middle" font-size="13" font-weight="bold" fill="#7f1d1d">中央数据</text>
+  <text x="820" y="660" text-anchor="middle" font-size="11" fill="#7f1d1d">仓库 / 黑板</text>
+  <rect x="646" y="616" width="76" height="40" rx="8" fill="#fee2e2" stroke="#ef4444"/>
+  <text x="684" y="641" text-anchor="middle" font-size="13" fill="#7f1d1d">构件A</text>
+  <line x1="725" y1="636" x2="745" y2="636" stroke="#ef4444" stroke-width="1.5" marker-end="url(#arrowRed)"/>
+  <rect x="918" y="616" width="76" height="40" rx="8" fill="#fee2e2" stroke="#ef4444"/>
+  <text x="956" y="641" text-anchor="middle" font-size="13" fill="#7f1d1d">构件B</text>
+  <line x1="915" y1="636" x2="895" y2="636" stroke="#ef4444" stroke-width="1.5" marker-end="url(#arrowRed)"/>
+  <text x="820" y="752" text-anchor="middle" font-size="12.5" fill="#374151">仓库：独立构件共享中央数据结构</text>
+  <text x="820" y="776" text-anchor="middle" font-size="12.5" fill="#374151">黑板：知识源逐步改写，如语音识别</text>
+</svg>

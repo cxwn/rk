@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="840" viewBox="0 0 1240 840" font-family="Microsoft YaHei, 微软雅黑, PingFang SC, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#4b5563"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#f97316"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#a855f7"/>
+    </marker>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#06b6d4"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1240" height="840" fill="#ffffff"/>
+  <text x="620" y="42" text-anchor="middle" font-size="26" font-weight="bold" fill="#1f2937">五种典型架构一图总览：结构 + 比喻</text>
+  <text x="620" y="68" text-anchor="middle" font-size="15" fill="#6b7280">分层 · 事件驱动 · 微核 · 微服务 · 云原生</text>
+
+  <!-- 卡片1：分层架构 -->
+  <rect x="20" y="90" width="380" height="350" rx="14" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="210" y="124" text-anchor="middle" font-size="20" font-weight="bold" fill="#1d4ed8">分层架构 Layered</text>
+  <text x="210" y="150" text-anchor="middle" font-size="13" fill="#4b5563">比喻：四层小楼，楼上只用楼下，不跳层乱穿</text>
+  <rect x="90" y="172" width="240" height="34" rx="6" fill="#bfdbfe" stroke="#3b82f6"/>
+  <text x="210" y="194" text-anchor="middle" font-size="14" fill="#1e3a8a">表现层（界面）</text>
+  <line x1="210" y1="209" x2="210" y2="220" stroke="#4b5563" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="90" y="226" width="240" height="34" rx="6" fill="#bfdbfe" stroke="#3b82f6"/>
+  <text x="210" y="248" text-anchor="middle" font-size="14" fill="#1e3a8a">业务逻辑层</text>
+  <line x1="210" y1="263" x2="210" y2="274" stroke="#4b5563" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="90" y="280" width="240" height="34" rx="6" fill="#bfdbfe" stroke="#3b82f6"/>
+  <text x="210" y="302" text-anchor="middle" font-size="14" fill="#1e3a8a">数据访问层</text>
+  <line x1="210" y1="317" x2="210" y2="328" stroke="#4b5563" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="90" y="334" width="240" height="34" rx="6" fill="#bfdbfe" stroke="#3b82f6"/>
+  <text x="210" y="356" text-anchor="middle" font-size="14" fill="#1e3a8a">数据库层</text>
+  <text x="210" y="392" text-anchor="middle" font-size="12.5" fill="#374151">优点：职责清晰、好维护好测试</text>
+  <text x="210" y="416" text-anchor="middle" font-size="12.5" fill="#374151">缺点：层层转发有损耗，常整体部署</text>
+
+  <!-- 卡片2：事件驱动 -->
+  <rect x="420" y="90" width="380" height="350" rx="14" fill="#fff7ed" stroke="#f97316" stroke-width="1.5"/>
+  <text x="610" y="124" text-anchor="middle" font-size="20" font-weight="bold" fill="#c2410c">事件驱动 EDA</text>
+  <text x="610" y="150" text-anchor="middle" font-size="13" fill="#4b5563">比喻：校园广播，播的人不认识听的人</text>
+  <rect x="440" y="230" width="86" height="44" rx="8" fill="#ffedd5" stroke="#f97316"/>
+  <text x="483" y="257" text-anchor="middle" font-size="14" fill="#7c2d12">生产者</text>
+  <rect x="560" y="222" width="110" height="60" rx="8" fill="#fed7aa" stroke="#f97316"/>
+  <text x="615" y="247" text-anchor="middle" font-size="13" fill="#7c2d12">事件通道</text>
+  <text x="615" y="266" text-anchor="middle" font-size="12" fill="#7c2d12">（消息队列）</text>
+  <rect x="700" y="180" width="96" height="40" rx="8" fill="#ffedd5" stroke="#f97316"/>
+  <text x="748" y="205" text-anchor="middle" font-size="14" fill="#7c2d12">消费者A</text>
+  <rect x="700" y="300" width="96" height="40" rx="8" fill="#ffedd5" stroke="#f97316"/>
+  <text x="748" y="325" text-anchor="middle" font-size="14" fill="#7c2d12">消费者B</text>
+  <line x1="529" y1="252" x2="555" y2="252" stroke="#f97316" stroke-width="1.5" marker-end="url(#arrowOrange)"/>
+  <path d="M 672 240 L 684 240 L 684 200 L 695 200" fill="none" stroke="#f97316" stroke-width="1.5" marker-end="url(#arrowOrange)"/>
+  <path d="M 672 264 L 684 264 L 684 320 L 695 320" fill="none" stroke="#f97316" stroke-width="1.5" marker-end="url(#arrowOrange)"/>
+  <text x="610" y="392" text-anchor="middle" font-size="12.5" fill="#374151">优点：异步解耦、吞吐高、易加订阅者</text>
+  <text x="610" y="416" text-anchor="middle" font-size="12.5" fill="#374151">缺点：链路难追踪，靠最终一致性</text>
+
+  <!-- 卡片3：微核架构 -->
+  <rect x="820" y="90" width="380" height="350" rx="14" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="1010" y="124" text-anchor="middle" font-size="20" font-weight="bold" fill="#15803d">微核架构 Microkernel</text>
+  <text x="1010" y="150" text-anchor="middle" font-size="13" fill="#4b5563">比喻：手机装 App，核心小，功能靠插件</text>
+  <rect x="955" y="164" width="110" height="36" rx="8" fill="#dcfce7" stroke="#22c55e"/>
+  <text x="1010" y="188" text-anchor="middle" font-size="14" fill="#14532d">插件A</text>
+  <rect x="846" y="240" width="76" height="40" rx="8" fill="#dcfce7" stroke="#22c55e"/>
+  <text x="884" y="265" text-anchor="middle" font-size="14" fill="#14532d">插件B</text>
+  <rect x="1098" y="240" width="76" height="40" rx="8" fill="#dcfce7" stroke="#22c55e"/>
+  <text x="1136" y="265" text-anchor="middle" font-size="14" fill="#14532d">插件C</text>
+  <rect x="950" y="230" width="120" height="56" rx="10" fill="#bbf7d0" stroke="#22c55e" stroke-width="2"/>
+  <text x="1010" y="254" text-anchor="middle" font-size="14" font-weight="bold" fill="#14532d">微核</text>
+  <text x="1010" y="272" text-anchor="middle" font-size="11" fill="#14532d">（极小核心系统）</text>
+  <line x1="1010" y1="203" x2="1010" y2="227" stroke="#22c55e" stroke-width="1.5"/>
+  <line x1="925" y1="259" x2="947" y2="259" stroke="#22c55e" stroke-width="1.5"/>
+  <line x1="1073" y1="259" x2="1095" y2="259" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="1010" y="392" text-anchor="middle" font-size="12.5" fill="#374151">优点：扩展性极强、核心稳定、故障隔离</text>
+  <text x="1010" y="416" text-anchor="middle" font-size="12.5" fill="#374151">缺点：插件管理与版本兼容复杂</text>
+
+  <!-- 卡片4：微服务 -->
+  <rect x="230" y="460" width="380" height="350" rx="14" fill="#faf5ff" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="420" y="494" text-anchor="middle" font-size="20" font-weight="bold" fill="#7e22ce">微服务 Microservices</text>
+  <text x="420" y="520" text-anchor="middle" font-size="13" fill="#4b5563">比喻：美食街，每家店独立开张、独立打烊</text>
+  <rect x="246" y="600" width="96" height="44" rx="8" fill="#f3e8ff" stroke="#a855f7"/>
+  <text x="294" y="627" text-anchor="middle" font-size="14" fill="#581c87">订单服务</text>
+  <rect x="372" y="600" width="96" height="44" rx="8" fill="#f3e8ff" stroke="#a855f7"/>
+  <text x="420" y="627" text-anchor="middle" font-size="14" fill="#581c87">支付服务</text>
+  <rect x="498" y="600" width="96" height="44" rx="8" fill="#f3e8ff" stroke="#a855f7"/>
+  <text x="546" y="627" text-anchor="middle" font-size="14" fill="#581c87">库存服务</text>
+  <line x1="345" y1="622" x2="367" y2="622" stroke="#a855f7" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrowPurple)"/>
+  <line x1="471" y1="622" x2="493" y2="622" stroke="#a855f7" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrowPurple)"/>
+  <line x1="294" y1="647" x2="294" y2="664" stroke="#a855f7" stroke-width="1.5" marker-end="url(#arrowPurple)"/>
+  <line x1="420" y1="647" x2="420" y2="664" stroke="#a855f7" stroke-width="1.5" marker-end="url(#arrowPurple)"/>
+  <line x1="546" y1="647" x2="546" y2="664" stroke="#a855f7" stroke-width="1.5" marker-end="url(#arrowPurple)"/>
+  <rect x="246" y="668" width="96" height="26" rx="6" fill="#e9d5ff" stroke="#a855f7"/>
+  <text x="294" y="686" text-anchor="middle" font-size="11" fill="#581c87">独立数据库</text>
+  <rect x="372" y="668" width="96" height="26" rx="6" fill="#e9d5ff" stroke="#a855f7"/>
+  <text x="420" y="686" text-anchor="middle" font-size="11" fill="#581c87">独立数据库</text>
+  <rect x="498" y="668" width="96" height="26" rx="6" fill="#e9d5ff" stroke="#a855f7"/>
+  <text x="546" y="686" text-anchor="middle" font-size="11" fill="#581c87">独立数据库</text>
+  <text x="420" y="752" text-anchor="middle" font-size="12.5" fill="#374151">优点：独立开发部署伸缩、故障隔离</text>
+  <text x="420" y="776" text-anchor="middle" font-size="12.5" fill="#374151">缺点：分布式事务难、运维成本高</text>
+
+  <!-- 卡片5：云原生 -->
+  <rect x="630" y="460" width="380" height="350" rx="14" fill="#ecfeff" stroke="#06b6d4" stroke-width="1.5"/>
+  <text x="820" y="494" text-anchor="middle" font-size="20" font-weight="bold" fill="#0e7490">云原生 Cloud Native</text>
+  <text x="820" y="520" text-anchor="middle" font-size="13" fill="#4b5563">比喻：云上乐高乐园，人多自动加座位</text>
+  <rect x="684" y="578" width="64" height="40" rx="8" fill="#cffafe" stroke="#06b6d4"/>
+  <text x="716" y="603" text-anchor="middle" font-size="13" fill="#155e75">容器A</text>
+  <rect x="788" y="578" width="64" height="40" rx="8" fill="#cffafe" stroke="#06b6d4"/>
+  <text x="820" y="603" text-anchor="middle" font-size="13" fill="#155e75">容器B</text>
+  <rect x="892" y="578" width="64" height="40" rx="8" fill="#cffafe" stroke="#06b6d4"/>
+  <text x="924" y="603" text-anchor="middle" font-size="13" fill="#155e75">容器C</text>
+  <line x1="716" y1="621" x2="716" y2="676" stroke="#06b6d4" stroke-width="1.5" marker-end="url(#arrowCyan)"/>
+  <line x1="820" y1="621" x2="820" y2="676" stroke="#06b6d4" stroke-width="1.5" marker-end="url(#arrowCyan)"/>
+  <line x1="924" y1="621" x2="924" y2="676" stroke="#06b6d4" stroke-width="1.5" marker-end="url(#arrowCyan)"/>
+  <rect x="670" y="682" width="300" height="44" rx="12" fill="#ffffff" stroke="#06b6d4" stroke-width="1.5"/>
+  <text x="820" y="710" text-anchor="middle" font-size="13" fill="#155e75">云平台：弹性资源 · 自动化运维</text>
+  <text x="820" y="752" text-anchor="middle" font-size="12.5" fill="#374151">优点：弹性伸缩、高可用、交付快</text>
+  <text x="820" y="776" text-anchor="middle" font-size="12.5" fill="#374151">缺点：技术栈复杂、谨防云平台绑定</text>
+</svg>
