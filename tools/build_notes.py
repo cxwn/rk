@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""复习笔记统一生成器（方案 C：单一数据源，双格式输出）。
+"""学习笔记统一生成器（方案 C：单一数据源，双格式输出）。
 
 用法：
     python tools/build_notes.py <章节目录> [--html-only] [--docx-only]

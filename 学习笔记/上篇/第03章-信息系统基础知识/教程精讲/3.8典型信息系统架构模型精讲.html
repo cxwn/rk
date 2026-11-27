@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3.8 典型信息系统架构模型 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#059669;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#065f46 0%,#059669 55%,#10b981 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 03 章 · 第 8 讲</div>
+    <h1>3.8 典型信息系统架构模型</h1>
+    <p class="sub">电子政务、企业信息化、电子商务 3.8；部分见第五板块 五类互动、四阶段、三层融合、六种方法</p>
+    <div class="tags"><span class="tag">考点精讲</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">3.8</span>典型信息系统架构模型</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><h4>3.8.1 政府信息化与电子政务</h4><p>电子政务利用信息技术集成政府管理和服务职能，在网络上优化重组组织结构与工作流程，突破时间、空间和部门分隔。三个组成部分是：政府内部电子化办公、政府部门间共享与实时通信、政府与居民双向信息交流。 ⭐【重点】三个行为主体形成五类互动，而不是只有 G2G、G2B、G2C 三类。</p><table class="tbl"><thead><tr><th>互动方向</th><th>常见简称</th><th>例子</th></tr></thead><tbody><tr><td>政府 ↔ 政府</td><td>G2G</td><td>公文交换、人口等基础信息共享</td></tr><tr><td>政府 → 企业</td><td>G2B</td><td>发布法规、颁发许可证</td></tr><tr><td>政府 → 居民</td><td>G2C</td><td>办事指南、证件与公共服务</td></tr><tr><td>企业 → 政府</td><td>B2G</td><td>纳税、报表、投标、政策建议</td></tr><tr><td>居民 → 政府</td><td>C2G</td><td>缴费、申报、参政议政、报警</td></tr></tbody></table><p>电子政务四阶段：<b>网上发布静态信息 → 政府与用户单向互动 → 双向互动 → 网上事务处理</b>。判断关键是能否在线提交，以及是否最终在线完成整个业务。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="520" fill="#ffffff"/>
+  <text x="360" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#22303f">电子政务：五类互动与四个发展阶段</text>
+  <rect x="25" y="52" width="670" height="210" rx="10" fill="#f8fafc" stroke="#6b7a8a"/>
+  <text x="45" y="80" font-size="15" font-weight="bold" fill="#1f4e79">三个行为主体：政府、企业、居民 → 五类互动</text>
+  <g text-anchor="middle">
+    <rect x="40" y="108" width="120" height="110" rx="7" fill="#eaf1f8" stroke="#1f4e79"/>
+    <text x="100" y="137" font-size="16" font-weight="bold" fill="#1f4e79">G2G</text><text x="100" y="163" font-size="13" fill="#22303f">政府与政府</text><text x="100" y="192" font-size="12" fill="#6b7a8a">共享／公文</text>
+    <rect x="175" y="108" width="120" height="110" rx="7" fill="#f3f6ee" stroke="#8aa15c"/>
+    <text x="235" y="137" font-size="16" font-weight="bold" fill="#4a6130">G2B</text><text x="235" y="163" font-size="13" fill="#22303f">政府 → 企业</text><text x="235" y="192" font-size="12" fill="#6b7a8a">法规／许可</text>
+    <rect x="310" y="108" width="120" height="110" rx="7" fill="#f3f6ee" stroke="#8aa15c"/>
+    <text x="370" y="137" font-size="16" font-weight="bold" fill="#4a6130">G2C</text><text x="370" y="163" font-size="13" fill="#22303f">政府 → 居民</text><text x="370" y="192" font-size="12" fill="#6b7a8a">公共服务</text>
+    <rect x="445" y="108" width="120" height="110" rx="7" fill="#fdf0e6" stroke="#c05621"/>
+    <text x="505" y="137" font-size="16" font-weight="bold" fill="#c05621">B2G</text><text x="505" y="163" font-size="13" fill="#22303f">企业 → 政府</text><text x="505" y="192" font-size="12" fill="#6b7a8a">纳税／投标</text>
+    <rect x="580" y="108" width="120" height="110" rx="7" fill="#fdf0e6" stroke="#c05621"/>
+    <text x="640" y="137" font-size="16" font-weight="bold" fill="#c05621">C2G</text><text x="640" y="163" font-size="13" fill="#22303f">居民 → 政府</text><text x="640" y="192" font-size="12" fill="#6b7a8a">申报／议政</text>
+  </g>
+  <text x="360" y="244" text-anchor="middle" font-size="12" fill="#6b7a8a">注意方向：政府对企业／居民的服务，与企业／居民对政府的申报、参与分别计数</text>
+  <text x="360" y="298" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f4e79">技术发展形式：由信息发布走向完整业务在线办结</text>
+  <g text-anchor="middle">
+    <rect x="35" y="325" width="140" height="105" rx="7" fill="#eaf1f8" stroke="#1f4e79"/>
+    <text x="105" y="352" font-size="15" font-weight="bold" fill="#1f4e79">1 起步阶段</text><text x="105" y="382" font-size="13" fill="#22303f">网上发布</text><text x="105" y="405" font-size="13" fill="#22303f">静态信息</text>
+    <rect x="205" y="325" width="140" height="105" rx="7" fill="#eaf1f8" stroke="#1f4e79"/>
+    <text x="275" y="352" font-size="15" font-weight="bold" fill="#1f4e79">2 单向互动</text><text x="275" y="382" font-size="13" fill="#22303f">动态信息</text><text x="275" y="405" font-size="13" fill="#22303f">下载／查询服务</text>
+    <rect x="375" y="325" width="140" height="105" rx="7" fill="#fdf0e6" stroke="#c05621"/>
+    <text x="445" y="352" font-size="15" font-weight="bold" fill="#c05621">3 双向互动</text><text x="445" y="382" font-size="13" fill="#22303f">在线填写</text><text x="445" y="405" font-size="13" fill="#22303f">并在线提交</text>
+    <rect x="545" y="325" width="140" height="105" rx="7" fill="#f3f6ee" stroke="#8aa15c"/>
+    <text x="615" y="350" font-size="14" font-weight="bold" fill="#4a6130">4 网上事务处理</text><text x="615" y="382" font-size="13" fill="#22303f">审核／划账等</text><text x="615" y="405" font-size="13" fill="#22303f">全流程在线完成</text>
+  </g>
+  <g stroke="#1f4e79" stroke-width="1.5" fill="none">
+    <line x1="175" y1="377" x2="194" y2="377"/><line x1="345" y1="377" x2="364" y2="377"/><line x1="515" y1="377" x2="534" y2="377"/>
+  </g>
+  <g fill="#1f4e79"><polygon points="202,377 194,372.5 194,381.5"/><polygon points="372,377 364,372.5 364,381.5"/><polygon points="542,377 534,372.5 534,381.5"/></g>
+  <rect x="85" y="462" width="550" height="36" rx="7" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="360" y="486" text-anchor="middle" font-size="14" font-weight="bold" fill="#c05621">易错：能在线提交是双向互动；完成整个业务才是网上事务处理</text>
+</svg>
+<figcaption>电子政务五类互动与四个发展阶段</figcaption></figure><p>应用可归纳为六类：面向社会、政府部门之间、部门内部一般应用、内部核心数据应用、政府电子化采购、电子社区。</p><h4>3.8.2 企业信息化与电子商务</h4><p>企业信息化是信息技术和信息资源由局部到全局、由战术到战略向企业渗透的过程，表现为生产自动化、管理网络化、决策智能化和商务电子化，根本目的在于提高竞争力。</p><table class="tbl"><thead><tr><th>规划层面</th><th>核心任务</th><th>形成依据</th></tr></thead><tbody><tr><td>企业战略</td><td>分析战略、供应链、管理模式与 IT 驱动因素</td><td>战略与信息技术融合</td></tr><tr><td>业务运作</td><td>找出关键驱动力、关键流程和业务需求</td><td>决定未来系统主要功能</td></tr><tr><td>管理运作</td><td>设计辅助流程、管理模式和信息技术体系</td><td>支撑组织科学高效运行</td></tr></tbody></table><p>企业战略数据模型分为<b>数据库模型</b>与<b>数据仓库模型</b>：前者描述日常事务数据及关系，是基础；后者描述高层决策所需信息及关系。</p><table class="tbl"><thead><tr><th>企业信息化方法</th><th>核心抓手</th></tr></thead><tbody><tr><td>业务流程重构</td><td>对组织结构和工作方法作彻底、根本性重新设计</td></tr><tr><td>核心业务应用</td><td>围绕企业最关键、最有竞争力的业务应用 IT</td></tr><tr><td>信息系统建设</td><td>以信息系统建设作为普遍性的实施重点</td></tr><tr><td>主题数据库</td><td>面向业务主题和核心业务，减少部门分割与信息孤岛</td></tr><tr><td>资源管理</td><td>采用 ERP、SCM 等整合资源</td></tr><tr><td>人力资本投资</td><td>对知识型员工投资，适合咨询、软件等知识密集企业</td></tr></tbody></table><p>信息化还需与<b>技术创新、管理创新、制度创新</b>协同，通常全面规划、分步实施。大纲另列「电子商务的概念和标准」，但本章教材正文未展开，列入第五板块补充。</p></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>20</td><td>电子政务</td><td>三主体五方向，四阶段终于网上事务处理</td><td>双向互动不等于全流程网上办结</td></tr><tr><td>1</td><td>信息系统组成</td><td>硬件、网络通信、软件、信息资源、用户、规章制度</td><td>不等同于计算机或软件</td></tr><tr><td>4</td><td>两个时代</td><td>前三计算机时代，后三信息时代</td><td>转折是信息资源规划，不是集成阶段本身</td></tr><tr><td>17</td><td>推理方向</td><td>正向数据驱动适合解空间大，反向目标驱动适合解空间小</td><td>双向不是简单只做两遍</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>1.</b> 某信息系统能够自动校验录入数据、限制越权操作并监控报表输出，这最直接体现其哪项基本功能？</p></div><div class="quiz"><p class="q"><b>2.</b> 按诺兰模型，企业开始成立领导小组、采用数据库技术，并着手解决数据共享问题，通常处于哪个阶段？</p></div><div class="quiz"><p class="q"><b>12.</b> 居民在网上下载并填写报税表后又在线提交，但后续审核和退税仍线下完成，这主要属于电子政务的哪个阶段？</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>1.</b> <b>C</b>。校验、权限约束与环节监控属于控制功能。</p><p><b>2.</b> <b>B</b>。领导小组、数据库技术和整体控制是控制阶段的典型标志。</p><p><b>12.</b> <b>C</b>。能够在线提交属于双向互动；审核、退税未在线完成，尚未达到全流程网上事务处理。</p></div></details></section><section class="sec" id="quiz-all"><h2 class="sec-title"><span class="no">全章</span>全章练习与参考答案</h2><div class="quiz"><p class="q"><b>1.</b> 某信息系统能够自动校验录入数据、限制越权操作并监控报表输出，这最直接体现其哪项基本功能？</p></div><div class="quiz"><p class="q"><b>2.</b> 按诺兰模型，企业开始成立领导小组、采用数据库技术，并着手解决数据共享问题，通常处于哪个阶段？</p></div><div class="quiz"><p class="q"><b>3.</b> 在信息系统开发阶段中，为系统设计提供逻辑模型的是哪项工作？</p></div><div class="quiz"><p class="q"><b>4.</b> 关于「用户参与开发原则」，下列说法最正确的是哪项？</p></div><div class="quiz"><p class="q"><b>5.</b> 每周将员工考勤数据汇总后统一计算工资，最适合采用哪种数据处理方式？</p></div><div class="quiz"><p class="q"><b>6.</b> 某生产系统在排产执行中持续收集销量和库存，并据此调整本次排产方案，该 MIS 结构属于哪种？</p></div><div class="quiz"><p class="q"><b>7.</b> 下列哪项最能准确描述 DSS 的作用？</p></div><div class="quiz"><p class="q"><b>8.</b> 从客户交易数据中发现「购买甲商品的人常同时购买乙商品」，属于数据挖掘的哪类结果？</p></div><div class="quiz"><p class="q"><b>9.</b> 医疗诊断专家系统先假设某种疾病成立，再逐项验证症状和检查条件，采用的是哪种推理？</p></div><div class="quiz"><p class="q"><b>10.</b> 办公自动化系统四大支柱中，处于主导地位的是哪项？</p></div><div class="quiz"><p class="q"><b>11.</b> ERP 中负责根据 MPS 推导零部件和材料需求数量、需求时期的是哪项？</p></div><div class="quiz"><p class="q"><b>12.</b> 居民在网上下载并填写报税表后又在线提交，但后续审核和退税仍线下完成，这主要属于电子政务的哪个阶段？</p></div><details><summary>点开核对全章参考答案</summary><div class="ans"><p><b>1.</b> <b>C</b>。校验、权限约束与环节监控属于控制功能。</p><p><b>2.</b> <b>B</b>。领导小组、数据库技术和整体控制是控制阶段的典型标志。</p><p><b>3.</b> <b>B</b>。系统分析以业务流程等分析为基础，输出逻辑模型供系统设计使用。</p><p><b>4.</b> <b>B</b>。核心用户主要是实际使用者，应全过程、深度参与开发。</p><p><b>5.</b> <b>A</b>。工资数据可积累成批并定期处理，无需每次考勤后立即更新。</p><p><b>6.</b> <b>B</b>。执行过程中持续反馈并调整本次决策是闭环结构。</p><p><b>7.</b> <b>C</b>。DSS 以数据和模型支持半结构化、非结构化决策，支持而不代替人。</p><p><b>8.</b> <b>A</b>。联合发现事件共现关系；定序关注先后，分类与聚类关注归组。</p><p><b>9.</b> <b>B</b>。先提出结论假设再验证条件是目标驱动的反向推理。</p><p><b>10.</b> <b>D</b>。四大支柱中行为科学为主导，系统科学为理论基础。</p><p><b>11.</b> <b>A</b>。MRP 将最终产品计划展开为自制件、采购件的数量与时间计划。</p><p><b>12.</b> <b>C</b>。能够在线提交属于双向互动；审核、退税未在线完成，尚未达到全流程网上事务处理。</p></div></details></section>
+  <footer>第 03 章 · 3.8 典型信息系统架构模型 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="3.7企业资源规划（ERP）精讲.html">3.7企业资源规划（ERP）</a></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2.9 系统性能 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#0369a1;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#0c4a6e 0%,#0369a1 55%,#0891b2 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 02 章 · 第 8 讲</div>
+    <h1>2.9 系统性能</h1>
+    <p class="sub">计算机、路由器、交换机、网络、操作系统的性能指标；性能计算、性能设计与性能评估（含**阿姆达尔定律**） 2.9</p>
+    <div class="tags"><span class="tag">⭐ 重点</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">2.9</span>系统性能</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><p><b>系统性能是一个系统提供给用户的所有性能指标的集合</b>，包括硬件性能（主频、容量、带宽）和软件性能（上下文切换、延迟、执行时间），包括部件指标和综合指标；包含<b>性能指标、性能计算、性能设计和性能评估</b> 4 方面。</p><h4>1. 性能指标</h4><table class="tbl"><thead><tr><th>对象</th><th>主要性能指标（关键词记忆）</th></tr></thead><tbody><tr><td>计算机</td><td>时钟频率（主频）、运算速度、运算精度、内存容量、存取周期、数据处理速率 PDR、吞吐率、响应时间、利用率、<b>RASIS 特性</b>（可靠性、可用性、可维护性、完整性和安全性）、平均故障响应时间、兼容性、可扩充性、性能价格比</td></tr><tr><td>路由器</td><td>设备吞吐量、端口吞吐量、<b>全双工线速转发能力</b>、背靠背帧数、路由表能力、背板能力、丢包率、时延及时延抖动、VPN 支持、队列管理、冗余热插拔、网管与计费、语音支持等</td></tr><tr><td>交换机</td><td>类型与配置、背板吞吐量、缓冲区大小、<b>最大 MAC 地址表大小</b>、支持协议标准（RIP/OSPF/BGP 等）、最大路由表数、<b>VLAN 及最大 VLAN 数量</b>、QoS、端口镜像、链路聚集与负载均衡、冗余热交换组件等</td></tr><tr><td>网络</td><td><b>设备级、网络级、应用级、用户级</b>性能指标和吞吐量</td></tr><tr><td>操作系统</td><td><b>系统上下文切换、系统响应时间、系统吞吐率（量）、系统资源利用率、可靠性和可移植性</b></td></tr><tr><td>数据库管理系统</td><td>数据库大小、表数量、单表大小、记录（行）数量与大小、索引数量、<b>最大并发事务处理能力</b>、负载均衡能力、最大连接数等</td></tr><tr><td>Web 服务器</td><td><b>最大并发连接数、响应延迟和吞吐量</b>（3 项，常考）</td></tr></tbody></table><h4>2. 性能计算</h4><p>主要方法有<b>定义法、公式法、程序检测法和仪器检测法</b>；常用计算过程有 <b>MIPS</b>（每秒百万条指令）计算、峰值计算、<b>等效指令速度（吉普森 Gibson 法）</b>；实际应用中常对指标复合计算并<b>加权处理</b>得最终结果。</p><h4>3. 性能设计</h4><p><b>性能调整</b>：系统性能降到基本水平时由<b>查找和消除瓶颈</b>组成。数据库系统关注 CPU/内存使用、数据库设计与管理优化、进程线程状态、硬盘剩余空间、日志文件大小；应用系统关注可用性、响应时间、并发用户数与资源占用。开始前必须<b>识别约束、指定负载、设置性能目标</b>；调整是重复受控的试验，循环过程为<b>收集、分析、配置和测试</b>。 <b>阿姆达尔（Amdahl）定律</b> ⭐【高频考点】：对某一部件采用更快执行方式所获得的系统性能改变程度，<b>取决于这种方式被使用的频率或所占总执行时间的比例</b>。 <b>加速比 = 不使用增强部件时完成整个任务的时间 / 使用增强部件时完成整个任务的时间</b>，它取决于两个因素：<b>增强比例</b>（能被改进增强的部分在总执行时间中所占比例，≤1）和<b>增强加速比</b>（增强部分本身速度提高的倍数）。公式： <b>新的执行时间 = 原来的执行时间 × [(1 − 增强比例) + 增强比例 / 增强加速比]</b> <b>总加速比 = 1 / [(1 − 增强比例) + 增强比例 / 增强加速比]</b> 举例：某功能部件占总执行时间的 <b>60%</b>，采用增强部件后该部分速度提高到原来的 <b>10 倍</b>，则总加速比 = 1 / [(1 − 0.6) + 0.6/10] = 1 / (0.4 + 0.06) = 1/0.46 ≈ <b>2.17</b>。可见<b>局部提升再大，整体加速也受未改进部分（40%）限制</b>——这就是「加速比取决于改进部分所占比例」的含义，也是性能优化要先找主要瓶颈的原因。</p><h4>4. 性能评估</h4><p><b>性能评估是为了一个目的，按照一定步骤，选用一定度量项目，通过建模和实验，对系统性能进行各项检测、解释测试结果并形成文档的技术</b>，目的之一是为性能优化提供参考。 <b>基准测试程序</b>：把应用程序中<b>用得最多、最频繁的核心程序</b>作为评价计算机性能的标准程序（benchmark）。4 种评价程序<b>评测准确程度依次递减</b> ⭐【易错：顺序】：<b>真实的程序 &gt; 核心程序 &gt; 小型基准程序 &gt; 合成基准程序</b>。常用基准测试程序有整数测试 <b>Dhrystone</b>、浮点测试 <b>Linpack</b>、<b>Whetstone</b>、<b>SPEC</b> 和 <b>TPC</b> 基准程序。 <b>Web 服务器性能评估</b>：指标为<b>最大并发连接数、响应延迟和吞吐量</b>；常见评测方法有<b>基准性能测试、压力测试和可靠性测试</b>。 <b>系统监视</b> 3 种方式：①系统本身提供的<b>命令</b>（UNIX/Linux 的 w、ps、last，Windows 的 netstat 等）；②通过<b>系统记录文件</b>查阅特定时间运行状态；③<b>集成命令、文件记录和可视化技术</b>（如 Windows 的 <b>Perfmon</b>）。</p></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>20</td><td>性能计算与评估</td><td>阿姆达尔：<b>总加速比 = 1/[(1−增强比例)+增强比例/增强加速比]</b>；评价准确度：真实程序 &gt; 核心程序 &gt; 小型基准 &gt; 合成基准</td><td>局部加速受未改进部分限制；Web 服务器指标：最大并发连接数、响应延迟、吞吐量</td></tr><tr><td>9</td><td>嵌入式 5 层与软件 6 特点</td><td>硬件层 → 抽象层（HAL+BSP）→ 操作系统层 → 中间件层 → 应用层；可剪裁、可配置、强实时、安全性、可靠性、高确定性</td><td><b>安全性 = 不发生事故</b>，<b>可靠性 = 执行所要求功能的能力</b>；开发在宿主机、运行在目标机</td></tr><tr><td>5</td><td>数据库设计 6 阶段与分布式 4 层</td><td>需求 → 概念（E-R）→ 逻辑（转数据模型）→ 物理 → 应用程序设计 → 运行维护；分布式 4 层：全局外层/全局概念层/局部概念层/局部内层</td><td>全局概念层含<b>分片模式与分配模式</b>；概念结构设计与 DBMS 无关</td></tr><tr><td>13</td><td>OSI 与 TCP/IP、设备层级</td><td>物数网传会表应；TCP/IP 四层：网络接口/网际/传输/应用；中继器物理层、网桥与交换机数据链路层、路由器网络层</td><td><b>OSI 高三层对应 TCP/IP 应用层</b>；STP 解决交换环路、BGP 用于 AS 之间</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>4.</b> 在数据库设计过程中，将 E-R 图转换为指定数据模型、确定完整性约束和用户视图的工作属于（ ）。</p></div><div class="quiz"><p class="q"><b>13.</b> 某系统中，可采用增强方式改进的部件占总执行时间的 60%，增强后该部分速度提高到原来的 10 倍。根据阿姆达尔定律，系统的总加速比约为（ ）。</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>4.</b> <b>C</b>。逻辑结构设计阶段确定数据模型，将 E-R 图转换为指定数据模型，确定完整性约束和用户视图。</p><p><b>13.</b> <b>B</b>。总加速比 = 1/[(1−0.6) + 0.6/10] = 1/0.46 ≈ 2.17。</p></div></details></section><section class="sec" id="quiz-all"><h2 class="sec-title"><span class="no">全章</span>全章练习与参考答案</h2><div class="quiz"><p class="q"><b>1.</b> 关于 RISC 与 CISC 的说法，正确的是（ ）。</p></div><div class="quiz"><p class="q"><b>2.</b> 计算机存储器分层体系中，主存（内存）通常采用的结构是（ ）。</p></div><div class="quiz"><p class="q"><b>3.</b> 分时操作系统的主要特点不包括（ ）。</p></div><div class="quiz"><p class="q"><b>4.</b> 在数据库设计过程中，将 E-R 图转换为指定数据模型、确定完整性约束和用户视图的工作属于（ ）。</p></div><div class="quiz"><p class="q"><b>5.</b> 关于文件的物理结构与空闲空间管理，下列说法错误的是（ ）。</p></div><div class="quiz"><p class="q"><b>6.</b> IBM MQSeries 与 BEA Tuxedo 分别属于（ ）。</p></div><div class="quiz"><p class="q"><b>7.</b> 嵌入式系统软件通常采用层次化结构，其中硬件抽象（HAL）和板级支持包（BSP）位于（ ）。</p></div><div class="quiz"><p class="q"><b>8.</b> 按 DO-178B 标准，软件安全等级与需要达到的目标数量对应关系正确的是（ ）。</p></div><div class="quiz"><p class="q"><b>9.</b> 以太网规定最小帧长为 64 字节，其主要原因是（ ）。</p></div><div class="quiz"><p class="q"><b>10.</b> 在 TCP/IP 模型中，ICMP、ARP 和 RARP 协议工作的层次是（ ）。</p></div><div class="quiz"><p class="q"><b>11.</b> UML 的四种关系中，「泛化」关系在图形上表示为（ ）。</p></div><div class="quiz"><p class="q"><b>12.</b> 关于系统工程方法，下列对应关系错误的是（ ）。</p></div><div class="quiz"><p class="q"><b>13.</b> 某系统中，可采用增强方式改进的部件占总执行时间的 60%，增强后该部分速度提高到原来的 10 倍。根据阿姆达尔定律，系统的总加速比约为（ ）。</p></div><div class="quiz"><p class="q"><b>14.</b> 关于多媒体与 VR/AR 技术，下列说法正确的是（ ）。</p></div><details><summary>点开核对全章参考答案</summary><div class="ans"><p><b>1.</b> <b>C</b>。CISC 以 x86 为代表，RISC 以 ARM/Power 为代表且是发展趋势。</p><p><b>2.</b> <b>B</b>。主存通常采用 DRAM，依赖不断充电维持数据（易失）；片上/片外缓存一般为 SRAM；外存掉电保持数据。</p><p><b>3.</b> <b>D</b>。分时系统四特点为多路性、独立性、交互性、及时性；「多道」是多道批处理系统的特点（多道、宏观并行、微观串行）。</p><p><b>4.</b> <b>C</b>。逻辑结构设计阶段确定数据模型，将 E-R 图转换为指定数据模型，确定完整性约束和用户视图。</p><p><b>5.</b> <b>D</b>。位示图中 0 表示空闲、1 表示占用，D 项正好说反。</p><p><b>6.</b> <b>A</b>。MQSeries 是消息处理中间件（资源为消息和队列），Tuxedo 是交易中间件。</p><p><b>7.</b> <b>B</b>。抽象层由硬件抽象（HAL）和板级支持包（BSP）组成，为上层提供虚拟硬件资源与驱动支持。</p><p><b>8.</b> <b>B</b>。正确对应为 A66/B65/C56/D28/E0，只有 B 项完全正确。</p><p><b>9.</b> <b>C</b>。最小帧长由 CSMA/CD 机制决定，防止远端结点误判线路空闲而产生冲突。</p><p><b>10.</b> <b>C</b>。网际层除 IP 外还有 ICMP、ARP、RARP 等重要协议。</p><p><b>11.</b> <b>B</b>。泛化是带空心箭头的实线并指向父元素；实现是带空心箭头的虚线；依赖是可能有方向的虚线；聚集整体端为空心菱形。</p><p><b>12.</b> <b>B</b>。切克兰德方法的核心是「比较」与「探寻」，不是最优化；最优化是霍尔硬系统方法论的特点。</p><p><b>13.</b> <b>B</b>。总加速比 = 1/[(1−0.6) + 0.6/10] = 1/0.46 ≈ 2.17。</p><p><b>14.</b> <b>C</b>。JPEG 面向静态图像、MPEG 面向运动图像；利用视听不敏感特性并允许损失信息的是<b>有损</b>压缩；VR/AR 的区分以 C 项为准。</p></div></details></section>
+  <footer>第 02 章 · 2.9 系统性能 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="2.8系统工程精讲.html">2.8系统工程</a></footer>
+</div>
+</body>
+</html>

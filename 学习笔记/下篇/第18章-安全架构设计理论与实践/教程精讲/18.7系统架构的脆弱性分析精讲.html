@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>18.7 系统架构的脆弱性分析 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#a16207;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#713f12 0%,#a16207 55%,#ca8a04 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 18 章 · 第 7 讲</div>
+    <h1>18.7 系统架构的脆弱性分析</h1>
+    <p class="sub">软件脆弱性的定义、特点和分类；生命周期；分析方法 18.7.1～18.7.2（图 18-23）；典型软件架构脆弱性分析（分层、C/S、B/S、事件驱动、MVC、微内核、微服务） 18.7.3</p>
+    <div class="tags"><span class="tag">⭐ 重点</span><span class="tag">高频考点</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">18.7</span>系统架构的脆弱性分析</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><h4>18.7.1 概述</h4><ul class="list"><li><b>木桶理论</b>：系统安全性不取决于最新加密算法或最先进设备，而由系统<b>最薄弱之处（漏洞）</b>决定。脆弱性覆盖物理装备、软件（OS/协议簇/DBMS/应用程序）、人员管理、规章制度、安全策略等各方面。漏洞技术来源 4 方面：①<b>软件设计时的瑕疵</b>（如协议设计瑕疵，实现再完美也有漏洞）；②<b>软件实现中的弱点</b>（设计完美但实现引入漏洞）；③<b>软件本身的瑕疵</b>（不检查数据内容大小、不检查成功失败、不能处理资源耗尽、不做运行环境完整性检查、不正确使用系统调用）；④<b>系统和网络的错误配置</b>（如沿用默认配置）。</li></ul><h4>18.7.2 软件脆弱性</h4><ul class="list"><li>定义（理解即可）：Krsul 基于访问控制（引起系统执行违反安全策略的做法）；Bishop 基于状态控制（经一系列<b>授权</b>状态转换却能达到某个<b>非授权状态</b>，则起始状态为脆弱状态）。通俗理解：<b>软件脆弱性是由软件缺陷客观存在形成的、可被攻击者利用的实例</b>；每个脆弱性至少由一个缺陷引起，但缺陷不一定产生脆弱性，不同缺陷可能导致相同脆弱性。<b>4 个特点</b>：①隐藏弱点，本身不引起危害，被利用后产生严重后果；②开发中自觉/不自觉引入的<b>逻辑错误</b>是大多数脆弱性根本来源；③与具体系统环境密切相关；④修补旧脆弱性可能引入新脆弱性，<b>长期存在</b>。典型分类法（记「谁提出、按什么分」）：</li></ul><table class="tbl"><thead><tr><th>分类法</th><th>分类视角</th></tr></thead><tbody><tr><td>ISOS</td><td>面向信息系统的安全和隐私</td></tr><tr><td>PA</td><td>操作系统中与保护相关的缺陷，模式指导让外行人发现安全问题</td></tr><tr><td>Landwehr</td><td>三维度：<b>起因（有意/无意）、引入时间（开发/维护/运行）、位置（软件/硬件）</b></td></tr><tr><td>Aslam</td><td>针对 Unix，按软件生命周期分<b>编码故障和突发故障</b>，用决策树判定</td></tr><tr><td>Bishop</td><td>针对 Unix 和网络，<b>6 个轴线</b>：性质、引入时间、利用率、影响域、最小数量、来源</td></tr><tr><td>IBM</td><td>以 Landwehr 为框架扩充，多层次分类，面向检测工具开发者（图 18-23：有意（恶意：陷阱/逻辑时间炸弹/隐蔽通道；非恶意）与无意（验证错误、抽象错误、异步错误等））</td></tr></tbody></table><ul class="list"><li><b>生命周期</b>：引入（输入验证错误、权限检查错误、操作序列化错误、边界检出错误、设计缺陷等）→产生破坏效果（非法执行代码、非法修改目标对象、访问数据对象、拒绝服务）→被修补（删除伪造实体、增加新实体、改正实体不正确位置等）→消失。分析方法三方面：分析软件<b>故障现象</b>（总结脆弱性模式）、分析软件<b>开发</b>（发现管理技术薄弱环节）、分析软件<b>使用</b>（避免脆弱性转化为安全故障）；分析对象分<b>脆弱性数据</b>和<b>软件系统</b>两类。常用工具为<b>扫描器</b>：主流是<b>基于特征的扫描</b>（又称基于知识/违规扫描，依赖脆弱性特征库的规模与完善程度），另有基于行为的扫描。</li></ul><h4>18.7.3 典型软件架构的脆弱性分析 ⭐【高频考点】</h4><table class="tbl"><thead><tr><th>架构</th><th>主要脆弱性</th></tr></thead><tbody><tr><td>分层架构</td><td>①<b>层间脆弱性</b>：底层出错整个程序无法正常运行（数据溢出、空指针、错误结果）；②<b>层间通信脆弱性</b>：大量细粒度对象层层传递消息，性能下降</td></tr><tr><td>C/S 架构</td><td>①<b>客户端软件脆弱性</b>：客户端程序易被分析、数据被截取；②<b>网络开放性脆弱性</b>：二层结构客户端直连数据库，客户端含用户名密码等致命信息，服务器对 Internet 开放；③<b>网络协议脆弱性</b>：数据分布特性使客户端灾害/病毒成为数据杀手</td></tr><tr><td>B/S 架构</td><td>使用 HTTP 协议时相对 C/S <b>更容易被病毒入侵</b>，最新 HTTP 安全性有所提升但仍弱于 C/S</td></tr><tr><td>事件驱动架构</td><td>①组件脆弱性（触发后不能确定响应组件及执行顺序）；②组件间交换数据脆弱性（大数据量传递难）；③组件间逻辑关系复杂；④<b>易进入死循环</b>；⑤高并发导致响应问题、数据不正确/丢失；⑥固定流程脆弱性</td></tr><tr><td>MVC 架构</td><td>①复杂性带来脆弱性（过多更新操作降低效率）；②视图与控制器紧密连接妨碍独立重用；③视图对模型数据低效率访问；总体上<b>缺少对调用者的安全验证、数据传输不够安全</b></td></tr><tr><td>微内核架构</td><td>①难以整体化优化；②<b>进程间通信开销大</b>；③通信损失率高（效率损失小于结构收益）</td></tr><tr><td>微服务架构</td><td>①分布式系统复杂结构；②须自行设计服务间通信机制、处理局部失效；③<b>服务管理复杂性</b>（多实例需全局统筹）</td></tr></tbody></table></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>14</td><td>架构脆弱性</td><td>B/S 用 HTTP 比 C/S 更易被病毒入侵；微内核进程间通信开销大；事件驱动易死循环；缺陷不一定产生脆弱性，修补旧漏洞可能引入新漏洞</td><td>C/S 二层结构客户端直连数据库且存用户名密码，是开放性隐患而非优势</td></tr><tr><td>13</td><td>数据库完整性</td><td>静态约束入模式、动态约束由应用程序实现；慎用触发器，非用不可选 Before 型语句级</td><td>实体/引用完整性最重要；主键是元组级静态约束，引用完整性是关系级</td></tr><tr><td>9</td><td>OSI 5 服务 8 机制</td><td>服务：鉴别/访问控制/机密性/完整性/抗抵赖；机制：加密/数字签名/访问控制/数据完整性/鉴别交换/业务流填充/路由控制/公证</td><td>「数据完整性」既是服务也是机制；公证机制主要支撑抗抵赖</td></tr><tr><td>6</td><td>CWM 要素</td><td>CDI/UDI、IVP 验证、TP 转换、职责隔离、审计；主体只能经程序访问客体</td><td>CWM 管完整性不管机密性；TP 子过程用户结盟仍可能破坏完整性</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>1.</b> 在安全架构的三道安全防线中，强调「在不依赖外部防御系统的情况下，从源头打造自身安全的产品」的是（ ）。</p></div><div class="quiz"><p class="q"><b>8.</b> 访问控制框架中，负责「通过对访问请求、ADI 及上下文使用访问控制策略规则做出访问控制判决」的功能实体是（ ）。</p></div><div class="quiz"><p class="q"><b>10.</b> 下列关于软件架构脆弱性的描述，错误的是（ ）。</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>1.</b> 答案 B。三道防线中产品安全架构负责从源头打造自身安全的产品，安全技术体系架构构建通用安全基础设施，审计架构提供独立风险发现能力。</p><p><b>8.</b> 答案 B。ADF（访问控制判决功能）负责判决，AEF 负责实施执行，ACI 是访问控制信息而非功能实体。</p><p><b>10.</b> 答案 C。微内核架构的进程间通信开销较单一内核大得多，通信损失率高，其效率损失小于结构收益但并非开销更小。</p></div></details></section>
+  <footer>第 18 章 · 18.7 系统架构的脆弱性分析 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="18.6数据库系统的安全设计精讲.html">18.6数据库系统的安全设计</a>　下一讲：<a href="18.8安全架构设计案例分析精讲.html">18.8安全架构设计案例分析</a></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>17.1 通信系统概述 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#334155;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#0f172a 0%,#334155 55%,#475569 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 17 章 · 第 1 讲</div>
+    <h1>17.1 通信系统概述</h1>
+    <p class="sub">本页内容出自《系统架构设计师教程（第 2 版）》第 17 章 17.1 小节，由主笔记整理。</p>
+    <div class="tags"><span class="tag">考点精讲</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">17.1</span>通信系统概述</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><ul class="list"><li><b>通信系统（通信网络）</b>：利用通信线路把地理上分散、独立功能的计算机系统和通信设备连接起来，依靠网络软件及通信协议实现<b>资源共享和信息传递</b>的系统。演进趋势（了解）：接入侧从拨号到光纤/无线/5G，核心接口从 GE/10GE 到 40GE/100GE/400GE，结构异构多层次化，移动网元走向<b>虚拟化、服务化</b>。</li></ul></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>13</td><td>层次化模型</td><td>核心高速转发忌高开销功能；汇聚路由汇总+策略；接入认证计费；<b>从接入层开始设计</b></td><td>核心层不是功能越多越好；禁止跨层私接</td></tr><tr><td>1</td><td>局域网四架构</td><td>单核心省投资有单点故障；双核心热切换；环型 RPR <b>50ms 自愈</b>；层次易扩展</td><td>双核心是「VLAN 间访问经两台核心」，接入仅二层转发；RPR <b>多环间只能经业务接口互通</b></td></tr><tr><td>12</td><td>需求分析</td><td>业务/用户/应用/计算机平台/网络 5 项 → 网络需求规格说明书</td><td>大纲只列 4 项（无应用需求），<b>考试以教材 5 项为准</b>；网络需求是最后一项</td></tr><tr><td>15</td><td>高可用指标与绿色网络</td><td>核心&lt;500ms、汇聚&lt;1s、双主控&lt;200ms、链路&lt;500ms、聚合&lt;1s；绿色四原则「标集虚智」</td><td>双主控切换最快（200ms）；绿色是「方案级」四原则+安全可靠，不只是设备节能</td></tr></tbody></table></section>
+  <footer>第 17 章 · 17.1 通信系统概述 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a>下一讲：<a href="17.2通信系统网络架构精讲.html">17.2通信系统网络架构</a></footer>
+</div>
+</body>
+</html>

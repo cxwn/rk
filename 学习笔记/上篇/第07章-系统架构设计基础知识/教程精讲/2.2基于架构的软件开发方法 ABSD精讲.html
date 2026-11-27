@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2.2 基于架构的软件开发方法 ABSD · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#be185d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#831843 0%,#be185d 55%,#ec4899 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 07 章 · 第 2 讲</div>
+    <h1>2.2 基于架构的软件开发方法 ABSD</h1>
+    <p class="sub">设计元素、视角与视图、用例和质量场景 7.2.2</p>
+    <div class="tags"><span class="tag">⭐ 重点</span><span class="tag">高频考点</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">2.2</span>基于架构的软件开发方法 ABSD</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><h4>1. 概述与三个基础（7.2.1）</h4><div class="card quote"><p><span class="tagline">要点</span>　教材原文：<b>ABSD 方法是由体系结构驱动的</b>，即由构成体系结构的<b>商业、质量和功能需求的组合</b>驱动的。</p></div><p>ABSD 的特点：设计活动可以从项目<b>总体功能框架明确</b>就开始，<b>不必等需求抽取分析完成</b>，设计与需求活动<b>并行</b>；方法是<b>递归的、迭代的</b>，每步清晰定义，体系结构总是清晰的，降低设计随意性。 <b>三个基础</b> ⭐：①<b>功能的分解</b>（使用已有的基于模块的<b>内聚和耦合</b>技术）；②通过<b>选择体系结构风格</b>实现<b>质量和商业需求</b>；③<b>软件模板</b>的使用（复用一些软件系统的结构）。</p><div class="card mnemonic"><p><span class="tagline">助记</span>　ABSD 三基础——「功能分解、风格选、模板用」。</p></div><p>举例：开发一个电商平台，总体功能框架（商品、订单、支付）一明确就可以开始架构设计，不必等每个页面的需求细节写完；先按功能拆出子系统，再选分层风格满足可维护性要求，界面布局套用已有模板。</p><h4>2. 概念与术语（7.2.2）</h4><ul class="list"><li><b>设计元素</b>：ABSD 自顶向下递归细化：最顶层系统分解为若干<b>概念子系统</b>和软件模板；第 2 层概念子系统分解为<b>概念构件</b>和附加模板；逐层细化直到产生<b>实际构件和类</b>。</li><li><b>视角与视图</b>：从不同视角观察架构——静态视角判断质量特性，动态视角判断系统行为特性；用<b>逻辑视图</b>记录设计元素的功能和概念接口。</li><li><b>用例和质量场景</b> ⭐【易错】：<b>用例捕获功能需求</b>（给用户一个结果值的功能点）；<b>质量场景捕获质量需求</b>（变更、性能、可靠性、交互性场景）。质量场景必须包括<b>预期的和非预期的</b>场景。</li></ul><p>举例：「用户每年增长 10% 时系统响应仍小于 2 秒」是预期性能场景；「用户每年增长 100%」是非预期场景——未必真发生，但用来确定设计的<b>边界条件</b>。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect x="0" y="0" width="720" height="360" fill="#ffffff"/>
+  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="bold" fill="#22303f">ABSD 设计元素：自顶向下、递归细化</text>
+  <text x="60" y="62" text-anchor="middle" font-size="12" fill="#6b7a8a">第 1 层</text>
+  <text x="60" y="150" text-anchor="middle" font-size="12" fill="#6b7a8a">第 2 层</text>
+  <text x="60" y="240" text-anchor="middle" font-size="12" fill="#6b7a8a">第 3 层</text>
+  <text x="60" y="330" text-anchor="middle" font-size="12" fill="#6b7a8a">第 4 层</text>
+  <rect x="290" y="40" width="140" height="40" rx="6" fill="#1f4e79"/>
+  <text x="360" y="65" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">系统</text>
+  <polyline points="330,80 330,96 205,96 205,119" fill="none" stroke="#1f4e79" stroke-width="1.5"/>
+  <polygon points="205,127 200.5,119 209.5,119" fill="#1f4e79"/>
+  <polyline points="390,80 390,96 495,96 495,119" fill="none" stroke="#1f4e79" stroke-width="1.5"/>
+  <polygon points="495,127 490.5,119 499.5,119" fill="#1f4e79"/>
+  <rect x="120" y="130" width="170" height="44" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="205" y="157" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f4e79">概念子系统</text>
+  <rect x="430" y="130" width="130" height="44" rx="6" fill="#fdf0e6" stroke="#c05621" stroke-width="1.2"/>
+  <text x="495" y="157" text-anchor="middle" font-size="14" font-weight="bold" fill="#c05621">软件模板</text>
+  <line x1="175" y1="174" x2="175" y2="186" stroke="#1f4e79" stroke-width="1.5"/>
+  <line x1="175" y1="186" x2="205" y2="186" stroke="#1f4e79" stroke-width="1.5"/>
+  <line x1="205" y1="186" x2="205" y2="209" stroke="#1f4e79" stroke-width="1.5"/>
+  <polygon points="205,217 200.5,209 209.5,209" fill="#1f4e79"/>
+  <polyline points="235,174 235,186 495,186 495,209" fill="none" stroke="#1f4e79" stroke-width="1.5"/>
+  <polygon points="495,217 490.5,209 499.5,209" fill="#1f4e79"/>
+  <rect x="120" y="220" width="170" height="44" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="205" y="247" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f4e79">概念构件</text>
+  <rect x="430" y="220" width="130" height="44" rx="6" fill="#fdf0e6" stroke="#c05621" stroke-width="1.2"/>
+  <text x="495" y="247" text-anchor="middle" font-size="14" font-weight="bold" fill="#c05621">附加软件模板</text>
+  <line x1="205" y1="264" x2="205" y2="299" stroke="#1f4e79" stroke-width="1.5"/>
+  <polygon points="205,307 200.5,299 209.5,299" fill="#1f4e79"/>
+  <rect x="120" y="310" width="170" height="40" rx="6" fill="#f3f6ee" stroke="#4a6130" stroke-width="1.2"/>
+  <text x="205" y="335" text-anchor="middle" font-size="14" font-weight="bold" fill="#4a6130">实际构件和类</text>
+  <text x="470" y="335" text-anchor="middle" font-size="11" fill="#6b7a8a">逐层细化，直到能产生构件和类</text>
+</svg>
+<figcaption>ABSD 设计元素的自顶向下分解（据教材图 7-1 重绘）</figcaption></figure><h4>3. ABSD 开发模型：六个子过程（7.2.3）⭐【高频考点】</h4><p>传统开发模型中，体系结构建立在<b>需求分析之后、概要设计之前</b>，存在开发效率不高、不利于复用等缺点。ABSD 把整个过程划分为<b>体系结构需求、设计、文档化、复审、实现、演化</b>六个子过程。</p><div class="card mnemonic"><p><span class="tagline">助记</span>　ABSD 六子过程——「需、设、文、审、实、演」。</p></div><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 190" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect x="0" y="0" width="720" height="190" fill="#ffffff"/>
+  <text x="360" y="26" text-anchor="middle" font-size="15" font-weight="bold" fill="#22303f">ABSD 体系结构开发模型：六个子过程</text>
+  <g font-size="13" font-weight="bold" fill="#1f4e79">
+    <rect x="20" y="46" width="100" height="56" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+    <text x="70" y="70" text-anchor="middle">体系结构</text>
+    <text x="70" y="90" text-anchor="middle">需求</text>
+    <rect x="140" y="46" width="100" height="56" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+    <text x="190" y="70" text-anchor="middle">体系结构</text>
+    <text x="190" y="90" text-anchor="middle">设计</text>
+    <rect x="260" y="46" width="100" height="56" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+    <text x="310" y="70" text-anchor="middle">体系结构</text>
+    <text x="310" y="90" text-anchor="middle">文档化</text>
+    <rect x="380" y="46" width="100" height="56" rx="6" fill="#fdf0e6" stroke="#c05621" stroke-width="1.2"/>
+    <text x="430" y="70" text-anchor="middle" fill="#c05621">体系结构</text>
+    <text x="430" y="90" text-anchor="middle" fill="#c05621">复审</text>
+    <rect x="500" y="46" width="100" height="56" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+    <text x="550" y="70" text-anchor="middle">体系结构</text>
+    <text x="550" y="90" text-anchor="middle">实现</text>
+    <rect x="620" y="46" width="100" height="56" rx="6" fill="#f3f6ee" stroke="#4a6130" stroke-width="1.2"/>
+    <text x="670" y="70" text-anchor="middle" fill="#4a6130">体系结构</text>
+    <text x="670" y="90" text-anchor="middle" fill="#4a6130">演化</text>
+  </g>
+  <g stroke="#1f4e79" stroke-width="1.5">
+    <line x1="120" y1="74" x2="129" y2="74"/>
+    <line x1="240" y1="74" x2="249" y2="74"/>
+    <line x1="360" y1="74" x2="369" y2="74"/>
+    <line x1="480" y1="74" x2="489" y2="74"/>
+    <line x1="600" y1="74" x2="609" y2="74"/>
+  </g>
+  <g fill="#1f4e79">
+    <polygon points="137,74 129,69.5 129,78.5"/>
+    <polygon points="257,74 249,69.5 249,78.5"/>
+    <polygon points="377,74 369,69.5 369,78.5"/>
+    <polygon points="497,74 489,69.5 489,78.5"/>
+    <polygon points="617,74 609,69.5 609,78.5"/>
+  </g>
+  <polyline points="670,102 670,132 70,132 70,113" fill="none" stroke="#6b7a8a" stroke-width="1.3" stroke-dasharray="5 3"/>
+  <polygon points="70,105 65.5,113 74.5,113" fill="#6b7a8a"/>
+  <text x="370" y="126" text-anchor="middle" font-size="11" fill="#6b7a8a">迭代</text>
+  <text x="360" y="164" text-anchor="middle" font-size="12" fill="#22303f">设计—文档化—复审迭代进行；实现与演化之间可多次（0:N）循环</text>
+</svg>
+<figcaption>ABSD 体系结构开发模型六子过程（据教材图 7-2 重绘）</figcaption></figure><h4>4. 各子过程要点（7.2.4～7.2.9）</h4><p><b>（1）体系结构需求</b> ⭐：需求获取一般来自三方面——<b>系统的质量目标、系统的商业目标、系统开发人员的商业目标</b>。标识构件分三步：</p><table class="tbl"><thead><tr><th>步骤</th><th>做什么</th><th>要点</th></tr></thead><tbody><tr><td>① 生成类图</td><td>用 CASE 工具（如 Rational Rose）生成</td><td>初始逻辑结构基础</td></tr><tr><td>② 对类进行分组</td><td>隔离类成一组；概括关联的类组成附加组；聚合/合成关联的类也成附加组</td><td>简化类图结构</td></tr><tr><td>③ 把类打包成构件</td><td>类簇打包成构件，可再合并成更大构件</td><td>得到大致构件</td></tr></tbody></table><p>随后进行<b>架构需求评审</b>：由分析、客户、设计、测试等代表组成小组，审查需求是否真实、类分组与构件合并是否合理；可在「需求获取—标识构件—需求评审」间<b>迭代</b>，类似系统需求可从<b>需求库</b>取出复用。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect x="0" y="0" width="720" height="360" fill="#ffffff"/>
+  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="bold" fill="#22303f">体系结构需求过程</text>
+  <rect x="40" y="40" width="130" height="40" rx="6" fill="#fdf0e6" stroke="#c05621" stroke-width="1.2"/>
+  <text x="105" y="65" text-anchor="middle" font-size="14" font-weight="bold" fill="#c05621">需求库</text>
+  <line x1="170" y1="60" x2="257" y2="60" stroke="#c05621" stroke-width="1.5"/>
+  <polygon points="267,60 257,55.5 257,64.5" fill="#c05621"/>
+  <text x="213" y="48" text-anchor="middle" font-size="10" fill="#c05621">复用修改</text>
+  <rect x="270" y="40" width="180" height="40" rx="6" fill="#1f4e79"/>
+  <text x="360" y="65" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">需求获取</text>
+  <rect x="240" y="92" width="240" height="196" rx="8" fill="none" stroke="#6b7a8a" stroke-width="1.2" stroke-dasharray="5 3"/>
+  <line x1="360" y1="80" x2="360" y2="107" stroke="#1f4e79" stroke-width="1.5"/>
+  <polygon points="360,117 355.5,107 364.5,107" fill="#1f4e79"/>
+  <rect x="270" y="120" width="180" height="40" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="360" y="145" text-anchor="middle" font-size="14" fill="#1f4e79">① 生成类图</text>
+  <line x1="360" y1="160" x2="360" y2="177" stroke="#1f4e79" stroke-width="1.5"/>
+  <polygon points="360,187 355.5,177 364.5,177" fill="#1f4e79"/>
+  <rect x="270" y="190" width="180" height="40" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="360" y="215" text-anchor="middle" font-size="14" fill="#1f4e79">② 对类进行分组</text>
+  <line x1="360" y1="230" x2="360" y2="237" stroke="#1f4e79" stroke-width="1.5"/>
+  <polygon points="360,247 355.5,237 364.5,237" fill="#1f4e79"/>
+  <rect x="270" y="250" width="180" height="30" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="360" y="270" text-anchor="middle" font-size="13" fill="#1f4e79">③ 把类打包成构件</text>
+  <text x="248" y="110" font-size="11" fill="#6b7a8a">标识构件</text>
+  <line x1="360" y1="288" x2="360" y2="307" stroke="#1f4e79" stroke-width="1.5"/>
+  <polygon points="360,317 355.5,307 364.5,307" fill="#1f4e79"/>
+  <rect x="270" y="320" width="180" height="34" rx="6" fill="#f3f6ee" stroke="#4a6130" stroke-width="1.2"/>
+  <text x="360" y="342" text-anchor="middle" font-size="14" font-weight="bold" fill="#4a6130">架构需求评审</text>
+  <polyline points="450,337 560,337 560,60 463,60" fill="none" stroke="#6b7a8a" stroke-width="1.3" stroke-dasharray="5 3"/>
+  <polygon points="453,60 463,55.5 463,64.5" fill="#6b7a8a"/>
+  <text x="578" y="205" text-anchor="middle" font-size="11" fill="#6b7a8a">迭代</text>
+</svg>
+<figcaption>体系结构需求过程（据教材图 7-3 重绘）</figcaption></figure><p><b>（2）体系结构设计</b> ⭐：五步迭代——①<b>提出体系结构模型</b>（首先选择合适的<b>体系结构风格</b>）；②把已标识的<b>构件映射</b>到体系结构中（得到中间结构）；③<b>分析构件之间的相互作用</b>；④<b>产生软件体系结构</b>（在中间结构上精化）；⑤<b>设计评审</b>（邀请<b>独立于系统开发的外部人员</b>）。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 185" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect x="0" y="0" width="720" height="185" fill="#ffffff"/>
+  <text x="360" y="26" text-anchor="middle" font-size="15" font-weight="bold" fill="#22303f">体系结构设计过程：五步迭代</text>
+  <g font-size="12" font-weight="bold" fill="#1f4e79">
+    <rect x="10" y="46" width="124" height="64" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+    <text x="72" y="74" text-anchor="middle">① 提出体系</text>
+    <text x="72" y="94" text-anchor="middle">结构模型</text>
+    <rect x="152" y="46" width="124" height="64" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+    <text x="214" y="74" text-anchor="middle">② 把构件映射</text>
+    <text x="214" y="94" text-anchor="middle">到体系结构</text>
+    <rect x="294" y="46" width="124" height="64" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+    <text x="356" y="74" text-anchor="middle">③ 分析构件</text>
+    <text x="356" y="94" text-anchor="middle">相互作用</text>
+    <rect x="436" y="46" width="124" height="64" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+    <text x="498" y="74" text-anchor="middle">④ 产生软件</text>
+    <text x="498" y="94" text-anchor="middle">体系结构</text>
+    <rect x="578" y="46" width="124" height="64" rx="6" fill="#fdf0e6" stroke="#c05621" stroke-width="1.2"/>
+    <text x="640" y="82" text-anchor="middle" fill="#c05621">⑤ 设计评审</text>
+  </g>
+  <g stroke="#1f4e79" stroke-width="1.5">
+    <line x1="134" y1="78" x2="141" y2="78"/>
+    <line x1="276" y1="78" x2="283" y2="78"/>
+    <line x1="418" y1="78" x2="425" y2="78"/>
+    <line x1="560" y1="78" x2="567" y2="78"/>
+  </g>
+  <g fill="#1f4e79">
+    <polygon points="149,78 141,73.5 141,82.5"/>
+    <polygon points="291,78 283,73.5 283,82.5"/>
+    <polygon points="433,78 425,73.5 425,82.5"/>
+    <polygon points="575,78 567,73.5 567,82.5"/>
+  </g>
+  <polyline points="640,110 640,140 72,140 72,121" fill="none" stroke="#6b7a8a" stroke-width="1.3" stroke-dasharray="5 3"/>
+  <polygon points="72,113 67.5,121 76.5,121" fill="#6b7a8a"/>
+  <text x="356" y="134" text-anchor="middle" font-size="11" fill="#6b7a8a">迭代</text>
+  <text x="360" y="168" text-anchor="middle" font-size="12" fill="#22303f">首要步骤是选择合适的体系结构风格；设计评审邀请独立于开发的外部人员</text>
+</svg>
+<figcaption>体系结构设计过程五步（据教材图 7-4 重绘）</figcaption></figure><p><b>（3）体系结构文档化</b> ⭐【高频考点】：主要输出<b>两个文档</b>——<b>体系结构规格说明</b> + <b>测试体系结构需求的质量设计说明书</b>。文档是系统演化各阶段设计与开发人员的<b>通信媒介</b>，要从使用者角度编写、分发给所有相关开发人员并保证<b>最新</b>。 <b>（4）体系结构复审</b>：设计、文档化、复审是一个<b>迭代</b>过程；主版本分析后安排<b>外部人员（用户代表和领域专家）</b>参加复审。通常搭建一个<b>可运行的最小化系统</b>评估架构是否满足需要。目的是<b>标识潜在风险、及早发现设计缺陷和错误</b>（需求是否满足、质量是否体现、层次是否清晰、构件划分是否合理等）。 <b>（5）体系结构实现</b>：以<b>复审后的文档化体系结构说明书</b>为基础：分析与设计→构件实现（从<b>构件库</b>查找符合<b>接口约束</b>的构件，必要时新开发）→构件组装→系统测试（构件功能测试 + 整体功能性能测试）。构件<b>接口约束对外唯一代表构件</b>。 <b>（6）体系结构演化</b> ⭐【高频考点】：使用系统演化步骤修改应用以满足新需求，六步：</p><table class="tbl"><thead><tr><th>步骤</th><th>内容</th><th>记忆点</th></tr></thead><tbody><tr><td>① 需求变化归类</td><td>变化需求与已有构件对应，找不到对应的做标记（后续新建构件）</td><td>归类</td></tr><tr><td>② 制订体系结构演化计划</td><td>改变原结构前制订周密计划作指南</td><td>计划</td></tr><tr><td>③ 修改、增加或删除构件</td><td>按归类决定构件变动，并做功能性测试</td><td>构件变动</td></tr><tr><td>④ 更新构件的相互作用</td><td>构件变动后更新构件间控制流</td><td>更新交互</td></tr><tr><td>⑤ 构件组装与测试</td><td>组装成新体系结构，测整体功能与性能</td><td>组装测试</td></tr><tr><td>⑥ 技术评审</td><td>评审是否反映需求变动；不符合则在第②～⑥步间迭代</td><td>评审迭代</td></tr></tbody></table><div class="card mnemonic"><p><span class="tagline">助记</span>　演化六步——「归类、计划、改构件、更交互、组装测、再评审」。</p></div></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>9</td><td>ABSD 六子过程</td><td>需求、设计、文档化、复审、实现、演化</td><td>文档化输出<b>两个</b>文档：规格说明+质量设计说明书</td></tr><tr><td>11</td><td>架构演化六步</td><td>归类→计划→构件变动→更新交互→组装测试→技术评审</td><td>不符合需求在第②～⑥步间迭代</td></tr><tr><td>10</td><td>标识构件三步</td><td>生成类图→对类分组→把类打包成构件</td><td>分组规则：隔离、概括关联、聚合/合成关联各成组</td></tr><tr><td>7</td><td>ABSD 三基础</td><td>功能分解（内聚耦合）、选风格实现质量商业需求、软件模板</td><td>驱动是「商业+质量+功能需求组合」</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>4.</b> ABSD 方法的三个基础是功能分解、选择体系结构风格实现质量和商业需求，以及？</p></div><div class="quiz"><p class="q"><b>6.</b> ABSD 模型把整个软件过程划分为六个子过程，下列哪项不属于其中？</p></div><div class="quiz"><p class="q"><b>7.</b> 体系结构文档化过程的主要输出结果是体系结构规格说明和？</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>4.</b> A。ABSD 三基础：功能分解、通过选择架构风格实现质量和商业需求、软件模板的使用。</p><p><b>6.</b> D。六子过程为需求、设计、文档化、复审、实现、演化，不含「部署」。</p><p><b>7.</b> A。文档化输出体系结构规格说明与测试体系结构需求的质量设计说明书两个文档。</p></div></details></section>
+  <footer>第 07 章 · 2.2 基于架构的软件开发方法 ABSD 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="2.1软件架构概念精讲.html">2.1软件架构概念</a>　下一讲：<a href="2.3软件架构风格精讲.html">2.3软件架构风格</a></footer>
+</div>
+</body>
+</html>

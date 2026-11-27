@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>9.2.3 软件的可靠性模型分类 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#0f766e;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#134e4a 0%,#0f766e 55%,#14b8a6 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 09 章 · 第 8 讲</div>
+    <h1>9.2.3 软件的可靠性模型分类</h1>
+    <p class="sub">可靠性模型分类、十类常用模型的内涵 9.2.3 十类名称与代表模型（NHPP、G-O 等）</p>
+    <div class="tags"><span class="tag">考点精讲</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">9.2.3</span>软件的可靠性模型分类</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 490" width="720" height="490" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="490" fill="#ffffff"/>
+  <text x="360" y="32" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f4e79">软件可靠性模型的十种类型</text>
+  <g>
+    <rect x="40" y="55" width="305" height="70" rx="8" fill="#eaf1f8" stroke="#1f4e79"/>
+    <text x="55" y="79" font-size="13.5" font-weight="bold" fill="#1f4e79">1. 种子法模型</text>
+    <text x="55" y="99" font-size="11.5" fill="#22303f">预先播种设定错误，按原始错误与诱导</text>
+    <text x="55" y="116" font-size="11.5" fill="#22303f">错误比例，估计程序中残留的错误数</text>
+    <rect x="375" y="55" width="305" height="70" rx="8" fill="#eaf1f8" stroke="#1f4e79"/>
+    <text x="390" y="79" font-size="13.5" font-weight="bold" fill="#1f4e79">2. 失效率类模型</text>
+    <text x="390" y="99" font-size="11.5" fill="#22303f">研究程序失效率，如 Jelinski-Moranda、</text>
+    <text x="390" y="116" font-size="11.5" fill="#22303f">Schick-Wolverton 等模型</text>
+    <rect x="40" y="135" width="305" height="70" rx="8" fill="#eaf1f8" stroke="#1f4e79"/>
+    <text x="55" y="159" font-size="13.5" font-weight="bold" fill="#1f4e79">3. 曲线拟合类模型</text>
+    <text x="55" y="179" font-size="11.5" fill="#22303f">用回归分析研究软件复杂性、缺陷数、</text>
+    <text x="55" y="196" font-size="11.5" fill="#22303f">失效率与失效间隔时间</text>
+    <rect x="375" y="135" width="305" height="70" rx="8" fill="#eaf1f8" stroke="#1f4e79"/>
+    <text x="390" y="159" font-size="13.5" font-weight="bold" fill="#1f4e79">4. 可靠性增长模型</text>
+    <text x="390" y="179" font-size="11.5" fill="#22303f">用增长函数描述检错过程中的可靠性改</text>
+    <text x="390" y="196" font-size="11.5" fill="#22303f">进，如 Duane、Weibull 模型</text>
+    <rect x="40" y="215" width="305" height="70" rx="8" fill="#eaf1f8" stroke="#1f4e79"/>
+    <text x="55" y="239" font-size="13.5" font-weight="bold" fill="#1f4e79">5. 程序结构分析模型</text>
+    <text x="55" y="259" font-size="11.5" fill="#22303f">按模块调用关系组成分析网络，合成整</text>
+    <text x="55" y="276" font-size="11.5" fill="#22303f">体可靠性，如 Cheung 模型</text>
+    <rect x="375" y="215" width="305" height="70" rx="8" fill="#eaf1f8" stroke="#1f4e79"/>
+    <text x="390" y="239" font-size="13.5" font-weight="bold" fill="#1f4e79">6. 输入域分类模型</text>
+    <text x="390" y="259" font-size="11.5" fill="#22303f">按输入域样本点的使用概率与测试结果</text>
+    <text x="390" y="276" font-size="11.5" fill="#22303f">推断使用可靠性，如 Nelson 模型</text>
+    <rect x="40" y="295" width="305" height="70" rx="8" fill="#eaf1f8" stroke="#1f4e79"/>
+    <text x="55" y="319" font-size="13.5" font-weight="bold" fill="#1f4e79">7. 执行路径分析方法模型</text>
+    <text x="55" y="339" font-size="11.5" fill="#22303f">先算各逻辑路径与错误路径的执行概率，</text>
+    <text x="55" y="356" font-size="11.5" fill="#22303f">再综合出软件的使用可靠性</text>
+    <rect x="375" y="295" width="305" height="70" rx="8" fill="#eaf1f8" stroke="#1f4e79"/>
+    <text x="390" y="319" font-size="13.5" font-weight="bold" fill="#1f4e79">8. 非齐次泊松过程模型（NHPP）</text>
+    <text x="390" y="339" font-size="11.5" fill="#22303f">以单位时间失效次数为独立泊松变量，</text>
+    <text x="390" y="356" font-size="11.5" fill="#22303f">预测累计失效数，如 G-O 模型</text>
+    <rect x="40" y="375" width="305" height="70" rx="8" fill="#eaf1f8" stroke="#1f4e79"/>
+    <text x="55" y="399" font-size="13.5" font-weight="bold" fill="#1f4e79">9. 马尔可夫过程模型</text>
+    <text x="55" y="419" font-size="11.5" fill="#22303f">如完全改错、不完全改错的线性死亡模</text>
+    <text x="55" y="436" font-size="11.5" fill="#22303f">型，以及非静态线性死亡模型</text>
+    <rect x="375" y="375" width="305" height="70" rx="8" fill="#eaf1f8" stroke="#1f4e79"/>
+    <text x="390" y="399" font-size="13.5" font-weight="bold" fill="#1f4e79">10. 贝叶斯分析模型</text>
+    <text x="390" y="419" font-size="11.5" fill="#22303f">利用失效率先验分布与当前测试失效信</text>
+    <text x="390" y="436" font-size="11.5" fill="#22303f">息评估可靠性，适合继承性好的软件</text>
+  </g>
+  <text x="360" y="472" text-anchor="middle" font-size="12.5" fill="#22303f">Musa 与 Okumoto 另按时间域、失效数类、失效数分布、有限/无限类对模型分类</text>
+</svg>
+<figcaption>软件可靠性模型十种类型</figcaption></figure><div class="card mnemonic"><p><span class="tagline">助记</span>　十类模型——「种失曲增、结输入路、泊马贝」：种子法、失效率、曲线拟合、可靠性增长；程序结构、输入域、执行路径；非齐次泊松（NHPP）、马尔可夫、贝叶斯。</p></div></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>9</td><td>模型十类</td><td>种子法、NHPP、马尔可夫、贝叶斯等及代表模型</td><td>种子法靠「播种错误」；贝叶斯靠先验＋测试信息</td></tr><tr><td>6</td><td>失效严重程度类</td><td>对用户影响程度相同的失效集合，可按成本/系统能力分级</td><td>等级越高可靠性要求越高（99.9999% 对 114 年）</td></tr><tr><td>7</td><td>广义/狭义测试</td><td>狭义＝软件可靠性试验，面向缺陷获取数据</td><td>广义还包含建模、分析与可靠性评价</td></tr><tr><td>16</td><td>可靠性评价</td><td>选模型→收数据→评估预测</td><td>无失效≠可靠度 1.0；数据不准误差或超模型一个数量级</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>6.</b> 软件可靠性模型的三个共同假设不包括（ ）。</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>6.</b> D。三个共同假设是代表性、独立性、相同性，至今尚未找到克服其局限性的有效方法。</p></div></details></section>
+  <footer>第 09 章 · 9.2.3 软件的可靠性模型分类 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="9.2.2软件可靠性的建模方法精讲.html">9.2.2软件可靠性的建模方法</a>　下一讲：<a href="9.3软件可靠性管理精讲.html">9.3软件可靠性管理</a></footer>
+</div>
+</body>
+</html>

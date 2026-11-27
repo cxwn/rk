@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>8.2.2 系统架构评估方法 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#3730a3;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#1e3a8a 0%,#3730a3 55%,#6366f1 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 08 章 · 第 6 讲</div>
+    <h1>8.2.2 系统架构评估方法</h1>
+    <p class="sub">SAAM、ATAM、CBAM 及其他方法 8.2.2 三种主方法的目标与步骤；其他方法识别关键词</p>
+    <div class="tags"><span class="tag">考点精讲</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">8.2.2</span>系统架构评估方法</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><h4>1. SAAM 方法</h4><p>SAAM 是早期形成文档并广泛使用的架构分析方法，以场景为评估技术，最初主要用于分析<b>可修改性</b>，后来扩展到可移植性、可扩展性等，也可比较多个架构。</p><ul class="list"><li>主要输入：问题描述、需求声明、架构描述。</li><li>使用时机：用于架构最后版本，但早于详细设计；描述应让所有参与者理解。</li><li>架构描述三方面：功能、结构和分配。</li><li>目标：验证基本架构假设和原则，发现固有风险、需求冲突和单一视角造成的不完整设计。</li><li>知识库：教材明确说 SAAM <b>不考虑已有知识库的可重用性</b>。</li></ul><p>⭐【重点】SAAM 五步：</p><table class="tbl"><thead><tr><th>步骤</th><th>做什么</th></tr></thead><tbody><tr><td>1 场景开发</td><td>各风险承担者协商，形成反映系统活动的任务场景</td></tr><tr><td>2 架构描述</td><td>描述计算构件、数据构件及数据与控制关系</td></tr><tr><td>3 单个场景评估</td><td>对直接、间接场景逐一分析架构支持程度</td></tr><tr><td>4 场景交互评估</td><td>分析多个场景对相同构件的共同影响</td></tr><tr><td>5 总体评估</td><td>权衡场景及其交互，形成单架构结论或多架构比较</td></tr></tbody></table><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="400" fill="#ffffff"/>
+  <text x="360" y="30" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f4e79">SAAM：输入与五步评估过程（据图8-1重绘）</text>
+  <rect x="30" y="50" width="660" height="80" rx="10" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="55" y="77" font-size="14" font-weight="bold" fill="#1f4e79">主要输入</text>
+  <g font-size="14" text-anchor="middle">
+    <rect x="145" y="64" width="150" height="45" rx="6" fill="#ffffff"/><text x="220" y="92">问题描述</text>
+    <rect x="315" y="64" width="150" height="45" rx="6" fill="#ffffff"/><text x="390" y="92">需求声明</text>
+    <rect x="485" y="64" width="150" height="45" rx="6" fill="#ffffff"/><text x="560" y="92">架构描述</text>
+  </g>
+  <line x1="360" y1="130" x2="360" y2="159" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="360,167 355.5,159 364.5,159" fill="#1f4e79"/>
+  <rect x="10" y="170" width="700" height="155" rx="10" fill="#f7fafc" stroke="#6b7a8a"/>
+  <text x="360" y="194" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f4e79">场景驱动，逐步从单个场景走向总体权衡</text>
+  <g text-anchor="middle">
+    <g fill="#eaf1f8" stroke="#1f4e79">
+      <rect x="20" y="210" width="128" height="72" rx="7"/><rect x="158" y="210" width="128" height="72" rx="7"/>
+      <rect x="296" y="210" width="128" height="72" rx="7"/><rect x="434" y="210" width="128" height="72" rx="7"/>
+      <rect x="572" y="210" width="128" height="72" rx="7"/>
+    </g>
+    <g font-size="14" font-weight="bold" fill="#1f4e79">
+      <text x="84" y="239">1 场景开发</text><text x="222" y="239">2 架构描述</text><text x="360" y="239">3 单个场景评估</text>
+      <text x="498" y="239">4 场景交互评估</text><text x="636" y="239">5 总体评估</text>
+    </g>
+    <g font-size="11" fill="#6b7a8a">
+      <text x="84" y="263">干系人协商</text><text x="222" y="263">功能·结构·分配</text><text x="360" y="263">直接 / 间接场景</text>
+      <text x="498" y="263">共同影响的构件</text><text x="636" y="263">单架构或多架构比较</text>
+    </g>
+  </g>
+  <g stroke="#1f4e79" stroke-width="1.4" fill="none">
+    <line x1="148" y1="246" x2="150" y2="246"/><line x1="286" y1="246" x2="288" y2="246"/>
+    <line x1="424" y1="246" x2="426" y2="246"/><line x1="562" y1="246" x2="564" y2="246"/>
+  </g>
+  <g fill="#1f4e79">
+    <polygon points="155,246 150,242.5 150,249.5"/><polygon points="293,246 288,242.5 288,249.5"/>
+    <polygon points="431,246 426,242.5 426,249.5"/><polygon points="569,246 564,242.5 564,249.5"/>
+  </g>
+  <rect x="60" y="340" width="600" height="38" rx="6" fill="#fdf0e6"/>
+  <text x="360" y="364" text-anchor="middle" font-size="13" fill="#c05621">评估逻辑：单场景逐项分析（AND）；场景交互与总体权衡（OR / 比较）</text>
+</svg>
+<figcaption>据图8-1重绘：SAAM 输入与五步评估过程</figcaption></figure><h4>2. ATAM 方法</h4><p>⭐【重点】【高频考点】ATAM 在 SAAM 基础上发展，关注多个相互影响、相互竞争的质量属性，初始重点是<b>性能、安全性、可修改性、可用性</b>。其核心不是给架构打一个总分，而是在开发前揭示质量属性之间的折中、敏感点和风险。 ATAM 的三类场景：</p><table class="tbl"><thead><tr><th>场景</th><th>关注内容</th><th>直观例子</th></tr></thead><tbody><tr><td>用例场景</td><td>系统典型使用，引出信息</td><td>用户提交订单并查询状态</td></tr><tr><td>增长场景</td><td>对系统的一般修改和演进</td><td>增加一种支付方式</td></tr><tr><td>探测/探索性场景</td><td>可能造成过载的极端修改或增长</td><td>同时接入多个应用、命令行改为窗口界面</td></tr></tbody></table><p>ATAM 的四个活动领域及七步如下，注意它与 8.3 的“四阶段八步骤”不是同一套划分。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" width="720" height="430" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="430" fill="#ffffff"/>
+  <text x="360" y="30" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f4e79">ATAM：四个活动领域与七步（据图8-2重绘）</text>
+  <g text-anchor="middle" font-size="15" font-weight="bold">
+    <rect x="25" y="60" width="155" height="48" rx="7" fill="#1f4e79"/><text x="102" y="82" fill="#ffffff">阶段1 场景和需求</text><text x="102" y="100" fill="#ffffff">收集</text>
+    <rect x="200" y="60" width="155" height="48" rx="7" fill="#1f4e79"/><text x="277" y="82" fill="#ffffff">阶段2 架构视图</text><text x="277" y="100" fill="#ffffff">和场景实现</text>
+    <rect x="375" y="60" width="155" height="48" rx="7" fill="#1f4e79"/><text x="452" y="82" fill="#ffffff">阶段3 属性模型</text><text x="452" y="100" fill="#ffffff">构造和分析</text>
+    <rect x="550" y="60" width="155" height="48" rx="7" fill="#c05621"/><text x="627" y="90" fill="#ffffff">阶段4 折中</text>
+  </g>
+  <g stroke="#1f4e79" stroke-width="1.5" fill="none">
+    <line x1="180" y1="84" x2="189" y2="84"/><line x1="355" y1="84" x2="364" y2="84"/><line x1="530" y1="84" x2="539" y2="84"/>
+  </g>
+  <g fill="#1f4e79">
+    <polygon points="197,84 189,79.5 189,88.5"/><polygon points="372,84 364,79.5 364,88.5"/><polygon points="547,84 539,79.5 539,88.5"/>
+  </g>
+  <rect x="25" y="125" width="155" height="235" rx="8" fill="#eaf1f8"/>
+  <rect x="200" y="125" width="155" height="235" rx="8" fill="#eaf1f8"/>
+  <rect x="375" y="125" width="155" height="235" rx="8" fill="#f3f6ee"/>
+  <rect x="550" y="125" width="155" height="235" rx="8" fill="#fdf0e6"/>
+  <g text-anchor="middle">
+    <g fill="#ffffff" stroke="#6b7a8a">
+      <rect x="40" y="150" width="125" height="65" rx="6"/><rect x="40" y="245" width="125" height="80" rx="6"/>
+      <rect x="215" y="150" width="125" height="65" rx="6"/><rect x="215" y="245" width="125" height="80" rx="6"/>
+      <rect x="390" y="150" width="125" height="105" rx="6"/>
+      <rect x="565" y="150" width="125" height="65" rx="6"/><rect x="565" y="245" width="125" height="65" rx="6"/>
+    </g>
+    <g font-size="14" font-weight="bold" fill="#22303f">
+      <text x="102" y="177">1 收集场景</text><text x="102" y="198" font-size="11" font-weight="normal">用例·增长·探测</text>
+      <text x="102" y="270">2 收集需求 / 约束</text><text x="102" y="294">/ 环境</text>
+      <text x="277" y="177">3 描述架构视图</text><text x="277" y="198" font-size="11" font-weight="normal">视图及适当映射</text>
+      <text x="277" y="272">4 实现场景</text><text x="277" y="296" font-size="11" font-weight="normal">消息顺序图注解</text>
+      <text x="452" y="183">5 特定属性分析</text><text x="452" y="211" font-size="11" font-weight="normal">属性专家独立建模</text><text x="452" y="233" font-size="11" font-weight="normal">交换信息、检查假设</text>
+      <text x="627" y="183">6 标志敏感度</text><text x="627" y="276">7 标志折中</text>
+    </g>
+  </g>
+  <rect x="70" y="382" width="580" height="30" rx="6" fill="#f3f6ee"/>
+  <text x="360" y="402" text-anchor="middle" font-size="13" fill="#4a6130">属性分析相互依赖，结果与需求比较后可迭代改进架构</text>
+</svg>
+<figcaption>据图8-2重绘：ATAM 四活动领域与七步</figcaption></figure><p>⭐【重点】效用树：</p><ul class="list"><li>结构：<b>树根（效用）→质量属性→属性分类/具体说明→质量属性场景（叶子）</b>。</li><li>作用：把笼统的“系统要好”分解为可讨论、可排序的具体场景。</li><li>修剪：保留重要场景，教材建议通常不超过 50 个。</li><li>两个维度：先评场景对系统成功的重要性，再评架构实现难易度，均用 H/M/L。</li><li>优先级对：<b>(H,L)</b> 表示“重要且易实现”，不是“高风险、低风险”。</li></ul><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 500" width="720" height="500" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="500" fill="#ffffff"/>
+  <text x="360" y="30" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f4e79">ATAM 效用树：从整体效用落到可排序场景</text>
+  <rect x="280" y="50" width="160" height="45" rx="8" fill="#1f4e79"/>
+  <text x="360" y="79" text-anchor="middle" font-size="18" font-weight="bold" fill="#ffffff">树根：效用</text>
+  <line x1="360" y1="95" x2="360" y2="114" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="360,122 355.5,114 364.5,114" fill="#1f4e79"/>
+  <rect x="140" y="125" width="440" height="70" rx="8" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="360" y="151" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f4e79">第二层：质量属性</text>
+  <text x="360" y="179" text-anchor="middle" font-size="16">性能　　安全性　　可修改性　　可用性</text>
+  <line x1="360" y1="195" x2="360" y2="219" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="360,227 355.5,219 364.5,219" fill="#1f4e79"/>
+  <rect x="140" y="230" width="440" height="60" rx="8" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.5"/>
+  <text x="360" y="255" text-anchor="middle" font-size="15" font-weight="bold" fill="#4a6130">第三层：属性分类 / 具体说明</text>
+  <text x="360" y="278" text-anchor="middle" font-size="13">例如：性能 → 响应时间；安全性 → 数据机密性</text>
+  <line x1="360" y1="290" x2="360" y2="319" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="360,327 355.5,319 364.5,319" fill="#1f4e79"/>
+  <rect x="60" y="330" width="600" height="90" rx="8" fill="#fdf0e6" stroke="#c05621" stroke-width="1.5"/>
+  <text x="360" y="355" text-anchor="middle" font-size="15" font-weight="bold" fill="#c05621">叶子：质量属性场景</text>
+  <rect x="85" y="370" width="260" height="32" rx="5" fill="#ffffff"/>
+  <rect x="375" y="370" width="260" height="32" rx="5" fill="#ffffff"/>
+  <text x="215" y="391" text-anchor="middle" font-size="12">95% 订单请求 2 秒内返回</text>
+  <text x="505" y="391" text-anchor="middle" font-size="12">未授权用户不能读取订单数据</text>
+  <rect x="60" y="440" width="600" height="40" rx="6" fill="#eaf1f8"/>
+  <text x="360" y="465" text-anchor="middle" font-size="14" fill="#1f4e79">修剪后逐叶标注（重要性，实现难易度）：(H,L) = 重要且易实现</text>
+</svg>
+<figcaption>ATAM 效用树结构与场景优先级对</figcaption></figure><p>举例：“正常高峰下 95% 订单请求 2 秒内返回”可挂在“性能→响应时间”分支；其重要性为 H、实现难度为 M，则记为 <b>(H,M)</b>。</p><h4>3. CBAM 方法</h4><p>CBAM 在 ATAM 之后开始，复用 ATAM 的场景与评估结果，从经济角度对架构决策的成本和收益建模，帮助风险承担者按投资回报 ROI 选择策略。 ⭐【重点】CBAM 八步：</p><table class="tbl"><thead><tr><th>步骤</th><th>核心动作</th></tr></thead><tbody><tr><td>1 整理场景</td><td>按商业目标排序，选取优先级最高的约 1/3 场景</td></tr><tr><td>2 场景求精</td><td>给出最坏、当前、期望、最好四种质量属性响应级别</td></tr><tr><td>3 确定优先级</td><td>干系人基于“期望响应”投票，结合票权得到场景权值</td></tr><tr><td>4 分配效用</td><td>为四种响应级别建立效用表</td></tr><tr><td>5 建立策略关系</td><td>明确架构策略影响哪些场景、属性和响应级别</td></tr><tr><td>6 内插求效用</td><td>根据效用表和对应关系，求期望响应下各策略的效用</td></tr><tr><td>7 计算总收益</td><td>用场景权值与策略效用计算策略总收益</td></tr><tr><td>8 计算 ROI 并选择</td><td>估算成本，结合收益求 ROI，按成本约束和 ROI 排序</td></tr></tbody></table><div class="card mnemonic"><p><span class="tagline">助记</span>　CBAM——“整、精、投、效；关、插、益、投（ROI）”：整理、求精、投票、效用，建关系、内插、收益、投资回报。</p></div><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 450" width="720" height="450" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="450" fill="#ffffff"/>
+  <text x="360" y="30" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f4e79">CBAM 八步：从 ATAM 场景走向 ROI 决策</text>
+  <g text-anchor="middle">
+    <g stroke="#1f4e79" fill="#eaf1f8">
+      <rect x="20" y="65" width="155" height="105" rx="8"/><rect x="195" y="65" width="155" height="105" rx="8"/>
+      <rect x="370" y="65" width="155" height="105" rx="8"/><rect x="545" y="65" width="155" height="105" rx="8"/>
+    </g>
+    <g stroke="#8aa15c" fill="#f3f6ee">
+      <rect x="545" y="245" width="155" height="105" rx="8"/><rect x="370" y="245" width="155" height="105" rx="8"/>
+      <rect x="195" y="245" width="155" height="105" rx="8"/><rect x="20" y="245" width="155" height="105" rx="8" fill="#fdf0e6" stroke="#c05621"/>
+    </g>
+    <g font-size="14" font-weight="bold" fill="#22303f">
+      <text x="97" y="94">1 整理场景</text><text x="97" y="122" font-size="12" font-weight="normal">按商业目标排序</text><text x="97" y="145" font-size="12" font-weight="normal">选最高约 1/3</text>
+      <text x="272" y="94">2 场景求精</text><text x="272" y="122" font-size="12" font-weight="normal">最坏·当前</text><text x="272" y="145" font-size="12" font-weight="normal">期望·最好</text>
+      <text x="447" y="94">3 确定优先级</text><text x="447" y="122" font-size="12" font-weight="normal">按期望响应投票</text><text x="447" y="145" font-size="12" font-weight="normal">得到场景权值</text>
+      <text x="622" y="94">4 分配效用</text><text x="622" y="122" font-size="12" font-weight="normal">为四种响应级别</text><text x="622" y="145" font-size="12" font-weight="normal">建立效用表</text>
+      <text x="622" y="274">5 建立策略关系</text><text x="622" y="302" font-size="12" font-weight="normal">策略—场景</text><text x="622" y="325" font-size="12" font-weight="normal">—响应级别</text>
+      <text x="447" y="274">6 内插求效用</text><text x="447" y="302" font-size="12" font-weight="normal">求期望响应下</text><text x="447" y="325" font-size="12" font-weight="normal">各策略效用</text>
+      <text x="272" y="274">7 计算总收益</text><text x="272" y="302" font-size="12" font-weight="normal">场景权值 × 效用</text><text x="272" y="325" font-size="12" font-weight="normal">汇总策略收益</text>
+      <text x="97" y="274" fill="#c05621">8 ROI 选择</text><text x="97" y="302" font-size="12" font-weight="normal">估算成本与收益</text><text x="97" y="325" font-size="12" font-weight="normal">按 ROI 排序</text>
+    </g>
+  </g>
+  <g stroke="#1f4e79" stroke-width="1.5" fill="none">
+    <line x1="175" y1="117" x2="184" y2="117"/><line x1="350" y1="117" x2="359" y2="117"/><line x1="525" y1="117" x2="534" y2="117"/>
+    <line x1="622" y1="170" x2="622" y2="234"/>
+    <line x1="545" y1="297" x2="536" y2="297"/><line x1="370" y1="297" x2="361" y2="297"/><line x1="195" y1="297" x2="186" y2="297"/>
+  </g>
+  <g fill="#1f4e79">
+    <polygon points="192,117 184,112.5 184,121.5"/><polygon points="367,117 359,112.5 359,121.5"/><polygon points="542,117 534,112.5 534,121.5"/>
+    <polygon points="622,242 617.5,234 626.5,234"/>
+    <polygon points="528,297 536,292.5 536,301.5"/><polygon points="353,297 361,292.5 361,301.5"/><polygon points="178,297 186,292.5 186,301.5"/>
+  </g>
+  <rect x="90" y="385" width="540" height="40" rx="6" fill="#fdf0e6"/>
+  <text x="360" y="410" text-anchor="middle" font-size="14" fill="#c05621">CBAM 在 ATAM 结束后开始，复用其场景与评估结果</text>
+</svg>
+<figcaption>CBAM 八步：从 ATAM 场景到 ROI 决策</figcaption></figure><p>其他评估方法以“名称—识别关键词”掌握即可：</p><table class="tbl"><thead><tr><th>方法</th><th>一句话识别</th></tr></thead><tbody><tr><td>SAEM</td><td>区分用户定义的外部质量属性与开发者决定的内部质量属性，建立度量准则并评估</td></tr><tr><td>SAABNet</td><td>用贝叶斯信念网络 BBN 表达不确定、不完整的定性知识，辅助诊断和预测</td></tr><tr><td>SACMM</td><td>用图内核、子结构相似度和架构距离度量架构修改</td></tr><tr><td>SASAM</td><td>映射并比较预期架构与源代码中的实际架构，属于静态评估</td></tr><tr><td>ALRRA</td><td>用动态复杂度、动态耦合度与 FMEA 评估架构可靠性风险</td></tr><tr><td>AHP</td><td>建立递阶结构、构造两两比较判断矩阵、求权重并总排序，辅助多准则决策</td></tr><tr><td>COSMIC+UML</td><td>把复杂度、耦合度、内聚度等面向对象度量与 COSMIC、UML 组件图关联，评估可维护性</td></tr></tbody></table></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>11</td><td>SAAM</td><td>场景技术，主抓可修改性；五步骤；可比较架构</td><td>不考虑已有知识库可重用性</td></tr><tr><td>14</td><td>效用树</td><td>效用根→属性→分类→场景叶；(重要度,难易度)</td><td>(H,L) 是重要且易实现，不是风险等级</td></tr><tr><td>17</td><td>CBAM 数据</td><td>最高约 1/3 场景；最坏/当前/期望/最好；内插求效用</td><td>投票依据是期望响应，不是最坏响应</td></tr><tr><td>13</td><td>ATAM 三类场景</td><td>用例、增长、探测/探索性</td><td>极端增长属于探测场景，不是一般用例</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>4.</b> “正常负载下，外部用户提交订单，订单服务在 2 秒内响应，95% 请求满足要求”中的“95% 请求在 2 秒内响应”属于哪个场景要素？</p></div><div class="quiz"><p class="q"><b>6.</b> 某架构决策提高加密级别后安全性增强，但响应时间变长。该加密级别最可能被识别为什么？</p></div><div class="quiz"><p class="q"><b>9.</b> “未来同时将多个应用接入框架，以检验架构的极端扩展能力”最符合哪类 ATAM 场景？</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>4.</b> <b>C</b>。“95% 请求在 2 秒内响应”给出了可测试的判定标准，属于响应度量。</p><p><b>6.</b> <b>B</b>。同一架构特性同时影响安全性和性能，是多个质量属性的敏感点，即权衡点。</p><p><b>9.</b> <b>C</b>。探测/探索性场景用于覆盖极端修改或增长，检验系统边界与过载情况。</p></div></details></section>
+  <footer>第 08 章 · 8.2.2 系统架构评估方法 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="8.2.1评估中的重要概念精讲.html">8.2.1评估中的重要概念</a>　下一讲：<a href="8.3ATAM 方法架构评估实践精讲.html">8.3ATAM 方法架构评估实践</a></footer>
+</div>
+</body>
+</html>

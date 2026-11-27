@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>15.9 构建 SOA 架构时应注意的问题 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#6d28d9;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#3b0764 0%,#6d28d9 55%,#8b5cf6 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 15 章 · 第 9 讲</div>
+    <h1>15.9 构建 SOA 架构时应注意的问题</h1>
+    <p class="sub">面向 Web 服务的业务流程执行语言（BPEL） 15.1.2、15.9.2；设计 SOA 架构应注意的问题 15.9.1～15.9.2</p>
+    <div class="tags"><span class="tag">考点精讲</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">15.9</span>构建 SOA 架构时应注意的问题</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><h4>15.9.1 原有系统架构中的集成需求</h4><ul class="list"><li>优先考虑<b>重用已有投资而不是替换遗留系统</b>，复用人员、语言、硬件、数据库和应用程序。</li><li>集成需求不能只看应用组件，还要全面分析：<b>应用程序集成、终端用户界面集成、流程集成、已有信息集成</b>。</li><li>能随企业演进的集成功能应由<b>服务</b>提供，而不是绑死在特定应用程序中。</li></ul><h4>15.9.2 服务粒度与无状态 ⭐【高频考点】</h4><table class="tbl"><thead><tr><th>设计点</th><th>推荐做法</th><th>原因</th></tr></thead><tbody><tr><td>外部服务接口</td><td>粗粒度，如「提交购买表单」</td><td>对外提供一致、稳定、完整的业务操作，减少频繁交互和变化影响</td></tr><tr><td>内部服务接口</td><td>可相对细粒度，如创建记录、设置地址、更新数据库</td><td>便于内部实现与组合，但不宜直接暴露给外部消费者</td></tr><tr><td>细粒度组合</td><td>用 BPEL 把细粒度操作编排成粗粒度流程服务</td><td>对内灵活，对外稳定</td></tr><tr><td>无状态服务</td><td>每次请求独立、自包含，不依赖其他服务上下文和前次状态</td><td>易于复用、伸缩与负载均衡；有依赖时优先定义为业务流程</td></tr></tbody></table><p>【易错】服务接口通常包含<b>多个语义相关操作</b>；大量服务都只有单一操作，或一个服务塞入大量不相关操作，都可能说明粒度不当。无状态不等于系统没有业务数据，而是服务实例不依赖前次调用上下文。</p></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>14</td><td>无状态</td><td>请求带齐处理信息，不依赖前次调用上下文</td><td>无状态不等于没有数据库或业务状态</td></tr><tr><td>13</td><td>服务粒度</td><td>外部推荐粗粒度，内部可细粒度，用 BPEL 组合</td><td>不是越粗或越细越好，接口操作要语义相关</td></tr><tr><td>1</td><td>SOA 本质</td><td>服务通过中立接口和契约联系，接口独立于平台、OS、语言</td><td>SOA 是架构思想，不等于 Web Service 产品</td></tr><tr><td>2</td><td>BPEL</td><td>组合、编排、协调多个 Web 服务形成复合服务</td><td>WSDL 描述服务，BPEL 编排流程，职责不同</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>4.</b> 在 IBM WebSphere 业务集成参考架构中，负责提供服务间连接、路由、转换和动态选择的是（ ）。</p></div><div class="quiz"><p class="q"><b>7.</b> 某长周期业务流程涉及多个服务，教材建议保证事务性的常用方式是（ ）。</p></div><div class="quiz"><p class="q"><b>11.</b> 某团队通过盘点已有系统功能目录，找出多个系统重复实现且可复用的模块并包装成服务。这种服务建模方法是（ ）。</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>4.</b> <b>B</b>。连接服务以 ESB 为核心，提供路由、转换、发现、匹配和选择等中介能力。</p><p><b>7.</b> <b>B</b>。短流程常用两阶段提交，长流程通常以补偿机制处理事务失败。</p><p><b>11.</b> <b>C</b>。自底向上分析从遗留资产中发现重复、可复用功能并验证服务实现可行性。</p></div></details></section>
+  <footer>第 15 章 · 15.9 构建 SOA 架构时应注意的问题 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="15.8SOA 的设计模式精讲.html">15.8SOA 的设计模式</a>　下一讲：<a href="15.10SOA 实施的过程精讲.html">15.10SOA 实施的过程</a></footer>
+</div>
+</body>
+</html>

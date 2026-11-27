@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>9.6 软件可靠性评价 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#0f766e;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#134e4a 0%,#0f766e 55%,#14b8a6 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 09 章 · 第 15 讲</div>
+    <h1>9.6 软件可靠性评价</h1>
+    <p class="sub">评价过程；模型选择；数据收集；评估和预测 9.6.1～9.6.4 评价 3 步；模型选择 4 方面；无失效≠可靠度 1</p>
+    <div class="tags"><span class="tag">考点精讲</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">9.6</span>软件可靠性评价</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><p>评价过程包括 3 个方面：<b>选择可靠性模型 → 收集可靠性数据 → 可靠性评估和预测</b>。开发过程中用于估计当前可靠性、判断能否终止测试并发布、预计达标所需时间与工作量；对最终产品则结合可靠性验证测试，确定产品达到的可靠性水平。 ⭐【重点】选择可靠性模型需比较 4 个方面：</p><table class="tbl"><thead><tr><th>方面</th><th>要点</th></tr></thead><tbody><tr><td>模型假设的适用性</td><td>逐条分析假设；如模型假定缺陷立即排除而实际低严重级缺陷不立即排错，则模型不适用</td></tr><tr><td>预测的能力与质量</td><td>难以事前评价，应尽量选用比较成熟、应用较广的模型</td></tr><tr><td>输出值能否满足评价需求</td><td>重点指标：当前可靠度、平均无失效时间、故障密度、达到目标的日期、达到目标的成本</td></tr><tr><td>模型使用的简便性</td><td>数据易收集且不超预算；简单易懂；便于使用、最好有工具支持数据输入</td></tr></tbody></table><p>可靠性数据主要是软件失效数据，贯穿整个生命周期收集。收集存在 5 个问题：规范不统一、连续性不能保证、缺乏有效手段、完整性不能保证、质量和准确性不能保证。⭐【易错】使用不准确的可靠性数据进行评价，误差有可能比用模型预测产生的误差<b>大一个数量级</b>。可行办法：及早确定模型并统一数据规范；制定可实施的收集计划并指定专人负责；重视可靠性测试数据的整理分析；利用数据库存储与统计分析。 ⭐【易错】测试期间没有失效发生，<b>不能认为程序可靠度是 1.0</b>——除非进行了完全的测试（几乎不可能），否则无法做出估计。可简单假设测试基于二项式分布做保守估计，或凭经验按无故障运行的用例数量在一定置信度水平上估计可靠性等级。 模型之外的辅助分析手段：①失效数据的图形分析法（累积失效个数图、单位时间段失效数图、失效间隔时间图）；②试探性数据分析技术（EDA），关注循环相关、短期内失效数急剧上升、失效数集中的时间段，可发现排错引入新缺陷、数据收集质量问题及时间域定义错误等。</p></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>16</td><td>可靠性评价</td><td>选模型→收数据→评估预测</td><td>无失效≠可靠度 1.0；数据不准误差或超模型一个数量级</td></tr><tr><td>7</td><td>广义/狭义测试</td><td>狭义＝软件可靠性试验，面向缺陷获取数据</td><td>广义还包含建模、分析与可靠性评价</td></tr><tr><td>6</td><td>失效严重程度类</td><td>对用户影响程度相同的失效集合，可按成本/系统能力分级</td><td>等级越高可靠性要求越高（99.9999% 对 114 年）</td></tr><tr><td>15</td><td>测试实施</td><td>同一版本受控测试，新版本＝新测试开始</td><td>非统计测试宜在可靠性测试前做，之后做或影响评估</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>1.</b> 软件可靠性定义中的「规定时间」，用于度量软件可靠性最准确的是（ ）。</p></div><div class="quiz"><p class="q"><b>5.</b> 为获取可靠性数据，按预先确定的测试用例在软件预期使用环境中实施的测试，称为（ ）。</p></div><div class="quiz"><p class="q"><b>12.</b> 可靠性测试期间没有发生任何失效，正确的做法是（ ）。</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>1.</b> C。执行时间是 CPU 执行程序指令的时间总和，用它度量软件可靠性最准确、效果最好。</p><p><b>5.</b> A。狭义的软件可靠性测试也叫「软件可靠性试验」，面向缺陷、以用户使用方式测试以获取可靠性数据。</p><p><b>12.</b> B。无失效不能认定可靠度为 1.0，可用二项式分布作保守估计，或按无故障用例数在置信度水平上估计等级。</p></div></details></section><section class="sec" id="quiz-all"><h2 class="sec-title"><span class="no">全章</span>全章练习与参考答案</h2><div class="quiz"><p class="q"><b>1.</b> 软件可靠性定义中的「规定时间」，用于度量软件可靠性最准确的是（ ）。</p></div><div class="quiz"><p class="q"><b>2.</b> 某财务软件上午 9:00 开机运行、下午 17:00 退出，期间 CPU 执行指令不足 2 小时，这里的「8 小时」属于（ ）。</p></div><div class="quiz"><p class="q"><b>3.</b> 对可靠度服从指数分布的系统，MTBF、MTTF、MTTR 的关系是（ ）。</p></div><div class="quiz"><p class="q"><b>4.</b> 关于软件与硬件可靠性的区别，下列说法错误的是（ ）。</p></div><div class="quiz"><p class="q"><b>5.</b> 为获取可靠性数据，按预先确定的测试用例在软件预期使用环境中实施的测试，称为（ ）。</p></div><div class="quiz"><p class="q"><b>6.</b> 软件可靠性模型的三个共同假设不包括（ ）。</p></div><div class="quiz"><p class="q"><b>7.</b> 在程序中预先有意「播种」设定错误，再根据原始错误数与诱导错误数比例估计残留错误数的模型属于（ ）。</p></div><div class="quiz"><p class="q"><b>8.</b> 保障软件可靠性最有效、最经济、最重要的手段是（ ）。</p></div><div class="quiz"><p class="q"><b>9.</b> 关于 N 版本程序设计，下列说法错误的是（ ）。</p></div><div class="quiz"><p class="q"><b>10.</b> 双机热备方案中的「心跳」是指（ ）。</p></div><div class="quiz"><p class="q"><b>11.</b> 关于软件可靠性测试的实施，下列说法正确的是（ ）。</p></div><div class="quiz"><p class="q"><b>12.</b> 可靠性测试期间没有发生任何失效，正确的做法是（ ）。</p></div><div class="quiz"><p class="q"><b>13.</b> 定义软件运行剖面时，将输入域编码为使用状态集、用弧表示激励转换并分配转换概率，常用的建模方法是（ ）。</p></div><div class="quiz"><p class="q"><b>14.</b> 检错设计技术应着重考虑的要素不包括（ ）。</p></div><details><summary>点开核对全章参考答案</summary><div class="ans"><p><b>1.</b> C。执行时间是 CPU 执行程序指令的时间总和，用它度量软件可靠性最准确、效果最好。</p><p><b>2.</b> B。运行时间指软件从启动到运行结束的时间段；24 小时是自然时间，CPU 执行不足 2 小时是执行时间。</p><p><b>3.</b> B。可靠度服从指数分布时 MTBF=MTTF+MTTR，即故障间隔＝失效前时间＋恢复前时间。</p><p><b>4.</b> C。软件具有唯一性，复制不改变软件本身；其余三项均为教材所述软硬件可靠性区别。</p><p><b>5.</b> A。狭义的软件可靠性测试也叫「软件可靠性试验」，面向缺陷、以用户使用方式测试以获取可靠性数据。</p><p><b>6.</b> D。三个共同假设是代表性、独立性、相同性，至今尚未找到克服其局限性的有效方法。</p><p><b>7.</b> B。种子法模型利用捕获—再捕获抽样技术，靠预设「种子」错误估计程序残留错误数。</p><p><b>8.</b> B。教材两次强调：设计阶段采取可靠性控制最有效、最经济、最重要，测试排错只能有限改善。</p><p><b>9.</b> D。N 版本要求设计全过程不相关，应使用不同算法、不同语言、不同工具，而非同一算法同一语言。</p><p><b>10.</b> B。心跳是主从系统按时间间隔互发的状态信号，备机收不到心跳即判定主机故障并接管资源。</p><p><b>11.</b> C。受控测试要求所有用例使用相同版本，新版本意味着新测试开始；非统计测试宜在可靠性测试前完成。</p><p><b>12.</b> B。无失效不能认定可靠度为 1.0，可用二项式分布作保守估计，或按无故障用例数在置信度水平上估计等级。</p><p><b>13.</b> B。运行剖面用马尔可夫链建模：状态集代表用户使用方式，弧表示激励转换并分配转换概率。</p><p><b>14.</b> D。检错四要素为检测对象、检测延时、实现方式、处理方式；多数表决属于 N 版本程序设计。</p></div></details></section>
+  <footer>第 09 章 · 9.6 软件可靠性评价 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="9.5.4可靠性测试的实施精讲.html">9.5.4可靠性测试的实施</a></footer>
+</div>
+</body>
+</html>

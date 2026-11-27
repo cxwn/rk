@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2.6 计算机语言 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#0369a1;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#0c4a6e 0%,#0369a1 55%,#0891b2 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 02 章 · 第 5 讲</div>
+    <h1>2.6 计算机语言</h1>
+    <p class="sub">计算机语言的组成；机器语言（指令格式、操作码和寻址）、汇编语言（语句格式和伪指令）、高级语言（C/C++/Java/Python）；**建模语言（UML 的组成要素、关系和五种视图）**；形式化语言（规格说明、分类、开发过程和 Z 语言） 2.6</p>
+    <div class="tags"><span class="tag">⭐ 重点</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">2.6</span>计算机语言</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><p>计算机语言是人与计算机之间传递信息的媒介，主要由一套指令组成，包括<b>表达式</b>（变量、常量、字面量和运算符）、<b>流程控制</b>（分支、循环、函数和异常）和<b>集合</b>（字符串、数组、散列表等数据结构）三大部分。早期分为机器语言、汇编语言和高级语言三大类，本章再增<b>建模语言</b>与<b>形式化语言</b>。</p><h4>1. 机器语言</h4><p><b>机器语言是第一代计算机语言</b>，全部指令的集合称指令系统，可被计算机<b>直接理解和执行</b>，优点是<b>执行速度快、占用内存少</b>；缺点是 0/1 串编程烦琐、难学难记难调试，且<b>依赖机器硬件、不可移植</b>。 <b>指令格式</b>：指令是二进制代码，<b>一条指令包括操作码和地址码两种信息</b> ⭐。完整指令需指出：操作码（操作性质功能）、操作数的地址、操作结果的存储地址、下条指令的地址。<b>用程序计数器 PC 存放下条指令地址</b>：每执行一条指令 PC 自动 +1，遇转移指令时用转移地址修改 PC，因此指令中不必显式给出下条指令地址。操作码长度取决于指令系统中的指令条数；地址码描述操作对象（直接给操作数，或指出存储器/寄存器地址）。 常见指令格式按地址域数量分 ⭐：</p><table class="tbl"><thead><tr><th>格式</th><th>地址安排</th><th>备注</th></tr></thead><tbody><tr><td>三地址指令</td><td>A1、A2 为两个操作数地址，A3 为结果地址</td><td>下条指令地址由 PC 顺序给出</td></tr><tr><td>二地址指令</td><td>A1 为第 1 操作数地址，<b>A2 同时确定第 2 操作数地址和结果地址</b></td><td>结果覆盖第 2 操作数</td></tr><tr><td>单地址指令</td><td>A 为第 1 操作数地址</td><td>第 2 操作数与结果<b>固定使用某个寄存器</b>（地址隐含）</td></tr><tr><td>零地址指令</td><td><b>堆栈型</b>计算机中操作数在栈顶两单元、结果放回栈顶</td><td>地址均隐含，只有操作码</td></tr><tr><td>可变地址数指令</td><td>地址数随操作定义改变</td><td>可少至 0 个、多至 6 个</td></tr></tbody></table><h4>2. 汇编语言</h4><p><b>汇编语言是第二代计算机语言，是机器语言的符号化描述</b>（如 ADD 表加法、MOV 表数据传送），代码短、省空间、效率高，但<b>仍是面向机器的语言，通用性差、可移植性不好</b>；把符号翻译成二进制机器语言的程序称<b>汇编程序</b>。 源程序中有 3 种语句 ⭐【易错：是否产生机器代码】：</p><table class="tbl"><thead><tr><th>语句</th><th>作用</th><th>是否产生机器代码</th></tr></thead><tbody><tr><td>指令语句（机器指令语句）</td><td>汇编后被 CPU 直接识别执行（ADD、SUB、AND 等）</td><td><b>产生</b>（操作在程序运行时完成）</td></tr><tr><td>伪指令语句</td><td>指示<b>汇编程序在汇编时</b>完成某些工作（分配存储单元、符号赋值）</td><td><b>不产生</b>（操作在汇编时完成）</td></tr><tr><td>宏指令语句</td><td>把多次重复使用的程序段定义为宏，在需要处用宏名引用</td><td>宏的引用，展开后按指令处理</td></tr></tbody></table><p>指令语句和伪指令语句格式相同，均由<b>名字、操作符、操作数和注释</b>4 个字段组成：指令语句的名字叫<b>标号</b>、必须以<b>冒号</b>结束（代表指令第 1 个字节的符号地址），<b>伪指令语句名字后用空格结束、不得用冒号</b>（重要区别）；操作符字段不可缺少（指令助记符或 DB/DW/DD、SEGMENT、PROC 等伪指令）；操作数可有多个、用逗号或空格分隔；注释字段任选、以<b>分号</b>开始、不进目标程序。</p><h4>3. 高级语言</h4><p>高级语言是一类语言的统称，<b>比汇编语言更贴近人类语言，与计算机架构、指令集无关，可移植性好</b>。代表：</p><table class="tbl"><thead><tr><th>语言</th><th>提出者与时间</th><th>特点</th></tr></thead><tbody><tr><td>C</td><td>Bell 实验室，20 世纪 70 年代，为描述 UNIX 而开发</td><td><b>同时具有汇编和高级语言优点</b>：简洁灵活、可移植、可直接操作硬件、目标代码质量高、执行效率高；标准历经 C89/C90、C99、C11、C18</td></tr><tr><td>C++</td><td>Bell 实验室 1980 年改进 C、1983 年命名</td><td>保持 C 优点并<b>增加面向对象支持</b>；标准有 C++98、C++11/14/17/20</td></tr><tr><td>Java</td><td>SUN 公司 1991 年提出</td><td><b>完全面向对象</b>，口号「<b>一次编写，处处运行</b>」，跨平台、可重用、安全性好，被称为 Internet 上的「世界语」</td></tr><tr><td>Python</td><td>吉多·范罗苏姆 1989 年设计、1991 年首发</td><td>解释性、互动性、面向对象的<b>脚本语言</b>，简洁易学、<b>标准库强大</b>，应用于 Web、科学计算、大数据分析</td></tr></tbody></table><h4>4. 建模语言（UML）⭐【高频考点】</h4><p>面向对象建模语言在 20 世纪 90 年代多达 50 余种，阻碍交流，联合设计小组求同存异推出 UML（Booch、OMT、OOSE 融合）。<b>1997 年 10 月 OMG 采纳 UML 1.1 作为标准建模语言</b>，1999 年底占面向对象建模市场 90%，成为事实上的工业标准。<b>UML 是定义良好、易于表达、功能强大且普遍适用的建模语言，支持从需求分析开始的软件开发全过程；它与程序设计语言无关，只是语言而不是方法学</b> ⭐【易错：UML 不是开发方法】。 <b>UML 由 3 个要素构成：基本构造块（事物、关系）、图（支配构造块如何放置的规则）和公用机制</b>。其中： <b>事物 4 种</b>：<b>结构事物</b>（模型的名词、静态部分：类、接口、协作、用例、主动类、构件、制品、结点）；<b>行为事物</b>（模型的动词、动态部分：<b>交互、状态机、活动</b>）；<b>分组事物</b>（组织部分，主要是<b>包</b>，仅在开发时存在，与仅运行时存在的构件不同）；<b>注释事物</b>（解释部分，主要是<b>注解</b>）。 <b>关系 4 种</b> ⭐【高频易错：图形与语义对应】：</p><table class="tbl"><thead><tr><th>关系</th><th>语义</th><th>图形表示</th></tr></thead><tbody><tr><td>依赖</td><td>一个事物变化会影响另一个事物的语义</td><td><b>可能有方向的虚线</b></td></tr><tr><td>关联</td><td>描述一组链（对象之间的连接），可标注重复度和角色；<b>聚集是特殊类型的关联，描述整体和部分间结构关系</b></td><td>实线（聚集整体端加空心菱形）</td></tr><tr><td>泛化</td><td>特殊/一般关系，<b>子元素对象可替代父元素对象</b>，子元素共享父元素的结构和行为</td><td><b>带空心箭头的实线，指向父元素</b></td></tr><tr><td>实现</td><td>一个类元指定由另一个类元保证执行的契约（接口与实现类/构件、用例与实现协作之间）</td><td><b>带空心箭头的虚线</b></td></tr></tbody></table><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <!-- 依赖 -->
+  <text x="180" y="26" font-size="14" font-weight="bold" fill="#1f4e79" text-anchor="middle">依赖</text>
+  <rect x="40" y="46" width="90" height="42" rx="4" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="85" y="72" font-size="12" fill="#22303f" text-anchor="middle">事物 A</text>
+  <rect x="250" y="46" width="90" height="42" rx="4" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="295" y="72" font-size="12" fill="#22303f" text-anchor="middle">事物 B</text>
+  <line x1="133" y1="67" x2="239" y2="67" stroke="#1f4e79" stroke-width="1.4" stroke-dasharray="5,3" fill="none"/>
+  <polygon points="247,67 239,62.5 239,71.5" fill="#1f4e79"/>
+  <text x="180" y="114" font-size="11" fill="#6b7a8a" text-anchor="middle">可能有方向的虚线</text>
+  <!-- 关联（聚集） -->
+  <text x="540" y="26" font-size="14" font-weight="bold" fill="#1f4e79" text-anchor="middle">关联（聚集）</text>
+  <rect x="400" y="46" width="90" height="42" rx="4" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="445" y="72" font-size="12" fill="#22303f" text-anchor="middle">整体</text>
+  <rect x="610" y="46" width="90" height="42" rx="4" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="655" y="72" font-size="12" fill="#22303f" text-anchor="middle">部分</text>
+  <line x1="498" y1="67" x2="607" y2="67" stroke="#1f4e79" stroke-width="1.4"/>
+  <polygon points="498,67 490,60 482,67 490,74" fill="#ffffff" stroke="#1f4e79" stroke-width="1.4"/>
+  <text x="540" y="114" font-size="11" fill="#6b7a8a" text-anchor="middle">实线；聚集时整体端为空心菱形</text>
+  <!-- 泛化 -->
+  <text x="180" y="176" font-size="14" font-weight="bold" fill="#1f4e79" text-anchor="middle">泛化</text>
+  <rect x="40" y="196" width="90" height="42" rx="4" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="85" y="222" font-size="12" fill="#22303f" text-anchor="middle">子元素</text>
+  <rect x="250" y="196" width="90" height="42" rx="4" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="295" y="222" font-size="12" fill="#22303f" text-anchor="middle">父元素</text>
+  <line x1="133" y1="217" x2="229" y2="217" stroke="#1f4e79" stroke-width="1.4" fill="none"/>
+  <polygon points="247,217 229,209 229,225" fill="#ffffff" stroke="#1f4e79" stroke-width="1.4"/>
+  <text x="180" y="264" font-size="11" fill="#6b7a8a" text-anchor="middle">带空心箭头的实线，指向父元素</text>
+  <!-- 实现 -->
+  <text x="540" y="176" font-size="14" font-weight="bold" fill="#1f4e79" text-anchor="middle">实现</text>
+  <rect x="400" y="196" width="90" height="42" rx="4" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="445" y="222" font-size="12" fill="#22303f" text-anchor="middle">实现类</text>
+  <rect x="610" y="196" width="90" height="42" rx="4" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="655" y="222" font-size="12" fill="#22303f" text-anchor="middle">接口</text>
+  <line x1="493" y1="217" x2="589" y2="217" stroke="#1f4e79" stroke-width="1.4" stroke-dasharray="5,3" fill="none"/>
+  <polygon points="607,217 589,209 589,225" fill="#ffffff" stroke="#1f4e79" stroke-width="1.4"/>
+  <text x="540" y="264" font-size="11" fill="#6b7a8a" text-anchor="middle">带空心箭头的虚线</text>
+  <text x="360" y="304" font-size="11" fill="#6b7a8a" text-anchor="middle">（据教材图 2-29～2-33 重绘）</text>
+</svg>
+<figcaption>UML 四种关系的图形表示（据教材图 2-29～2-33 重绘）</figcaption></figure><p><b>UML 2.0 提供 13 种图</b>：类图、对象图、用例图、序列图、通信图、状态图、活动图、构件图、部署图、组合结构图、包图、交互概览图和计时图；其中<b>序列图、通信图、交互概览图和计时图统称交互图</b>。用例图展现用例、参与者及关系（用例间有 <b>&lt;&lt;include&gt;&gt; 包含和 &lt;&lt;extend&gt;&gt; 扩展</b>，参与者与用例间有关联，用例/参与者间可有泛化），用于对系统<b>语境</b>（画系统边界、声明外部参与者）和<b>需求</b>（系统应做什么而非怎样做）建模，把系统看作黑盒子。 <b>UML 5 种视图</b> ⭐【高频考点：用例视图居中】：</p><table class="tbl"><thead><tr><th>视图</th><th>描述内容</th><th>主要图</th><th>关注者</th></tr></thead><tbody><tr><td><b>用例视图（中心地位）</b></td><td>系统功能需求，外部用户可观察到的功能模型</td><td>用例图</td><td>客户、分析者、设计者、开发者、测试者</td></tr><tr><td>逻辑视图</td><td>系统内部功能如何实现：静态结构和动态协作</td><td>类图、对象图、状态图、顺序图、合作图、活动图</td><td>设计、开发者</td></tr><tr><td>进程视图</td><td>系统的<b>并发性</b>：控制线程及线程间通信同步</td><td>状态图、顺序图、合作图、活动图、构件图、配置图</td><td>开发者、系统集成者</td></tr><tr><td>实现视图</td><td><b>代码构件组织</b>、实现模块及依赖关系</td><td>构件图</td><td>设计者、开发者、测试者</td></tr><tr><td>部署视图</td><td>软硬件<b>物理体系结构</b>及连接，哪个程序/对象驻留在哪台计算机执行</td><td>配置图</td><td>开发者、系统集成者、测试者</td></tr></tbody></table><p>与第 1 章「4+1」视角对应理解：用例视图≈场景、逻辑视图≈逻辑、进程视图≈过程、实现视图≈开发、部署视图≈物理，但两套表述的出处不同，答题以题干指定体系为准。</p><h4>5. 形式化语言</h4><p><b>形式化方法是用具有精确语义的形式语言书写程序功能描述</b>，把概念、判断、推理转化成形式符号研究，是设计编制程序的出发点、验证程序是否正确的依据，能确保与需求一致并用于分析验证。 <b>规格说明语言主要流派</b>：①<b>公理方法</b>（前置条件与后置条件描述程序行为，代表 Floyd、Hoare、Dijkstra）；②基于集合论和一阶谓词演算的 <b>meta-IV 和 Z 语言</b>（meta-IV 对应<b>维也纳开发方法 VDM</b>）；③<b>代数规格说明</b>（抽象数据类型的代数描述，OBJ、ACT）；④<b>进程描述语言</b>（描述开发进程行为，Hoare 的 <b>CSP</b>、Milner 的 <b>CCS</b>）。ISO 认可的规格说明语言有 LOTOS、ESTELLE、SDL、Z.100 等。 <b>形式化方法分类</b>：按系统特性分面向对象（Z、VDM、B、Object-Z）、面向属性（OBJ3、Larch）、基于并发性（CCS、ACP、CSP、LOTOS）、基于实时性（TRIO、RTOZ）；按描述方式分<b>模型描述</b>（构造数学模型直接描述）与<b>性质描述</b>（描述系统性质间接描述）；按表达能力分<b>模型方法</b>（显式描述状态与动作，不能显式表示并发）、<b>代数方法</b>（隐式描述操作，也不能显式表示并发）、<b>进程代数方法</b>（显式模型描述并发，交错语义）、<b>逻辑方法</b>（逻辑描述程序/时间状态规范）、<b>网络模型方法</b>（如 <b>Petri 网</b>，独立描述每个结点、显式给出并发模型）。 <b>形式化开发过程</b>：贯穿可行性分析、需求分析、体系结构设计、详细设计、编码、测试发布 6 阶段——需求阶段要求明确描述需求；体系结构设计可采用<b>半形式化</b>方法；编码阶段自动代码生成器可把较小系统的形式化描述直接转为可执行程序；测试阶段可用于<b>测试用例自动生成、保证覆盖率</b>。 <b>Z 语言</b> ⭐【易错】：<b>具有「状态—操作」风格的形式化规格说明语言</b>，以<b>一阶逻辑和集合论</b>为形式语义基础，<b>最主要的结构是模式（Schema），一个模式由变量说明和谓词约束两部分组成</b>，描述系统状态和操作；是<b>强类型系统</b>（每个对象有唯一类型）；可结合自然语言书写；支持<b>求精</b>（从抽象模型逐步精化到可执行代码）；优点是精确、简洁、无二义性，适用于无法现场调试的高安全性系统。<b>Z 语言没有提供计时或并发行为的描述</b>，可与 CSP、CCS 等结合产生含并发行为的规格说明。</p></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>14</td><td>UML</td><td>3 要素（构造块、图、公用机制）；4 事物、4 关系、13 种图、5 视图（<b>用例视图居中</b>）</td><td>泛化 = 空心箭头<b>实线</b>指父、实现 = 空心箭头<b>虚线</b>、依赖 = 虚线；UML 是语言<b>不是方法学</b></td></tr><tr><td>15</td><td>形式化与 Z 语言</td><td>Z 语言以<b>一阶逻辑 + 集合论</b>为基础，<b>模式 = 变量说明 + 谓词约束</b>，强类型、可求精</td><td><b>Z 不能描述计时与并发</b>，可结合 CSP/CCS</td></tr><tr><td>9</td><td>嵌入式 5 层与软件 6 特点</td><td>硬件层 → 抽象层（HAL+BSP）→ 操作系统层 → 中间件层 → 应用层；可剪裁、可配置、强实时、安全性、可靠性、高确定性</td><td><b>安全性 = 不发生事故</b>，<b>可靠性 = 执行所要求功能的能力</b>；开发在宿主机、运行在目标机</td></tr><tr><td>5</td><td>数据库设计 6 阶段与分布式 4 层</td><td>需求 → 概念（E-R）→ 逻辑（转数据模型）→ 物理 → 应用程序设计 → 运行维护；分布式 4 层：全局外层/全局概念层/局部概念层/局部内层</td><td>全局概念层含<b>分片模式与分配模式</b>；概念结构设计与 DBMS 无关</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>4.</b> 在数据库设计过程中，将 E-R 图转换为指定数据模型、确定完整性约束和用户视图的工作属于（ ）。</p></div><div class="quiz"><p class="q"><b>8.</b> 按 DO-178B 标准，软件安全等级与需要达到的目标数量对应关系正确的是（ ）。</p></div><div class="quiz"><p class="q"><b>13.</b> 某系统中，可采用增强方式改进的部件占总执行时间的 60%，增强后该部分速度提高到原来的 10 倍。根据阿姆达尔定律，系统的总加速比约为（ ）。</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>4.</b> <b>C</b>。逻辑结构设计阶段确定数据模型，将 E-R 图转换为指定数据模型，确定完整性约束和用户视图。</p><p><b>8.</b> <b>B</b>。正确对应为 A66/B65/C56/D28/E0，只有 B 项完全正确。</p><p><b>13.</b> <b>B</b>。总加速比 = 1/[(1−0.6) + 0.6/10] = 1/0.46 ≈ 2.17。</p></div></details></section>
+  <footer>第 02 章 · 2.6 计算机语言 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="2.4嵌入式系统及软件精讲.html">2.4嵌入式系统及软件</a>　下一讲：<a href="2.7多媒体精讲.html">2.7多媒体</a></footer>
+</div>
+</body>
+</html>

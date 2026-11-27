@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5.6 基于构件的软件工程 CBSE · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#b45309;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#7c2d12 0%,#b45309 55%,#d97706 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 05 章 · 第 6 讲</div>
+    <h1>5.6 基于构件的软件工程 CBSE</h1>
+    <p class="sub">瀑布、原型、增量、螺旋、构件组装、敏捷、RUP 的原理与特点 5.1.2～5.1.4、5.6；增量模型见补充；构件与软件重用、逆向工程、形式化方法 5.5、5.6；逆向工程见补充；构件特征与模型、CBSE 过程、三种组装 5.6</p>
+    <div class="tags"><span class="tag">考点精讲</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">5.6</span>基于构件的软件工程 CBSE</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><p>CBSE 强调“购买而非重新构造”，把重点从编写程序转向复用构件的<b>选择、适配和集成</b>。构件可以是 COTS，也可自行开发。</p><table class="tbl"><thead><tr><th>构件特征</th><th>含义</th></tr></thead><tbody><tr><td>可组装性</td><td>外部交互必须通过公开接口，隐藏内部信息</td></tr><tr><td>可部署性</td><td>自包含、通常为二进制，可在构件平台独立部署</td></tr><tr><td>文档化</td><td>用户可据文档判断构件是否满足需求</td></tr><tr><td>独立性</td><td>可独立组装部署；若依赖其他服务必须显式声明</td></tr><tr><td>标准化</td><td>符合标准构件模型，保证互操作性</td></tr></tbody></table><p>构件模型三要素是<b>接口、使用信息、部署</b>；通用服务分为支持分布式通信互操作的平台服务，以及身份认证等共性支持服务。中间件实现这些共性服务，容器提供支持服务实现及整合接口。 CBSE 过程为：系统需求概览 → 识别候选构件 → 根据发现的构件修改需求 → 体系结构设计 → 构件定制与适配 → 组装构件创建系统。⭐【重点】它允许用“现有构件能支持什么”反向细化需求，体系结构阶段选择的构件模型和平台会限制可选构件范围。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="420" fill="#ffffff"/>
+  <text x="360" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f4e79">构件组装的三种方式</text>
+  <rect x="20" y="52" width="210" height="330" rx="9" fill="#fbfdff" stroke="#d5dde5"/>
+  <rect x="255" y="52" width="210" height="330" rx="9" fill="#fbfdff" stroke="#d5dde5"/>
+  <rect x="490" y="52" width="210" height="330" rx="9" fill="#fbfdff" stroke="#d5dde5"/>
+  <text x="125" y="84" text-anchor="middle" font-size="19" font-weight="bold" fill="#1f4e79">顺序组装</text>
+  <text x="360" y="84" text-anchor="middle" font-size="19" font-weight="bold" fill="#1f4e79">层次组装</text>
+  <text x="595" y="84" text-anchor="middle" font-size="19" font-weight="bold" fill="#1f4e79">叠加组装</text>
+  <g text-anchor="middle">
+    <rect x="50" y="115" width="150" height="55" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+    <text x="125" y="149" font-size="17" fill="#22303f">构件 A</text>
+    <rect x="50" y="245" width="150" height="55" rx="6" fill="#f3f6ee" stroke="#4a6130" stroke-width="1.5"/>
+    <text x="125" y="279" font-size="17" fill="#22303f">构件 B</text>
+    <rect x="285" y="115" width="150" height="55" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+    <text x="360" y="149" font-size="17" fill="#22303f">调用构件</text>
+    <rect x="285" y="245" width="150" height="55" rx="6" fill="#f3f6ee" stroke="#4a6130" stroke-width="1.5"/>
+    <text x="360" y="279" font-size="17" fill="#22303f">被调用构件</text>
+    <rect x="510" y="103" width="170" height="215" rx="8" fill="#fdf0e6" stroke="#c05621" stroke-width="1.5"/>
+    <text x="595" y="130" font-size="15" font-weight="bold" fill="#c05621">新构件 / 新接口</text>
+    <rect x="530" y="148" width="130" height="48" rx="5" fill="#eaf1f8" stroke="#1f4e79"/>
+    <text x="595" y="178" font-size="16" fill="#22303f">构件 A</text>
+    <rect x="530" y="235" width="130" height="48" rx="5" fill="#f3f6ee" stroke="#4a6130"/>
+    <text x="595" y="265" font-size="16" fill="#22303f">构件 B</text>
+  </g>
+  <line x1="125" y1="170" x2="125" y2="234" stroke="#1f4e79" stroke-width="1.5"/>
+  <polygon points="125,242 120.5,234 129.5,234" fill="#1f4e79"/>
+  <text x="140" y="211" font-size="13" fill="#6b7a8a">按顺序调用</text>
+  <line x1="360" y1="170" x2="360" y2="234" stroke="#1f4e79" stroke-width="1.5"/>
+  <polygon points="360,242 355.5,234 364.5,234" fill="#1f4e79"/>
+  <text x="375" y="211" font-size="13" fill="#6b7a8a">请求服务</text>
+  <text x="125" y="335" text-anchor="middle" font-size="13" fill="#22303f">A 输出与 B 输入兼容</text>
+  <text x="125" y="357" text-anchor="middle" font-size="12" fill="#6b7a8a">必要时使用胶水代码</text>
+  <text x="360" y="335" text-anchor="middle" font-size="13" fill="#22303f">请求接口与提供接口兼容</text>
+  <text x="360" y="357" text-anchor="middle" font-size="12" fill="#6b7a8a">不兼容则由适配器转换</text>
+  <text x="595" y="335" text-anchor="middle" font-size="13" fill="#22303f">合并功能，对外提供新接口</text>
+  <text x="595" y="357" text-anchor="middle" font-size="12" fill="#6b7a8a">A、B 互不依赖、互不调用</text>
+  <text x="360" y="404" text-anchor="middle" font-size="14" fill="#c05621">参数不兼容、操作不兼容、操作不完备：用适配器解决</text>
+</svg>
+<figcaption>构件的顺序组装、层次组装与叠加组装</figcaption></figure><table class="tbl"><thead><tr><th>接口问题</th><th>表现</th><th>处理</th></tr></thead><tbody><tr><td>参数不兼容</td><td>操作名相同，但参数类型或个数不同</td><td>编写适配器构件转换</td></tr><tr><td>操作不兼容</td><td>提供接口与请求接口的操作名不同</td><td>编写适配器构件转换</td></tr><tr><td>操作不完备</td><td>一方接口只是另一方所需接口的子集</td><td>适配并补充缺失能力</td></tr></tbody></table><p>顺序组装要求前一构件输出与后一构件输入兼容；层次组装要求调用构件的请求接口与被调用构件的提供接口兼容；叠加组装把多个构件合并成新构件并对外提供新接口，原构件彼此不依赖、不调用。连接构件的专门代码称<b>胶水代码</b>。</p></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>15</td><td>净室与 CBSE</td><td>净室重正确性验证；CBSE 重复用、适配、组装</td><td>净室并非不测试；接口不兼容用适配器</td></tr><tr><td>1</td><td>软件危机</td><td>进度、成本、期望、质量、维护、文档六类问题</td><td>软件危机不是单纯“程序员技术差”</td></tr><tr><td>3</td><td>螺旋模型</td><td>每圈为目标、风险、开发验证、评审</td><td>风险分析是标志，不只是“多次原型”</td></tr><tr><td>13</td><td>测试分类</td><td>静/动看是否运行，黑/白看是否依据内部结构</td><td>黑盒不等于静态，白盒也不等于单元测试专用</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>12.</b> 两个构件接口的操作名称相同，但参数个数不同。采用 CBSE 组装时，最合适的处理是：</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>12.</b> <b>B</b>。操作同名但参数个数不同属于参数不兼容，通常通过适配器构件完成接口转换。</p></div></details></section>
+  <footer>第 05 章 · 5.6 基于构件的软件工程 CBSE 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="5.5净室软件工程精讲.html">5.5净室软件工程</a>　下一讲：<a href="5.7软件项目管理精讲.html">5.7软件项目管理</a></footer>
+</div>
+</body>
+</html>

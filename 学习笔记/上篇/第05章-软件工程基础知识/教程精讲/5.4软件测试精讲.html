@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5.4 软件测试 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#b45309;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#7c2d12 0%,#b45309 55%,#d97706 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 05 章 · 第 4 讲</div>
+    <h1>5.4 软件测试</h1>
+    <p class="sub">测试目的和意义 5.4；静态/动态、黑盒/白盒/灰盒、V&amp;V、测试自动化 5.4.1；V&amp;V 与脚本设计见补充；单元、集成、系统、性能、验收、AB；各类测试项 5.4.2</p>
+    <div class="tags"><span class="tag">考点精讲</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">5.4</span>软件测试</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><div class="card quote"><p><span class="tagline">要点</span>　教材原文：软件测试是使用人工或自动手段运行或测定某个软件系统的过程，目的在于检验它是否满足规定需求，或弄清预期结果与实际结果之间的差别。</p></div><p>测试是为了<b>发现错误并评价质量</b>，不能证明程序完全没有错误，也不能只理解为编码后的收尾活动。</p><table class="tbl"><thead><tr><th>分类角度</th><th>类型</th><th>核心区别</th></tr></thead><tbody><tr><td>程序是否运行</td><td>静态测试</td><td>不运行程序，审查需求、设计、源码、结构和流程</td></tr><tr><td>程序是否运行</td><td>动态测试</td><td>构造用例、执行程序、比较实际与预期结果</td></tr><tr><td>是否了解内部结构</td><td>黑盒测试</td><td>依据需求规格检查输入输出和功能，不看内部实现</td></tr><tr><td>是否了解内部结构</td><td>白盒测试</td><td>依据内部逻辑设计用例，检查路径与结构</td></tr><tr><td>是否了解内部结构</td><td>灰盒测试</td><td>兼顾外部输出与部分内部逻辑，深度不如白盒</td></tr><tr><td>执行方式</td><td>人工/自动化测试</td><td>自动化是在预设条件下自动执行并分析结果，仍需人设计目标和判断</td></tr></tbody></table><p>⭐【易错】静态/动态与黑盒/白盒是不同分类维度，不能一一对应。白盒常见覆盖有语句、判定/分支、路径等，覆盖指标高不等于没有缺陷。</p><table class="tbl"><thead><tr><th>阶段/类型</th><th>主要对象与目标</th><th>关键提醒</th></tr></thead><tbody><tr><td>单元测试</td><td>单个模块，发现模块功能和编码错误</td><td>静态审查与白盒、黑盒结合，满足覆盖要求</td></tr><tr><td>集成测试</td><td>已组装模块，检查组装正确性和接口</td><td>重点关注模块间接口与交互</td></tr><tr><td>系统测试</td><td>完整系统，依据需求做功能、性能、安全等测试</td><td>通常黑盒，由独立测试小组执行并做回归</td></tr><tr><td>验收测试</td><td>交付前依据用户需求和合同验收</td><td>由用户开展，区别于开发过程中的系统测试</td></tr><tr><td>Alpha/Beta</td><td>用户在开发环境或模拟环境测试 / 多用户在真实环境测试</td><td>Alpha 在前，Beta 更贴近真实使用</td></tr></tbody></table><p>负载测试观察负载逐渐增加时性能指标的变化；压力测试寻找瓶颈或不可接受的性能点，确定最大服务级别，二者都属于性能测试。AB 测试让相似用户群随机访问不同版本并依据数据择优；Web 测试还包括链接是否有效及有无孤立页面、表单提交和默认值是否正确等。</p></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>13</td><td>测试分类</td><td>静/动看是否运行，黑/白看是否依据内部结构</td><td>黑盒不等于静态，白盒也不等于单元测试专用</td></tr><tr><td>14</td><td>验收与性能</td><td>验收由用户依据合同；负载看渐变，压力找极限</td><td>Alpha 与 Beta 的环境和参与者不同</td></tr><tr><td>6</td><td>“4+1”视图</td><td>用例串联逻辑、实现、进程、部署</td><td>实现视图不是部署视图，进程关注并发性能</td></tr><tr><td>15</td><td>净室与 CBSE</td><td>净室重正确性验证；CBSE 重复用、适配、组装</td><td>净室并非不测试；接口不兼容用适配器</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>4.</b> 某组织已建立统一的软件开发标准流程，并要求各项目按裁剪规则使用，同时持续沉淀组织过程资产。其 CMMI 成熟度至少达到：</p></div><div class="quiz"><p class="q"><b>6.</b> 测试人员检查每个测试用例是否都能在需求规格说明书中找到依据，这属于：</p></div><div class="quiz"><p class="q"><b>7.</b> 模块 A 将“排序方式标志”传给模块 B，B 根据该标志选择不同的内部排序算法。A 与 B 之间主要是：</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>4.</b> <b>C</b>。已定义级的标志是组织级标准过程制度化并积累过程资产，已管理级主要管单个项目。</p><p><b>6.</b> <b>B</b>。由测试、代码或设计成果反查需求出处是逆向跟踪，可发现无需求依据的多余工作。</p><p><b>7.</b> <b>C</b>。传入的标志用于控制模块 B 的内部逻辑，属于控制耦合，应优先重构为更清晰的数据接口。</p></div></details></section>
+  <footer>第 05 章 · 5.4 软件测试 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="5.3系统分析与设计精讲.html">5.3系统分析与设计</a>　下一讲：<a href="5.5净室软件工程精讲.html">5.5净室软件工程</a></footer>
+</div>
+</body>
+</html>

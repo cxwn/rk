@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>19.2 大数据处理系统架构分析 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#1d4ed8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#153e75 0%,#1d4ed8 55%,#3b82f6 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 19 章 · 第 2 讲</div>
+    <h1>19.2 大数据处理系统架构分析</h1>
+    <p class="sub">大数据处理系统面临的挑战 19.2.1（三大挑战、一次/二次挖掘）；大数据处理系统的定义、范围和特征 19.2.2（八项架构特征）</p>
+    <div class="tags"><span class="tag">考点精讲</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">19.2</span>大数据处理系统架构分析</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><h4>19.2.1 三项挑战 ⭐【重点】</h4><table class="tbl"><thead><tr><th>挑战</th><th>核心含义</th><th>记忆抓手</th></tr></thead><tbody><tr><td>非结构化/半结构化处理</td><td>文本、图像、社交与电商数据难直接套用二维表；一种表示只呈现数据的一个侧面</td><td>数据「怎么表示、怎么挖掘」</td></tr><tr><td>复杂性与不确定性建模</td><td>高维、多变、强随机，需研究统一描述、转换原则及知识度量</td><td>知识「怎么建模、怎么评价」</td></tr><tr><td>数据异构与决策异构</td><td>数据来源和结构多样，决策者经验、情境、偏好也不同</td><td>数据知识「怎么进入决策」</td></tr></tbody></table><ul class="list"><li><b>一次挖掘</b>：从数据中提取结构化「粗糙知识」；<b>二次挖掘</b>：把粗糙知识与经验、常识、情境、偏好等主观知识结合，形成可支撑决策的「智能知识」。</li><li>举例：一次挖掘发现「某商品雨天销量上升」，二次挖掘再结合当地天气、库存和经理经验，决定「是否补货、补多少」，后者才直接服务决策。</li></ul><div class="card mnemonic"><p><span class="tagline">助记</span>　三大挑战＝「非结构、难建模、双异构」；知识跃迁＝「一次出粗糙，二次融主观」。</p></div><h4>19.2.2 八项架构特征 ⭐【高频考点】</h4><table class="tbl"><thead><tr><th>特征</th><th>必须理解的含义</th></tr></thead><tbody><tr><td>鲁棒性和容错性</td><td>机器宕机、程序 Bug、人为误操作发生时仍行为正确并能恢复；人为容错尤其重要</td></tr><tr><td>低延迟读取和更新</td><td>在鲁棒前提下支持毫秒至数百毫秒级读写</td></tr><tr><td>横向扩容 Scalable</td><td>负载增长时增加机器维持性能，优先 scale out 而非单纯 scale up</td></tr><tr><td>通用性 General</td><td>能支持金融、社交、电商等多类应用</td></tr><tr><td>延展性 Extensible</td><td>能添加新功能，并支持大规模迁移</td></tr><tr><td>即席查询 Ad Hoc</td><td>用户可按临时组合条件查询，而非只能跑固定报表</td></tr><tr><td>最少维护 Minimal Maintenance</td><td>用简单机制和算法降低底层复杂度、错误率与繁重操作</td></tr><tr><td>可调试性 Debuggable</td><td>每个结果值都能追踪来源并解释其产生过程</td></tr></tbody></table><div class="card mnemonic"><p><span class="tagline">助记</span>　「鲁、低、横、通、延，即、少、调」——鲁棒低延，横向通用可延展，即席少维护可调试。</p></div></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>2</td><td>八项特征</td><td>容错、低延迟、横扩、通用、延展、即席、少维护、可调试</td><td>横向扩容是加机器，不是只升级单机</td></tr><tr><td>3</td><td>二次挖掘</td><td>粗糙知识融合主观知识形成智能知识</td><td>一次挖掘不等同最终管理决策</td></tr><tr><td>1</td><td>传统架构根因</td><td>队列、分区、读写分离只是缓压，应用复杂性持续上升</td><td>队列不能根治数据库过载</td></tr><tr><td>9</td><td>Monoid</td><td>结合律支持分组并行、部分结果合并与复用</td><td>平均值须拆成总和与计数，不能直接平均平均值</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>2.</b> 大数据知识发现中，将粗糙知识与经验、情境和用户偏好结合的过程称为什么？</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>2.</b> <b>C</b>。二次挖掘把一次挖掘所得粗糙知识与主观知识融合，形成智能知识。</p></div></details></section>
+  <footer>第 19 章 · 19.2 大数据处理系统架构分析 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="19.1传统数据处理系统存在的问题精讲.html">19.1传统数据处理系统存在的问题</a>　下一讲：<a href="19.3Lambda 架构精讲.html">19.3Lambda 架构</a></footer>
+</div>
+</body>
+</html>

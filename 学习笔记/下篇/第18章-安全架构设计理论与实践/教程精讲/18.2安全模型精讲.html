@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>18.2 安全模型 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#a16207;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#713f12 0%,#a16207 55%,#ca8a04 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 18 章 · 第 2 讲</div>
+    <h1>18.2 安全模型</h1>
+    <p class="sub">主要安全模型：状态机、BLP、Biba、CWM、Chinese Wall 18.2.1～18.2.5（图 18-3～18-8）</p>
+    <div class="tags"><span class="tag">⭐ 重点</span><span class="tag">高频考点</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">18.2</span>安全模型</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><ul class="list"><li>信息系统安全目标是控制和管理<b>主体</b>（用户和进程）对<b>客体</b>（数据和程序）的访问。<b>安全策略</b>勾画的安全目标宽泛、模糊而抽象；<b>安全模型</b>提供实现目标该做什么、不该做什么，给出策略的形式，具有实践指导意义。模型分类见图（图 18-3）：基本模型 HRU（访问控制矩阵）；访问控制分 MAC 强制（BLP、Chinese Wall）、DAC 自主、RBAC 角色；机密性相关 BLP；完整性相关 Biba、Clark-Wilson；另有信息流模型（非干扰性、非观察性）。BLP 既是 MAC 也是机密性模型。</li></ul><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect x="290" y="16" width="140" height="34" rx="4" fill="#1f4e79"/>
+  <text x="360" y="38" text-anchor="middle" font-size="15" fill="#ffffff" font-weight="bold">安全模型</text>
+  <line x1="360" y1="50" x2="360" y2="70" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="73" y1="70" x2="641" y2="70" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="73" y1="70" x2="73" y2="79" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="73,87 68.5,79 77.5,79" fill="#1f4e79"/>
+  <line x1="215" y1="70" x2="215" y2="79" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="215,87 210.5,79 219.5,79" fill="#1f4e79"/>
+  <line x1="357" y1="70" x2="357" y2="79" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="357,87 352.5,79 361.5,79" fill="#1f4e79"/>
+  <line x1="499" y1="70" x2="499" y2="79" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="499,87 494.5,79 503.5,79" fill="#1f4e79"/>
+  <line x1="641" y1="70" x2="641" y2="79" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="641,87 636.5,79 645.5,79" fill="#1f4e79"/>
+  <rect x="8" y="90" width="130" height="40" rx="3" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="73" y="115" text-anchor="middle" font-size="13" fill="#1f4e79" font-weight="bold">基本模型</text>
+  <rect x="150" y="90" width="130" height="40" rx="3" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="215" y="115" text-anchor="middle" font-size="13" fill="#1f4e79" font-weight="bold">访问控制</text>
+  <rect x="292" y="90" width="130" height="40" rx="3" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="357" y="115" text-anchor="middle" font-size="13" fill="#1f4e79" font-weight="bold">机密性</text>
+  <rect x="434" y="90" width="130" height="40" rx="3" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="499" y="115" text-anchor="middle" font-size="13" fill="#1f4e79" font-weight="bold">完整性</text>
+  <rect x="576" y="90" width="130" height="40" rx="3" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="641" y="115" text-anchor="middle" font-size="13" fill="#1f4e79" font-weight="bold">信息流</text>
+  <line x1="73" y1="130" x2="73" y2="139" stroke="#6b7a8a" stroke-width="1.2" fill="none"/>
+  <polygon points="73,147 68.5,139 77.5,139" fill="#6b7a8a"/>
+  <line x1="215" y1="130" x2="215" y2="139" stroke="#6b7a8a" stroke-width="1.2" fill="none"/>
+  <polygon points="215,147 210.5,139 219.5,139" fill="#6b7a8a"/>
+  <line x1="357" y1="130" x2="357" y2="139" stroke="#6b7a8a" stroke-width="1.2" fill="none"/>
+  <polygon points="357,147 352.5,139 361.5,139" fill="#6b7a8a"/>
+  <line x1="499" y1="130" x2="499" y2="139" stroke="#6b7a8a" stroke-width="1.2" fill="none"/>
+  <polygon points="499,147 494.5,139 503.5,139" fill="#6b7a8a"/>
+  <line x1="641" y1="130" x2="641" y2="139" stroke="#6b7a8a" stroke-width="1.2" fill="none"/>
+  <polygon points="641,147 636.5,139 645.5,139" fill="#6b7a8a"/>
+  <rect x="8" y="150" width="130" height="60" rx="3" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1"/>
+  <text x="18" y="176" font-size="12" fill="#22303f" font-weight="bold">HRU</text>
+  <text x="18" y="198" font-size="12" fill="#22303f">访问控制矩阵</text>
+  <rect x="150" y="150" width="130" height="170" rx="3" fill="#fdf0e6" stroke="#c05621" stroke-width="1"/>
+  <text x="160" y="174" font-size="12" fill="#c05621" font-weight="bold">MAC 强制</text>
+  <text x="160" y="196" font-size="12" fill="#22303f">BLP</text>
+  <text x="160" y="218" font-size="12" fill="#22303f">Chinese Wall</text>
+  <text x="160" y="248" font-size="12" fill="#c05621" font-weight="bold">DAC 自主</text>
+  <text x="160" y="278" font-size="12" fill="#c05621" font-weight="bold">RBAC 角色</text>
+  <rect x="292" y="150" width="130" height="60" rx="3" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1"/>
+  <text x="302" y="184" font-size="12" fill="#22303f">BLP 模型</text>
+  <rect x="434" y="150" width="130" height="90" rx="3" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1"/>
+  <text x="444" y="176" font-size="12" fill="#22303f">Biba</text>
+  <text x="444" y="200" font-size="12" fill="#22303f">Clark-Wilson</text>
+  <rect x="576" y="150" width="130" height="90" rx="3" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1"/>
+  <text x="586" y="176" font-size="12" fill="#22303f">非干扰性</text>
+  <text x="586" y="200" font-size="12" fill="#22303f">非观察性</text>
+</svg>
+<figcaption>安全模型的分类</figcaption></figure><p>五种典型模型总览（先记这张表，再看细节）：</p><table class="tbl"><thead><tr><th>模型</th><th>保护目标</th><th>核心规则一句话</th><th>典型应用</th></tr></thead><tbody><tr><td>状态机模型</td><td>系统始终处于安全状态</td><td>安全状态启动，所有迁移保持安全</td><td>抽象描述其他模型的基础</td></tr><tr><td>BLP（1973）</td><td><b>机密性</b>（多级安全）</td><td><b>不上读、不下写</b></td><td>军方密级文档系统</td></tr><tr><td>Biba</td><td><b>完整性</b></td><td><b>不下读、不上写</b>（与 BLP 相反）</td><td>防低完整性数据污染高完整性</td></tr><tr><td>CWM（1987）</td><td><b>完整性</b>（事务处理）</td><td>CDI/UDI + IVP/TP + 职责隔离 + 审计</td><td>银行账务系统</td></tr><tr><td>Chinese Wall</td><td>防<b>利益冲突</b></td><td>访问过某客户后，同利益冲突组内其他客户不可访问</td><td>投行、咨询机构</td></tr></tbody></table><h4>18.2.1 状态机模型</h4><ul class="list"><li>用状态语言将安全系统描述为抽象状态机：<b>状态变量</b>表述系统状态，<b>转换规则</b>描述变量变化过程；状态是系统在特定时刻的快照。工作原理（图 18-4）：①状态变量默认值必须安全→②用户试图使用默认值→③系统检查主体身份验证→④系统确保变更不会使系统置于不安全状态→⑤允许变量值变更，发生状态改变→⑥重复①～⑤导致另一次状态变化。即<b>总是从安全状态启动，并在所有迁移中保持安全状态</b>。</li></ul><h4>18.2.2 Bell-LaPadula（BLP）模型 ⭐【高频考点】【易错】</h4><div class="card quote"><p><span class="tagline">要点</span>　教材原文：Bell-LaPadula 模型是 David Bell 和 Len LaPadula 于 1973 提出的第一个正式的安全模型。该模型属于强制访问控制模型，以敏感度来划分安全级别。</p></div><ul class="list"><li>多级安全系统：主体、客体、访问操作（读/写/读写）、安全级别（绝密＞机密＞秘密）；第一个提供分级别数据机密性保障的安全策略模型。</li><li>四条安全规则：</li></ul><table class="tbl"><thead><tr><th>规则</th><th>内容</th><th>口诀对应</th></tr></thead><tbody><tr><td>简单安全规则</td><td>低级别主体<b>不能读</b>高级别客体（No Read Up）</td><td>不上读</td></tr><tr><td>星属性安全规则（*-property）</td><td>高级别主体<b>不能写</b>低级别客体（No Write Down）</td><td>不下写</td></tr><tr><td>强星属性安全规则</td><td>不允许对另一级别进行读写（同级才可读写）</td><td>跨级禁读写</td></tr><tr><td>自主安全规则</td><td>用访问控制矩阵定义自主存取控制，体现内容相关和上下文相关</td><td>叠加 DAC</td></tr></tbody></table><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 316" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="30" text-anchor="middle" font-size="14" fill="#1f4e79" font-weight="bold">BLP 机密性：不上读（No Read Up）、不下写（No Write Down）</text>
+  <rect x="60" y="150" width="160" height="50" rx="4" fill="#1f4e79"/>
+  <text x="140" y="180" text-anchor="middle" font-size="14" fill="#ffffff" font-weight="bold">主体（机密级）</text>
+  <rect x="480" y="60" width="190" height="44" rx="4" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="575" y="87" text-anchor="middle" font-size="13" fill="#22303f">客体：绝密 Top Secret</text>
+  <rect x="480" y="153" width="190" height="44" rx="4" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="575" y="180" text-anchor="middle" font-size="13" fill="#22303f">客体：机密 Secret</text>
+  <rect x="480" y="246" width="190" height="44" rx="4" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="575" y="273" text-anchor="middle" font-size="13" fill="#22303f">客体：秘密 Sensitive</text>
+  <polyline points="140,150 140,82 469,82" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <polygon points="477,82 469,77.5 469,86.5" fill="#c05621"/>
+  <text x="250" y="72" font-size="13" fill="#c05621">可写、不可读（向上写）</text>
+  <line x1="220" y1="175" x2="469" y2="175" stroke="#4a6130" stroke-width="1.5" fill="none"/>
+  <polygon points="477,175 469,170.5 469,179.5" fill="#4a6130"/>
+  <text x="280" y="165" font-size="13" fill="#4a6130">同级：可读可写</text>
+  <polyline points="140,200 140,268 469,268" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <polygon points="477,268 469,263.5 469,272.5" fill="#c05621"/>
+  <text x="250" y="258" font-size="13" fill="#c05621">可读、不可写（向下读）</text>
+</svg>
+<figcaption>BLP模型基本原理</figcaption></figure><p>举例：部队里「机密级」参谋不能读「绝密级」作战计划（不上读），也不能把自己知道的机密内容写进会发给普通士兵的「秘密级」通报里（不下写）——目的是让秘密只能「向上流动」，绝不向下泄露。</p><h4>18.2.3 Biba 模型 ⭐【高频考点】【易错】</h4><ul class="list"><li>解决<b>完整性</b>问题，访问控制建立在<b>完整性级别</b>上而非机密性级别上。完整性三目标：保护数据不被未授权用户更改；保护数据不被授权用户越权修改；维持数据内部和外部一致性。主要针对<b>外部威胁</b>（一个子系统企图用错误数据/不正确调用修改另一个子系统）。</li><li>三条安全规则（与 BLP 镜像相反）：</li></ul><table class="tbl"><thead><tr><th>规则</th><th>内容</th><th>口诀对应</th></tr></thead><tbody><tr><td>星完整性规则（*-integrity）</td><td>低完整性主体<b>不能写</b>高完整性客体（No Write Up）</td><td>不上写</td></tr><tr><td>简单完整性规则</td><td>高完整性主体<b>不能读</b>低完整性客体（No Read Down）</td><td>不下读</td></tr><tr><td>调用属性规则</td><td>低完整性主体不能调用高级别客体的程序或服务</td><td>不向上调用</td></tr></tbody></table><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 316" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="30" text-anchor="middle" font-size="14" fill="#4a6130" font-weight="bold">Biba 完整性：不上写（No Write Up）、不下读（No Read Down）</text>
+  <rect x="60" y="150" width="160" height="50" rx="4" fill="#4a6130"/>
+  <text x="140" y="180" text-anchor="middle" font-size="14" fill="#ffffff" font-weight="bold">主体（中完整性）</text>
+  <rect x="480" y="60" width="190" height="44" rx="4" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.2"/>
+  <text x="575" y="87" text-anchor="middle" font-size="13" fill="#22303f">客体：高完整性</text>
+  <rect x="480" y="153" width="190" height="44" rx="4" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.2"/>
+  <text x="575" y="180" text-anchor="middle" font-size="13" fill="#22303f">客体：中完整性</text>
+  <rect x="480" y="246" width="190" height="44" rx="4" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.2"/>
+  <text x="575" y="273" text-anchor="middle" font-size="13" fill="#22303f">客体：低完整性</text>
+  <polyline points="140,150 140,82 469,82" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <polygon points="477,82 469,77.5 469,86.5" fill="#c05621"/>
+  <text x="180" y="72" font-size="13" fill="#c05621">可读、不可写，不能调用其程序和服务</text>
+  <line x1="220" y1="175" x2="469" y2="175" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="477,175 469,170.5 469,179.5" fill="#1f4e79"/>
+  <text x="280" y="165" font-size="13" fill="#1f4e79">同级：可读可写</text>
+  <polyline points="140,200 140,268 469,268" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <polygon points="477,268 469,263.5 469,272.5" fill="#c05621"/>
+  <text x="250" y="258" font-size="13" fill="#c05621">可写、不可读（防读脏数据）</text>
+</svg>
+<figcaption>Biba模型基本原理</figcaption></figure><div class="card mnemonic"><p><span class="tagline">助记</span>　「BLP 怕泄密：不上读、不下写；Biba 怕污染：不下读、不上写」——机密性防「往下看、往下写」，完整性防「读脏数据、写脏数据」。</p></div><h4>18.2.4 Clark-Wilson（CWM）模型 ⭐【重点】</h4><ul class="list"><li>1987 年提出的<b>完整性模型</b>，实现成型的事务处理机制，常用于<b>银行系统</b>。核心概念：<b>CDI</b>（受约束数据项）需完整性保护，<b>UDI</b>（不受约束数据项）不需保护（如用户输入订单）；<b>IVP</b>（完整性验证过程）确认 CDI 处于有效状态；<b>TP</b>（转换过程）将数据项从一种有效状态改变至另一种有效状态，可把 UDI 转换为 CDI。</li><li>模型特征：①Subject/Program/Object 三元素，<b>主体访问客体只能通过程序（TP）进行</b>；②<b>权限分离原则</b>：要害功能分由 2 个或多个 Subject 完成；③要求具有<b>审计能力</b>。对 CDI 执行 TP 须授权认证；TP 分为多个子过程授权给不同用户（职责隔离），但若子过程用户结成利益同盟仍可能欺骗。</li></ul><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 306" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect x="40" y="120" width="100" height="50" rx="4" fill="#1f4e79"/>
+  <text x="90" y="150" text-anchor="middle" font-size="14" fill="#ffffff" font-weight="bold">用户</text>
+  <rect x="200" y="60" width="300" height="200" rx="4" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="210" y="82" font-size="13" fill="#1f4e79" font-weight="bold">应用程序服务器</text>
+  <rect x="220" y="94" width="260" height="62" rx="3" fill="#ffffff" stroke="#1f4e79" stroke-width="1"/>
+  <text x="230" y="116" font-size="12" fill="#22303f" font-weight="bold">转换程序 TP</text>
+  <text x="230" y="138" font-size="11" fill="#22303f">UDI→CDI1，更新CDI2(订单)/CDI3(账单)</text>
+  <rect x="220" y="180" width="260" height="56" rx="3" fill="#ffffff" stroke="#8aa15c" stroke-width="1"/>
+  <text x="230" y="202" font-size="12" fill="#4a6130" font-weight="bold">验证过程 IVP</text>
+  <text x="230" y="224" font-size="11" fill="#22303f">检查 CDI2、CDI3 是否符合完整性约束</text>
+  <rect x="560" y="120" width="130" height="50" rx="4" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.2"/>
+  <text x="625" y="150" text-anchor="middle" font-size="13" fill="#22303f" font-weight="bold">数据库服务器</text>
+  <line x1="140" y1="145" x2="209" y2="145" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="217,145 209,140.5 209,149.5" fill="#1f4e79"/>
+  <text x="40" y="112" font-size="11" fill="#6b7a8a">提交订单(UDI)</text>
+  <line x1="350" y1="156" x2="350" y2="169" stroke="#4a6130" stroke-width="1.5" fill="none"/>
+  <polygon points="350,177 345.5,169 354.5,169" fill="#4a6130"/>
+  <text x="360" y="172" font-size="11" fill="#6b7a8a">提交CDI2/CDI3</text>
+  <line x1="500" y1="145" x2="549" y2="145" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="557,145 549,140.5 549,149.5" fill="#1f4e79"/>
+  <text x="510" y="135" font-size="11" fill="#6b7a8a">写入</text>
+  <text x="200" y="286" font-size="12" fill="#6b7a8a">职责隔离：TP 子过程授权给不同用户；主体只能经 TP 访问 CDI，全程可审计</text>
+</svg>
+<figcaption>CWM模型基本原理</figcaption></figure><p>举例：银行转账——柜员（Subject）不能直接改账本（CDI），必须走「转账交易」程序（TP）；录入员和复核员分属两人（职责隔离）；系统留痕可审计，这就是 CWM 的日常形态。</p><h4>18.2.5 Chinese Wall 模型 ⭐【重点】</h4><ul class="list"><li>又名 <b>Brewer and Nash 模型</b>，应用于多边安全系统，防止部门之间出现有损客户利益的<b>利益冲突</b>；最初为<b>投资银行</b>设计。同时包括 DAC 和 MAC 属性，是 MAC 的一种<b>混合策略模型</b>：银行家可自由选择为谁工作（DAC），一旦选定就只能为该客户工作（MAC）。三级信息结构：企业单位信息 <b>C</b> → 企业全部信息集合 <b>CD</b> → 利益冲突类 <b>COI</b>。每个 C 唯一对应一个 CD；每个 CD 唯一对应一个 COI；一个 COI 可包含多个 CD。访问规则：①与主体曾访问过的信息属同一公司数据集的（墙内信息）可访问；②属于完全不同利益冲突组的可访问；③写的前提是主体未对任何其他公司数据集进行过访问。两个定理⭐【高频考点】：<b>定理 1</b>——主体一旦访问过某客体，就只能访问同一公司数据集或不同利益组的客体；<b>定理 2</b>——在一个利益冲突组中，一个主体最多只能访问一个公司数据集。</li></ul><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 370" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="30" text-anchor="middle" font-size="14" fill="#1f4e79" font-weight="bold">Chinese Wall：同一利益冲突组内，最多访问一个公司数据集</text>
+  <rect x="40" y="56" width="400" height="204" rx="4" fill="#fdf0e6" stroke="#c05621" stroke-width="1.2"/>
+  <text x="52" y="80" font-size="12" fill="#c05621" font-weight="bold">利益冲突组 COI-1（如：快递行业）</text>
+  <rect x="70" y="96" width="140" height="134" rx="3" fill="#ffffff" stroke="#c05621" stroke-width="1"/>
+  <text x="80" y="120" font-size="13" fill="#22303f" font-weight="bold">公司 A</text>
+  <text x="80" y="142" font-size="11" fill="#6b7a8a">数据集 CD-A</text>
+  <text x="80" y="170" font-size="11" fill="#6b7a8a">公司资料</text>
+  <text x="80" y="192" font-size="11" fill="#6b7a8a">公司资料</text>
+  <rect x="250" y="96" width="140" height="134" rx="3" fill="#ffffff" stroke="#c05621" stroke-width="1"/>
+  <text x="260" y="120" font-size="13" fill="#22303f" font-weight="bold">公司 B</text>
+  <text x="260" y="142" font-size="11" fill="#6b7a8a">数据集 CD-B</text>
+  <text x="260" y="170" font-size="11" fill="#6b7a8a">公司资料</text>
+  <text x="260" y="192" font-size="11" fill="#6b7a8a">公司资料</text>
+  <rect x="480" y="56" width="200" height="204" rx="4" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.2"/>
+  <text x="492" y="80" font-size="12" fill="#4a6130" font-weight="bold">利益冲突组 COI-2</text>
+  <rect x="510" y="96" width="140" height="134" rx="3" fill="#ffffff" stroke="#8aa15c" stroke-width="1"/>
+  <text x="520" y="120" font-size="13" fill="#22303f" font-weight="bold">公司 C</text>
+  <text x="520" y="142" font-size="11" fill="#6b7a8a">数据集 CD-C</text>
+  <text x="520" y="170" font-size="11" fill="#6b7a8a">公司资料</text>
+  <text x="520" y="192" font-size="11" fill="#6b7a8a">公司资料</text>
+  <rect x="270" y="300" width="180" height="44" rx="4" fill="#1f4e79"/>
+  <text x="360" y="327" text-anchor="middle" font-size="14" fill="#ffffff" font-weight="bold">银行家 / 咨询师</text>
+  <polyline points="300,300 300,284 140,284 140,241" stroke="#4a6130" stroke-width="1.5" fill="none"/>
+  <polygon points="140,233 135.5,241 144.5,241" fill="#4a6130"/>
+  <text x="150" y="276" font-size="11" fill="#4a6130">√ 墙内可访问</text>
+  <polyline points="360,300 360,266 320,266 320,250" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <line x1="313" y1="233" x2="327" y2="247" stroke="#c05621" stroke-width="2" fill="none"/>
+  <line x1="313" y1="247" x2="327" y2="233" stroke="#c05621" stroke-width="2" fill="none"/>
+  <text x="330" y="258" font-size="11" fill="#c05621">× 同组禁访</text>
+  <polyline points="420,300 420,290 580,290 580,241" stroke="#4a6130" stroke-width="1.5" fill="none"/>
+  <polygon points="580,233 575.5,241 584.5,241" fill="#4a6130"/>
+  <text x="440" y="282" font-size="11" fill="#4a6130">√ 跨组可访问</text>
+</svg>
+<figcaption>ChineseWall模型基本原理</figcaption></figure><p>举例：投资顾问同时服务 A、B 两家互为竞争对手的快递公司。一旦他查阅了 A 的成本数据，Chinese Wall 就禁止他再访问 B 的数据——就像在两家公司之间砌了一堵「中国墙」，防止有意无意的泄密造成利益冲突。</p></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>4</td><td>BLP 规则</td><td>机密性：不上读（No Read Up）、不下写（No Write Down）</td><td>强星属性是「不允许对另一级别读写」，比星属性更严格；自主安全规则用访问控制矩阵</td></tr><tr><td>6</td><td>CWM 要素</td><td>CDI/UDI、IVP 验证、TP 转换、职责隔离、审计；主体只能经程序访问客体</td><td>CWM 管完整性不管机密性；TP 子过程用户结盟仍可能破坏完整性</td></tr><tr><td>7</td><td>Chinese Wall</td><td>COI 可含多个 CD；同利益冲突组内主体最多访问一个公司数据集</td><td>「墙内可访问」指同一公司数据集；写前提是从未访问其他公司数据集</td></tr><tr><td>5</td><td>Biba 规则</td><td>完整性：不上写、不下读，另加「调用属性」（低级不能调用高级程序服务）</td><td>与 BLP 恰好镜像相反，考试常互换规则设错</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>2.</b> Bell-LaPadula 模型中，安全级别为「机密」的主体对安全级别为「绝密」的客体可以进行的操作是（ ）。</p></div><div class="quiz"><p class="q"><b>4.</b> Clark-Wilson 模型中，将数据项从一种有效状态改变至另一种有效状态的过程称为（ ）。</p></div><div class="quiz"><p class="q"><b>5.</b> 某投资银行的咨询师已为甲公司提供服务，甲与乙同属一个利益冲突组。按照 Chinese Wall 模型，该咨询师后续还可以访问的信息是（ ）。</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>2.</b> 答案 A。BLP 不上读、不下写：机密级主体对绝密级客体「可写不可读」（No Read Up），信息只能向上流动。</p><p><b>4.</b> 答案 C。TP（转换过程）改变有效状态；IVP 负责验证 CDI 是否有效，CDI 是受约束数据项，UDI 是不受约束数据项。</p><p><b>5.</b> 答案 C。定理 1：访问过某客体后只能访问同一公司数据集或不同利益组的客体；乙与甲同组，乙的资料不可访问。</p></div></details></section>
+  <footer>第 18 章 · 18.2 安全模型 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="18.1安全架构概述精讲.html">18.1安全架构概述</a>　下一讲：<a href="18.3系统安全体系架构规划框架精讲.html">18.3系统安全体系架构规划框架</a></footer>
+</div>
+</body>
+</html>

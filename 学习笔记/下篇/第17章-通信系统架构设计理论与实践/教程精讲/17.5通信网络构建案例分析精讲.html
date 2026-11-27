@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>17.5 通信网络构建案例分析 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#334155;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#0f172a 0%,#334155 55%,#475569 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 17 章 · 第 5 讲</div>
+    <h1>17.5 通信网络构建案例分析</h1>
+    <p class="sub">高可用网络构建分析、园区网双栈构建分析、5G 网络应用 17.5.1～17.5.3</p>
+    <div class="tags"><span class="tag">考点精讲</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">17.5</span>通信网络构建案例分析</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><h4>17.5.1 高可用网络构建分析 ⭐【重点】【高频考点】</h4><ul class="list"><li>可靠性靠各部件稳定连续服务（提升每个部件稳定性即可）；<b>可用性需各部件协同、冗余备份</b>，依赖复杂网络连接保证。典型高可用组网：核心层双设备、汇聚层双设备（FW/LB 等）、接入层双设备 + 服务器 NIC Teaming 集群/刀片服务器 +Switch。</li><li><b>接入层高可用特征</b>：冗余引擎/电源；与汇聚双归属获默认网关冗余、快速切换；链路汇聚提带宽；802.1x、动态 ARP 检查、IP 源地址保护增安全。</li><li><b>接入—汇聚四种组网模型</b>（表 17-1 对比，案例题常让选模型并说明理由）：</li></ul><table class="tbl"><thead><tr><th>模型</th><th>二层链路特征</th><th>优点</th><th>缺点</th></tr></thead><tbody><tr><td>一：倒 U 形</td><td>汇聚间二层链路，接入单上联</td><td>无环路不启用 STP、管理简单；VLAN 可跨汇聚、二层扩展灵活</td><td>汇聚故障→同侧接入用户不可达，无法高可用接入</td></tr><tr><td>二：U 形</td><td>接入间二层链路（传 VRRP 心跳），接入单上联</td><td>无环路不启用 STP；接入与汇聚间有冗余链路保护</td><td>VLAN 不能跨汇聚、部署不灵活；接入间链路故障→VRRP 心跳无法传递、网络不稳定</td></tr><tr><td>三：矩形</td><td>接入间、接入汇聚间、汇聚间均二层互联（矩形环路）</td><td>接入汇聚冗余链路保护；VLAN 可跨汇聚</td><td>有环路启用 STP；接入上行故障时流量全走另一侧，收敛比变小、易拥塞</td></tr><tr><td>四：三角形</td><td>汇聚间链路 + 接入双上联</td><td>冗余链路+冗余路径保护；VLAN 可跨汇聚、部署灵活</td><td>有环路启用 STP，生成树计算较矩形复杂</td></tr></tbody></table><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 455" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="26" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f4e79">接入—汇聚层间四种高可用组网模型（教材图 17-21 重绘）</text>
+  <!-- 格1 倒U -->
+  <rect x="20" y="40" width="330" height="180" rx="8" fill="#f7fafc" stroke="#6b7a8a" stroke-width="1"/>
+  <text x="185" y="62" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f4e79">模型一：倒 U 形</text>
+  <line x1="175" y1="88" x2="195" y2="88" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="140" y1="100" x2="140" y2="140" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="230" y1="100" x2="230" y2="140" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <rect x="105" y="76" width="70" height="24" rx="4" fill="#fdf0e6" stroke="#c05621" stroke-width="1.2"/>
+  <text x="140" y="92" text-anchor="middle" font-size="10" fill="#c05621">汇聚</text>
+  <rect x="195" y="76" width="70" height="24" rx="4" fill="#fdf0e6" stroke="#c05621" stroke-width="1.2"/>
+  <text x="230" y="92" text-anchor="middle" font-size="10" fill="#c05621">汇聚</text>
+  <rect x="105" y="140" width="70" height="24" rx="4" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="140" y="156" text-anchor="middle" font-size="10" fill="#1f4e79">接入</text>
+  <rect x="195" y="140" width="70" height="24" rx="4" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="230" y="156" text-anchor="middle" font-size="10" fill="#1f4e79">接入</text>
+  <text x="185" y="182" text-anchor="middle" font-size="10" fill="#22303f">汇聚间二层链路；无环路、不启用 STP；VLAN 可跨汇聚</text>
+  <text x="185" y="200" text-anchor="middle" font-size="10" fill="#c05621">缺点：汇聚故障→同侧接入用户不可达</text>
+  <!-- 格2 U形 -->
+  <rect x="370" y="40" width="330" height="180" rx="8" fill="#f7fafc" stroke="#6b7a8a" stroke-width="1"/>
+  <text x="535" y="62" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f4e79">模型二：U 形</text>
+  <line x1="490" y1="100" x2="490" y2="140" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="580" y1="100" x2="580" y2="140" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="525" y1="152" x2="545" y2="152" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <rect x="455" y="76" width="70" height="24" rx="4" fill="#fdf0e6" stroke="#c05621" stroke-width="1.2"/>
+  <text x="490" y="92" text-anchor="middle" font-size="10" fill="#c05621">汇聚</text>
+  <rect x="545" y="76" width="70" height="24" rx="4" fill="#fdf0e6" stroke="#c05621" stroke-width="1.2"/>
+  <text x="580" y="92" text-anchor="middle" font-size="10" fill="#c05621">汇聚</text>
+  <rect x="455" y="140" width="70" height="24" rx="4" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="490" y="156" text-anchor="middle" font-size="10" fill="#1f4e79">接入</text>
+  <rect x="545" y="140" width="70" height="24" rx="4" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="580" y="156" text-anchor="middle" font-size="10" fill="#1f4e79">接入</text>
+  <text x="535" y="182" text-anchor="middle" font-size="10" fill="#22303f">接入间二层链路（传 VRRP 心跳）；无环路、不启用 STP</text>
+  <text x="535" y="200" text-anchor="middle" font-size="10" fill="#c05621">VLAN 不跨汇聚；接入间断→VRRP 心跳异常、网络不稳</text>
+  <!-- 格3 矩形 -->
+  <rect x="20" y="240" width="330" height="180" rx="8" fill="#f7fafc" stroke="#6b7a8a" stroke-width="1"/>
+  <text x="185" y="262" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f4e79">模型三：矩形</text>
+  <line x1="175" y1="288" x2="195" y2="288" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="140" y1="300" x2="140" y2="340" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="230" y1="300" x2="230" y2="340" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="165" y1="340" x2="205" y2="300" stroke="#6b7a8a" stroke-width="1.2" fill="none"/>
+  <line x1="205" y1="340" x2="165" y2="300" stroke="#6b7a8a" stroke-width="1.2" fill="none"/>
+  <line x1="175" y1="352" x2="195" y2="352" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <rect x="105" y="276" width="70" height="24" rx="4" fill="#fdf0e6" stroke="#c05621" stroke-width="1.2"/>
+  <text x="140" y="292" text-anchor="middle" font-size="10" fill="#c05621">汇聚</text>
+  <rect x="195" y="276" width="70" height="24" rx="4" fill="#fdf0e6" stroke="#c05621" stroke-width="1.2"/>
+  <text x="230" y="292" text-anchor="middle" font-size="10" fill="#c05621">汇聚</text>
+  <rect x="105" y="340" width="70" height="24" rx="4" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="140" y="356" text-anchor="middle" font-size="10" fill="#1f4e79">接入</text>
+  <rect x="195" y="340" width="70" height="24" rx="4" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="230" y="356" text-anchor="middle" font-size="10" fill="#1f4e79">接入</text>
+  <text x="185" y="382" text-anchor="middle" font-size="10" fill="#22303f">接入间/汇聚间/双上联全二层互联；VLAN 可跨汇聚</text>
+  <text x="185" y="400" text-anchor="middle" font-size="10" fill="#c05621">有环路启用 STP；上行故障时收敛比变小、易拥塞</text>
+  <!-- 格4 三角形 -->
+  <rect x="370" y="240" width="330" height="180" rx="8" fill="#f7fafc" stroke="#6b7a8a" stroke-width="1"/>
+  <text x="535" y="262" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f4e79">模型四：三角形（推荐）</text>
+  <line x1="525" y1="288" x2="545" y2="288" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="490" y1="300" x2="490" y2="340" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="580" y1="300" x2="580" y2="340" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="515" y1="340" x2="555" y2="300" stroke="#6b7a8a" stroke-width="1.2" fill="none"/>
+  <line x1="555" y1="340" x2="515" y2="300" stroke="#6b7a8a" stroke-width="1.2" fill="none"/>
+  <rect x="455" y="276" width="70" height="24" rx="4" fill="#fdf0e6" stroke="#c05621" stroke-width="1.2"/>
+  <text x="490" y="292" text-anchor="middle" font-size="10" fill="#c05621">汇聚</text>
+  <rect x="545" y="276" width="70" height="24" rx="4" fill="#fdf0e6" stroke="#c05621" stroke-width="1.2"/>
+  <text x="580" y="292" text-anchor="middle" font-size="10" fill="#c05621">汇聚</text>
+  <rect x="455" y="340" width="70" height="24" rx="4" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="490" y="356" text-anchor="middle" font-size="10" fill="#1f4e79">接入</text>
+  <rect x="545" y="340" width="70" height="24" rx="4" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="580" y="356" text-anchor="middle" font-size="10" fill="#1f4e79">接入</text>
+  <text x="535" y="382" text-anchor="middle" font-size="10" fill="#22303f">汇聚间链路+接入双上联；冗余链路与路径、VLAN 跨汇聚</text>
+  <text x="535" y="400" text-anchor="middle" font-size="10" fill="#c05621">有环路，生成树计算较矩形复杂；高要求接入推荐</text>
+  <text x="360" y="442" text-anchor="middle" font-size="11" fill="#4a6130">三角形组网需使能 MSTP 防环；汇聚部署 VRRP，以 VRRP 组虚拟 IP 作为用户设备网关</text>
+</svg>
+<figcaption>接入—汇聚四种高可用组网模型</figcaption></figure><ul class="list"><li><b>高要求设备接入推荐模型四（三角形）</b>：需使能 <b>MSTP（多生成树）</b> 防环；汇聚（或其 L4/L7 设备）部署 <b>VRRP</b>，以 VRRP 组虚拟 IP 作为用户网关。</li><li><b>汇聚—核心</b>：运行 OSPF 等动态路由保障路由层高可用；三角形连接（全冗余链路）故障收敛时间小但占端口多、成本高；矩形连接为非全冗余，靠路由协议重算路径。汇聚层部署 FW（三层路由模式做用户网关、攻击防御）与 LB（<b>单臂旁挂</b>，负载均衡 + 源目的地址变换），FW/LB 双机各跑 VRRP，汇聚交换机间配 Trunk 放通相关 VLAN。</li><li><b>核心层</b>：双核心/多核心主备或负荷分担；主控电源冗余、分布式转发；尽量<b>冗余点到点层 3 互连</b>，层 3 优于层 2（收敛更快、邻接关系更少、可用 ECMP 提高带宽利用率）。</li><li><b>高可用主要性能指标</b>⭐【高频考点】【易错】（记数字）：</li></ul><table class="tbl"><thead><tr><th>指标</th><th>要求</th></tr></thead><tbody><tr><td>核心层设备故障恢复时间</td><td><b>&lt;500ms</b></td></tr><tr><td>汇聚层设备故障恢复时间</td><td><b>&lt;1s</b></td></tr><tr><td>核心、汇聚设备双主控切换时间</td><td><b>&lt;200ms</b></td></tr><tr><td>核心-汇聚、接入-汇聚链路故障恢复时间</td><td><b>&lt;500ms</b></td></tr><tr><td>链路聚合故障恢复时间</td><td><b>&lt;1s</b></td></tr></tbody></table><div class="card mnemonic"><p><span class="tagline">助记</span>　「核 500、汇 1 秒、主控 200、链路 500、聚合 1 秒」。</p></div><h4>17.5.2 园区网双栈构建分析</h4><ul class="list"><li><b>升级流程 5 步</b>：①制订网络设备升级计划；②评估现网设备对 IPv6 支持情况；③评估需升级至双栈的网络服务；④制定 IPv6 地址分配方案；⑤制定详细 IPv6 网络升级方案。双栈构建后逐步演进到纯 IPv6。</li><li><b>骨干网构建思路</b>：分层建网，重点关注核心/汇聚层 IPv6 部署——核心汇聚用<b>双栈交换机</b>；接入层沿用现有二层交换机或把不支持 IPv6 的三层交换机<b>降为二层使用</b>以保护投资。<b>IPv4/IPv6 网关均布设在汇聚三层交换机</b>上，同时运行两族路由协议；汇聚-核心、接入-汇聚均双归链路上联；汇聚跑 VRRP 做网关冗余，核心双活。</li><li><b>隧道选用</b>：预算/技术受限无法双栈时，可部署用户端到出口路由器的自动隧道（如 <b>ISATAP</b>）接入纯 IPv6 用户；大量 IPv6 用户时可<b>增加隧道端节点路由器数量</b>解决性能瓶颈。隧道部署保护投资、原拓扑路由几乎无需调整。</li><li><b>IP 地址规划 3 原则</b>：①地址资源全网统一分配；②分层划分（每个物理区域尽量连续地址空间），简化路由表；③考虑演进预留量、提高地址利用率。</li></ul><h4>17.5.3 5G 网络应用</h4><ul class="list"><li>5G 特点：<b>高带宽、大连接、低时延、高可靠</b>，支撑物联网、远程控制、VR、工厂闭环控制、移动医疗、多媒体优先服务（MPS）等。智能电网架构：电源侧（新能源/传统电源智能感知）、电网侧（输变电/配用电）、用户侧（电表/电动汽车/储能）海量设备经 <b>5G 网络</b>接入 <b>IoT 平台</b>（数据采集、AI 训练推理、电网监控、边缘计算），支撑输电/配电/综合能源管理等高级应用决策。</li></ul><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 405" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="26" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f4e79">基于 5G 网络的智能电网架构（教材图 17-24 重绘）</text>
+  <!-- 应用层 -->
+  <rect x="70" y="50" width="180" height="34" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="160" y="71" text-anchor="middle" font-size="12" fill="#1f4e79">输电业务</text>
+  <rect x="270" y="50" width="180" height="34" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="360" y="71" text-anchor="middle" font-size="12" fill="#1f4e79">配电业务</text>
+  <rect x="470" y="50" width="180" height="34" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="560" y="71" text-anchor="middle" font-size="12" fill="#1f4e79">综合能源管理</text>
+  <!-- IoT 平台 -->
+  <rect x="40" y="112" width="640" height="74" rx="8" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.5"/>
+  <text x="360" y="130" text-anchor="middle" font-size="11" font-weight="bold" fill="#4a6130">物联网（IoT）平台</text>
+  <rect x="60" y="140" width="140" height="32" rx="5" fill="#ffffff" stroke="#8aa15c" stroke-width="1"/>
+  <text x="130" y="160" text-anchor="middle" font-size="11" fill="#4a6130">数据采集</text>
+  <rect x="220" y="140" width="140" height="32" rx="5" fill="#ffffff" stroke="#8aa15c" stroke-width="1"/>
+  <text x="290" y="160" text-anchor="middle" font-size="11" fill="#4a6130">AI 训练/推理</text>
+  <rect x="380" y="140" width="140" height="32" rx="5" fill="#ffffff" stroke="#8aa15c" stroke-width="1"/>
+  <text x="450" y="160" text-anchor="middle" font-size="11" fill="#4a6130">电网监控</text>
+  <rect x="540" y="140" width="120" height="32" rx="5" fill="#ffffff" stroke="#8aa15c" stroke-width="1"/>
+  <text x="600" y="160" text-anchor="middle" font-size="11" fill="#4a6130">边缘计算</text>
+  <!-- 5G 网络 -->
+  <rect x="40" y="225" width="640" height="36" rx="6" fill="#1f4e79" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="360" y="248" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">5G 网络（高带宽 · 大连接 · 低时延 · 高可靠）</text>
+  <!-- 底层三域 -->
+  <rect x="40" y="300" width="200" height="60" rx="8" fill="#fdf0e6" stroke="#c05621" stroke-width="1.2"/>
+  <text x="140" y="322" text-anchor="middle" font-size="12" font-weight="bold" fill="#c05621">电源侧</text>
+  <text x="140" y="342" text-anchor="middle" font-size="10" fill="#22303f">智能感知：新能源/传统电源</text>
+  <rect x="260" y="300" width="200" height="60" rx="8" fill="#fdf0e6" stroke="#c05621" stroke-width="1.2"/>
+  <text x="360" y="322" text-anchor="middle" font-size="12" font-weight="bold" fill="#c05621">电网侧</text>
+  <text x="360" y="342" text-anchor="middle" font-size="10" fill="#22303f">输变电 / 配用电设备</text>
+  <rect x="480" y="300" width="200" height="60" rx="8" fill="#fdf0e6" stroke="#c05621" stroke-width="1.2"/>
+  <text x="580" y="322" text-anchor="middle" font-size="12" font-weight="bold" fill="#c05621">用户侧</text>
+  <text x="580" y="342" text-anchor="middle" font-size="10" fill="#22303f">电表/电动汽车/储能</text>
+  <!-- 连接线 -->
+  <line x1="140" y1="300" x2="140" y2="272" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <polygon points="140,264 135.5,272 144.5,272" fill="#c05621"/>
+  <line x1="360" y1="300" x2="360" y2="272" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <polygon points="360,264 355.5,272 364.5,272" fill="#c05621"/>
+  <line x1="580" y1="300" x2="580" y2="272" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <polygon points="580,264 575.5,272 584.5,272" fill="#c05621"/>
+  <line x1="360" y1="225" x2="360" y2="197" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="360,189 355.5,197 364.5,197" fill="#1f4e79"/>
+  <line x1="160" y1="112" x2="160" y2="95" stroke="#8aa15c" stroke-width="1.5" fill="none"/>
+  <polygon points="160,87 155.5,95 164.5,95" fill="#8aa15c"/>
+  <line x1="360" y1="112" x2="360" y2="95" stroke="#8aa15c" stroke-width="1.5" fill="none"/>
+  <polygon points="360,87 355.5,95 364.5,95" fill="#8aa15c"/>
+  <line x1="560" y1="112" x2="560" y2="95" stroke="#8aa15c" stroke-width="1.5" fill="none"/>
+  <polygon points="560,87 555.5,95 564.5,95" fill="#8aa15c"/>
+  <text x="360" y="390" text-anchor="middle" font-size="11" fill="#22303f">跳闸事件传输时延要求 &lt;8ms：采用 MEC 边缘计算 + uRLLC 切片满足；IoT 平台支撑采集与智能分析</text>
+</svg>
+<figcaption>基于5G网络的智能电网架构</figcaption></figure><ul class="list"><li>苛刻时延需求：任何两个通信点之间<b>跳闸事件传输时延应小于 8ms</b>⭐，采用 <b>MEC 边缘计算 + uRLLC 切片</b>技术满足。</li></ul></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>14</td><td>四种组网模型</td><td>高要求推荐<b>三角形</b>（冗余链路+路径、VLAN 跨汇聚），MSTP+VRRP 配套</td><td>倒 U/U 无环不用 STP；矩形/三角有环用 STP；U 形 VLAN 不跨汇聚</td></tr><tr><td>15</td><td>高可用指标与绿色网络</td><td>核心&lt;500ms、汇聚&lt;1s、双主控&lt;200ms、链路&lt;500ms、聚合&lt;1s；绿色四原则「标集虚智」</td><td>双主控切换最快（200ms）；绿色是「方案级」四原则+安全可靠，不只是设备节能</td></tr><tr><td>1</td><td>局域网四架构</td><td>单核心省投资有单点故障；双核心热切换；环型 RPR <b>50ms 自愈</b>；层次易扩展</td><td>双核心是「VLAN 间访问经两台核心」，接入仅二层转发；RPR <b>多环间只能经业务接口互通</b></td></tr><tr><td>2</td><td>局域网协议</td><td>主备 VRRP/HSRP/GLBP；二层 STP/LACP；三层 OSPF/RIP/BGP</td><td>LACP 是链路聚合不是防环；防环靠 STP</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>2.</b> 某广域网由多台核心路由设备网状互连，任意核心路由设备至少存在两条以上连接至其他路由设备的链路，该架构属于（ ）。</p></div><div class="quiz"><p class="q"><b>8.</b> 网络设备 NE1、NE2 在线率分别为 R1、R2，采用双一对一（双点双归）连接时，网络可用性为（ ）。</p></div><div class="quiz"><p class="q"><b>12.</b> 接入—汇聚层间四种高可用组网模型中，教材建议对高要求设备接入采用的模型及其配套协议是（ ）。</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>2.</b> C。半冗余定义即「任意核心至少两条以上链路」；任意两核心均互连则为其特例全冗余。</p><p><b>8.</b> C。双点双归把每条「NE1×NE2」链路看作整体 R1×R2，两条链路并联：A4=1-(1-R1×R2)²。</p><p><b>12.</b> D。三角形模型提供冗余链路+冗余路径、VLAN 可跨汇聚，推荐高要求接入；需使能 <b>MSTP</b> 防环并在汇聚部署 <b>VRRP</b> 提供网关冗余。</p></div></details></section><section class="sec" id="quiz-all"><h2 class="sec-title"><span class="no">全章</span>全章练习与参考答案</h2><div class="quiz"><p class="q"><b>1.</b> 关于双核心局域网架构，下列说法<b>不正确</b>的是（ ）。</p></div><div class="quiz"><p class="q"><b>2.</b> 某广域网由多台核心路由设备网状互连，任意核心路由设备至少存在两条以上连接至其他路由设备的链路，该架构属于（ ）。</p></div><div class="quiz"><p class="q"><b>3.</b> 5GS 与 DN（数据网络）之间互连的接口及 DN 的接入点网元分别是（ ）。</p></div><div class="quiz"><p class="q"><b>4.</b> UE 通过 5GS 以非透明模式访问 Intranet/ISP 时，下列说法正确的是（ ）。</p></div><div class="quiz"><p class="q"><b>5.</b> 关于 NAS 与 SAN，下列说法<b>不正确</b>的是（ ）。</p></div><div class="quiz"><p class="q"><b>6.</b> 在 SDN 架构中，负责将控制器转发规则下发至转发设备的接口及其最主流协议是（ ）。</p></div><div class="quiz"><p class="q"><b>7.</b> 某网络设备 MTBF 为 9990 小时，MTTR 为 10 小时，其可用性约为（ ）。</p></div><div class="quiz"><p class="q"><b>8.</b> 网络设备 NE1、NE2 在线率分别为 R1、R2，采用双一对一（双点双归）连接时，网络可用性为（ ）。</p></div><div class="quiz"><p class="q"><b>9.</b> 关于 IPv4 向 IPv6 过渡技术，下列对应关系<b>不正确</b>的是（ ）。</p></div><div class="quiz"><p class="q"><b>10.</b> 网络需求分析的最终输出物是（ ）。</p></div><div class="quiz"><p class="q"><b>11.</b> 在层次化网络设计中，关于各层设计思路，下列说法<b>不正确</b>的是（ ）。</p></div><div class="quiz"><p class="q"><b>12.</b> 接入—汇聚层间四种高可用组网模型中，教材建议对高要求设备接入采用的模型及其配套协议是（ ）。</p></div><details><summary>点开核对全章参考答案</summary><div class="ans"><p><b>1.</b> C。双核心网络中各 VLAN 之间访问需通过<b>两台</b>核心交换设备完成，C 错；A/B/D 均为教材原文特征。</p><p><b>2.</b> C。半冗余定义即「任意核心至少两条以上链路」；任意两核心均互连则为其特例全冗余。</p><p><b>3.</b> A。UPF 是 DN 的接入点，5GS 与 DN 通过 <b>N6</b> 接口互连，二者为路由关系。</p><p><b>4.</b> C。非透明模式下 UE 用 Intranet/ISP 地址，SMF 向外部 DN-AAA（Radius/Diameter）认证成功后才建立会话；A/B/D 均为透明模式特征。</p><p><b>5.</b> C。<b>FCP（光纤通道协议）才是应用最广泛的 SAN 协议</b>，iSCSI 居第二，C 表述颠倒。</p><p><b>6.</b> B。南向接口 SBI 负责向数据平面下发转发规则，<b>OpenFlow 是最主流南向协议</b>，基于流表匹配转发。</p><p><b>7.</b> C。A=MTBF/(MTBF+MTTR)=9990/(9990+10)=0.999，即 <b>99.9%</b>。</p><p><b>8.</b> C。双点双归把每条「NE1×NE2」链路看作整体 R1×R2，两条链路并联：A4=1-(1-R1×R2)²。</p><p><b>9.</b> C。4over6 是 <b>IPv4 业务承载在 IPv6 网络上</b>；「IPv6 分组承载在 IPv4 组播网络」描述的是 6over4，C 张冠李戴。</p><p><b>10.</b> C。五项需求分析（业务/用户/应用/平台/网络）最终形成<b>网络需求规格说明书</b>，约束后续设计；A/B/D 为各分项输出。</p><p><b>11.</b> D。层次化设计应<b>首先从接入层开始</b>，据流量负荷与行为逐层向上做容量规划，D 顺序颠倒。</p><p><b>12.</b> D。三角形模型提供冗余链路+冗余路径、VLAN 可跨汇聚，推荐高要求接入；需使能 <b>MSTP</b> 防环并在汇聚部署 <b>VRRP</b> 提供网关冗余。</p></div></details></section>
+  <footer>第 17 章 · 17.5 通信网络构建案例分析 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="17.4网络构建和设计方法精讲.html">17.4网络构建和设计方法</a></footer>
+</div>
+</body>
+</html>

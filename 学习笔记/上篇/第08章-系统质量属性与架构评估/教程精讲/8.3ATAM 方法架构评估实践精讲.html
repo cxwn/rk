@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>8.3 ATAM 方法架构评估实践 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#3730a3;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#1e3a8a 0%,#3730a3 55%,#6366f1 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 08 章 · 第 7 讲</div>
+    <h1>8.3 ATAM 方法架构评估实践</h1>
+    <p class="sub">演示、调查和分析、测试、报告四阶段 8.3.1～8.3.4、图8-5～图8-7 八步骤、效用树、头脑风暴、风险与权衡点</p>
+    <div class="tags"><span class="tag">考点精讲</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">8.3</span>ATAM 方法架构评估实践</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><p>⭐【高频考点】实践过程是四阶段八步骤：</p><table class="tbl"><thead><tr><th>阶段</th><th>步骤</th><th>主要产出或活动</th></tr></thead><tbody><tr><td>1 演示</td><td>1 介绍 ATAM</td><td>说明过程、分析技术、预期结果，解答疑虑</td></tr><tr><td>1 演示</td><td>2 介绍业务驱动因素</td><td>说明主要功能、利益相关者、业务目标和约束</td></tr><tr><td>1 演示</td><td>3 介绍要评估的架构</td><td>描述架构、质量需求、技术约束、外部交互和架构方法</td></tr><tr><td>2 调查和分析</td><td>4 确定架构方法</td><td>解释控制流程及关键质量目标如何实现</td></tr><tr><td>2 调查和分析</td><td>5 生成质量属性效用树</td><td>收集场景，具体化并排序质量目标</td></tr><tr><td>2 调查和分析</td><td>6 分析架构方法</td><td>分析高优先级场景，识别风险、非风险、敏感点和权衡点</td></tr><tr><td>3 测试</td><td>7 头脑风暴和优先场景</td><td>扩大干系人参与，合并同类场景、投票、补充效用树</td></tr><tr><td>3 测试</td><td>8 分析架构方法</td><td>针对投票高优先级场景再次分析，发现新增风险与权衡</td></tr><tr><td>4 报告</td><td>汇总并提交结果</td><td>提交效用树、场景集、分析问题、风险与非风险、架构方法</td></tr></tbody></table><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" width="720" height="480" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="480" fill="#ffffff"/>
+  <text x="360" y="30" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f4e79">ATAM 实践：四阶段八步骤（据图8-5重绘）</text>
+  <rect x="30" y="55" width="660" height="85" rx="9" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="55" y="86" font-size="17" font-weight="bold" fill="#1f4e79">阶段1 演示</text>
+  <text x="55" y="114" font-size="12" fill="#6b7a8a">统一目标与认知</text>
+  <g text-anchor="middle" font-size="13">
+    <rect x="180" y="75" width="150" height="45" rx="6" fill="#ffffff"/><text x="255" y="103">1 介绍 ATAM</text>
+    <rect x="350" y="75" width="150" height="45" rx="6" fill="#ffffff"/><text x="425" y="103">2 介绍业务驱动</text>
+    <rect x="520" y="75" width="150" height="45" rx="6" fill="#ffffff"/><text x="595" y="103">3 介绍待评架构</text>
+  </g>
+  <line x1="360" y1="140" x2="360" y2="152" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="360,157 355.5,152 364.5,152" fill="#1f4e79"/>
+  <rect x="30" y="160" width="660" height="85" rx="9" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="55" y="191" font-size="17" font-weight="bold" fill="#1f4e79">阶段2 调查和分析</text>
+  <text x="55" y="219" font-size="12" fill="#6b7a8a">架构师视角优先场景</text>
+  <g text-anchor="middle" font-size="13">
+    <rect x="210" y="180" width="140" height="45" rx="6" fill="#ffffff"/><text x="280" y="208">4 确定架构方法</text>
+    <rect x="370" y="180" width="140" height="45" rx="6" fill="#ffffff"/><text x="440" y="208">5 生成效用树</text>
+    <rect x="530" y="180" width="140" height="45" rx="6" fill="#ffffff"/><text x="600" y="208">6 分析架构方法</text>
+  </g>
+  <line x1="360" y1="245" x2="360" y2="257" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="360,262 355.5,257 364.5,257" fill="#1f4e79"/>
+  <rect x="30" y="265" width="660" height="85" rx="9" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.5"/>
+  <text x="55" y="296" font-size="17" font-weight="bold" fill="#4a6130">阶段3 测试</text>
+  <text x="55" y="324" font-size="12" fill="#6b7a8a">扩大干系人参与</text>
+  <g text-anchor="middle" font-size="13">
+    <rect x="225" y="285" width="205" height="45" rx="6" fill="#ffffff"/><text x="327" y="306">7 头脑风暴和优先场景</text><text x="327" y="323" font-size="10" fill="#6b7a8a">每人票数≈场景数×30%</text>
+    <rect x="460" y="285" width="205" height="45" rx="6" fill="#ffffff"/><text x="562" y="313">8 再次分析架构方法</text>
+  </g>
+  <line x1="360" y1="350" x2="360" y2="362" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="360,367 355.5,362 364.5,362" fill="#1f4e79"/>
+  <rect x="30" y="370" width="660" height="75" rx="9" fill="#fdf0e6" stroke="#c05621" stroke-width="1.5"/>
+  <text x="55" y="402" font-size="17" font-weight="bold" fill="#c05621">阶段4 报告 ATAM</text>
+  <text x="275" y="400" font-size="14">提交结果：效用树、场景集、分析问题</text>
+  <text x="275" y="425" font-size="14">风险与非风险、敏感点与权衡点、架构方法</text>
+  <text x="360" y="468" text-anchor="middle" font-size="12" fill="#6b7a8a">第6步分析效用树高优先级场景；第8步分析头脑风暴投票高优先级场景</text>
+</svg>
+<figcaption>据图8-5重绘：ATAM 实践四阶段八步骤</figcaption></figure><p>第 7 步的投票规则：每位风险承担者票数约为<b>场景总数 × 30%</b>，取最近整数。教材例中共有 16 个场景，因此每人 5 票。投票后按总票数排序，截取截止线以上场景，再与效用树优先场景比较和合并。 教材用 Hoover 与 Banking 两种事件架构演示评估。二者都有事件、队列、事件管理器和处理程序，但框架封装与应用耦合方式不同。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 500" width="720" height="500" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="500" fill="#ffffff"/>
+  <text x="360" y="30" text-anchor="middle" font-size="21" font-weight="bold" fill="#1f4e79">Hoover 事件架构：框架与应用分离（据图8-6简化）</text>
+  <rect x="25" y="60" width="440" height="390" rx="10" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <rect x="490" y="60" width="205" height="390" rx="10" fill="#fdf0e6" stroke="#c05621" stroke-width="1.5"/>
+  <text x="45" y="89" font-size="16" font-weight="bold" fill="#1f4e79">Event Framework（可复用框架）</text>
+  <text x="592" y="89" text-anchor="middle" font-size="16" font-weight="bold" fill="#c05621">Application</text>
+  <g text-anchor="middle">
+    <g fill="#ffffff" stroke="#1f4e79">
+      <rect x="50" y="110" width="160" height="60" rx="6"/><rect x="260" y="110" width="160" height="60" rx="6"/>
+      <rect x="50" y="220" width="160" height="60" rx="6"/><rect x="260" y="220" width="160" height="60" rx="6"/>
+      <rect x="50" y="335" width="75" height="50" rx="6"/><rect x="135" y="335" width="75" height="50" rx="6"/>
+      <rect x="260" y="335" width="160" height="50" rx="6"/>
+    </g>
+    <g fill="#ffffff" stroke="#c05621">
+      <rect x="520" y="110" width="145" height="60" rx="6"/><rect x="520" y="250" width="145" height="65" rx="6"/>
+    </g>
+    <g font-size="14" fill="#22303f">
+      <text x="130" y="136" font-weight="bold">Event Queue</text><text x="130" y="157" font-size="11">FIFO 事件队列</text>
+      <text x="340" y="136" font-weight="bold">Event Manager</text><text x="340" y="157" font-size="11">核心：动态绑定</text>
+      <text x="130" y="247" font-weight="bold">Handler</text><text x="130" y="268" font-size="11">处理程序基类</text>
+      <text x="340" y="242" font-weight="bold">Event Type Registry</text><text x="340" y="264" font-size="11">事件类型—处理程序</text>
+      <text x="87" y="365" font-size="12">STOP</text><text x="172" y="365" font-size="12">IDLE</text>
+      <text x="340" y="356" font-size="12" font-weight="bold">Event</text><text x="340" y="375" font-size="11">Type, Args</text>
+      <text x="592" y="136" font-weight="bold">Main</text><text x="592" y="157" font-size="11">控制主进程与状态</text>
+      <text x="592" y="278" font-weight="bold">Application Handler</text><text x="592" y="300" font-size="11">经明确钩子接入</text>
+    </g>
+  </g>
+  <g stroke="#1f4e79" stroke-width="1.4" fill="none">
+    <line x1="260" y1="140" x2="221" y2="140"/>
+    <line x1="340" y1="170" x2="340" y2="209"/>
+    <polyline points="260,155 232,155 232,250 221,250"/>
+    <line x1="87" y1="280" x2="87" y2="324"/><line x1="172" y1="280" x2="172" y2="324"/>
+  </g>
+  <g fill="#1f4e79">
+    <polygon points="213,140 221,135.5 221,144.5"/><polygon points="340,217 335.5,209 344.5,209"/>
+    <polygon points="213,250 221,245.5 221,254.5"/>
+    <polygon points="87,332 82.5,324 91.5,324"/><polygon points="172,332 167.5,324 176.5,324"/>
+  </g>
+  <g stroke="#c05621" stroke-width="1.4" fill="none">
+    <line x1="520" y1="140" x2="431" y2="140"/>
+    <polyline points="520,282 477,282 477,250 431,250"/>
+    <line x1="592" y1="170" x2="592" y2="239"/>
+  </g>
+  <g fill="#c05621">
+    <polygon points="423,140 431,135.5 431,144.5"/><polygon points="423,250 431,245.5 431,254.5"/>
+    <polygon points="592,247 587.5,239 596.5,239"/>
+  </g>
+  <text x="245" y="420" text-anchor="middle" font-size="12" fill="#4a6130">框架组件独立，应用仅在明确接口处挂接</text>
+  <text x="592" y="420" text-anchor="middle" font-size="12" fill="#4a6130">应用特定信息</text>
+  <rect x="90" y="462" width="540" height="25" rx="5" fill="#f3f6ee"/>
+  <text x="360" y="480" text-anchor="middle" font-size="12" fill="#4a6130">评估结论：可修改性、可变性、复用性和概念完整性较好</text>
+</svg>
+<figcaption>据图8-6简化重绘：Hoover 事件架构，框架与应用分离</figcaption></figure><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 500" width="720" height="500" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="500" fill="#ffffff"/>
+  <text x="360" y="30" text-anchor="middle" font-size="21" font-weight="bold" fill="#1f4e79">Banking 事件架构：封装不足与耦合（据图8-7简化）</text>
+  <rect x="25" y="60" width="410" height="390" rx="10" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <rect x="460" y="60" width="235" height="390" rx="10" fill="#fdf0e6" stroke="#c05621" stroke-width="1.5"/>
+  <text x="45" y="89" font-size="16" font-weight="bold" fill="#1f4e79">Framework（含应用特定信息）</text>
+  <text x="577" y="89" text-anchor="middle" font-size="16" font-weight="bold" fill="#c05621">框架外部 / 应用</text>
+  <g text-anchor="middle">
+    <g fill="#ffffff" stroke="#1f4e79">
+      <rect x="50" y="110" width="150" height="60" rx="6"/><rect x="245" y="110" width="150" height="60" rx="6"/>
+      <rect x="50" y="225" width="150" height="60" rx="6"/>
+      <rect x="50" y="340" width="90" height="45" rx="6"/><rect x="155" y="340" width="90" height="45" rx="6"/><rect x="260" y="340" width="90" height="45" rx="6"/>
+    </g>
+    <g fill="#ffffff" stroke="#c05621">
+      <rect x="490" y="110" width="170" height="60" rx="6"/><rect x="490" y="250" width="170" height="65" rx="6"/>
+    </g>
+    <g font-size="14" fill="#22303f">
+      <text x="125" y="136" font-weight="bold">Event Queue</text><text x="125" y="157" font-size="11">空队列产生 IDLE</text>
+      <text x="320" y="136" font-weight="bold">Main</text><text x="320" y="157" font-size="11">取事件并分派</text>
+      <text x="125" y="251" font-weight="bold">Handler</text><text x="125" y="272" font-size="11">基本处理程序</text>
+      <text x="95" y="368" font-size="12">START</text><text x="200" y="368" font-size="12">STOP</text><text x="305" y="368" font-size="12">IDLE</text>
+      <text x="575" y="136" font-weight="bold">Event Manager</text><text x="575" y="157" font-size="11">暴露给应用，含应用信息</text>
+      <text x="575" y="278" font-weight="bold">Application Handler</text><text x="575" y="300" font-size="11">由事件管理器调用</text>
+    </g>
+  </g>
+  <g stroke="#1f4e79" stroke-width="1.4" fill="none">
+    <line x1="245" y1="140" x2="211" y2="140"/>
+    <line x1="95" y1="285" x2="95" y2="329"/>
+    <polyline points="140,285 140,312 200,312 200,329"/>
+    <polyline points="185,285 185,320 305,320 305,329"/>
+  </g>
+  <g fill="#1f4e79">
+    <polygon points="203,140 211,135.5 211,144.5"/>
+    <polygon points="95,337 90.5,329 99.5,329"/><polygon points="200,337 195.5,329 204.5,329"/><polygon points="305,337 300.5,329 309.5,329"/>
+  </g>
+  <g stroke="#c05621" stroke-width="1.4" fill="none">
+    <line x1="395" y1="140" x2="479" y2="140"/>
+    <line x1="575" y1="170" x2="575" y2="239"/>
+  </g>
+  <g fill="#c05621">
+    <polygon points="487,140 479,135.5 479,144.5"/><polygon points="575,247 570.5,239 579.5,239"/>
+  </g>
+  <rect x="50" y="405" width="345" height="28" rx="5" fill="#fdf0e6"/>
+  <text x="222" y="424" text-anchor="middle" font-size="11" fill="#c05621">IDLE 在入队前验证输入，验证逻辑随应用变化</text>
+  <text x="577" y="420" text-anchor="middle" font-size="12" fill="#c05621">核心组件未被框架封装</text>
+  <rect x="70" y="462" width="580" height="25" rx="5" fill="#fdf0e6"/>
+  <text x="360" y="480" text-anchor="middle" font-size="12" fill="#c05621">评估结论：可修改性、复用性、概念完整性、安全与性能存在风险</text>
+</svg>
+<figcaption>据图8-7简化重绘：Banking 事件架构，事件管理器暴露且应用信息嵌入</figcaption></figure><table class="tbl"><thead><tr><th>比较维度</th><th>Hoover 架构</th><th>Banking 架构</th></tr></thead><tbody><tr><td>封装</td><td>框架组件与应用分离，通过明确钩子挂接</td><td>事件管理器暴露给应用，应用特定信息嵌入多个组件</td></tr><tr><td>可修改性、可变性</td><td>高；注册表动态绑定处理程序，修改影响面小</td><td>较差；更换应用或新增组件常需大范围修改</td></tr><tr><td>可重用性</td><td>组件较独立，易复用</td><td>组件相互依赖，复用往往需要重大修改</td></tr><tr><td>可靠性</td><td>有缺陷输入可在事件绑定时处理</td><td>入队前验证输入，但换应用时验证逻辑也要改变</td></tr><tr><td>概念完整性</td><td>事件处理机制统一，控制机制较少</td><td>控制转移链较长，一致性不足</td></tr><tr><td>功能性</td><td>组件协调，能完成预期任务</td><td>基本能完成预期任务，属于非风险</td></tr><tr><td>安全性</td><td>数据封装较好，注册表仅由事件管理器操作</td><td>应用信息分散，整体机密性较差</td></tr><tr><td>性能</td><td>处理任务涉及组件较少，推定响应较快</td><td>处理链较长、涉及组件较多，推定性能不足</td></tr></tbody></table><p>⭐【易错】“某个架构完成预期功能”不代表它没有架构风险。Banking 的功能性、可靠性可视为非风险，同时其可修改性、概念完整性、安全性和性能仍可能是风险。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" width="720" height="480" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="480" fill="#ffffff"/>
+  <text x="360" y="30" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f4e79">Hoover 与 Banking：质量结论及权衡点</text>
+  <rect x="35" y="55" width="650" height="45" rx="7" fill="#1f4e79"/>
+  <text x="180" y="84" text-anchor="middle" font-size="17" font-weight="bold" fill="#ffffff">比较维度</text>
+  <text x="390" y="84" text-anchor="middle" font-size="17" font-weight="bold" fill="#ffffff">Hoover</text>
+  <text x="585" y="84" text-anchor="middle" font-size="17" font-weight="bold" fill="#ffffff">Banking</text>
+  <g font-size="13">
+    <rect x="35" y="100" width="650" height="48" fill="#f7fafc" stroke="#d7e0e8"/>
+    <rect x="35" y="148" width="650" height="48" fill="#ffffff" stroke="#d7e0e8"/>
+    <rect x="35" y="196" width="650" height="48" fill="#f7fafc" stroke="#d7e0e8"/>
+    <rect x="35" y="244" width="650" height="48" fill="#ffffff" stroke="#d7e0e8"/>
+    <rect x="35" y="292" width="650" height="48" fill="#f7fafc" stroke="#d7e0e8"/>
+    <line x1="295" y1="55" x2="295" y2="340" stroke="#d7e0e8"/>
+    <line x1="490" y1="55" x2="490" y2="340" stroke="#d7e0e8"/>
+    <text x="55" y="130" font-weight="bold">封装与耦合</text><text x="315" y="130" fill="#4a6130">框架与应用分离</text><text x="510" y="130" fill="#c05621">应用信息嵌入多处</text>
+    <text x="55" y="178" font-weight="bold">可修改 / 可变 / 复用</text><text x="315" y="178" fill="#4a6130">非风险：影响面小</text><text x="510" y="178" fill="#c05621">风险：修改代价高</text>
+    <text x="55" y="226" font-weight="bold">可靠性 / 功能性</text><text x="315" y="226" fill="#4a6130">能处理错误并协同</text><text x="510" y="226" fill="#4a6130">基本满足，属非风险</text>
+    <text x="55" y="274" font-weight="bold">概念完整性</text><text x="315" y="274" fill="#4a6130">机制统一、控制少</text><text x="510" y="274" fill="#c05621">控制链长、一致性弱</text>
+    <text x="55" y="322" font-weight="bold">安全性 / 性能</text><text x="315" y="322" fill="#4a6130">封装好、组件链短</text><text x="510" y="322" fill="#c05621">信息分散、组件链长</text>
+  </g>
+  <rect x="35" y="365" width="310" height="85" rx="8" fill="#eaf1f8" stroke="#1f4e79"/>
+  <rect x="375" y="365" width="310" height="85" rx="8" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="190" y="392" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f4e79">敏感点示例</text>
+  <text x="190" y="418" text-anchor="middle" font-size="12">平均处理速度对参与组件数量敏感</text>
+  <text x="190" y="438" text-anchor="middle" font-size="12">错误处理对已知事件类型数量敏感</text>
+  <text x="530" y="392" text-anchor="middle" font-size="15" font-weight="bold" fill="#c05621">权衡点示例</text>
+  <text x="530" y="418" text-anchor="middle" font-size="12">应用嵌入位置数量：影响变化、修改与安全</text>
+  <text x="530" y="438" text-anchor="middle" font-size="12">参与组件数量：影响性能及其他属性</text>
+  <text x="360" y="470" text-anchor="middle" font-size="12" fill="#6b7a8a">结论须针对高优先级质量目标，不能仅凭“功能可运行”判定架构无风险</text>
+</svg>
+<figcaption>Hoover 与 Banking 的质量结论及权衡点</figcaption></figure></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>18</td><td>头脑风暴投票</td><td>每人票数约为场景总数 × 30%</td><td>16 个场景是每人 5 票，不是总共 5 票</td></tr><tr><td>1</td><td>质量属性</td><td>必须可测量或可测试，描述满足利益相关者需求的程度</td><td>“用户体验好”“系统很快”不是完整场景</td></tr><tr><td>11</td><td>SAAM</td><td>场景技术，主抓可修改性；五步骤；可比较架构</td><td>不考虑已有知识库可重用性</td></tr><tr><td>19</td><td>风险 vs 非风险</td><td>看是否支持高优先级质量目标，而非功能能否运行</td><td>同一架构可同时存在风险和非风险</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>2.</b> 在 GB/T 16260.1 的六项质量特性中，“可测试性、可修改性、稳定性和易分析性”属于哪一项？</p></div><div class="quiz"><p class="q"><b>5.</b> 下列哪一组全部属于教材重点介绍的六类质量属性场景？</p></div><div class="quiz"><p class="q"><b>11.</b> ATAM 实践阶段进行头脑风暴投票，若共有 20 个场景，按教材规则每位干系人约有多少票？</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>2.</b> <b>A</b>。可测试性、可修改性、稳定性和易分析性均是维护性的子特性。</p><p><b>5.</b> <b>A</b>。六类为可用性、可修改性、性能、可测试性、易用性和安全性，不含可靠性。</p><p><b>11.</b> <b>C</b>。每人票数约为场景总数的 30%，20×30%=6 票。</p></div></details></section><section class="sec" id="quiz-all"><h2 class="sec-title"><span class="no">全章</span>全章练习与参考答案</h2><div class="quiz"><p class="q"><b>1.</b> 下列关于软件系统质量属性的说法，最准确的是哪一项？</p></div><div class="quiz"><p class="q"><b>2.</b> 在 GB/T 16260.1 的六项质量特性中，“可测试性、可修改性、稳定性和易分析性”属于哪一项？</p></div><div class="quiz"><p class="q"><b>3.</b> 某系统在单个节点故障后自动切换备用节点并继续处理业务，这最直接体现了可靠性的哪个方面？</p></div><div class="quiz"><p class="q"><b>4.</b> “正常负载下，外部用户提交订单，订单服务在 2 秒内响应，95% 请求满足要求”中的“95% 请求在 2 秒内响应”属于哪个场景要素？</p></div><div class="quiz"><p class="q"><b>5.</b> 下列哪一组全部属于教材重点介绍的六类质量属性场景？</p></div><div class="quiz"><p class="q"><b>6.</b> 某架构决策提高加密级别后安全性增强，但响应时间变长。该加密级别最可能被识别为什么？</p></div><div class="quiz"><p class="q"><b>7.</b> 关于 SAAM，下列说法正确的是哪一项？</p></div><div class="quiz"><p class="q"><b>8.</b> ATAM 效用树中，某场景的优先级对为 (H,L)，它表示什么？</p></div><div class="quiz"><p class="q"><b>9.</b> “未来同时将多个应用接入框架，以检验架构的极端扩展能力”最符合哪类 ATAM 场景？</p></div><div class="quiz"><p class="q"><b>10.</b> CBAM 相对于 ATAM 最主要的新增内容是什么？</p></div><div class="quiz"><p class="q"><b>11.</b> ATAM 实践阶段进行头脑风暴投票，若共有 20 个场景，按教材规则每位干系人约有多少票？</p></div><div class="quiz"><p class="q"><b>12.</b> 在教材 Hoover 与 Banking 案例对比中，Banking 架构风险的重要根源是什么？</p></div><details><summary>点开核对全章参考答案</summary><div class="ans"><p><b>1.</b> <b>B</b>。质量属性必须可测量或可测试，用来描述系统满足利益相关者需求的程度。</p><p><b>2.</b> <b>A</b>。可测试性、可修改性、稳定性和易分析性均是维护性的子特性。</p><p><b>3.</b> <b>B</b>。容错强调错误发生时保持正确行为并通过内部修复继续提供服务。</p><p><b>4.</b> <b>C</b>。“95% 请求在 2 秒内响应”给出了可测试的判定标准，属于响应度量。</p><p><b>5.</b> <b>A</b>。六类为可用性、可修改性、性能、可测试性、易用性和安全性，不含可靠性。</p><p><b>6.</b> <b>B</b>。同一架构特性同时影响安全性和性能，是多个质量属性的敏感点，即权衡点。</p><p><b>7.</b> <b>C</b>。SAAM 使用场景技术，主要质量属性是可修改性，也可用于比较多个架构。</p><p><b>8.</b> <b>B</b>。效用树优先级对的两个维度依次是重要性和实现难易度，H/L 分别为高/低。</p><p><b>9.</b> <b>C</b>。探测/探索性场景用于覆盖极端修改或增长，检验系统边界与过载情况。</p><p><b>10.</b> <b>A</b>。CBAM 复用 ATAM 结果，进一步建立成本、收益和 ROI 模型来选择架构策略。</p><p><b>11.</b> <b>C</b>。每人票数约为场景总数的 30%，20×30%=6 票。</p><p><b>12.</b> <b>B</b>。应用信息散落、组件耦合及事件管理器未封装，导致修改、复用、安全和性能等风险。</p></div></details></section>
+  <footer>第 08 章 · 8.3 ATAM 方法架构评估实践 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="8.2.2系统架构评估方法精讲.html">8.2.2系统架构评估方法</a></footer>
+</div>
+</body>
+</html>

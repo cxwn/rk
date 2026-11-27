@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>16.2 嵌入式系统软件架构原理与特征 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#5b21b6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#4c1d95 0%,#5b21b6 55%,#7c3aed 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 16 章 · 第 2 讲</div>
+    <h1>16.2 嵌入式系统软件架构原理与特征</h1>
+    <p class="sub">层次化模式、递归模式；封闭层与开放层的取舍 16.2.1；定义、特点、分类、一般架构；内核、任务、存储、通信；EDF/LLF/RMS；典型产品 16.2.2；特点；内存/文件/网络三类架构；核心功能；SQLite 等产品 16.2.3；特点与分类；消息和分布式对象架构；CORBA、DDS 16.2.4；交叉开发；调试方</p>
+    <div class="tags"><span class="tag">考点精讲</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">16.2</span>嵌入式系统软件架构原理与特征</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><h4>16.2.1 层次化与递归模式</h4><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="390" fill="#ffffff"/>
+  <text x="180" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f4e79">层次化模式</text>
+  <text x="535" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f4e79">递归模式</text>
+  <rect x="45" y="55" width="270" height="250" rx="10" fill="#fbfdff" stroke="#d5dde5"/>
+  <rect x="75" y="75" width="210" height="52" rx="6" fill="#1f4e79"/>
+  <text x="180" y="98" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">领域包 A</text>
+  <text x="180" y="117" text-anchor="middle" font-size="12" fill="#eaf1f8">高抽象概念</text>
+  <rect x="75" y="157" width="210" height="52" rx="6" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="180" y="180" text-anchor="middle" font-size="15" font-weight="bold" fill="#22303f">领域包 B</text>
+  <text x="180" y="199" text-anchor="middle" font-size="12" fill="#6b7a8a">较具体实现</text>
+  <rect x="75" y="239" width="210" height="52" rx="6" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="180" y="262" text-anchor="middle" font-size="15" font-weight="bold" fill="#22303f">领域包 C</text>
+  <text x="180" y="281" text-anchor="middle" font-size="12" fill="#6b7a8a">底层具体服务</text>
+  <line x1="180" y1="127" x2="180" y2="149" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="180,154 175.5,146 184.5,146" fill="#1f4e79"/>
+  <line x1="180" y1="209" x2="180" y2="231" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="180,236 175.5,228 184.5,228" fill="#1f4e79"/>
+  <text x="180" y="329" text-anchor="middle" font-size="13" fill="#22303f">封闭：同层或下一层</text>
+  <text x="180" y="351" text-anchor="middle" font-size="13" fill="#22303f">开放：同层或任意更低层</text>
+  <rect x="375" y="55" width="315" height="250" rx="12" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="400" y="82" font-size="15" font-weight="bold" fill="#1f4e79">系统</text>
+  <rect x="415" y="96" width="235" height="180" rx="10" fill="#ffffff" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="438" y="122" font-size="14" font-weight="bold" fill="#1f4e79">子系统</text>
+  <rect x="455" y="137" width="155" height="105" rx="8" fill="#fdf0e6" stroke="#c05621" stroke-width="1.5"/>
+  <text x="478" y="163" font-size="14" font-weight="bold" fill="#c05621">构件</text>
+  <rect x="485" y="177" width="95" height="42" rx="6" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="532" y="203" text-anchor="middle" font-size="13" fill="#4a6130">功能模块</text>
+  <text x="532" y="329" text-anchor="middle" font-size="13" fill="#22303f">重复应用包含关系</text>
+  <text x="532" y="351" text-anchor="middle" font-size="13" fill="#22303f">自顶向下 / 自底向上</text>
+  <text x="360" y="378" text-anchor="middle" font-size="12" fill="#6b7a8a">层次化抽象依赖；递归化逐步求精</text>
+</svg><figcaption>层次化模式与递归模式对比（重绘图16-5、图16-6）</figcaption></figure><table class="tbl"><thead><tr><th>模式</th><th>核心思想</th><th>优点与适用</th></tr></thead><tbody><tr><td>层次化</td><td>高层抽象由低层具体概念实现</td><td>关注点分离；适合抽象边界清楚的系统</td></tr><tr><td>封闭型层次</td><td>只能调用同层或下一低层</td><td>封装、移植性好；跨层开销较大</td></tr><tr><td>开放型层次</td><td>可调用同层或任意更低层</td><td>性能较好；破坏封装，移植性较差</td></tr><tr><td>递归模式</td><td>重复应用包含关系，持续分解复杂系统</td><td>可扩展、逐步求精；每步可验证可靠性与实时性</td></tr></tbody></table><p>递归设计可自顶向下（从系统到子系统，紧扣用例）或自底向上（从关键类和关系出发，复用领域经验）。</p><h4>16.2.2 嵌入式操作系统 EOS</h4><div class="card quote"><p><span class="tagline">要点</span>　教材原文：嵌入式操作系统负责嵌入式系统的全部软、硬件资源分配、任务调度、控制、协调并行活动等工作。</p></div><p>⭐【重点】EOS 特征可归为四组：<b>资源约束</b>（紧凑、可剪裁、可固化、可定制）、<b>环境适应</b>（可移植、硬件适应、标准接口）、<b>运行保障</b>（强实时、强确定、稳定、高质量）、<b>使用方式</b>（弱交互、操作简洁）。嵌入式操作系统通常分为面向控制通信的 RTOS 与面向消费电子的非实时 EOS，不能把「嵌入式」直接等同于「硬实时」。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 500" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="500" fill="#ffffff"/>
+  <text x="360" y="28" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f4e79">嵌入式操作系统一般体系结构</text>
+  <rect x="210" y="45" width="300" height="42" rx="6" fill="#1f4e79"/>
+  <text x="360" y="72" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">应用程序</text>
+  <line x1="360" y1="87" x2="360" y2="101" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="360,108 355.5,100 364.5,100" fill="#1f4e79"/>
+  <rect x="250" y="111" width="220" height="34" rx="5" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="360" y="134" text-anchor="middle" font-size="14" fill="#22303f">标准 API</text>
+  <line x1="360" y1="145" x2="360" y2="158" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="360,165 355.5,157 364.5,157" fill="#1f4e79"/>
+  <rect x="45" y="168" width="630" height="150" rx="9" fill="#fbfdff" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="65" y="192" font-size="14" font-weight="bold" fill="#1f4e79">与硬件无关的软件</text>
+  <g text-anchor="middle" font-size="13" fill="#22303f">
+    <rect x="70" y="210" width="125" height="42" rx="5" fill="#eaf1f8" stroke="#6b7a8a"/><text x="132" y="236">I/O 系统</text>
+    <rect x="215" y="210" width="125" height="42" rx="5" fill="#eaf1f8" stroke="#6b7a8a"/><text x="277" y="236">网络系统</text>
+    <rect x="360" y="210" width="125" height="42" rx="5" fill="#eaf1f8" stroke="#6b7a8a"/><text x="422" y="236">文件系统</text>
+    <rect x="505" y="210" width="145" height="42" rx="5" fill="#fdf0e6" stroke="#c05621"/><text x="577" y="236">调试代理</text>
+    <rect x="120" y="266" width="220" height="38" rx="5" fill="#f3f6ee" stroke="#8aa15c"/><text x="230" y="291">操作系统可配置库</text>
+    <rect x="380" y="266" width="220" height="38" rx="5" fill="#1f4e79"/><text x="490" y="291" fill="#ffffff" font-weight="bold">操作系统内核</text>
+  </g>
+  <line x1="360" y1="318" x2="360" y2="331" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="360,338 355.5,330 364.5,330" fill="#1f4e79"/>
+  <rect x="45" y="341" width="630" height="82" rx="9" fill="#fdf0e6" stroke="#c05621" stroke-width="1.5"/>
+  <text x="65" y="365" font-size="14" font-weight="bold" fill="#c05621">与硬件相关的软件</text>
+  <g text-anchor="middle" font-size="13" fill="#22303f">
+    <rect x="90" y="376" width="150" height="34" rx="5" fill="#ffffff" stroke="#c05621"/><text x="165" y="399">ASP：处理器相关</text>
+    <rect x="285" y="376" width="150" height="34" rx="5" fill="#ffffff" stroke="#c05621"/><text x="360" y="399">BSP：目标板相关</text>
+    <rect x="480" y="376" width="150" height="34" rx="5" fill="#ffffff" stroke="#c05621"/><text x="555" y="399">特殊硬件驱动</text>
+  </g>
+  <line x1="360" y1="423" x2="360" y2="436" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <polygon points="360,443 355.5,435 364.5,435" fill="#c05621"/>
+  <rect x="120" y="446" width="480" height="38" rx="6" fill="#6b7a8a"/>
+  <text x="360" y="471" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">硬件：ARM / PowerPC / MIPS / x86 及外设</text>
+</svg><figcaption>嵌入式操作系统一般体系结构（重绘图16-7）</figcaption></figure><p>与处理器硬件相关的驱动称 ASP，与处理器外围芯片相关的称 BSP；特殊硬件驱动单独设计。内核承担任务、内存、任务间通信、时钟和中断管理，可配置库按需静态或动态剪裁。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="430" fill="#ffffff"/>
+  <text x="180" y="28" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f4e79">宏内核</text>
+  <text x="540" y="28" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f4e79">微内核</text>
+  <rect x="30" y="48" width="300" height="118" rx="8" fill="#fbfdff" stroke="#6b7a8a"/>
+  <text x="48" y="71" font-size="13" font-weight="bold" fill="#6b7a8a">用户空间</text>
+  <g text-anchor="middle" font-size="13" fill="#22303f">
+    <rect x="50" y="86" width="75" height="48" rx="5" fill="#eaf1f8" stroke="#1f4e79"/><text x="87" y="115">应用进程</text>
+    <rect x="142" y="86" width="75" height="48" rx="5" fill="#eaf1f8" stroke="#1f4e79"/><text x="179" y="115">应用进程</text>
+    <rect x="234" y="86" width="75" height="48" rx="5" fill="#eaf1f8" stroke="#1f4e79"/><text x="271" y="115">应用进程</text>
+  </g>
+  <rect x="90" y="181" width="180" height="32" rx="5" fill="#6b7a8a"/>
+  <text x="180" y="203" text-anchor="middle" font-size="13" fill="#ffffff">系统 API / 系统调用</text>
+  <line x1="180" y1="166" x2="180" y2="173" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="180,178 175.5,170 184.5,170" fill="#1f4e79"/>
+  <rect x="30" y="228" width="300" height="142" rx="8" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="48" y="252" font-size="13" font-weight="bold" fill="#1f4e79">内核空间：服务同址、直接调用</text>
+  <g text-anchor="middle" font-size="12" fill="#22303f">
+    <rect x="48" y="268" width="120" height="35" rx="4" fill="#ffffff" stroke="#1f4e79"/><text x="108" y="291">进程 / 内存管理</text>
+    <rect x="192" y="268" width="120" height="35" rx="4" fill="#ffffff" stroke="#1f4e79"/><text x="252" y="291">文件 / 设备管理</text>
+    <rect x="48" y="318" width="264" height="35" rx="4" fill="#1f4e79"/><text x="180" y="341" fill="#ffffff">驱动程序及其他功能代码</text>
+  </g>
+  <line x1="180" y1="213" x2="180" y2="220" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="180,225 175.5,217 184.5,217" fill="#1f4e79"/>
+  <rect x="390" y="48" width="300" height="205" rx="8" fill="#fbfdff" stroke="#6b7a8a"/>
+  <text x="408" y="71" font-size="13" font-weight="bold" fill="#6b7a8a">用户空间：服务进程彼此隔离</text>
+  <g text-anchor="middle" font-size="12" fill="#22303f">
+    <rect x="410" y="85" width="80" height="42" rx="5" fill="#f3f6ee" stroke="#8aa15c"/><text x="450" y="111">驱动服务</text>
+    <rect x="500" y="85" width="80" height="42" rx="5" fill="#f3f6ee" stroke="#8aa15c"/><text x="540" y="111">文件服务</text>
+    <rect x="590" y="85" width="80" height="42" rx="5" fill="#f3f6ee" stroke="#8aa15c"/><text x="630" y="111">设备服务</text>
+    <rect x="430" y="181" width="90" height="45" rx="5" fill="#eaf1f8" stroke="#1f4e79"/><text x="475" y="209">应用进程</text>
+    <rect x="560" y="181" width="90" height="45" rx="5" fill="#eaf1f8" stroke="#1f4e79"/><text x="605" y="209">应用进程</text>
+  </g>
+  <rect x="470" y="141" width="140" height="26" rx="13" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="540" y="159" text-anchor="middle" font-size="12" fill="#c05621">消息通信</text>
+  <rect x="390" y="287" width="300" height="83" rx="8" fill="#1f4e79"/>
+  <text x="408" y="312" font-size="13" font-weight="bold" fill="#ffffff">内核空间：只保留最小基础服务</text>
+  <text x="540" y="339" text-anchor="middle" font-size="13" fill="#eaf1f8">进程调度 · 中断处理 · IPC · 地址空间</text>
+  <line x1="475" y1="253" x2="475" y2="279" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="475,284 470.5,276 479.5,276" fill="#1f4e79"/>
+  <line x1="605" y1="279" x2="605" y2="264" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="605,256 600.5,264 609.5,264" fill="#1f4e79"/>
+  <rect x="80" y="390" width="560" height="28" rx="5" fill="#f3f6ee"/>
+  <text x="360" y="410" text-anchor="middle" font-size="13" fill="#4a6130">宏内核重调用效率；微内核重隔离、移植与扩展</text>
+</svg><figcaption>宏内核与微内核结构对比（重绘图16-8、图16-9）</figcaption></figure><table class="tbl"><thead><tr><th>对比项</th><th>宏内核</th><th>微内核</th></tr></thead><tbody><tr><td>服务位置</td><td>用户服务与内核服务同在内核空间</td><td>多数服务移到用户空间，内核只留基础服务</td></tr><tr><td>调用方式</td><td>功能组件可直接调用</td><td>客户端与服务经消息通信</td></tr><tr><td>优势</td><td>路径短、性能较高</td><td>清晰、移植性/伸缩性/扩展性好、故障隔离较强</td></tr><tr><td>代价</td><td>耦合高、缺陷影响面大</td><td>消息开销大、性能相对偏低</td></tr><tr><td>教材示例</td><td>VxWorks 5.5、VRTX</td><td>L4、WinCE；QNX 亦采用微内核</td></tr></tbody></table><p>任务是调度最小单位，可记为「任务＝程序＋执行」。⭐【高频考点】三态转换没有「就绪→阻塞」和「阻塞→执行」：等待事件发生在执行态，事件完成后只回到就绪态，仍需调度器分配 CPU。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="340" fill="#ffffff"/>
+  <text x="360" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f4e79">任务三种状态及合法转换</text>
+  <rect x="55" y="60" width="150" height="70" rx="10" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.8"/>
+  <text x="130" y="91" text-anchor="middle" font-size="18" font-weight="bold" fill="#4a6130">就绪态</text>
+  <text x="130" y="114" text-anchor="middle" font-size="12" fill="#4a6130">只缺 CPU</text>
+  <rect x="515" y="60" width="150" height="70" rx="10" fill="#1f4e79"/>
+  <text x="590" y="91" text-anchor="middle" font-size="18" font-weight="bold" fill="#ffffff">执行态</text>
+  <text x="590" y="114" text-anchor="middle" font-size="12" fill="#eaf1f8">正在占用 CPU</text>
+  <rect x="285" y="230" width="150" height="65" rx="10" fill="#fdf0e6" stroke="#c05621" stroke-width="1.8"/>
+  <text x="360" y="259" text-anchor="middle" font-size="18" font-weight="bold" fill="#c05621">阻塞态</text>
+  <text x="360" y="281" text-anchor="middle" font-size="12" fill="#c05621">等待事件或资源</text>
+  <line x1="205" y1="82" x2="507" y2="82" stroke="#1f4e79" stroke-width="1.6" fill="none"/>
+  <polygon points="512,82 504,77.5 504,86.5" fill="#1f4e79"/>
+  <text x="360" y="72" text-anchor="middle" font-size="13" fill="#22303f">调度器分配 CPU</text>
+  <line x1="515" y1="112" x2="213" y2="112" stroke="#1f4e79" stroke-width="1.6" fill="none"/>
+  <polygon points="208,112 216,107.5 216,116.5" fill="#1f4e79"/>
+  <text x="360" y="132" text-anchor="middle" font-size="13" fill="#22303f">时间片用完 / 被抢占</text>
+  <polyline points="550,130 550,185 405,185 405,222" stroke="#c05621" stroke-width="1.6" fill="none"/>
+  <polygon points="405,227 400.5,219 409.5,219" fill="#c05621"/>
+  <text x="480" y="176" text-anchor="middle" font-size="13" fill="#c05621">等待 I/O 或事件</text>
+  <polyline points="315,230 315,177 130,177 130,138" stroke="#4a6130" stroke-width="1.6" fill="none"/>
+  <polygon points="130,133 125.5,141 134.5,141" fill="#4a6130"/>
+  <text x="205" y="167" text-anchor="middle" font-size="13" fill="#4a6130">等待的事件完成</text>
+  <rect x="205" y="310" width="310" height="22" rx="11" fill="#eaf1f8"/>
+  <text x="360" y="326" text-anchor="middle" font-size="12" fill="#1f4e79">阻塞 → 就绪 → 执行：中间不能省</text>
+</svg><figcaption>任务三种状态及合法转换（重绘图16-10）</figcaption></figure><p><b>实时调度的三个独立分类维度</b>：离线/在线看调度信息何时获得；抢占/非抢占看运行能否被打断；静态/动态看优先级何时确定。它们不能混成同一组互斥选项。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="420" fill="#ffffff"/>
+  <text x="360" y="29" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f4e79">实时调度：三个分类维度与三种算法</text>
+  <g text-anchor="middle">
+    <rect x="30" y="52" width="200" height="94" rx="8" fill="#eaf1f8" stroke="#1f4e79"/>
+    <text x="130" y="78" font-size="15" font-weight="bold" fill="#1f4e79">信息何时获得</text>
+    <text x="130" y="108" font-size="14" fill="#22303f">离线：运行前确定</text><text x="130" y="132" font-size="14" fill="#22303f">在线：运行中获得</text>
+    <rect x="260" y="52" width="200" height="94" rx="8" fill="#fdf0e6" stroke="#c05621"/>
+    <text x="360" y="78" font-size="15" font-weight="bold" fill="#c05621">运行能否打断</text>
+    <text x="360" y="108" font-size="14" fill="#22303f">抢占：可让出 CPU</text><text x="360" y="132" font-size="14" fill="#22303f">非抢占：主动放弃</text>
+    <rect x="490" y="52" width="200" height="94" rx="8" fill="#f3f6ee" stroke="#8aa15c"/>
+    <text x="590" y="78" font-size="15" font-weight="bold" fill="#4a6130">优先级何时确定</text>
+    <text x="590" y="108" font-size="14" fill="#22303f">静态：设计时固定</text><text x="590" y="132" font-size="14" fill="#22303f">动态：运行中变化</text>
+  </g>
+  <g text-anchor="middle">
+    <rect x="30" y="185" width="200" height="174" rx="9" fill="#1f4e79"/>
+    <text x="130" y="218" font-size="22" font-weight="bold" fill="#ffffff">EDF</text>
+    <text x="130" y="246" font-size="15" fill="#eaf1f8">最早截止时间优先</text>
+    <text x="130" y="281" font-size="17" font-weight="bold" fill="#ffffff">截止越早越优先</text>
+    <text x="130" y="313" font-size="13" fill="#eaf1f8">动态 · 在线</text><text x="130" y="339" font-size="13" fill="#eaf1f8">可抢占 / 非抢占</text>
+    <rect x="260" y="185" width="200" height="174" rx="9" fill="#c05621"/>
+    <text x="360" y="218" font-size="22" font-weight="bold" fill="#ffffff">LLF</text>
+    <text x="360" y="246" font-size="15" fill="#fdf0e6">最低松弛度优先</text>
+    <text x="360" y="278" font-size="16" font-weight="bold" fill="#ffffff">L = D − C′ − t</text>
+    <text x="360" y="307" font-size="14" fill="#ffffff">L 越小越紧急</text><text x="360" y="337" font-size="13" fill="#fdf0e6">动态 · 主要用于抢占</text>
+    <rect x="490" y="185" width="200" height="174" rx="9" fill="#4a6130"/>
+    <text x="590" y="218" font-size="22" font-weight="bold" fill="#ffffff">RMS</text>
+    <text x="590" y="246" font-size="15" fill="#f3f6ee">单调速率调度</text>
+    <text x="590" y="281" font-size="17" font-weight="bold" fill="#ffffff">周期越短越优先</text>
+    <text x="590" y="313" font-size="13" fill="#f3f6ee">静态 · 周期任务</text><text x="590" y="339" font-size="13" fill="#f3f6ee">最优仅限静态优先级</text>
+  </g>
+  <text x="360" y="392" text-anchor="middle" font-size="13" fill="#6b7a8a">分类维度可组合；算法选择后仍须验证所有截止期限</text>
+</svg><figcaption>实时调度分类与EDF、LLF、RMS选择依据</figcaption></figure><table class="tbl"><thead><tr><th>算法</th><th>优先级依据</th><th>类型与要点</th></tr></thead><tbody><tr><td>EDF 最早截止时间优先</td><td>截止时间越早，优先级越高</td><td>动态、在线；可抢占也可非抢占；每次选就绪队首</td></tr><tr><td>LLF 最低松弛度优先</td><td>松弛度越小，优先级越高</td><td>动态，主要用于抢占式；须随时间和剩余执行量更新</td></tr><tr><td>RMS 单调速率调度</td><td>周期越短，优先级越高</td><td>静态优先级，经典周期任务算法；不等于按执行时间排序</td></tr></tbody></table><div class="card mnemonic"><p><span class="tagline">助记</span>　EDF 看「死线」，LLF 看「余量」，RMS 看「周期」；死线早、余量小、周期短者优先。</p></div><p><b>LLF 公式：松弛度 L＝截止时刻 D−剩余执行时间 C′−当前时刻 t。</b> 举例：当前 20ms，任务须在 50ms 完成且还需 10ms，则 L＝50−10−20＝20ms；余量越小越紧急。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 450" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="450" fill="#ffffff"/>
+  <text x="360" y="28" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f4e79">RMS 与抢占式 EDF 时序对比</text>
+  <text x="360" y="52" text-anchor="middle" font-size="13" fill="#6b7a8a">A：周期20ms、执行10ms；B：周期50ms、执行25ms；截止期限等于各自周期</text>
+  <text x="35" y="88" font-size="16" font-weight="bold" fill="#1f4e79">RMS：A 固定高优先级</text>
+  <g stroke="#22303f" stroke-width="1">
+    <rect x="80" y="105" width="85" height="48" fill="#1f4e79"/><rect x="165" y="105" width="85" height="48" fill="#fdf0e6"/>
+    <rect x="250" y="105" width="85" height="48" fill="#1f4e79"/><rect x="335" y="105" width="85" height="48" fill="#fdf0e6"/>
+    <rect x="420" y="105" width="85" height="48" fill="#1f4e79"/><rect x="505" y="105" width="85" height="48" fill="#1f4e79"/>
+  </g>
+  <g text-anchor="middle" font-size="14" font-weight="bold">
+    <text x="122" y="135" fill="#ffffff">A1</text><text x="207" y="135" fill="#c05621">B：10ms</text>
+    <text x="292" y="135" fill="#ffffff">A2</text><text x="377" y="135" fill="#c05621">B：10ms</text>
+    <text x="462" y="135" fill="#ffffff">A3</text><text x="547" y="135" fill="#ffffff">A4</text>
+  </g>
+  <line x1="505" y1="94" x2="505" y2="168" stroke="#c05621" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="505" y="184" text-anchor="middle" font-size="13" fill="#c05621">50ms：B 尚缺5ms，超期</text>
+  <g font-size="11" fill="#6b7a8a" text-anchor="middle">
+    <text x="80" y="171">0</text><text x="165" y="171">10</text><text x="250" y="171">20</text><text x="335" y="171">30</text><text x="420" y="171">40</text><text x="590" y="171">60</text>
+  </g>
+  <text x="35" y="228" font-size="16" font-weight="bold" fill="#1f4e79">EDF：比较当前动态截止期限</text>
+  <g stroke="#22303f" stroke-width="1">
+    <rect x="80" y="245" width="85" height="48" fill="#1f4e79"/><rect x="165" y="245" width="85" height="48" fill="#fdf0e6"/>
+    <rect x="250" y="245" width="85" height="48" fill="#1f4e79"/><rect x="335" y="245" width="127.5" height="48" fill="#fdf0e6"/>
+    <rect x="462.5" y="245" width="85" height="48" fill="#1f4e79"/><rect x="547.5" y="245" width="42.5" height="48" fill="#1f4e79"/>
+  </g>
+  <g text-anchor="middle" font-size="14" font-weight="bold">
+    <text x="122" y="275" fill="#ffffff">A1</text><text x="207" y="275" fill="#c05621">B：10ms</text>
+    <text x="292" y="275" fill="#ffffff">A2</text><text x="399" y="275" fill="#c05621">B：15ms</text>
+    <text x="505" y="275" fill="#ffffff">A3</text><text x="569" y="275" fill="#ffffff" font-size="11">A4</text>
+  </g>
+  <line x1="462.5" y1="234" x2="462.5" y2="309" stroke="#4a6130" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="462.5" y="326" text-anchor="middle" font-size="13" fill="#4a6130">45ms：B 完成，满足50ms期限</text>
+  <g font-size="11" fill="#6b7a8a" text-anchor="middle">
+    <text x="80" y="311">0</text><text x="165" y="311">10</text><text x="250" y="311">20</text><text x="335" y="311">30</text><text x="420" y="311">40</text><text x="590" y="311">60</text>
+  </g>
+  <rect x="60" y="354" width="600" height="66" rx="8" fill="#eaf1f8"/>
+  <text x="360" y="380" text-anchor="middle" font-size="14" fill="#1f4e79">40ms 时：B 的期限50ms早于 A3 的60ms</text>
+  <text x="360" y="404" text-anchor="middle" font-size="14" fill="#22303f">所以 EDF 让 B 再运行5ms，而固定优先级 RMS 会执行 A3</text>
+</svg><figcaption>固定优先级RMS与抢占式EDF的时序差异（依据图16-11、图16-13重绘）</figcaption></figure><p>⭐【易错】RMS 的「最优」限定于<b>静态优先级算法</b>，不表示所有任务集都必然可调度；利用率上界是充分条件而非简单判定「超过就一定不可调度」，案例仍应画时间线验证截止期限。 <b>存储管理</b>目标是地址保护、地址独立、分配回收、提高利用率和扩充主存。</p><table class="tbl"><thead><tr><th>方法</th><th>核心机制</th><th>关键优缺点/碎片</th></tr></thead><tbody><tr><td>分区</td><td>连续区域分配；静态、可变、可重定位</td><td>简单，但有碎片与增长受限；可变分区回收时合并相邻空闲区</td></tr><tr><td>分页</td><td>逻辑页与物理页框等大，可离散存放</td><td>无外部碎片，有页内碎片；页表占内存</td></tr><tr><td>分段</td><td>按代码、数据、栈等逻辑单元划分，长度不等</td><td>便于共享保护和模块化；有外部碎片</td></tr><tr><td>段页</td><td>先分段、段内再分页</td><td>兼有模块化与离散分配，管理和硬件开销增加</td></tr><tr><td>虚拟存储</td><td>内存＋外存，以局部性原理按需调入</td><td>扩大寻址空间，支持映射、共享与保护；需硬件支持</td></tr></tbody></table><p>可变分区算法：首次适应取顺序找到的第一个足够空闲区；最佳适应取能满足要求的最小区；最坏适应取最大区，期望剩余区仍可用。⭐【易错】最佳适应并不保证全局碎片最少。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="440" fill="#ffffff"/>
+  <text x="360" y="29" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f4e79">任务间通信：本机队列、管道与跨机 Socket</text>
+  <rect x="35" y="65" width="130" height="55" rx="7" fill="#1f4e79"/>
+  <text x="100" y="99" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">任务 A / ISR</text>
+  <line x1="165" y1="92" x2="247" y2="92" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="255,92 247,87.5 247,96.5" fill="#1f4e79"/>
+  <text x="210" y="80" text-anchor="middle" font-size="12" fill="#22303f">发送</text>
+  <rect x="260" y="58" width="200" height="70" rx="7" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <g fill="#ffffff" stroke="#6b7a8a"><rect x="278" y="76" width="36" height="32"/><rect x="314" y="76" width="36" height="32"/><rect x="350" y="76" width="36" height="32"/><rect x="386" y="76" width="52" height="32"/></g>
+  <g text-anchor="middle" font-size="12" fill="#22303f"><text x="296" y="97">msg1</text><text x="332" y="97">msg2</text><text x="368" y="97">…</text><text x="412" y="97">msg n</text></g>
+  <text x="360" y="148" text-anchor="middle" font-size="13" fill="#1f4e79">消息队列：缓冲并解耦收发双方</text>
+  <line x1="460" y1="92" x2="542" y2="92" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="550,92 542,87.5 542,96.5" fill="#1f4e79"/>
+  <text x="505" y="80" text-anchor="middle" font-size="12" fill="#22303f">接收</text>
+  <rect x="555" y="65" width="130" height="55" rx="7" fill="#1f4e79"/>
+  <text x="620" y="99" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">任务 B</text>
+  <rect x="35" y="195" width="130" height="52" rx="7" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="100" y="227" text-anchor="middle" font-size="15" font-weight="bold" fill="#4a6130">写任务</text>
+  <line x1="165" y1="221" x2="237" y2="221" stroke="#4a6130" stroke-width="1.5" fill="none"/>
+  <polygon points="245,221 237,216.5 237,225.5" fill="#4a6130"/>
+  <rect x="250" y="204" width="185" height="34" rx="17" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.5"/>
+  <text x="342" y="227" text-anchor="middle" font-size="13" fill="#4a6130">管道：FIFO 字节流</text>
+  <line x1="435" y1="221" x2="507" y2="221" stroke="#4a6130" stroke-width="1.5" fill="none"/>
+  <polygon points="515,221 507,216.5 507,225.5" fill="#4a6130"/>
+  <rect x="520" y="195" width="130" height="52" rx="7" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="585" y="227" text-anchor="middle" font-size="15" font-weight="bold" fill="#4a6130">读任务</text>
+  <text x="360" y="269" text-anchor="middle" font-size="12" fill="#6b7a8a">空时阻塞读，满时阻塞写</text>
+  <rect x="75" y="305" width="160" height="42" rx="6" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="155" y="332" text-anchor="middle" font-size="14" fill="#22303f">应用进程</text>
+  <rect x="275" y="305" width="170" height="42" rx="6" fill="#1f4e79"/>
+  <text x="360" y="332" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">Socket 抽象层</text>
+  <rect x="485" y="305" width="160" height="42" rx="6" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="565" y="332" text-anchor="middle" font-size="14" fill="#22303f">TCP / UDP / IP</text>
+  <line x1="235" y1="326" x2="267" y2="326" stroke="#1f4e79" stroke-width="1.5" fill="none"/><polygon points="272,326 264,321.5 264,330.5" fill="#1f4e79"/>
+  <line x1="445" y1="326" x2="477" y2="326" stroke="#1f4e79" stroke-width="1.5" fill="none"/><polygon points="482,326 474,321.5 474,330.5" fill="#1f4e79"/>
+  <g text-anchor="middle" font-size="12" fill="#22303f">
+    <rect x="25" y="380" width="125" height="36" rx="18" fill="#fdf0e6"/><text x="87" y="404">共享内存＋互斥</text>
+    <rect x="165" y="380" width="125" height="36" rx="18" fill="#fdf0e6"/><text x="227" y="404">信号量：同步</text>
+    <rect x="305" y="380" width="125" height="36" rx="18" fill="#fdf0e6"/><text x="367" y="404">Signals：异步</text>
+    <rect x="445" y="380" width="125" height="36" rx="18" fill="#fdf0e6"/><text x="507" y="404">消息：可排队</text>
+    <rect x="585" y="380" width="110" height="36" rx="18" fill="#fdf0e6"/><text x="640" y="404">临界区互斥</text>
+  </g>
+</svg><figcaption>任务间通信机制与消息队列、管道、Socket</figcaption></figure><table class="tbl"><thead><tr><th>机制</th><th>主要用途</th><th>必须记住的特点</th></tr></thead><tbody><tr><td>共享内存</td><td>高效共享数据结构</td><td>直接高效，但必须另配互斥/同步保护临界区</td></tr><tr><td>二进制信号量</td><td>同步、互斥基础</td><td>常用于事件与任务协调</td></tr><tr><td>互斥信号量</td><td>保护共享资源</td><td>支持互斥、优先级继承、递归等语义</td></tr><tr><td>计数信号量</td><td>管理多个同类资源实例</td><td>计数随获取、释放变化</td></tr><tr><td>消息队列</td><td>任务或 ISR 与任务间带数据通信</td><td>缓冲区解耦收发双方；可按 FIFO、优先级等排队</td></tr><tr><td>管道</td><td>单向字节流</td><td>空时阻塞读、满时阻塞写，通常 FIFO</td></tr><tr><td>Socket/远程调用</td><td>跨机网络通信</td><td>抽象 TCP/IP 操作，采用打开—读写—关闭模式</td></tr><tr><td>Signals</td><td>异步事件通知、异常处理</td><td>软件层模拟中断，接收者无需主动等待</td></tr></tbody></table><p>典型产品抓定位：VxWorks 强调高性能、可靠与广泛应用；LynxOS 强调分布式硬实时；Nucleus 内核小、组件化、易移植；QNX 为微内核 RTOS；Android/iOS 面向移动终端；ROS 提供机器人硬件抽象、消息与功能包生态。产品版本与市场份额属于时效信息，案例不宜当作固定结论背诵。</p><h4>16.2.3 嵌入式数据库 ERTDBS</h4><p>嵌入式数据库嵌入应用程序进程，轻量、低内存、可零配置，并强调定时限制、可预知性和底层控制。<b>嵌入性不必然推出实时性，移动性也不必然推出嵌入性。</b></p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="430" fill="#ffffff"/>
+  <text x="360" y="29" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f4e79">嵌入式数据库三类架构</text>
+  <g text-anchor="middle">
+    <text x="125" y="62" font-size="17" font-weight="bold" fill="#1f4e79">内存型 MMDB</text>
+    <rect x="25" y="80" width="200" height="245" rx="10" fill="#fbfdff" stroke="#1f4e79" stroke-width="1.5"/>
+    <text x="125" y="105" font-size="12" fill="#6b7a8a">同一应用进程</text>
+    <rect x="55" y="120" width="140" height="42" rx="5" fill="#1f4e79"/><text x="125" y="147" font-size="14" fill="#ffffff">数据库应用</text>
+    <rect x="55" y="188" width="140" height="42" rx="5" fill="#eaf1f8" stroke="#1f4e79"/><text x="125" y="215" font-size="14" fill="#22303f">数据库内核</text>
+    <rect x="55" y="256" width="140" height="42" rx="5" fill="#f3f6ee" stroke="#8aa15c"/><text x="125" y="283" font-size="14" fill="#4a6130">主拷贝常驻 RAM</text>
+    <text x="125" y="354" font-size="13" fill="#1f4e79">无磁盘 I/O，时间易预测</text>
+    <text x="360" y="62" font-size="17" font-weight="bold" fill="#c05621">文件型 FDB</text>
+    <rect x="260" y="80" width="200" height="245" rx="10" fill="#fffdfa" stroke="#c05621" stroke-width="1.5"/>
+    <text x="360" y="105" font-size="12" fill="#6b7a8a">库文件链接进应用</text>
+    <rect x="290" y="120" width="140" height="42" rx="5" fill="#c05621"/><text x="360" y="147" font-size="14" fill="#ffffff">应用程序</text>
+    <rect x="290" y="188" width="140" height="42" rx="5" fill="#fdf0e6" stroke="#c05621"/><text x="360" y="215" font-size="14" fill="#22303f">SQLite 等引擎</text>
+    <rect x="290" y="256" width="140" height="42" rx="5" fill="#fdf0e6" stroke="#c05621"/><text x="360" y="283" font-size="14" fill="#c05621">本地数据库文件</text>
+    <text x="360" y="354" font-size="13" fill="#c05621">轻量、随应用部署</text>
+    <text x="595" y="62" font-size="17" font-weight="bold" fill="#4a6130">网络型 NDB</text>
+    <rect x="495" y="80" width="200" height="245" rx="10" fill="#fdfffb" stroke="#8aa15c" stroke-width="1.5"/>
+    <rect x="520" y="112" width="150" height="42" rx="5" fill="#4a6130"/><text x="595" y="139" font-size="14" fill="#ffffff">嵌入式客户端</text>
+    <rect x="520" y="188" width="150" height="42" rx="5" fill="#f3f6ee" stroke="#8aa15c"/><text x="595" y="215" font-size="14" fill="#4a6130">通信 / 同步服务</text>
+    <rect x="520" y="264" width="150" height="42" rx="5" fill="#f3f6ee" stroke="#8aa15c"/><text x="595" y="291" font-size="14" fill="#4a6130">远程数据库服务</text>
+    <text x="595" y="354" font-size="13" fill="#4a6130">集中管理，依赖网络同步</text>
+  </g>
+  <g stroke="#6b7a8a" stroke-width="1.5" fill="none">
+    <line x1="125" y1="162" x2="125" y2="180"/><line x1="125" y1="230" x2="125" y2="248"/>
+    <line x1="360" y1="162" x2="360" y2="180"/><line x1="360" y1="230" x2="360" y2="248"/>
+    <line x1="595" y1="154" x2="595" y2="180"/><line x1="595" y1="230" x2="595" y2="256"/>
+  </g>
+  <g fill="#6b7a8a">
+    <polygon points="125,185 120.5,177 129.5,177"/><polygon points="125,253 120.5,245 129.5,245"/>
+    <polygon points="360,185 355.5,177 364.5,177"/><polygon points="360,253 355.5,245 364.5,245"/>
+    <polygon points="595,185 590.5,177 599.5,177"/><polygon points="595,261 590.5,253 599.5,253"/>
+  </g>
+  <rect x="110" y="385" width="500" height="30" rx="15" fill="#eaf1f8"/>
+  <text x="360" y="406" text-anchor="middle" font-size="13" fill="#1f4e79">共同目标：高效存储、实时事务、安全控制与故障恢复</text>
+</svg><figcaption>嵌入式数据库的内存、文件与网络三类架构</figcaption></figure><table class="tbl"><thead><tr><th>类型</th><th>数据主位置</th><th>优势</th><th>主要代价/适用</th></tr></thead><tbody><tr><td>内存型 MMDB</td><td>主拷贝常驻内存</td><td>避免磁盘 I/O，事务时间易预测，实时性好</td><td>内存与持久化设计要求高；如 eXtremeDB</td></tr><tr><td>文件型 FDB</td><td>本地文件</td><td>简单、轻便、随应用部署</td><td>文件格式可被直接读取时安全性弱；如 SQLite</td></tr><tr><td>网络型 NDB</td><td>远程服务器</td><td>客户端小、支持丰富 SQL、便于集中管理</td><td>依赖通信与同步；由客户端、协议、远程服务器组成</td></tr></tbody></table><p>⭐【重点】数据库服务器通过驱动和 TCP/IP 访问独立进程，数据与程序分离；嵌入式数据库把库链接进应用，经 API 同进程访问，访问控制更多交给应用，部署也随应用一起发布。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="480" fill="#ffffff"/>
+  <text x="360" y="28" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f4e79">SQLite 模块化架构</text>
+  <rect x="220" y="48" width="280" height="45" rx="7" fill="#1f4e79"/>
+  <text x="360" y="77" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">接口 Interface：SQLite C API</text>
+  <line x1="360" y1="93" x2="360" y2="119" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="360,127 355.5,119 364.5,119" fill="#1f4e79"/>
+  <rect x="55" y="130" width="610" height="92" rx="8" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="75" y="154" font-size="14" font-weight="bold" fill="#1f4e79">编译器 Compiler</text>
+  <g text-anchor="middle" font-size="13" fill="#22303f">
+    <rect x="85" y="168" width="150" height="38" rx="5" fill="#ffffff" stroke="#6b7a8a"/><text x="160" y="193">分词器 Tokenizer</text>
+    <rect x="285" y="168" width="150" height="38" rx="5" fill="#ffffff" stroke="#6b7a8a"/><text x="360" y="193">分析器 Parser</text>
+    <rect x="485" y="168" width="150" height="38" rx="5" fill="#ffffff" stroke="#6b7a8a"/><text x="560" y="193">代码生成器</text>
+  </g>
+  <line x1="235" y1="187" x2="277" y2="187" stroke="#1f4e79" stroke-width="1.4" fill="none"/><polygon points="282,187 274,182.5 274,191.5" fill="#1f4e79"/>
+  <line x1="435" y1="187" x2="477" y2="187" stroke="#1f4e79" stroke-width="1.4" fill="none"/><polygon points="482,187 474,182.5 474,191.5" fill="#1f4e79"/>
+  <line x1="360" y1="222" x2="360" y2="246" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="360,254 355.5,246 364.5,246" fill="#1f4e79"/>
+  <rect x="190" y="257" width="340" height="48" rx="7" fill="#c05621"/>
+  <text x="360" y="287" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">虚拟机 VDBE：执行数据库字节码</text>
+  <line x1="360" y1="305" x2="360" y2="329" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <polygon points="360,337 355.5,329 364.5,329" fill="#c05621"/>
+  <rect x="55" y="340" width="610" height="88" rx="8" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.5"/>
+  <text x="75" y="364" font-size="14" font-weight="bold" fill="#4a6130">后端 Back-End</text>
+  <g text-anchor="middle" font-size="13" fill="#22303f">
+    <rect x="85" y="377" width="150" height="36" rx="5" fill="#ffffff" stroke="#8aa15c"/><text x="160" y="401">B-tree：索引页面</text>
+    <rect x="285" y="377" width="150" height="36" rx="5" fill="#ffffff" stroke="#8aa15c"/><text x="360" y="401">Pager：页缓存</text>
+    <rect x="485" y="377" width="150" height="36" rx="5" fill="#ffffff" stroke="#8aa15c"/><text x="560" y="401">OS Interface</text>
+  </g>
+  <line x1="235" y1="395" x2="277" y2="395" stroke="#4a6130" stroke-width="1.4" fill="none"/><polygon points="282,395 274,390.5 274,399.5" fill="#4a6130"/>
+  <line x1="435" y1="395" x2="477" y2="395" stroke="#4a6130" stroke-width="1.4" fill="none"/><polygon points="482,395 474,390.5 474,399.5" fill="#4a6130"/>
+  <rect x="255" y="442" width="210" height="28" rx="14" fill="#6b7a8a"/>
+  <text x="360" y="462" text-anchor="middle" font-size="13" fill="#ffffff">数据库文件（随应用部署）</text>
+</svg><figcaption>SQLite模块化架构（重绘图16-18）</figcaption></figure><p>SQLite 四子系统：接口（C API）→编译器（分词、语法分析、代码生成）→虚拟机 VDBE（执行字节码）→后端（B-tree、pager、OS 接口）。举例：手机离线记账应用把 SQLite 库直接打包进 App，不启动独立数据库服务器，也能用 SQL 管理本地账务。 核心功能包括高效存储、锁与数据安全、实时事务、恢复；设计时重点关注内存空间、完整性、并发封锁粒度、变化数据转储和日志缓冲。实时数据库锁开销相对更高，教材建议常以一张关系表为封锁单位，不能照搬通用库「越细越好」的直觉。 产品比较：SQLite 小巧、支持 ACID；Berkeley DB 多语言 API、可伸缩；Firebird 嵌入版支持 SQL、事务、存储过程和触发器；eXtremeDB 是面向实时的内存数据库。</p><h4>16.2.4 嵌入式中间件</h4><p>中间件位于操作系统、网络和数据库之上、应用之下，既实现互连，也实现互操作。嵌入式中间件屏蔽底层异构性，共性是通用、异构、分布、协议规范、接口标准，并需适应无线网络、流媒体、QoS 和环境变化。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 450" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="450" fill="#ffffff"/>
+  <text x="360" y="28" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f4e79">消息模型与典型嵌入式中间件</text>
+  <rect x="25" y="48" width="325" height="220" rx="9" fill="#fbfdff" stroke="#1f4e79"/>
+  <text x="187" y="75" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f4e79">点对点 PTP：队列</text>
+  <rect x="45" y="100" width="90" height="44" rx="5" fill="#1f4e79"/><text x="90" y="128" text-anchor="middle" font-size="13" fill="#ffffff">生产者</text>
+  <line x1="135" y1="122" x2="157" y2="122" stroke="#1f4e79" stroke-width="1.4" fill="none"/><polygon points="165,122 157,117.5 157,126.5" fill="#1f4e79"/>
+  <rect x="170" y="96" width="90" height="52" rx="5" fill="#eaf1f8" stroke="#1f4e79"/><text x="215" y="127" text-anchor="middle" font-size="13" fill="#22303f">消息队列</text>
+  <line x1="260" y1="122" x2="277" y2="122" stroke="#1f4e79" stroke-width="1.4" fill="none"/><polygon points="285,122 277,117.5 277,126.5" fill="#1f4e79"/>
+  <rect x="290" y="100" width="45" height="44" rx="5" fill="#1f4e79"/><text x="312" y="128" text-anchor="middle" font-size="12" fill="#ffffff">消费者</text>
+  <text x="187" y="183" text-anchor="middle" font-size="13" fill="#22303f">一个消息由一个消费者处理</text>
+  <text x="187" y="209" text-anchor="middle" font-size="13" fill="#22303f">队列可持久化、接收者可离线</text>
+  <text x="187" y="242" text-anchor="middle" font-size="12" fill="#6b7a8a">异步发送，不必等待响应</text>
+  <rect x="370" y="48" width="325" height="220" rx="9" fill="#fffdfa" stroke="#c05621"/>
+  <text x="532" y="75" text-anchor="middle" font-size="16" font-weight="bold" fill="#c05621">发布—订阅：主题</text>
+  <rect x="390" y="100" width="85" height="44" rx="5" fill="#c05621"/><text x="432" y="128" text-anchor="middle" font-size="13" fill="#ffffff">发布者</text>
+  <line x1="475" y1="122" x2="507" y2="122" stroke="#c05621" stroke-width="1.4" fill="none"/><polygon points="515,122 507,117.5 507,126.5" fill="#c05621"/>
+  <rect x="520" y="100" width="90" height="44" rx="22" fill="#fdf0e6" stroke="#c05621"/><text x="565" y="128" text-anchor="middle" font-size="13" fill="#c05621">主题</text>
+  <polyline points="540,144 540,160 455,160 455,183" stroke="#c05621" stroke-width="1.4" fill="none"/>
+  <polygon points="455,191 450.5,183 459.5,183" fill="#c05621"/>
+  <line x1="565" y1="144" x2="565" y2="183" stroke="#c05621" stroke-width="1.4" fill="none"/>
+  <polygon points="565,191 560.5,183 569.5,183" fill="#c05621"/>
+  <polyline points="590,144 590,170 650,170 650,183" stroke="#c05621" stroke-width="1.4" fill="none"/>
+  <polygon points="650,191 645.5,183 654.5,183" fill="#c05621"/>
+  <g text-anchor="middle" font-size="12" fill="#c05621"><rect x="410" y="194" width="90" height="38" rx="5" fill="#fdf0e6"/><text x="455" y="219">订阅者1</text><rect x="520" y="194" width="90" height="38" rx="5" fill="#fdf0e6"/><text x="565" y="219">订阅者2</text><rect x="620" y="194" width="60" height="38" rx="5" fill="#fdf0e6"/><text x="650" y="219">订阅者N</text></g>
+  <text x="532" y="253" text-anchor="middle" font-size="12" fill="#6b7a8a">多消费者可按主题接收</text>
+  <rect x="25" y="292" width="325" height="125" rx="9" fill="#eaf1f8"/>
+  <text x="187" y="320" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f4e79">CORBA</text>
+  <text x="187" y="349" text-anchor="middle" font-size="14" fill="#22303f">ORB 软总线＋IDL 对象接口</text>
+  <text x="187" y="376" text-anchor="middle" font-size="13" fill="#22303f">跨语言、跨平台对象互操作</text>
+  <text x="187" y="400" text-anchor="middle" font-size="12" fill="#6b7a8a">命名 / 事务 / 安全等公共服务</text>
+  <rect x="370" y="292" width="325" height="125" rx="9" fill="#f3f6ee"/>
+  <text x="532" y="320" text-anchor="middle" font-size="17" font-weight="bold" fill="#4a6130">DDS</text>
+  <text x="532" y="349" text-anchor="middle" font-size="14" fill="#22303f">以数据为中心的发布 / 订阅</text>
+  <text x="532" y="376" text-anchor="middle" font-size="13" fill="#22303f">丰富 QoS，强实时、跨平台</text>
+  <text x="532" y="400" text-anchor="middle" font-size="12" fill="#6b7a8a">支持多种底层物理通信协议</text>
+</svg><figcaption>消息中间件两种模型与CORBA、DDS定位</figcaption></figure><table class="tbl"><thead><tr><th>模型/技术</th><th>核心机制</th><th>高频结论</th></tr></thead><tbody><tr><td>点对点 PTP</td><td>消息写入指定队列，由一个消费者处理</td><td>可持久化，接收者暂不可用时队列保存消息</td></tr><tr><td>发布—订阅 Pub/Sub</td><td>发布者按主题发消息，多个订阅者接收</td><td>双方不必互相了解；持久订阅可补收离线消息</td></tr><tr><td>分布式对象/CORBA</td><td>ORB 作为软总线，IDL 定义对象接口</td><td>跨语言、跨平台调用；公共服务含命名、事务、安全等</td></tr><tr><td>DDS</td><td>以数据为中心的发布/订阅，丰富 QoS</td><td>去中心化数据分发、强实时、跨平台、支持多种物理协议</td></tr></tbody></table><p>消息中间件两个特点是<b>异步处理</b>与<b>松耦合</b>。举例：支付系统只把「已支付」事件写入队列，订单系统稍后消费；两端不必同时在线，也不必知道彼此内部实现。 嵌入式中间件主要功能为网络通信、存储管理和数据处理。CORBA 偏对象请求代理与分布式对象互操作，DDS 偏实时数据分发与 QoS，案例选型不要互换。</p><h4>16.2.5 软件开发环境</h4><p>⭐【重点】交叉开发是在<b>宿主机</b>编辑、编译、链接，在<b>目标机</b>下载、运行和调试；交叉编译器运行在宿主机，却生成目标机可执行代码。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 450" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="450" fill="#ffffff"/>
+  <text x="360" y="29" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f4e79">宿主机—目标机交叉开发环境</text>
+  <rect x="30" y="50" width="400" height="350" rx="10" fill="#fbfdff" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="55" y="78" font-size="17" font-weight="bold" fill="#1f4e79">宿主机：编辑、编译、链接</text>
+  <rect x="60" y="94" width="340" height="58" rx="6" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="230" y="119" text-anchor="middle" font-size="14" font-weight="bold" fill="#22303f">应用工具层</text>
+  <text x="230" y="140" text-anchor="middle" font-size="12" fill="#6b7a8a">效能分析 · 部署维护 · 第三方工具</text>
+  <rect x="60" y="169" width="340" height="66" rx="6" fill="#1f4e79"/>
+  <text x="230" y="195" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">基本工具层</text>
+  <text x="230" y="218" text-anchor="middle" font-size="12" fill="#eaf1f8">工程 · 编辑 · Make · 交叉编译 · 调试</text>
+  <rect x="60" y="252" width="340" height="56" rx="6" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="230" y="277" text-anchor="middle" font-size="14" font-weight="bold" fill="#4a6130">宿主层</text>
+  <text x="230" y="297" text-anchor="middle" font-size="12" fill="#4a6130">Eclipse · JDK · CDT · 插件 API</text>
+  <rect x="60" y="325" width="340" height="48" rx="6" fill="#6b7a8a"/>
+  <text x="230" y="355" text-anchor="middle" font-size="14" fill="#ffffff">桌面操作系统与 PC</text>
+  <rect x="505" y="115" width="180" height="250" rx="10" fill="#fffdfa" stroke="#c05621" stroke-width="1.5"/>
+  <text x="595" y="143" text-anchor="middle" font-size="17" font-weight="bold" fill="#c05621">目标机</text>
+  <rect x="530" y="160" width="130" height="52" rx="6" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="595" y="183" text-anchor="middle" font-size="14" font-weight="bold" fill="#c05621">驻留层 Agent</text>
+  <text x="595" y="202" text-anchor="middle" font-size="11" fill="#c05621">通信 / 调试 / 监视</text>
+  <rect x="530" y="235" width="130" height="45" rx="6" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="595" y="263" text-anchor="middle" font-size="14" fill="#22303f">嵌入式操作系统</text>
+  <rect x="530" y="303" width="130" height="40" rx="6" fill="#c05621"/>
+  <text x="595" y="329" text-anchor="middle" font-size="14" fill="#ffffff">目标硬件</text>
+  <line x1="430" y1="181" x2="497" y2="181" stroke="#1f4e79" stroke-width="1.6" fill="none"/>
+  <polygon points="502,181 494,176.5 494,185.5" fill="#1f4e79"/>
+  <text x="468" y="170" text-anchor="middle" font-size="11" fill="#1f4e79">下载 / 调试</text>
+  <line x1="505" y1="220" x2="438" y2="220" stroke="#c05621" stroke-width="1.6" fill="none"/>
+  <polygon points="433,220 441,215.5 441,224.5" fill="#c05621"/>
+  <text x="468" y="241" text-anchor="middle" font-size="11" fill="#c05621">状态 / 日志</text>
+  <rect x="140" y="414" width="440" height="26" rx="13" fill="#eaf1f8"/>
+  <text x="360" y="433" text-anchor="middle" font-size="12" fill="#1f4e79">交叉编译器在宿主机运行，生成目标机可执行代码</text>
+</svg><figcaption>宿主机—目标机交叉开发与Eclipse分层环境（重绘图16-22）</figcaption></figure><table class="tbl"><thead><tr><th>调试方式</th><th>程序运行位置/连接</th><th>识别点</th></tr></thead><tbody><tr><td>模拟器</td><td>调试工具与待调软件都在主机</td><td>纯软件模拟目标处理器</td></tr><tr><td>在线仿真器 ICE</td><td>仿真仪器通过仿真头接目标板</td><td>目标 CPU 透明、可控</td></tr><tr><td>监控器 Monitor</td><td>主机调试器＋目标板监控程序</td><td>经串口等通信，程序实际下载运行</td></tr><tr><td>JTAG 仿真器</td><td>目标板 JTAG 边界扫描接口</td><td>利用芯片调试接口</td></tr></tbody></table><p>Eclipse 环境分宿主层（Eclipse/JDK/CDT）、基本工具层（工程、编辑、编译、构建、配置、调试）、应用工具层（效能分析、交互、部署维护、第三方集成）和驻留层（目标机 Agent、通信与调试代理）。驻留层可剪裁并运行在目标机。 开发功能覆盖编码、编译、Make 构建、配置、下载、调试和运行；TCF/DSF 支撑目标机通信与调试。GCC 是开源交叉工具链；Workbench 配套 VxWorks、基于 Eclipse，支持 GCC/Diab；MULTI 配套 INTEGRITY 等系统，强调追踪、代码覆盖和静态分析。</p></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>13</td><td>嵌入式数据库</td><td>与应用同进程，经 API 访问；内存型利于时间预测</td><td>嵌入性不必然等于实时性</td></tr><tr><td>15</td><td>交叉开发</td><td>宿主机编译，目标机运行；驻留 Agent 在目标机</td><td>编译器运行位置与生成代码运行位置不同</td></tr><tr><td>10</td><td>RMS 最优性</td><td>只在静态优先级算法范围内成立</td><td>利用率超上界只是不能由充分条件保证，不是必然失败</td></tr><tr><td>14</td><td>中间件</td><td>PTP 对队列，Pub/Sub 对主题；DDS 以数据为中心且有 QoS</td><td>CORBA 的 ORB 与 DDS 的发布订阅不要混述</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>8.</b> 某离线终端希望无需独立数据库服务进程，直接把数据库库文件链接进应用，通过 API 使用 SQL。最合适的是：</p></div><div class="quiz"><p class="q"><b>9.</b> 多个订阅者需要按主题接收同类实时数据，并要求通过 QoS 控制可靠性、时限等分发策略，优先考虑：</p></div><div class="quiz"><p class="q"><b>11.</b> 某安全攸关系统以可量化的可靠性、性能场景驱动架构递归分解，每轮选择架构模式和战术。该方法是：</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>8.</b> A。SQLite 是文件型嵌入式数据库，与应用同进程、经 API 访问，不需独立服务器。</p><p><b>9.</b> A。DDS 采用以数据为中心的发布/订阅模型，并以丰富 QoS 支持实时分发。</p><p><b>11.</b> A。ADD 以质量属性场景驱动递归分解；DARTS 关注并发任务及接口，RMS 是调度算法。</p></div></details></section>
+  <footer>第 16 章 · 16.2 嵌入式系统软件架构原理与特征 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="16.1嵌入式系统概述精讲.html">16.1嵌入式系统概述</a>　下一讲：<a href="16.3嵌入式系统软件架构设计方法精讲.html">16.3嵌入式系统软件架构设计方法</a></footer>
+</div>
+</body>
+</html>

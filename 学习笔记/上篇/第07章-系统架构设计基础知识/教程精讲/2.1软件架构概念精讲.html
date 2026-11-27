@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2.1 软件架构概念 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#be185d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#831843 0%,#be185d 55%,#ec4899 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 07 章 · 第 1 讲</div>
+    <h1>2.1 软件架构概念</h1>
+    <p class="sub">⭐ABSD 定义、适应范围；**三个基础**（功能分解、内聚耦合；质量和商业需求；模板使用） 7.2.1</p>
+    <div class="tags"><span class="tag">考点精讲</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">2.1</span>软件架构概念</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><h4>1. 软件架构的定义 ⭐【重点】【高频考点】</h4><div class="card quote"><p><span class="tagline">要点</span>　教材原文（Bass、Clements 和 Kazman）：<b>一个程序和计算系统软件体系结构是指系统的一个或者多个结构。结构中包括软件的构件、构件的外部可见属性以及它们之间的相互关系。</b></p></div><p>通俗地说，架构就是「系统由哪些零件组成、每个零件对外长什么样、零件之间怎么连接协作」的一张总蓝图，它不是可运行的代码，而是对系统的一种<b>表达</b>，可帮助工程师分析设计有效性、早期比较备选方案、降低构造风险。 <b>架构设计的两个层次</b> ⭐：软件体系结构设计通常考虑设计金字塔中的两个层次——<b>数据设计</b>（体现数据构件、类的定义，封装属性和操作）与<b>体系结构设计</b>（关注软件构件的结构、属性和交互作用）。体系结构设计是构建软件的<b>初始蓝图</b>。【易错】「体系结构」与「架构」在本书中含义相同（Software Architecture 的不同译法），不是两个概念。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect x="0" y="0" width="720" height="330" fill="#ffffff"/>
+  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="bold" fill="#22303f">软件体系结构 = 系统的一个或多个结构</text>
+  <rect x="210" y="40" width="300" height="44" rx="6" fill="#1f4e79"/>
+  <text x="360" y="67" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">软件体系结构（SA）</text>
+  <polyline points="270,84 270,100 135,100 135,123" fill="none" stroke="#1f4e79" stroke-width="1.5"/>
+  <polygon points="135,123 130.5,115 139.5,115" fill="#1f4e79"/>
+  <line x1="360" y1="84" x2="360" y2="115" stroke="#1f4e79" stroke-width="1.5"/>
+  <polygon points="360,123 355.5,115 364.5,115" fill="#1f4e79"/>
+  <polyline points="450,84 450,100 585,100 585,123" fill="none" stroke="#1f4e79" stroke-width="1.5"/>
+  <polygon points="585,123 580.5,115 589.5,115" fill="#1f4e79"/>
+  <rect x="40" y="126" width="190" height="54" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="135" y="149" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f4e79">构件</text>
+  <text x="135" y="169" text-anchor="middle" font-size="11" fill="#22303f">模块、类、数据库、中间件</text>
+  <rect x="265" y="126" width="190" height="54" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="360" y="149" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f4e79">构件的外部可见属性</text>
+  <text x="360" y="169" text-anchor="middle" font-size="11" fill="#22303f">对外接口、功能、质量特性</text>
+  <rect x="490" y="126" width="190" height="54" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="585" y="149" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f4e79">构件之间的相互关系</text>
+  <text x="585" y="169" text-anchor="middle" font-size="11" fill="#22303f">如何连接、交互、协作</text>
+  <line x1="60" y1="208" x2="660" y2="208" stroke="#6b7a8a" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="360" y="234" text-anchor="middle" font-size="14" font-weight="bold" fill="#22303f">设计金字塔的两个层次</text>
+  <rect x="90" y="250" width="240" height="56" rx="6" fill="#fdf0e6" stroke="#c05621" stroke-width="1.2"/>
+  <text x="210" y="273" text-anchor="middle" font-size="14" font-weight="bold" fill="#c05621">数据设计</text>
+  <text x="210" y="293" text-anchor="middle" font-size="11" fill="#22303f">数据构件、类的定义（封装属性与操作）</text>
+  <rect x="390" y="250" width="240" height="56" rx="6" fill="#fdf0e6" stroke="#c05621" stroke-width="1.2"/>
+  <text x="510" y="273" text-anchor="middle" font-size="14" font-weight="bold" fill="#c05621">体系结构设计</text>
+  <text x="510" y="293" text-anchor="middle" font-size="11" fill="#22303f">构件的结构、属性与交互作用</text>
+</svg>
+<figcaption>软件架构定义三要素与两个设计层次</figcaption></figure><h4>2. 软件架构设计与生命周期（7.1.2）⭐【重点】</h4><p>架构研究贯穿整个软件生命周期，各阶段关注点不同：</p><table class="tbl"><thead><tr><th>阶段</th><th>架构研究的核心内容</th><th>记忆关键词</th></tr></thead><tbody><tr><td>需求分析</td><td>需求模型→SA 模型的<b>转换</b>与<b>可追踪性</b>（问题空间→解空间）</td><td>转换、追踪</td></tr><tr><td>设计</td><td>SA 模型描述（基本概念、<b>ADL</b>、<b>多视图</b>）、设计分析、经验复用；研究最早、最多</td><td>描述、ADL、多视图</td></tr><tr><td>实现</td><td>基于 SA 的开发过程支持、SA→实现的过渡（模型映射、构件组装、中间件）、基于 SA 的测试</td><td>过渡、映射</td></tr><tr><td>构件组装</td><td>支持可复用构件<b>互联</b>（连接子实现、中间件）；检测并消除<b>体系结构失配</b></td><td>互联、失配</td></tr><tr><td>部署</td><td>用高层视图描述软硬件模型，分析部署方案的<b>质量属性</b></td><td>部署方案</td></tr><tr><td>后开发</td><td>维护、演化、复用：<b>动态软件体系结构</b>、<b>体系结构恢复与重建</b></td><td>动态、重建</td></tr></tbody></table><div class="card mnemonic"><p><span class="tagline">助记</span>　生命周期六阶段——「需、设、实、组、部、后」。</p></div><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect x="0" y="0" width="720" height="300" fill="#ffffff"/>
+  <text x="360" y="26" text-anchor="middle" font-size="15" font-weight="bold" fill="#22303f">软件架构贯穿生命周期的六个阶段</text>
+  <rect x="30" y="46" width="200" height="66" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="130" y="72" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f4e79">① 需求分析</text>
+  <text x="130" y="94" text-anchor="middle" font-size="11" fill="#22303f">需求模型→SA 模型转换与追踪</text>
+  <rect x="260" y="46" width="200" height="66" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="360" y="72" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f4e79">② 设计（研究最早最多）</text>
+  <text x="360" y="94" text-anchor="middle" font-size="11" fill="#22303f">基本概念、ADL、多视图</text>
+  <rect x="490" y="46" width="200" height="66" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="590" y="72" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f4e79">③ 实现</text>
+  <text x="590" y="94" text-anchor="middle" font-size="11" fill="#22303f">模型映射、构件组装、中间件</text>
+  <line x1="230" y1="79" x2="249" y2="79" stroke="#1f4e79" stroke-width="1.5"/>
+  <polygon points="257,79 249,74.5 249,83.5" fill="#1f4e79"/>
+  <line x1="460" y1="79" x2="479" y2="79" stroke="#1f4e79" stroke-width="1.5"/>
+  <polygon points="487,79 479,74.5 479,83.5" fill="#1f4e79"/>
+  <line x1="590" y1="112" x2="590" y2="173" stroke="#1f4e79" stroke-width="1.5"/>
+  <polygon points="590,181 585.5,173 594.5,173" fill="#1f4e79"/>
+  <rect x="490" y="184" width="200" height="66" rx="6" fill="#f3f6ee" stroke="#4a6130" stroke-width="1.2"/>
+  <text x="590" y="210" text-anchor="middle" font-size="14" font-weight="bold" fill="#4a6130">④ 构件组装</text>
+  <text x="590" y="232" text-anchor="middle" font-size="11" fill="#22303f">连接子实现；检测消除架构失配</text>
+  <rect x="260" y="184" width="200" height="66" rx="6" fill="#f3f6ee" stroke="#4a6130" stroke-width="1.2"/>
+  <text x="360" y="210" text-anchor="middle" font-size="14" font-weight="bold" fill="#4a6130">⑤ 部署</text>
+  <text x="360" y="232" text-anchor="middle" font-size="11" fill="#22303f">软硬件模型；部署方案质量分析</text>
+  <rect x="30" y="184" width="200" height="66" rx="6" fill="#f3f6ee" stroke="#4a6130" stroke-width="1.2"/>
+  <text x="130" y="210" text-anchor="middle" font-size="14" font-weight="bold" fill="#4a6130">⑥ 后开发</text>
+  <text x="130" y="232" text-anchor="middle" font-size="11" fill="#22303f">动态架构；架构恢复与重建</text>
+  <line x1="490" y1="217" x2="471" y2="217" stroke="#4a6130" stroke-width="1.5"/>
+  <polygon points="463,217 471,212.5 471,221.5" fill="#4a6130"/>
+  <line x1="260" y1="217" x2="241" y2="217" stroke="#4a6130" stroke-width="1.5"/>
+  <polygon points="233,217 241,212.5 241,221.5" fill="#4a6130"/>
+  <text x="360" y="282" text-anchor="middle" font-size="12" fill="#6b7a8a">需求阶段面向问题空间，架构设计面向解空间，二者需保持可追踪性</text>
+</svg>
+<figcaption>软件架构与生命周期六阶段</figcaption></figure><p><b>设计阶段 SA 模型描述的三个层次</b> ⭐【高频考点】：</p><ol class="list"><li><b>SA 的基本概念</b>：模型由哪些元素组成、按何种原则组织。构件间的互联机制独立出来成为与构件同级的实体——<b>连接子</b>；现阶段描述方法是<b>构件和连接子的建模</b>。</li><li><b>体系结构描述语言（ADL）</b>：支持构件、连接子及其配置的描述。<b>对连接子的重视是区分 ADL 与其他建模语言的重要特征</b>。典型 ADL：UniCon、Rapide、Darwin、Wright、C2SADL、Acme、xADL、XYZ/ADL、ABC/ADL。</li><li><b>SA 模型的多视图表示</b>：从不同视角描述体系结构，体现<b>关注点分离</b>思想。</li></ol><p><b>典型多视图方案对比</b> ⭐【高频考点】【易错】：</p><table class="tbl"><thead><tr><th>模型/标准</th><th>提出方</th><th>视图组成</th></tr></thead><tbody><tr><td><b>4+1 模型</b></td><td>Kruchten</td><td>逻辑视图、进程视图、开发视图、物理视图 + 统一的<b>场景</b></td></tr><tr><td>Hofmeister 4 视图</td><td>Hofmeister</td><td>概念视图、模块视图、执行视图、代码视图</td></tr><tr><td>Views and Beyond</td><td>CMU-SEI</td><td>模块视图、构件和连接子视图、分配视图</td></tr><tr><td>IEEE 1471-2000</td><td>IEEE</td><td>软件密集型系统体系结构描述推荐实践（标准，非视图清单）；同类还有 RM-ODP、UML、Zachman 框架</td></tr></tbody></table><p>【易错】4+1 的「+1」是<b>场景</b>（用例），不是第五个视图种类；Hofmeister 的「代码视图」不要与 4+1 的「开发视图」张冠李戴。现阶段 ADL 大多<b>没有显式支持多视图</b>。 <b>构件组装阶段的体系结构失配</b> ⭐：Garlan 等人 1995 年提出，指复用构件对体系结构和环境的<b>假设</b>与实际状况不同导致的冲突，分三类：①<b>由构件引起</b>（基础设施、控制模型、数据模型）；②<b>由连接子引起</b>（交互协议、连接子数据模型）；③<b>对全局体系结构的假设冲突</b>。<b>后开发阶段两个方向</b>：动态软件体系结构（运行时架构可改变：内部执行导致 / 外部请求重配置）与体系结构恢复重建（从已实现系统获取架构，方法有手工重建、工具支持的手工重建、查询语言自动聚集、数据挖掘四类）。</p><h4>3. 软件架构的重要性（7.1.3）</h4><p>架构设计是<b>降低成本、改进质量、按时按需交付产品</b>的关键因素，教材列出八点：</p><table class="tbl"><thead><tr><th>#</th><th>重要性</th><th>一句话解释</th></tr></thead><tbody><tr><td>1</td><td>满足系统品质</td><td>性能、安全、可维护等质量靠架构元素交互实现，可尽早评估</td></tr><tr><td>2</td><td>使受益人达成一致目标</td><td>文档化架构让涉众讨论、权衡、达成共识（架构师主要职责）</td></tr><tr><td>3</td><td>支持计划编制</td><td>构件依赖关系支撑任务划分、日程、成本与风险管理</td></tr><tr><td>4</td><td>对系统开发的指导性</td><td>明确定义组件、接口、通信与标准，给设计实现提供框架</td></tr><tr><td>5</td><td>有效管理复杂性</td><td>高层抽象 + 递归分解，把大问题拆小</td></tr><tr><td>6</td><td>为复用奠定基础</td><td>支持大粒度资源复用（现货组件、既有系统、封装应用）</td></tr><tr><td>7</td><td>降低维护费用</td><td>把维护人员当作主要涉众，内建维护机制与可扩充性</td></tr><tr><td>8</td><td>支持冲突分析</td><td>变更前可推断影响：改一个构件能分析波及哪些构件</td></tr></tbody></table><div class="card mnemonic"><p><span class="tagline">助记</span>　重要性八条——「品质、共识、计划、指导、降繁、复用、省维护、析冲突」。</p></div></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>4</td><td>ADL 的特征</td><td>支持构件、连接子及配置；<b>重视连接子</b>是区别于其他建模语言的标志</td><td>ADL 大多不显式支持多视图</td></tr><tr><td>6</td><td>体系结构失配</td><td>构件假设与环境实际不同导致冲突；分构件、连接子、全局架构三类</td><td>Garlan 等 1995 年提出</td></tr><tr><td>1</td><td>架构定义</td><td>构件 + 外部可见属性 + 相互关系（Bass 定义）</td><td>架构是「表达」不是可运行软件</td></tr><tr><td>3</td><td>生命周期六阶段</td><td>需求、设计、实现、构件组装、部署、后开发</td><td>「构件组装」独立成阶段，别漏</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>1.</b> 根据 Bass 等人的定义，软件体系结构不包括下列哪项内容？</p></div><div class="quiz"><p class="q"><b>2.</b> 在软件架构生命周期中，研究「动态软件体系结构」和「体系结构恢复与重建」属于哪个阶段？</p></div><div class="quiz"><p class="q"><b>4.</b> ABSD 方法的三个基础是功能分解、选择体系结构风格实现质量和商业需求，以及？</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>1.</b> D。架构包括构件、构件的外部可见属性和相互关系，不关心内部算法实现细节。</p><p><b>2.</b> D。后开发阶段围绕维护、演化、复用，典型方向是动态软件体系结构与体系结构恢复重建。</p><p><b>4.</b> A。ABSD 三基础：功能分解、通过选择架构风格实现质量和商业需求、软件模板的使用。</p></div></details></section>
+  <footer>第 07 章 · 2.1 软件架构概念 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a>下一讲：<a href="2.2基于架构的软件开发方法 ABSD精讲.html">2.2基于架构的软件开发方法 ABSD</a></footer>
+</div>
+</body>
+</html>

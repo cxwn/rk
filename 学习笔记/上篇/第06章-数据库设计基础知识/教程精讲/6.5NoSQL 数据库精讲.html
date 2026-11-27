@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6.5 NoSQL 数据库 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#15803d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#166534 0%,#15803d 55%,#22c55e 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 06 章 · 第 4 讲</div>
+    <h1>6.5 NoSQL 数据库</h1>
+    <p class="sub">定义、用途；列式、键值、文档、图数据库 6.5、6.5.1；四层框架与适用场景 6.5.2</p>
+    <div class="tags"><span class="tag">考点精讲</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">6.5</span>NoSQL 数据库</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><p><b>1. 四种类型与共同特点</b> ⭐【重点】【高频考点】 NoSQL 常解释为 <b>Not Only SQL</b>，泛指非关系型数据库，不是简单“反对 SQL”。它面向海量、多类型、高并发数据，通常以灵活模型和分布式扩展能力满足业务需求。</p><table class="tbl"><thead><tr><th>类型</th><th>数据组织与适用场景</th><th>代表产品</th></tr></thead><tbody><tr><td>列式存储</td><td>按列/列族组织，适合分布式海量数据与分析</td><td>Cassandra、HBase、Riak</td></tr><tr><td>键值存储</td><td>通过键和哈希表定位值，简单易部署；只查值的一小部分时效率较差</td><td>Redis、Oracle BDB</td></tr><tr><td>文档型</td><td>存储 JSON 等半结构化、可嵌套文档，可看作键值模型升级</td><td>MongoDB、CouchDB、SequoiaDB</td></tr><tr><td>图数据库</td><td>以结点和边表达关系，适合社交、交通、生物网络</td><td>Neo4j、InfoGrid</td></tr></tbody></table><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="400" fill="#ffffff"/>
+  <text x="360" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f4e79">四类 NoSQL 数据库的数据组织方式</text>
+  <rect x="20" y="60" width="155" height="300" rx="8" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="97" y="91" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f4e79">列式存储</text>
+  <rect x="42" y="115" width="110" height="105" fill="#ffffff" stroke="#6b7a8a"/>
+  <rect x="42" y="115" width="110" height="28" fill="#1f4e79"/>
+  <rect x="79" y="143" width="37" height="77" fill="#fdf0e6"/>
+  <line x1="79" y1="115" x2="79" y2="220" stroke="#6b7a8a"/>
+  <line x1="116" y1="115" x2="116" y2="220" stroke="#6b7a8a"/>
+  <line x1="42" y1="143" x2="152" y2="143" stroke="#6b7a8a"/>
+  <line x1="42" y1="169" x2="152" y2="169" stroke="#d5dde5"/>
+  <line x1="42" y1="195" x2="152" y2="195" stroke="#d5dde5"/>
+  <text x="97" y="248" text-anchor="middle" font-size="13" fill="#22303f">按列／列族组织</text>
+  <text x="97" y="275" text-anchor="middle" font-size="12" fill="#6b7a8a">海量数据与分析</text>
+  <text x="97" y="314" text-anchor="middle" font-size="12" fill="#1f4e79">Cassandra</text>
+  <text x="97" y="339" text-anchor="middle" font-size="12" fill="#1f4e79">HBase、Riak</text>
+  <rect x="195" y="60" width="155" height="300" rx="8" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="272" y="91" text-anchor="middle" font-size="16" font-weight="bold" fill="#c05621">键值存储</text>
+  <rect x="208" y="135" width="52" height="42" rx="5" fill="#ffffff" stroke="#c05621"/>
+  <text x="234" y="162" text-anchor="middle" font-size="13" fill="#22303f">Key</text>
+  <line x1="260" y1="156" x2="279" y2="156" stroke="#c05621" stroke-width="1.5"/>
+  <polygon points="287,156 279,151.5 279,160.5" fill="#c05621"/>
+  <rect x="290" y="135" width="48" height="42" rx="5" fill="#ffffff" stroke="#c05621"/>
+  <text x="314" y="162" text-anchor="middle" font-size="13" fill="#22303f">Value</text>
+  <text x="272" y="205" text-anchor="middle" font-size="12" fill="#6b7a8a">哈希定位，简单易部署</text>
+  <text x="272" y="248" text-anchor="middle" font-size="13" fill="#22303f">按键快速读写整个值</text>
+  <text x="272" y="275" text-anchor="middle" font-size="12" fill="#6b7a8a">局部查值效率较低</text>
+  <text x="272" y="327" text-anchor="middle" font-size="12" fill="#c05621">Redis、Oracle BDB</text>
+  <rect x="370" y="60" width="155" height="300" rx="8" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="447" y="91" text-anchor="middle" font-size="16" font-weight="bold" fill="#4a6130">文档型</text>
+  <rect x="393" y="115" width="108" height="110" rx="5" fill="#ffffff" stroke="#8aa15c"/>
+  <text x="406" y="141" font-size="13" fill="#4a6130">{</text>
+  <text x="414" y="164" font-size="12" fill="#22303f">"name": "林"</text>
+  <text x="414" y="187" font-size="12" fill="#22303f">"tags": [...]</text>
+  <text x="406" y="213" font-size="13" fill="#4a6130">}</text>
+  <text x="447" y="251" text-anchor="middle" font-size="13" fill="#22303f">JSON 等半结构化文档</text>
+  <text x="447" y="278" text-anchor="middle" font-size="12" fill="#6b7a8a">支持嵌套键值</text>
+  <text x="447" y="314" text-anchor="middle" font-size="12" fill="#4a6130">MongoDB、CouchDB</text>
+  <text x="447" y="339" text-anchor="middle" font-size="12" fill="#4a6130">SequoiaDB</text>
+  <rect x="545" y="60" width="155" height="300" rx="8" fill="#f6f9fc" stroke="#6b7a8a"/>
+  <text x="622" y="91" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f4e79">图数据库</text>
+  <line x1="598" y1="145" x2="637" y2="142" stroke="#6b7a8a" stroke-width="1.5"/>
+  <line x1="643" y1="154" x2="614" y2="188" stroke="#6b7a8a" stroke-width="1.5"/>
+  <line x1="595" y1="185" x2="589" y2="164" stroke="#6b7a8a" stroke-width="1.5"/>
+  <circle cx="580" cy="147" r="18" fill="#eaf1f8" stroke="#1f4e79"/>
+  <circle cx="655" cy="140" r="18" fill="#fdf0e6" stroke="#c05621"/>
+  <circle cx="602" cy="202" r="18" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="622" y="250" text-anchor="middle" font-size="13" fill="#22303f">结点＋边表达关系</text>
+  <text x="622" y="277" text-anchor="middle" font-size="12" fill="#6b7a8a">社交、交通网络</text>
+  <text x="622" y="327" text-anchor="middle" font-size="12" fill="#1f4e79">Neo4j、InfoGrid</text>
+  <text x="360" y="385" text-anchor="middle" font-size="13" fill="#6b7a8a">共同特点：易扩展｜大数据量高性能｜模型灵活｜高可用</text>
+</svg>
+<figcaption>四类NoSQL数据库的数据组织方式</figcaption></figure><p>共同特点是<b>易扩展、大数据量下高性能、数据模型灵活、高可用</b>。不能把它们误记成“所有 NoSQL 都绝对不支持事务或 SQL”；本章强调的是不保证传统关系数据库那样的 ACID 与固定关系模式。 <b>2. 四层体系框架与适用场景</b> ⭐【重点】</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="400" fill="#ffffff"/>
+  <text x="360" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f4e79">NoSQL 四层体系框架（由下至上）</text>
+  <rect x="25" y="60" width="85" height="55" rx="6" fill="#f6f9fc" stroke="#6b7a8a"/>
+  <text x="67" y="93" text-anchor="middle" font-size="14" fill="#22303f">上层应用</text>
+  <line x1="110" y1="87" x2="119" y2="87" stroke="#1f4e79" stroke-width="1.5"/>
+  <polygon points="127,87 119,82.5 119,91.5" fill="#1f4e79"/>
+  <rect x="130" y="60" width="460" height="55" rx="7" fill="#1f4e79" stroke="#1f4e79"/>
+  <text x="185" y="94" font-size="16" font-weight="bold" fill="#ffffff">④ 接口层</text>
+  <text x="310" y="82" font-size="11.5" fill="#ffffff">REST｜Thrift｜Map/Reduce</text>
+  <text x="310" y="103" font-size="11.5" fill="#ffffff">Get/Put｜特定语言 API</text>
+  <rect x="130" y="130" width="460" height="55" rx="7" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="185" y="164" font-size="16" font-weight="bold" fill="#1f4e79">③ 数据逻辑模型层</text>
+  <text x="365" y="164" font-size="13" fill="#22303f">数据的逻辑表现形式</text>
+  <rect x="130" y="200" width="460" height="55" rx="7" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="185" y="234" font-size="16" font-weight="bold" fill="#c05621">② 数据分布层</text>
+  <text x="335" y="234" font-size="13" fill="#22303f">CAP 支持｜多数据中心｜动态部署</text>
+  <rect x="130" y="270" width="460" height="55" rx="7" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="185" y="304" font-size="16" font-weight="bold" fill="#4a6130">① 数据持久层</text>
+  <text x="335" y="304" font-size="13" fill="#22303f">内存｜硬盘｜内存＋硬盘｜可插拔</text>
+  <text x="625" y="220" font-size="12" fill="#6b7a8a" transform="rotate(-90 625 220)">逐层支撑</text>
+  <rect x="70" y="345" width="580" height="38" rx="6" fill="#f3f6ee"/>
+  <text x="360" y="370" text-anchor="middle" font-size="13" fill="#4a6130">适用：模型较简单｜需灵活扩展｜高性能｜一致性要求不苛刻｜Key 易映射复杂值</text>
+</svg>
+<figcaption>NoSQL四层体系框架</figcaption></figure><table class="tbl"><thead><tr><th>层次（由下至上）</th><th>主要内容</th></tr></thead><tbody><tr><td>数据持久层</td><td>内存、硬盘、内存＋硬盘、定制可插拔</td></tr><tr><td>数据分布层</td><td>CAP 支持、多数据中心、动态部署与水平扩展</td></tr><tr><td>数据逻辑模型层</td><td>数据的逻辑表现形式</td></tr><tr><td>接口层</td><td>REST、Thrift、Map/Reduce、Get/Put、特定语言 API</td></tr></tbody></table><p>适用信号：数据模型较简单、需要灵活 IT 系统、性能要求高、不要求高度一致性、给定 key 易映射复杂值。若业务高度依赖复杂关联、强一致事务，则不能只凭“数据量大”就改用 NoSQL。</p><div class="card mnemonic"><p><span class="tagline">助记</span>　NoSQL 四层自下而上“持—分—逻—接”：先落盘，再分布，再定模型，最后给接口。</p></div></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>18</td><td>NoSQL</td><td>四类为列式、键值、文档、图；四层为持、分、逻、接</td><td>NoSQL 不等于“不要 SQL”或“绝不支持事务”</td></tr><tr><td>2</td><td>数据模型三要素</td><td>数据结构、数据操作、约束条件</td><td>数据模型不包括“数据字典”这一独立第四要素</td></tr><tr><td>17</td><td>嵌入式 SQL 与 ODBC</td><td>前者靠预编译，后者靠数据源与驱动屏蔽异构</td><td>ODBC 应用不直接调用具体 DBMS 内部接口</td></tr><tr><td>4</td><td>两级映像</td><td>外/概映像保逻辑独立，概/内映像保物理独立</td><td>改内模式对应物理独立，不是逻辑独立</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>2.</b> 在不改变外模式和应用程序的情况下调整数据库的索引与文件组织，主要体现了：</p></div><div class="quiz"><p class="q"><b>11.</b> 需要直接存储结构灵活、可嵌套的 JSON 文档时，最匹配的 NoSQL 类型是：</p></div><div class="quiz"><p class="q"><b>12.</b> NoSQL 四层体系框架由下至上的正确顺序是：</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>2.</b> A。内模式或存储结构改变而概念模式、外模式及应用可保持稳定，属于物理数据独立性。</p><p><b>11.</b> B。文档型数据库以 JSON 等格式保存半结构化、可嵌套文档。</p><p><b>12.</b> D。四层自下而上是数据持久层、数据分布层、数据逻辑模型层、接口层。</p></div></details></section><section class="sec" id="quiz-all"><h2 class="sec-title"><span class="no">全章</span>全章练习与参考答案</h2><div class="quiz"><p class="q"><b>1.</b> 某系统由数据库、数据库管理系统、应用程序、硬件及数据库管理员共同组成，该整体最准确的称谓是：</p></div><div class="quiz"><p class="q"><b>2.</b> 在不改变外模式和应用程序的情况下调整数据库的索引与文件组织，主要体现了：</p></div><div class="quiz"><p class="q"><b>3.</b> 关于关系数据库术语，下列说法正确的是：</p></div><div class="quiz"><p class="q"><b>4.</b> 等值连接与自然连接的主要区别是自然连接：</p></div><div class="quiz"><p class="q"><b>5.</b> 选课关系 <code>SC(学号,课程号,姓名,成绩)</code> 的码为 <code>(学号,课程号)</code>，且存在 <code>学号→姓名</code>。该关系不满足 2NF 的直接原因是：</p></div><div class="quiz"><p class="q"><b>6.</b> 某关系已达到 3NF，但存在一个非平凡函数依赖 <code>X→Y</code>，其中 X 不含任何候选码。由此可判定它：</p></div><div class="quiz"><p class="q"><b>7.</b> 将学生与课程之间的 M:N 选课联系转换为关系模式，通常应：</p></div><div class="quiz"><p class="q"><b>8.</b> 合并分 E-R 图时，同一“身高”属性在一个局部图中以厘米为单位，在另一个局部图中以米为单位，这属于：</p></div><div class="quiz"><p class="q"><b>9.</b> 关于反规范化，下列说法正确的是：</p></div><div class="quiz"><p class="q"><b>10.</b> 嵌入式 SQL 的宿主语言编译器不能直接识别 SQL，数据库厂商通常首先提供：</p></div><div class="quiz"><p class="q"><b>11.</b> 需要直接存储结构灵活、可嵌套的 JSON 文档时，最匹配的 NoSQL 类型是：</p></div><div class="quiz"><p class="q"><b>12.</b> NoSQL 四层体系框架由下至上的正确顺序是：</p></div><details><summary>点开核对全章参考答案</summary><div class="ans"><p><b>1.</b> C。DBS 是包含 DB、DBMS、应用、硬件和人员等的完整系统。</p><p><b>2.</b> A。内模式或存储结构改变而概念模式、外模式及应用可保持稳定，属于物理数据独立性。</p><p><b>3.</b> C。候选码可有多个；度是属性数，主属性可出现在任一候选码中，外码不必是本关系主码。</p><p><b>4.</b> D。自然连接按同名属性等值匹配，并在结果中去掉重复属性列。</p><p><b>5.</b> B。码的一部分“学号”就能决定非主属性“姓名”，构成部分函数依赖。</p><p><b>6.</b> A。BCNF 要求每个非平凡函数依赖的决定因素都含码，题设直接违反该条件。</p><p><b>7.</b> C。M:N 联系通常独立成关系，以双方码及联系属性描述，双方码共同构成主码。</p><p><b>8.</b> A。同一属性的数据单位不一致属于属性冲突。</p><p><b>9.</b> C。反规范化是在规范化基础上为读性能主动增加受控冗余，并需处理同步成本。</p><p><b>10.</b> A。预编译器把嵌入式 SQL 转成宿主语言可处理的函数调用等代码。</p><p><b>11.</b> B。文档型数据库以 JSON 等格式保存半结构化、可嵌套文档。</p><p><b>12.</b> D。四层自下而上是数据持久层、数据分布层、数据逻辑模型层、接口层。</p></div></details></section>
+  <footer>第 06 章 · 6.5 NoSQL 数据库 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="6.3数据库设计精讲.html">6.3数据库设计</a></footer>
+</div>
+</body>
+</html>

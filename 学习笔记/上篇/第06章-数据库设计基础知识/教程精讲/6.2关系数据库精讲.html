@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6.2 关系数据库 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#15803d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#166534 0%,#15803d 55%,#22c55e 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 06 章 · 第 2 讲</div>
+    <h1>6.2 关系数据库</h1>
+    <p class="sub">属性、域、度、候选码等；关系模式；三类完整性 6.2.1；集合、专门关系、比较及逻辑运算符 6.2.2；函数依赖、多值依赖、规范化 6.2.3</p>
+    <div class="tags"><span class="tag">考点精讲</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">6.2</span>关系数据库</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><p><b>1. 基本术语、关系模式与完整性</b> ⭐【重点】【高频考点】 关系模型用二维表同时表示实体及实体间联系。关系模式是相对稳定的“型”，关系实例是某一时刻的“值”；形式化定义为 <code>R(U,D,dom,F)</code>，常简写为 <code>R(U)</code>。</p><table class="tbl"><thead><tr><th>术语</th><th>必须掌握的含义</th></tr></thead><tbody><tr><td>属性、域</td><td>属性是列；域是该列允许取值的集合，关系模型要求域值原子化</td></tr><tr><td>元组、目（度）</td><td>元组是行；目或度是属性列数，不是行数</td></tr><tr><td>候选码</td><td>能唯一标识一个元组的极小属性或属性组，可有多个</td></tr><tr><td>主码</td><td>从候选码中选定的一个；主码属性唯一且非空</td></tr><tr><td>主属性</td><td>出现在<b>任一候选码</b>中的属性；其余为非主属性</td></tr><tr><td>外码</td><td>本关系中的属性参照另一关系（也可自参照）的候选码/主码</td></tr><tr><td>全码</td><td>全部属性合起来才构成候选码</td></tr></tbody></table><p>举例：<code>SC(学号,课程号,成绩)</code> 中，<code>(学号,课程号)</code> 是候选码，学号与课程号都是主属性；学号参照学生关系、课程号参照课程关系，因此二者又分别是外码。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="400" fill="#ffffff"/>
+  <text x="360" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f4e79">关系基本术语与三类完整性约束</text>
+  <text x="50" y="57" font-size="14" font-weight="bold" fill="#1f4e79">学生关系 S（关系实例）</text>
+  <rect x="50" y="70" width="620" height="140" fill="#ffffff" stroke="#1f4e79" stroke-width="1.4"/>
+  <rect x="50" y="70" width="620" height="42" fill="#1f4e79"/>
+  <line x1="205" y1="70" x2="205" y2="210" stroke="#1f4e79"/>
+  <line x1="360" y1="70" x2="360" y2="210" stroke="#1f4e79"/>
+  <line x1="515" y1="70" x2="515" y2="210" stroke="#1f4e79"/>
+  <line x1="50" y1="112" x2="670" y2="112" stroke="#1f4e79"/>
+  <line x1="50" y1="161" x2="670" y2="161" stroke="#d5dde5"/>
+  <text x="127" y="97" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">学号（主码）</text>
+  <text x="282" y="97" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">姓名</text>
+  <text x="437" y="97" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">系别</text>
+  <text x="592" y="97" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">年龄</text>
+  <text x="127" y="141" text-anchor="middle" font-size="14" fill="#22303f">S01</text>
+  <text x="282" y="141" text-anchor="middle" font-size="14" fill="#22303f">小林</text>
+  <text x="437" y="141" text-anchor="middle" font-size="14" fill="#22303f">计算机</text>
+  <text x="592" y="141" text-anchor="middle" font-size="14" fill="#22303f">20</text>
+  <text x="127" y="190" text-anchor="middle" font-size="14" fill="#22303f">S02</text>
+  <text x="282" y="190" text-anchor="middle" font-size="14" fill="#22303f">小周</text>
+  <text x="437" y="190" text-anchor="middle" font-size="14" fill="#22303f">数学</text>
+  <text x="592" y="190" text-anchor="middle" font-size="14" fill="#22303f">19</text>
+  <text x="360" y="231" text-anchor="middle" font-size="13" fill="#6b7a8a">每一列是属性；每一行是元组；属性个数是度；每列取值范围是域</text>
+  <rect x="25" y="255" width="205" height="120" rx="8" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="127" y="284" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f4e79">实体完整性</text>
+  <text x="127" y="313" text-anchor="middle" font-size="14" fill="#22303f">主码唯一且非空</text>
+  <text x="127" y="342" text-anchor="middle" font-size="13" fill="#6b7a8a">每个实体可唯一识别</text>
+  <rect x="258" y="255" width="205" height="120" rx="8" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="360" y="284" text-anchor="middle" font-size="16" font-weight="bold" fill="#c05621">参照完整性</text>
+  <text x="360" y="313" text-anchor="middle" font-size="14" fill="#22303f">外码为空或指向已有码</text>
+  <text x="360" y="342" text-anchor="middle" font-size="13" fill="#6b7a8a">引用不能“悬空”</text>
+  <rect x="490" y="255" width="205" height="120" rx="8" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="592" y="284" text-anchor="middle" font-size="16" font-weight="bold" fill="#4a6130">用户定义完整性</text>
+  <text x="592" y="313" text-anchor="middle" font-size="14" fill="#22303f">满足具体业务语义</text>
+  <text x="592" y="342" text-anchor="middle" font-size="13" fill="#6b7a8a">如年龄、库存取值范围</text>
+</svg>
+<figcaption>关系基本术语与三类完整性约束</figcaption></figure><table class="tbl"><thead><tr><th>完整性</th><th>规则</th><th>生活化例子</th></tr></thead><tbody><tr><td>实体完整性</td><td>主码唯一且所有主码属性非空</td><td>每张借书证必须有唯一证号，不能空着</td></tr><tr><td>参照完整性</td><td>外码取空（允许时）或等于被参照关系中已有码值</td><td>借阅记录不能指向不存在的读者</td></tr><tr><td>用户定义完整性</td><td>满足具体业务语义，如范围、格式、检查约束</td><td>图书库存量不得小于 0</td></tr></tbody></table><p><b>2. 关系运算</b> ⭐【重点】【高频考点】【易错】</p><div class="card quote"><p><span class="tagline">要点</span>　教材原文：关系操作的特点是操作对象和操作结果都是集合。</p></div><p><b>五种基本关系代数运算是并、差、广义笛卡儿积、选择、投影</b>；交、连接、除等可由基本运算导出。并、交、差要求参与关系具有相容结构（同目且对应属性域相同）。</p><table class="tbl"><thead><tr><th>运算</th><th>记法与结果</th><th>识别要点</th></tr></thead><tbody><tr><td>并、交、差</td><td><code>R∪S</code>、<code>R∩S</code>、<code>R−S</code></td><td>分别取“属于任一”“同时属于”“只属于 R”</td></tr><tr><td>广义笛卡儿积</td><td><code>R×S</code></td><td>列数相加、元组数相乘，是无条件拼接</td></tr><tr><td>选择</td><td><code>σF(R)</code></td><td>按条件选<b>行</b>，水平方向</td></tr><tr><td>投影</td><td><code>πA(R)</code></td><td>选<b>列</b>并去掉重复元组，垂直方向</td></tr><tr><td>θ/等值连接</td><td>从 <code>R×S</code> 中选取满足条件的元组</td><td>θ 为 <code>=</code> 时是等值连接，通常保留重复列</td></tr><tr><td>自然连接</td><td>同名同域属性等值连接，并删除重复属性列</td><td>同时做行、列方向处理；无公共属性时退化为笛卡儿积</td></tr><tr><td>除</td><td><code>R÷S</code></td><td>找 R 中与 S 的<b>全部</b>目标值都关联的对象</td></tr><tr><td>外连接</td><td>左、右、全外连接</td><td>保留不匹配元组，缺失侧补 <code>NULL</code></td></tr><tr><td>广义投影</td><td>投影列表允许算术表达式</td><td>可直接生成计算列</td></tr><tr><td>聚集</td><td><code>sum/avg/count/min/max</code></td><td>输入值的集合，返回单一值；<code>distinct</code> 可先去重</td></tr></tbody></table><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 500" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="500" fill="#ffffff"/>
+  <text x="360" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f4e79">选择、投影、自然连接与除运算</text>
+  <rect x="20" y="50" width="330" height="190" rx="8" fill="#fbfdff" stroke="#d5dde5"/>
+  <text x="185" y="78" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f4e79">选择 σ：按条件筛行</text>
+  <rect x="40" y="98" width="125" height="95" fill="#ffffff" stroke="#6b7a8a"/>
+  <rect x="40" y="98" width="125" height="30" fill="#eaf1f8"/>
+  <line x1="40" y1="128" x2="165" y2="128" stroke="#6b7a8a"/>
+  <line x1="40" y1="150" x2="165" y2="150" stroke="#d5dde5"/>
+  <line x1="40" y1="172" x2="165" y2="172" stroke="#d5dde5"/>
+  <text x="102" y="119" text-anchor="middle" font-size="12" fill="#1f4e79">学号　成绩</text>
+  <text x="102" y="143" text-anchor="middle" font-size="12" fill="#22303f">S1　　80</text>
+  <text x="102" y="165" text-anchor="middle" font-size="12" fill="#22303f">S2　　55</text>
+  <text x="102" y="187" text-anchor="middle" font-size="12" fill="#22303f">S3　　90</text>
+  <line x1="165" y1="145" x2="224" y2="145" stroke="#1f4e79" stroke-width="1.5"/>
+  <polygon points="232,145 224,140.5 224,149.5" fill="#1f4e79"/>
+  <rect x="235" y="112" width="90" height="68" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="280" y="138" text-anchor="middle" font-size="12" fill="#22303f">S1　80</text>
+  <text x="280" y="164" text-anchor="middle" font-size="12" fill="#22303f">S3　90</text>
+  <text x="185" y="218" text-anchor="middle" font-size="13" fill="#6b7a8a">条件：成绩 ≥ 60；列不变，行减少</text>
+  <rect x="370" y="50" width="330" height="190" rx="8" fill="#fbfdff" stroke="#d5dde5"/>
+  <text x="535" y="78" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f4e79">投影 π：取列并去重</text>
+  <rect x="390" y="98" width="130" height="95" fill="#ffffff" stroke="#6b7a8a"/>
+  <rect x="390" y="98" width="130" height="30" fill="#eaf1f8"/>
+  <line x1="455" y1="98" x2="455" y2="193" stroke="#6b7a8a"/>
+  <line x1="390" y1="128" x2="520" y2="128" stroke="#6b7a8a"/>
+  <line x1="390" y1="150" x2="520" y2="150" stroke="#d5dde5"/>
+  <line x1="390" y1="172" x2="520" y2="172" stroke="#d5dde5"/>
+  <text x="422" y="119" text-anchor="middle" font-size="12" fill="#1f4e79">学号</text>
+  <text x="487" y="119" text-anchor="middle" font-size="12" fill="#1f4e79">姓名</text>
+  <text x="422" y="143" text-anchor="middle" font-size="12" fill="#22303f">S1</text>
+  <text x="487" y="143" text-anchor="middle" font-size="12" fill="#22303f">小林</text>
+  <text x="422" y="165" text-anchor="middle" font-size="12" fill="#22303f">S2</text>
+  <text x="487" y="165" text-anchor="middle" font-size="12" fill="#22303f">小周</text>
+  <line x1="520" y1="145" x2="569" y2="145" stroke="#1f4e79" stroke-width="1.5"/>
+  <polygon points="577,145 569,140.5 569,149.5" fill="#1f4e79"/>
+  <rect x="580" y="105" width="90" height="82" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="625" y="130" text-anchor="middle" font-size="12" fill="#4a6130">姓名</text>
+  <text x="625" y="153" text-anchor="middle" font-size="12" fill="#22303f">小林</text>
+  <text x="625" y="176" text-anchor="middle" font-size="12" fill="#22303f">小周</text>
+  <text x="535" y="218" text-anchor="middle" font-size="13" fill="#6b7a8a">垂直取列；重复元组要消除</text>
+  <rect x="20" y="265" width="330" height="215" rx="8" fill="#fbfdff" stroke="#d5dde5"/>
+  <text x="185" y="293" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f4e79">自然连接</text>
+  <rect x="35" y="320" width="75" height="65" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="72" y="345" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f4e79">R</text>
+  <text x="72" y="370" text-anchor="middle" font-size="12" fill="#22303f">学号,姓名</text>
+  <text x="123" y="357" text-anchor="middle" font-size="12" fill="#c05621">连接</text>
+  <rect x="140" y="320" width="80" height="65" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="180" y="345" text-anchor="middle" font-size="13" font-weight="bold" fill="#c05621">S</text>
+  <text x="180" y="370" text-anchor="middle" font-size="12" fill="#22303f">学号,成绩</text>
+  <line x1="220" y1="352" x2="239" y2="352" stroke="#1f4e79" stroke-width="1.5"/>
+  <polygon points="247,352 239,347.5 239,356.5" fill="#1f4e79"/>
+  <rect x="250" y="310" width="85" height="85" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="292" y="338" text-anchor="middle" font-size="12" fill="#4a6130">学号</text>
+  <text x="292" y="360" text-anchor="middle" font-size="12" fill="#22303f">姓名</text>
+  <text x="292" y="382" text-anchor="middle" font-size="12" fill="#22303f">成绩</text>
+  <text x="185" y="424" text-anchor="middle" font-size="13" fill="#22303f">同名学号等值匹配</text>
+  <text x="185" y="450" text-anchor="middle" font-size="13" fill="#6b7a8a">结果只保留一个“学号”列</text>
+  <rect x="370" y="265" width="330" height="215" rx="8" fill="#fbfdff" stroke="#d5dde5"/>
+  <text x="535" y="293" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f4e79">除运算 ÷：关键词“全部”</text>
+  <rect x="392" y="318" width="125" height="65" rx="5" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="454" y="344" text-anchor="middle" font-size="13" fill="#1f4e79">R（学生，课程）</text>
+  <text x="454" y="369" text-anchor="middle" font-size="12" fill="#22303f">记录实际选课</text>
+  <text x="531" y="357" text-anchor="middle" font-size="22" fill="#c05621">÷</text>
+  <rect x="550" y="318" width="125" height="65" rx="5" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="612" y="344" text-anchor="middle" font-size="13" fill="#c05621">S（课程）</text>
+  <text x="612" y="369" text-anchor="middle" font-size="12" fill="#22303f">指定全部课程</text>
+  <rect x="420" y="410" width="230" height="45" rx="6" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="535" y="438" text-anchor="middle" font-size="14" font-weight="bold" fill="#4a6130">结果：选修全部指定课程的学生</text>
+</svg>
+<figcaption>选择、投影、自然连接与除运算的直观含义</figcaption></figure><p>举例：要查“选修了全部指定课程的学生”，关键词是“全部”，应想到除法；若只查“选修过其中某一门”，不能用除法。 <b>3. 函数依赖与多值依赖</b> ⭐【重点】【高频考点】 <code>X→Y</code> 表示：任意两个元组只要在 X 上相同，就必须在 Y 上相同。函数依赖由<b>业务语义</b>决定，不能根据某张表当前恰好没有反例就下结论。</p><table class="tbl"><thead><tr><th>类型</th><th>判定</th><th>典型例子</th></tr></thead><tbody><tr><td>平凡依赖</td><td><code>Y⊆X</code></td><td><code>(学号,姓名)→姓名</code></td></tr><tr><td>完全函数依赖</td><td>X 决定 Y，且 X 的任何真子集都不能决定 Y</td><td><code>(学号,课程号)→成绩</code></td></tr><tr><td>部分函数依赖</td><td>X 决定 Y，但 X 的某个真子集也能决定 Y</td><td><code>(学号,课程号)→姓名</code>，因为学号已能决定姓名</td></tr><tr><td>传递依赖</td><td><code>X→Y</code>、<code>Y→Z</code>，且 Y 不决定 X，Z 不直接属于 X</td><td><code>学号→状态→城市</code></td></tr></tbody></table><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="360" fill="#ffffff"/>
+  <text x="360" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f4e79">完全、部分与传递函数依赖</text>
+  <rect x="20" y="55" width="210" height="260" rx="8" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="125" y="84" text-anchor="middle" font-size="17" font-weight="bold" fill="#4a6130">完全函数依赖</text>
+  <rect x="45" y="105" width="160" height="42" rx="5" fill="#ffffff" stroke="#8aa15c"/>
+  <text x="125" y="132" text-anchor="middle" font-size="14" fill="#22303f">（学号，课程号）</text>
+  <line x1="125" y1="147" x2="125" y2="209" stroke="#4a6130" stroke-width="1.6"/>
+  <polygon points="125,217 120.5,209 129.5,209" fill="#4a6130"/>
+  <rect x="85" y="220" width="80" height="40" rx="5" fill="#ffffff" stroke="#8aa15c"/>
+  <text x="125" y="246" text-anchor="middle" font-size="15" fill="#22303f">成绩</text>
+  <text x="125" y="287" text-anchor="middle" font-size="13" fill="#4a6130">去掉任一属性都不能决定</text>
+  <rect x="255" y="55" width="210" height="260" rx="8" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="360" y="84" text-anchor="middle" font-size="17" font-weight="bold" fill="#c05621">部分函数依赖</text>
+  <rect x="280" y="105" width="160" height="42" rx="5" fill="#ffffff" stroke="#c05621"/>
+  <text x="360" y="132" text-anchor="middle" font-size="14" fill="#22303f">（学号，课程号）</text>
+  <line x1="360" y1="147" x2="360" y2="209" stroke="#c05621" stroke-width="1.6"/>
+  <polygon points="360,217 355.5,209 364.5,209" fill="#c05621"/>
+  <rect x="320" y="220" width="80" height="40" rx="5" fill="#ffffff" stroke="#c05621"/>
+  <text x="360" y="246" text-anchor="middle" font-size="15" fill="#22303f">姓名</text>
+  <text x="360" y="287" text-anchor="middle" font-size="13" fill="#c05621">学号单独即可决定姓名</text>
+  <rect x="490" y="55" width="210" height="260" rx="8" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="595" y="79" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f4e79">传递依赖</text>
+  <rect x="555" y="91" width="80" height="35" rx="5" fill="#ffffff" stroke="#1f4e79"/>
+  <text x="595" y="114" text-anchor="middle" font-size="14" fill="#22303f">学号 X</text>
+  <line x1="595" y1="126" x2="595" y2="144" stroke="#1f4e79" stroke-width="1.5"/>
+  <polygon points="595,152 590.5,144 599.5,144" fill="#1f4e79"/>
+  <rect x="555" y="155" width="80" height="35" rx="5" fill="#ffffff" stroke="#1f4e79"/>
+  <text x="595" y="178" text-anchor="middle" font-size="14" fill="#22303f">状态 Y</text>
+  <line x1="595" y1="190" x2="595" y2="208" stroke="#1f4e79" stroke-width="1.5"/>
+  <polygon points="595,216 590.5,208 599.5,208" fill="#1f4e79"/>
+  <rect x="555" y="219" width="80" height="35" rx="5" fill="#ffffff" stroke="#1f4e79"/>
+  <text x="595" y="242" text-anchor="middle" font-size="14" fill="#22303f">城市 Z</text>
+  <text x="595" y="285" text-anchor="middle" font-size="13" fill="#1f4e79">X→Y，Y→Z</text>
+  <text x="360" y="342" text-anchor="middle" font-size="14" font-weight="bold" fill="#c05621">判断依赖看业务语义，不能只看某一时刻的数据</text>
+</svg>
+<figcaption>完全、部分与传递函数依赖</figcaption></figure><p>多值依赖 <code>X→→Y</code> 表示：给定 X 后，Y 的一组取值只由 X 决定，并与剩余属性 Z 无关。它具有对称性；函数依赖可看作多值依赖的特例。 <b>4. 规范化</b> ⭐【重点】【高频考点】【易错】 规范化的目的，是通过模式分解减少冗余以及插入、删除、修改异常。低级范式集合包含高级范式集合，即满足 4NF 必满足 BCNF、3NF、2NF、1NF。</p><table class="tbl"><thead><tr><th>范式</th><th>核心判定</th><th>主要消除的问题</th></tr></thead><tbody><tr><td>1NF</td><td>每个属性值都不可再分，保持原子性</td><td>非原子字段</td></tr><tr><td>2NF</td><td>在 1NF 上，每个非主属性都完全依赖于每个候选码</td><td>非主属性对码的部分依赖</td></tr><tr><td>3NF</td><td>在 2NF 上，不存在非主属性对码的传递依赖</td><td>非主属性对码的传递依赖</td></tr><tr><td>BCNF</td><td>每个非平凡函数依赖的决定因素 X 都含有码（即为超码）</td><td>主属性相关的部分、传递依赖及非码决定因素</td></tr><tr><td>4NF</td><td>每个非平凡多值依赖的决定因素 X 都含有码</td><td>非平凡且非函数依赖的多值依赖</td></tr></tbody></table><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 470" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="470" fill="#ffffff"/>
+  <text x="360" y="28" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f4e79">规范化阶梯与供应关系分解</text>
+  <rect x="20" y="55" width="120" height="140" rx="7" fill="#f6f9fc" stroke="#6b7a8a"/>
+  <text x="80" y="86" text-anchor="middle" font-size="19" font-weight="bold" fill="#22303f">1NF</text>
+  <text x="80" y="120" text-anchor="middle" font-size="14" fill="#22303f">属性值原子</text>
+  <text x="80" y="150" text-anchor="middle" font-size="12" fill="#6b7a8a">每项不可再分</text>
+  <line x1="140" y1="125" x2="149" y2="125" stroke="#1f4e79" stroke-width="1.5"/>
+  <polygon points="157,125 149,120.5 149,129.5" fill="#1f4e79"/>
+  <rect x="160" y="55" width="120" height="140" rx="7" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="220" y="86" text-anchor="middle" font-size="19" font-weight="bold" fill="#1f4e79">2NF</text>
+  <text x="220" y="116" text-anchor="middle" font-size="13" fill="#22303f">非主属性</text>
+  <text x="220" y="140" text-anchor="middle" font-size="13" fill="#22303f">完全依赖于码</text>
+  <text x="220" y="169" text-anchor="middle" font-size="12" fill="#6b7a8a">去掉部分依赖</text>
+  <line x1="280" y1="125" x2="289" y2="125" stroke="#1f4e79" stroke-width="1.5"/>
+  <polygon points="297,125 289,120.5 289,129.5" fill="#1f4e79"/>
+  <rect x="300" y="55" width="120" height="140" rx="7" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="360" y="86" text-anchor="middle" font-size="19" font-weight="bold" fill="#1f4e79">3NF</text>
+  <text x="360" y="116" text-anchor="middle" font-size="13" fill="#22303f">非主属性</text>
+  <text x="360" y="140" text-anchor="middle" font-size="13" fill="#22303f">不传递依赖于码</text>
+  <text x="360" y="169" text-anchor="middle" font-size="12" fill="#6b7a8a">去掉传递依赖</text>
+  <line x1="420" y1="125" x2="429" y2="125" stroke="#1f4e79" stroke-width="1.5"/>
+  <polygon points="437,125 429,120.5 429,129.5" fill="#1f4e79"/>
+  <rect x="440" y="55" width="120" height="140" rx="7" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="500" y="86" text-anchor="middle" font-size="19" font-weight="bold" fill="#c05621">BCNF</text>
+  <text x="500" y="116" text-anchor="middle" font-size="13" fill="#22303f">每个决定因素</text>
+  <text x="500" y="140" text-anchor="middle" font-size="13" fill="#22303f">都含有码</text>
+  <text x="500" y="169" text-anchor="middle" font-size="12" fill="#6b7a8a">管函数依赖</text>
+  <line x1="560" y1="125" x2="569" y2="125" stroke="#1f4e79" stroke-width="1.5"/>
+  <polygon points="577,125 569,120.5 569,129.5" fill="#1f4e79"/>
+  <rect x="580" y="55" width="120" height="140" rx="7" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="640" y="86" text-anchor="middle" font-size="19" font-weight="bold" fill="#4a6130">4NF</text>
+  <text x="640" y="116" text-anchor="middle" font-size="13" fill="#22303f">非平凡多值依赖</text>
+  <text x="640" y="140" text-anchor="middle" font-size="13" fill="#22303f">决定因素含码</text>
+  <text x="640" y="169" text-anchor="middle" font-size="12" fill="#6b7a8a">管多值依赖</text>
+  <text x="35" y="230" font-size="15" font-weight="bold" fill="#1f4e79">供应关系 FIRST 的分解结果</text>
+  <rect x="45" y="290" width="170" height="90" rx="7" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="130" y="318" text-anchor="middle" font-size="14" font-weight="bold" fill="#c05621">FIRST（1NF）</text>
+  <text x="130" y="344" text-anchor="middle" font-size="12" fill="#22303f">供应者＋零件＋数量</text>
+  <text x="130" y="366" text-anchor="middle" font-size="12" fill="#6b7a8a">冗余与增删改异常</text>
+  <line x1="215" y1="307" x2="300" y2="307" stroke="#1f4e79" stroke-width="1.4"/>
+  <line x1="300" y1="255" x2="300" y2="307" stroke="#1f4e79" stroke-width="1.4"/>
+  <line x1="300" y1="255" x2="389" y2="255" stroke="#1f4e79" stroke-width="1.4"/>
+  <polygon points="397,255 389,250.5 389,259.5" fill="#1f4e79"/>
+  <line x1="215" y1="335" x2="389" y2="335" stroke="#1f4e79" stroke-width="1.4"/>
+  <polygon points="397,335 389,330.5 389,339.5" fill="#1f4e79"/>
+  <line x1="215" y1="363" x2="320" y2="363" stroke="#1f4e79" stroke-width="1.4"/>
+  <line x1="320" y1="363" x2="320" y2="415" stroke="#1f4e79" stroke-width="1.4"/>
+  <line x1="320" y1="415" x2="389" y2="415" stroke="#1f4e79" stroke-width="1.4"/>
+  <polygon points="397,415 389,410.5 389,419.5" fill="#1f4e79"/>
+  <rect x="400" y="230" width="285" height="50" rx="6" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="542" y="260" text-anchor="middle" font-size="13" fill="#22303f">供应者（Sno，名称，状态）→ 3NF</text>
+  <rect x="400" y="310" width="285" height="50" rx="6" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="542" y="340" text-anchor="middle" font-size="13" fill="#22303f">状态城市（状态，城市）→ 3NF</text>
+  <rect x="400" y="390" width="285" height="50" rx="6" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="542" y="420" text-anchor="middle" font-size="13" fill="#22303f">供应（Sno，Pno，数量）→ 3NF</text>
+  <text x="35" y="449" font-size="12" fill="#6b7a8a">分解同时消除非主属性的部分依赖与传递依赖，降低冗余和增删改异常。</text>
+</svg>
+<figcaption>从1NF到4NF的规范化阶梯与供应关系分解</figcaption></figure><div class="card mnemonic"><p><span class="tagline">助记</span>　“一原子，二去部分，三去传递，BC 看决定因素，四管多值”；3NF 只看非主属性的部分与传递，BCNF 对所有非平凡函数依赖统一要求决定因素含码。</p></div></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>9</td><td>自然连接</td><td>同名属性等值连接并删除重复列</td><td>等值连接通常保留重复列</td></tr><tr><td>5</td><td>主属性</td><td>出现在任一候选码中的属性都是主属性</td><td>不是只有主码中的属性才叫主属性</td></tr><tr><td>7</td><td>五种基本运算</td><td>并、差、笛卡儿积、选择、投影</td><td>交、连接、除是导出运算</td></tr><tr><td>6</td><td>实体与参照完整性</td><td>主码唯一非空；外码为空或指向已有码值</td><td>外码不是任何时候都绝对禁止为空</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>4.</b> 等值连接与自然连接的主要区别是自然连接：</p></div><div class="quiz"><p class="q"><b>5.</b> 选课关系 <code>SC(学号,课程号,姓名,成绩)</code> 的码为 <code>(学号,课程号)</code>，且存在 <code>学号→姓名</code>。该关系不满足 2NF 的直接原因是：</p></div><div class="quiz"><p class="q"><b>6.</b> 某关系已达到 3NF，但存在一个非平凡函数依赖 <code>X→Y</code>，其中 X 不含任何候选码。由此可判定它：</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>4.</b> D。自然连接按同名属性等值匹配，并在结果中去掉重复属性列。</p><p><b>5.</b> B。码的一部分“学号”就能决定非主属性“姓名”，构成部分函数依赖。</p><p><b>6.</b> A。BCNF 要求每个非平凡函数依赖的决定因素都含码，题设直接违反该条件。</p></div></details></section>
+  <footer>第 06 章 · 6.2 关系数据库 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="6.1数据库基本概念精讲.html">6.1数据库基本概念</a>　下一讲：<a href="6.3数据库设计精讲.html">6.3数据库设计</a></footer>
+</div>
+</body>
+</html>

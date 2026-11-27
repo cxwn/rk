@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5.3 系统分析与设计 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#b45309;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#7c2d12 0%,#b45309 55%,#d97706 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 05 章 · 第 3 讲</div>
+    <h1>5.3 系统分析与设计</h1>
+    <p class="sub">目标、意义和范围 5.3；SA、SD、SP；DFD、数据字典、SC、流程图、NS、PAD、PDL、E-R 5.3.1；UML 见补充；OOA 五层五活动；OOD 三类；OOP 特点；持久化 5.3.2</p>
+    <div class="tags"><span class="tag">考点精讲</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">5.3</span>系统分析与设计</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><p>系统分析把复杂对象分解并识别属性与关系，形成需求规格；系统设计据此绘制实现蓝图，包括<b>概要设计</b>和<b>详细设计</b>。 <b>1. 结构化分析 SA：DFD 与数据字典</b> ⭐【重点】【高频考点】 结构化方法又称面向功能或面向数据流的方法，包括 SA、SD、SP，基本原则是分解与抽象、模块独立性和信息隐蔽。SA 常用 DFD、数据字典、结构化语言、判定表和判定树。</p><table class="tbl"><thead><tr><th>DFD 元素</th><th>图形/作用</th><th>通俗理解</th></tr></thead><tbody><tr><td>外部项</td><td>圆角框或平行四边形；系统外数据提供者或使用者</td><td>谁给数据、谁用结果</td></tr><tr><td>处理/加工</td><td>矩形；对数据进行加工转换</td><td>数据在这里被做什么</td></tr><tr><td>数据流</td><td>带名称的箭头；数据流向</td><td>什么数据往哪里走</td></tr><tr><td>数据存储</td><td>数据库或文件中的保存数据</td><td>数据放在哪里</td></tr></tbody></table><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 355" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="355" fill="#ffffff"/>
+  <text x="360" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f4e79">DFD 四种基本元素：以“办理借阅”为例</text>
+  <g text-anchor="middle">
+    <rect x="30" y="125" width="130" height="80" rx="18" fill="#fdf0e6" stroke="#c05621" stroke-width="1.5"/>
+    <text x="95" y="158" font-size="18" font-weight="bold" fill="#c05621">读者</text><text x="95" y="183" font-size="13" fill="#22303f">外部项</text>
+    <rect x="270" y="125" width="160" height="80" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+    <text x="350" y="158" font-size="18" font-weight="bold" fill="#1f4e79">办理借阅</text><text x="350" y="183" font-size="13" fill="#22303f">处理 / 加工</text>
+    <rect x="540" y="125" width="150" height="80" fill="#f3f6ee" stroke="#4a6130" stroke-width="1.5"/>
+    <line x1="540" y1="133" x2="690" y2="133" stroke="#4a6130" stroke-width="1"/>
+    <text x="615" y="158" font-size="18" font-weight="bold" fill="#4a6130">借阅记录</text><text x="615" y="183" font-size="13" fill="#22303f">数据存储</text>
+  </g>
+  <line x1="160" y1="165" x2="259" y2="165" stroke="#1f4e79" stroke-width="1.5"/>
+  <polygon points="267,165 259,160.5 259,169.5" fill="#1f4e79"/>
+  <rect x="177" y="137" width="86" height="22" fill="#ffffff"/>
+  <text x="220" y="153" text-anchor="middle" font-size="14" fill="#22303f">借阅请求</text>
+  <line x1="430" y1="155" x2="529" y2="155" stroke="#1f4e79" stroke-width="1.5"/>
+  <polygon points="537,155 529,150.5 529,159.5" fill="#1f4e79"/>
+  <rect x="444" y="126" width="86" height="22" fill="#ffffff"/>
+  <text x="487" y="142" text-anchor="middle" font-size="14" fill="#22303f">写入记录</text>
+  <path d="M615 205 V250 H350 V216" stroke="#4a6130" stroke-width="1.5" fill="none"/>
+  <polygon points="350,208 345.5,216 354.5,216" fill="#4a6130"/>
+  <rect x="421" y="226" width="128" height="22" fill="#ffffff"/>
+  <text x="485" y="242" text-anchor="middle" font-size="14" fill="#4a6130">读取可借状态</text>
+  <line x1="75" y1="294" x2="139" y2="294" stroke="#1f4e79" stroke-width="1.5"/>
+  <polygon points="147,294 139,289.5 139,298.5" fill="#1f4e79"/>
+  <text x="160" y="300" font-size="14" fill="#22303f">数据流：带名称的箭头，至少一端连接处理</text>
+  <text x="360" y="337" text-anchor="middle" font-size="14" fill="#6b7a8a">外部项提供或使用数据｜处理转换数据｜数据存储保存数据</text>
+</svg>
+<figcaption>DFD 四种基本元素与数据流示例</figcaption></figure><p>DFD 自顶向下逐层分解，父图是子图抽象，子图是父图求精。⭐【易错】检查规则：<b>一个处理至少有一个输入和一个输出；一个数据流至少一端是处理；父图数据流必须在相应子图中体现；分解要保持数据守恒</b>。 数据字典是对 DFD 各元素的文字定义集合，包含<b>数据项、数据结构、数据流、数据存储、处理过程</b>。数据项不可再分；数据结构描述组合关系；处理过程说明“做什么”及频度、响应等要求，而不是具体编码“怎么做”。 <b>2. 结构化设计 SD：模块、耦合与内聚</b> ⭐【重点】【高频考点】【易错】 SD 以 SRS、DFD 和数据字典为基础，自顶向下、逐步求精、模块化。概要设计确定模块划分、功能、接口及调用关系，形成系统结构图 SC；详细设计确定每个模块的算法和局部数据结构。信息隐藏把模块实现细节封装成“黑盒”，外部只依赖简单接口。 耦合衡量<b>模块之间</b>联系程度，越低越好；内聚衡量<b>模块内部各成分</b>围绕功能的紧密程度，越高越好。</p><table class="tbl"><thead><tr><th>耦合（低 → 高）</th><th>识别特征</th><th>内聚（高 → 低）</th><th>识别特征</th></tr></thead><tbody><tr><td>非直接耦合</td><td>无直接关系，仅由上级控制调用</td><td>功能内聚</td><td>各成分共同完成单一功能</td></tr><tr><td>数据耦合</td><td>参数传递简单数据</td><td>顺序内聚</td><td>前一部分输出是后一部分输入，顺序执行</td></tr><tr><td>标记耦合</td><td>参数传递记录等数据结构</td><td>通信内聚</td><td>各成分操作同一数据结构</td></tr><tr><td>控制耦合</td><td>传入控制信息影响对方内部逻辑</td><td>过程内聚</td><td>功能相关且按特定次序执行</td></tr><tr><td>通信耦合</td><td>共用输入信息或输出需整合</td><td>时间内聚</td><td>任务在同一时间间隔执行，如初始化</td></tr><tr><td>公共耦合</td><td>多模块访问公共数据环境</td><td>逻辑内聚</td><td>逻辑上相似的任务放在一起，由参数选择</td></tr><tr><td>内容耦合</td><td>直接访问对方内部数据、跳入内部或代码重叠</td><td>偶然内聚</td><td>成分没有或只有松散关系</td></tr></tbody></table><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 470" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="470" fill="#ffffff"/>
+  <text x="360" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f4e79">耦合与内聚：方向相反，目标是“高内聚、低耦合”</text>
+  <text x="185" y="66" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f4e79">耦合：低 → 高（模块之间）</text>
+  <text x="535" y="66" text-anchor="middle" font-size="17" font-weight="bold" fill="#4a6130">内聚：高 → 低（模块内部）</text>
+  <g font-size="15">
+    <rect x="30" y="84" width="310" height="40" rx="5" fill="#f3f6ee" stroke="#8aa15c"/><text x="48" y="110" fill="#22303f">非直接耦合</text><text x="320" y="110" text-anchor="end" font-size="13" fill="#6b7a8a">无直接关系</text>
+    <rect x="30" y="132" width="310" height="40" rx="5" fill="#f3f6ee" stroke="#8aa15c"/><text x="48" y="158" fill="#22303f">数据耦合</text><text x="320" y="158" text-anchor="end" font-size="13" fill="#6b7a8a">传简单数据</text>
+    <rect x="30" y="180" width="310" height="40" rx="5" fill="#f3f6ee" stroke="#8aa15c"/><text x="48" y="206" fill="#22303f">标记耦合</text><text x="320" y="206" text-anchor="end" font-size="13" fill="#6b7a8a">传数据结构</text>
+    <rect x="30" y="228" width="310" height="40" rx="5" fill="#fdf0e6" stroke="#c05621"/><text x="48" y="254" fill="#22303f">控制耦合</text><text x="320" y="254" text-anchor="end" font-size="13" fill="#6b7a8a">传控制信息</text>
+    <rect x="30" y="276" width="310" height="40" rx="5" fill="#fdf0e6" stroke="#c05621"/><text x="48" y="302" fill="#22303f">通信耦合</text><text x="320" y="302" text-anchor="end" font-size="13" fill="#6b7a8a">共用输入/输出</text>
+    <rect x="30" y="324" width="310" height="40" rx="5" fill="#fdf0e6" stroke="#c05621"/><text x="48" y="350" fill="#22303f">公共耦合</text><text x="320" y="350" text-anchor="end" font-size="13" fill="#6b7a8a">共享数据环境</text>
+    <rect x="30" y="372" width="310" height="40" rx="5" fill="#fdf0e6" stroke="#c05621" stroke-width="1.8"/><text x="48" y="398" fill="#22303f">内容耦合</text><text x="320" y="398" text-anchor="end" font-size="13" fill="#c05621">进入对方内部</text>
+    <rect x="380" y="84" width="310" height="40" rx="5" fill="#f3f6ee" stroke="#4a6130" stroke-width="1.8"/><text x="398" y="110" fill="#22303f">功能内聚</text><text x="670" y="110" text-anchor="end" font-size="13" fill="#4a6130">单一功能</text>
+    <rect x="380" y="132" width="310" height="40" rx="5" fill="#f3f6ee" stroke="#8aa15c"/><text x="398" y="158" fill="#22303f">顺序内聚</text><text x="670" y="158" text-anchor="end" font-size="13" fill="#6b7a8a">输出接输入</text>
+    <rect x="380" y="180" width="310" height="40" rx="5" fill="#f3f6ee" stroke="#8aa15c"/><text x="398" y="206" fill="#22303f">通信内聚</text><text x="670" y="206" text-anchor="end" font-size="13" fill="#6b7a8a">同一数据结构</text>
+    <rect x="380" y="228" width="310" height="40" rx="5" fill="#eaf1f8" stroke="#1f4e79"/><text x="398" y="254" fill="#22303f">过程内聚</text><text x="670" y="254" text-anchor="end" font-size="13" fill="#6b7a8a">特定次序</text>
+    <rect x="380" y="276" width="310" height="40" rx="5" fill="#eaf1f8" stroke="#1f4e79"/><text x="398" y="302" fill="#22303f">时间内聚</text><text x="670" y="302" text-anchor="end" font-size="13" fill="#6b7a8a">同时执行</text>
+    <rect x="380" y="324" width="310" height="40" rx="5" fill="#fdf0e6" stroke="#c05621"/><text x="398" y="350" fill="#22303f">逻辑内聚</text><text x="670" y="350" text-anchor="end" font-size="13" fill="#6b7a8a">逻辑相似</text>
+    <rect x="380" y="372" width="310" height="40" rx="5" fill="#fdf0e6" stroke="#c05621"/><text x="398" y="398" fill="#22303f">偶然内聚</text><text x="670" y="398" text-anchor="end" font-size="13" fill="#c05621">松散无关</text>
+  </g>
+  <text x="360" y="447" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f4e79">助记：耦合“非数标控通公内”｜内聚“功顺通过时逻偶”</text>
+</svg>
+<figcaption>七种耦合与七种内聚速记阶梯</figcaption></figure><div class="card mnemonic"><p><span class="tagline">助记</span>　耦合“非数标控通公内”，内聚“功顺通过时逻偶”；设计目标是高内聚、低耦合，而不是相反。</p></div><p>详细设计工具要辨析：<b>程序流程图</b>用方框、菱形和箭头描述控制流；<b>NS 盒图</b>强制结构化、不能任意转移控制；<b>PAD 图</b>层次清晰，便于自顶向下设计和转换为源码；<b>PDL</b>外层控制结构固定、内层具体操作灵活；判定表适合复杂条件组合。 <b>3. 结构化编程 SP 与 E-R 概念模型</b> SP 采用自顶向下、逐步求精，只用<b>顺序、选择、循环</b>三种基本控制结构组合，并坚持单入口、单出口。原则是“程序＝算法＋数据结构”，两者分开设计、以算法为主。 E-R 图用<b>矩形表示实体、椭圆表示属性、菱形表示联系</b>；主属性名加下划线，多值属性用双椭圆，派生属性用虚线椭圆。联系数量约束为 1:1、1:N、M:N，联系自身也可以有属性。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="360" fill="#ffffff"/>
+  <text x="360" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f4e79">E-R 图：实体、属性与多对多联系</text>
+  <rect x="50" y="130" width="140" height="60" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.8"/>
+  <text x="120" y="167" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f4e79">学生</text>
+  <rect x="530" y="130" width="140" height="60" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.8"/>
+  <text x="600" y="167" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f4e79">课程</text>
+  <polygon points="360,112 442,160 360,208 278,160" fill="#fdf0e6" stroke="#c05621" stroke-width="1.8"/>
+  <text x="360" y="167" text-anchor="middle" font-size="20" font-weight="bold" fill="#c05621">选修</text>
+  <ellipse cx="120" cy="65" rx="55" ry="25" fill="#f3f6ee" stroke="#4a6130" stroke-width="1.5"/>
+  <text x="120" y="71" text-anchor="middle" font-size="17" fill="#4a6130">学号</text>
+  <line x1="101" y1="77" x2="139" y2="77" stroke="#4a6130" stroke-width="1.2"/>
+  <ellipse cx="600" cy="65" rx="55" ry="25" fill="#f3f6ee" stroke="#4a6130" stroke-width="1.5"/>
+  <text x="600" y="71" text-anchor="middle" font-size="17" fill="#4a6130">课程号</text>
+  <line x1="576" y1="77" x2="624" y2="77" stroke="#4a6130" stroke-width="1.2"/>
+  <ellipse cx="360" cy="280" rx="55" ry="25" fill="#f3f6ee" stroke="#4a6130" stroke-width="1.5"/>
+  <text x="360" y="286" text-anchor="middle" font-size="17" fill="#4a6130">成绩</text>
+  <g stroke="#6b7a8a" stroke-width="1.5" fill="none">
+    <line x1="190" y1="160" x2="278" y2="160"/><line x1="442" y1="160" x2="530" y2="160"/>
+    <line x1="120" y1="90" x2="120" y2="130"/><line x1="600" y1="90" x2="600" y2="130"/>
+    <line x1="360" y1="208" x2="360" y2="255"/>
+  </g>
+  <text x="234" y="147" text-anchor="middle" font-size="17" font-weight="bold" fill="#22303f">M</text>
+  <text x="486" y="147" text-anchor="middle" font-size="17" font-weight="bold" fill="#22303f">N</text>
+  <text x="375" y="235" font-size="12" fill="#6b7a8a">联系的属性</text>
+  <text x="360" y="335" text-anchor="middle" font-size="15" fill="#c05621">“成绩”同时依赖学生与课程，因此属于“选修”联系</text>
+</svg>
+<figcaption>E-R 图：学生、课程及选修联系</figcaption></figure><p>举例：“成绩”既依赖某个学生又依赖某门课程，因此应挂在“选修”联系上，而不是单独当作学生或课程的属性。 <b>4. 面向对象分析与设计</b> ⭐【重点】 OOA 模型由<b>主题层、对象类层、结构层、属性层、服务层</b>五个层次，以及标识对象类、标识结构、定义主题、定义属性、定义服务五项活动组成。分类结构表示一般—特殊（泛化—特化），组装结构表示整体—部分。 OOA 原则包括抽象、封装、继承、分类、聚合、关联、消息通信、粒度控制和行为分析；基本步骤是确定对象和类、确定结构、确定主题、确定属性、确定方法。对象之间通过消息通信，不应绕过封装直接存取内部属性。</p><table class="tbl"><thead><tr><th>OOD 类</th><th>职责</th><th>典型识别与特征</th></tr></thead><tbody><tr><td>实体类</td><td>保存需要持久化的业务信息</td><td>学员、课程；通常是名词，有属性，不一定有操作</td></tr><tr><td>控制类</td><td>封装一个或几个用例特有的协调控制行为</td><td>身份验证器；通常无属性、一定有方法，随用例产生或消亡</td></tr><tr><td>边界类</td><td>隔离系统与外部参与者、设备或其他系统的交互</td><td>窗口、报表、打印机接口；可有属性和方法</td></tr></tbody></table><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 325" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="325" fill="#ffffff"/>
+  <text x="360" y="32" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f4e79">OOD 三类：边界交互、控制协调、实体保存数据</text>
+  <g text-anchor="middle">
+    <rect x="35" y="90" width="180" height="145" rx="8" fill="#fdf0e6" stroke="#c05621" stroke-width="1.8"/>
+    <text x="125" y="124" font-size="21" font-weight="bold" fill="#c05621">边界类</text>
+    <text x="125" y="155" font-size="16" fill="#22303f">课程注册窗口</text>
+    <text x="125" y="184" font-size="14" fill="#6b7a8a">参与者与系统交互</text>
+    <text x="125" y="208" font-size="14" fill="#6b7a8a">隔离外部变化</text>
+    <rect x="270" y="90" width="180" height="145" rx="8" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.8"/>
+    <text x="360" y="124" font-size="21" font-weight="bold" fill="#1f4e79">控制类</text>
+    <text x="360" y="155" font-size="16" fill="#22303f">选课控制器</text>
+    <text x="360" y="184" font-size="14" fill="#6b7a8a">封装用例特有行为</text>
+    <text x="360" y="208" font-size="14" fill="#6b7a8a">协调其他对象</text>
+    <rect x="505" y="90" width="180" height="145" rx="8" fill="#f3f6ee" stroke="#4a6130" stroke-width="1.8"/>
+    <text x="595" y="124" font-size="21" font-weight="bold" fill="#4a6130">实体类</text>
+    <text x="595" y="155" font-size="16" fill="#22303f">课程 / 学员</text>
+    <text x="595" y="184" font-size="14" fill="#6b7a8a">保存长期业务信息</text>
+    <text x="595" y="208" font-size="14" fill="#6b7a8a">通常需要持久化</text>
+  </g>
+  <line x1="215" y1="162" x2="259" y2="162" stroke="#1f4e79" stroke-width="1.5"/>
+  <polygon points="267,162 259,157.5 259,166.5" fill="#1f4e79"/>
+  <line x1="450" y1="162" x2="494" y2="162" stroke="#1f4e79" stroke-width="1.5"/>
+  <polygon points="502,162 494,157.5 494,166.5" fill="#1f4e79"/>
+  <text x="241" y="145" text-anchor="middle" font-size="12" fill="#6b7a8a">请求</text>
+  <text x="476" y="145" text-anchor="middle" font-size="12" fill="#6b7a8a">读写</text>
+  <rect x="85" y="265" width="550" height="38" rx="6" fill="#eaf1f8"/>
+  <text x="360" y="290" text-anchor="middle" font-size="15" fill="#1f4e79">识别口诀：窗口报表找边界，用例协调找控制，持久名词找实体</text>
+</svg>
+<figcaption>OOD 中边界类、控制类与实体类的协作</figcaption></figure><p>OOP 可记为“对象＋类＋继承＋多态＋消息”，目标是重用性、灵活性和扩展性。<b>封装</b>隐藏数据和实现细节；<b>继承</b>复用一般类的属性和服务；<b>多态</b>是不同对象收到同一消息可表现不同行为。对象持久化把内存对象保存到数据库或永久存储设备，关系数据库场景常用 ORM：Hibernate 自动生成并执行 SQL；iBatis 由开发者手写 SQL、灵活小巧；JDO 是持久化标准 API，可适配多种数据底层。</p></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>10</td><td>DFD</td><td>外部项、处理、数据流、数据存储</td><td>数据流至少一端是处理，不是控制流图</td></tr><tr><td>11</td><td>耦合内聚</td><td>模块间低耦合，模块内高内聚</td><td>控制耦合传控制信息；公共耦合共享数据环境</td></tr><tr><td>12</td><td>OOD 三类</td><td>边界管交互、控制管协调、实体管持久业务数据</td><td>控制类不是界面类，实体类不等同数据库表本身</td></tr><tr><td>3</td><td>螺旋模型</td><td>每圈为目标、风险、开发验证、评审</td><td>风险分析是标志，不只是“多次原型”</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>8.</b> 某模块把“读取订单、校验订单、保存订单”组织在一起，前一处理的输出作为后一处理的输入。该模块主要体现：</p></div><div class="quiz"><p class="q"><b>10.</b> 在线教育系统中的“课程”保存课程号、名称和学分等长期业务信息；“课程注册窗口”负责用户与系统交互；“选课控制器”协调选课用例。三者依次属于：</p></div><div class="quiz"><p class="q"><b>12.</b> 两个构件接口的操作名称相同，但参数个数不同。采用 CBSE 组装时，最合适的处理是：</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>8.</b> <b>B</b>。各处理相关且前一输出是后一输入，属于顺序内聚，内聚程度仅次于功能内聚。</p><p><b>10.</b> <b>B</b>。持久业务信息对应实体类，系统外交互对应边界类，用例协调行为对应控制类。</p><p><b>12.</b> <b>B</b>。操作同名但参数个数不同属于参数不兼容，通常通过适配器构件完成接口转换。</p></div></details></section>
+  <footer>第 05 章 · 5.3 系统分析与设计 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="5.2需求工程精讲.html">5.2需求工程</a>　下一讲：<a href="5.4软件测试精讲.html">5.4软件测试</a></footer>
+</div>
+</body>
+</html>

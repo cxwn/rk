@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5.1 软件工程与过程模型 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#b45309;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#7c2d12 0%,#b45309 55%,#d97706 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 05 章 · 第 1 讲</div>
+    <h1>5.1 软件工程与过程模型</h1>
+    <p class="sub">发展历程、软件危机、定义 5.1、5.1.1；瀑布、原型、增量、螺旋、构件组装、敏捷、RUP 的原理与特点 5.1.2～5.1.4、5.6；增量模型见补充；定义、基本原理、特点与核心思想 5.1.3；核心概念、生命周期、特点、“4+1”视图 5.1.4；CMMI 发展、五级、关键过程域与过程目标 5.1.5</p>
+    <div class="tags"><span class="tag">考点精讲</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">5.1</span>软件工程与过程模型</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><p><b>1. 软件危机与软件工程</b> 软件危机是软件规模、复杂度快速增长后，传统个人化编程方式失效的集中表现：<b>进度难预测、成本难控制、功能难满足期望、质量无保证、难维护、缺文档</b>。1968 年 NATO 会议首次提出“软件危机”，随后以工程化方法应对。</p><div class="card quote"><p><span class="tagline">要点</span>　教材原文：IEEE 认为，软件工程是将系统化的、严格约束的、可量化的方法应用于软件的开发、运行和维护，并包括对这些方法的研究。</p></div><p>通俗地说，软件工程不是“把代码写完”，而是用可管理、可度量的方法，把需求、设计、编码、测试、文档和维护都做好。软件工程过程可用 PDCA 记忆：</p><table class="tbl"><thead><tr><th>环节</th><th>教材名称</th><th>要解决的问题</th></tr></thead><tbody><tr><td>P（Plan）</td><td>软件规格说明</td><td>做什么，功能和运行限制是什么</td></tr><tr><td>D（Do）</td><td>软件开发</td><td>如何做出满足规格的软件</td></tr><tr><td>C（Check）</td><td>软件确认</td><td>产品是否满足用户需求</td></tr><tr><td>A（Action）</td><td>软件演进</td><td>如何持续改进以适应新需求</td></tr></tbody></table><p><b>2. 软件过程模型对比</b> ⭐【重点】【高频考点】 软件生命周期是从需求、设计、开发、运行维护直到淘汰的全过程；软件过程模型就是约束这些活动如何组织的“施工路线图”。</p><table class="tbl"><thead><tr><th>模型</th><th>核心做法</th><th>优点与适用</th><th>主要风险/缺点</th></tr></thead><tbody><tr><td>瀑布模型</td><td>阶段严格顺序推进，前阶段输出是后阶段输入</td><td>需求明确稳定、管理规范的项目</td><td>串行、晚期才见产品，需求返工代价大</td></tr><tr><td>原型化模型</td><td>先快速做原型，反复反馈确认需求，再开发目标系统</td><td>用户说不清需求、界面交互不确定</td><td>原型不收敛会失败；大型系统难快速原型化</td></tr><tr><td>螺旋模型</td><td>每圈经历目标设定、风险分析、开发验证、评审</td><td>大型、高风险项目；强调风险驱动</td><td>管理成本高，依赖风险分析能力</td></tr><tr><td>敏捷模型</td><td>小步迭代增量交付，反馈驱动，欢迎变化</td><td>需求变化快、需要快速交付</td><td>不等于无计划、无文档，要求高质量沟通</td></tr><tr><td>RUP</td><td>用例驱动、架构中心、迭代增量，阶段与工作流二维组织</td><td>大型复杂项目，可裁剪的重量级过程</td><td>实施较重，裁剪不当会形式化</td></tr><tr><td>CBSE</td><td>优先复用构件，通过适配和组装构造系统</td><td>共性多、可复用资产丰富的系统</td><td>接口不兼容、构件与需求互相制约</td></tr></tbody></table><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 475" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="475" fill="#ffffff"/>
+  <text x="360" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f4e79">瀑布模型：阶段依次下降，阶段末设置里程碑</text>
+  <g font-size="16" text-anchor="middle" fill="#22303f">
+    <rect x="30" y="50" width="170" height="32" rx="4" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/><text x="115" y="72">需求分析</text>
+    <rect x="72" y="102" width="170" height="32" rx="4" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/><text x="157" y="124">系统设计</text>
+    <rect x="114" y="154" width="170" height="32" rx="4" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/><text x="199" y="176">程序设计</text>
+    <rect x="156" y="206" width="170" height="32" rx="4" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/><text x="241" y="228">编码实现</text>
+    <rect x="198" y="258" width="170" height="32" rx="4" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/><text x="283" y="280">单元测试</text>
+    <rect x="240" y="310" width="170" height="32" rx="4" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/><text x="325" y="332">集成测试</text>
+    <rect x="282" y="362" width="170" height="32" rx="4" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/><text x="367" y="384">系统测试</text>
+    <rect x="324" y="414" width="170" height="32" rx="4" fill="#f3f6ee" stroke="#4a6130" stroke-width="1.5"/><text x="409" y="436">运行维护</text>
+  </g>
+  <g stroke="#1f4e79" stroke-width="1.5" fill="none">
+    <path d="M115 82 V90 H157 V91"/><path d="M157 134 V142 H199 V143"/>
+    <path d="M199 186 V194 H241 V195"/><path d="M241 238 V246 H283 V247"/>
+    <path d="M283 290 V298 H325 V299"/><path d="M325 342 V350 H367 V351"/>
+    <path d="M367 394 V402 H409 V403"/>
+  </g>
+  <g fill="#1f4e79">
+    <polygon points="157,99 152.5,91 161.5,91"/><polygon points="199,151 194.5,143 203.5,143"/>
+    <polygon points="241,203 236.5,195 245.5,195"/><polygon points="283,255 278.5,247 287.5,247"/>
+    <polygon points="325,307 320.5,299 329.5,299"/><polygon points="367,359 362.5,351 371.5,351"/>
+    <polygon points="409,411 404.5,403 413.5,403"/>
+  </g>
+  <rect x="535" y="184" width="150" height="96" rx="8" fill="#fdf0e6" stroke="#c05621" stroke-width="1.5"/>
+  <text x="610" y="215" text-anchor="middle" font-size="16" font-weight="bold" fill="#c05621">每阶段审查确认</text>
+  <text x="610" y="244" text-anchor="middle" font-size="15" fill="#22303f">里程碑＝一组</text>
+  <text x="610" y="266" text-anchor="middle" font-size="15" fill="#22303f">检查条件</text>
+  <text x="570" y="329" text-anchor="middle" font-size="14" fill="#6b7a8a">前阶段输出</text>
+  <text x="570" y="351" text-anchor="middle" font-size="14" fill="#6b7a8a">是后阶段输入</text>
+</svg>
+<figcaption>瀑布模型：阶段依次下降并以里程碑审查</figcaption></figure><p>瀑布模型每个阶段结束都有里程碑审查，但不能把“阶段评审”误解为“错误只会留到下一阶段才处理”。<b>原型开发阶段</b>用于澄清需求，<b>目标软件开发阶段</b>才形成实际系统：抛弃型原型确认需求后废弃；演化型原型持续完善为产品。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 350" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="350" fill="#ffffff"/>
+  <text x="360" y="32" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f4e79">原型模型：先用原型澄清需求，再开发目标系统</text>
+  <g text-anchor="middle">
+    <rect x="25" y="70" width="130" height="58" rx="8" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+    <text x="90" y="95" font-size="16" fill="#22303f">用户初步需求</text><text x="90" y="116" font-size="13" fill="#6b7a8a">模糊、不完整</text>
+    <rect x="205" y="70" width="130" height="58" rx="8" fill="#fdf0e6" stroke="#c05621" stroke-width="1.5"/>
+    <text x="270" y="95" font-size="16" fill="#c05621">快速构建原型</text><text x="270" y="116" font-size="13" fill="#6b7a8a">界面或关键功能</text>
+    <rect x="385" y="70" width="130" height="58" rx="8" fill="#fdf0e6" stroke="#c05621" stroke-width="1.5"/>
+    <text x="450" y="95" font-size="16" fill="#c05621">用户体验评价</text><text x="450" y="116" font-size="13" fill="#6b7a8a">反馈、修改</text>
+    <rect x="565" y="70" width="130" height="58" rx="8" fill="#f3f6ee" stroke="#4a6130" stroke-width="1.5"/>
+    <text x="630" y="95" font-size="16" fill="#4a6130">需求确认</text><text x="630" y="116" font-size="13" fill="#6b7a8a">双方达成一致</text>
+  </g>
+  <g stroke="#1f4e79" stroke-width="1.5" fill="none">
+    <line x1="155" y1="99" x2="194" y2="99"/><line x1="335" y1="99" x2="374" y2="99"/><line x1="515" y1="99" x2="554" y2="99"/>
+  </g>
+  <g fill="#1f4e79"><polygon points="202,99 194,94.5 194,103.5"/><polygon points="382,99 374,94.5 374,103.5"/><polygon points="562,99 554,94.5 554,103.5"/></g>
+  <path d="M450 128 V180 H270 V139" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <polygon points="270,131 265.5,139 274.5,139" fill="#c05621"/>
+  <rect x="322" y="151" width="96" height="24" fill="#ffffff"/>
+  <text x="370" y="168" text-anchor="middle" font-size="14" fill="#c05621">多轮反馈</text>
+  <path d="M630 128 V202 H360 V217" stroke="#4a6130" stroke-width="1.5" fill="none"/>
+  <polygon points="360,225 355.5,217 364.5,217" fill="#4a6130"/>
+  <rect x="265" y="228" width="190" height="58" rx="8" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="360" y="253" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f4e79">目标软件开发</text>
+  <text x="360" y="275" text-anchor="middle" font-size="14" fill="#22303f">设计 → 编码 → 测试 → 维护</text>
+  <rect x="25" y="228" width="190" height="58" rx="8" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="120" y="252" text-anchor="middle" font-size="15" fill="#c05621">抛弃型原型</text><text x="120" y="274" text-anchor="middle" font-size="13" fill="#22303f">确认需求后废弃</text>
+  <rect x="505" y="228" width="190" height="58" rx="8" fill="#f3f6ee" stroke="#4a6130"/>
+  <text x="600" y="252" text-anchor="middle" font-size="15" fill="#4a6130">演化型原型</text><text x="600" y="274" text-anchor="middle" font-size="13" fill="#22303f">持续完善为产品</text>
+  <text x="360" y="324" text-anchor="middle" font-size="14" fill="#6b7a8a">关键：原型应逐步收敛到目标范围，避免无限修改</text>
+</svg>
+<figcaption>原型模型：原型反馈与目标软件开发</figcaption></figure><p>举例：开发点餐系统时，先做一个可点击但不能真正结算的界面原型，让餐馆老板确认菜品、订单和结账流程；若确认后重写，就是抛弃型原型，若在此基础上补齐功能，就是演化型原型。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="420" fill="#ffffff"/>
+  <text x="360" y="32" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f4e79">螺旋模型：风险驱动的迭代过程</text>
+  <rect x="45" y="70" width="220" height="75" rx="8" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="155" y="100" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f4e79">① 目标设定</text>
+  <text x="155" y="126" text-anchor="middle" font-size="14" fill="#22303f">需求、约束与管理计划</text>
+  <rect x="455" y="70" width="220" height="75" rx="8" fill="#fdf0e6" stroke="#c05621" stroke-width="1.5"/>
+  <text x="565" y="100" text-anchor="middle" font-size="18" font-weight="bold" fill="#c05621">② 风险分析</text>
+  <text x="565" y="126" text-anchor="middle" font-size="14" fill="#22303f">识别风险并制定解决办法</text>
+  <rect x="455" y="285" width="220" height="75" rx="8" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="565" y="315" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f4e79">③ 开发与验证</text>
+  <text x="565" y="341" text-anchor="middle" font-size="14" fill="#22303f">选择模型、原型开发、验证</text>
+  <rect x="45" y="285" width="220" height="75" rx="8" fill="#f3f6ee" stroke="#4a6130" stroke-width="1.5"/>
+  <text x="155" y="315" text-anchor="middle" font-size="18" font-weight="bold" fill="#4a6130">④ 评审</text>
+  <text x="155" y="341" text-anchor="middle" font-size="14" fill="#22303f">决定是否进入下一圈</text>
+  <g stroke="#1f4e79" stroke-width="1.8" fill="none">
+    <line x1="265" y1="107" x2="444" y2="107"/>
+    <line x1="565" y1="145" x2="565" y2="274"/>
+    <line x1="455" y1="322" x2="276" y2="322"/>
+    <line x1="155" y1="285" x2="155" y2="156"/>
+  </g>
+  <g fill="#1f4e79">
+    <polygon points="452,107 444,102.5 444,111.5"/>
+    <polygon points="565,282 560.5,274 569.5,274"/>
+    <polygon points="268,322 276,317.5 276,326.5"/>
+    <polygon points="155,148 150.5,156 159.5,156"/>
+  </g>
+  <rect x="285" y="166" width="150" height="98" rx="12" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.5"/>
+  <text x="360" y="195" text-anchor="middle" font-size="17" font-weight="bold" fill="#4a6130">每迭代一圈</text>
+  <text x="360" y="221" text-anchor="middle" font-size="15" fill="#22303f">形成一个新版本</text>
+  <text x="360" y="245" text-anchor="middle" font-size="14" fill="#6b7a8a">逐步逼近目标</text>
+  <text x="360" y="394" text-anchor="middle" font-size="15" fill="#c05621">适用于大型、高风险项目；若迟迟不收敛，项目也可能中途终止</text>
+</svg>
+<figcaption>螺旋模型：每圈都进行风险分析</figcaption></figure><div class="card mnemonic"><p><span class="tagline">助记</span>　螺旋四步“目—风—开—评”：定目标、析风险、做开发验证、评审是否进入下一圈。</p></div><p><b>3. 敏捷方法</b> ⭐【重点】 敏捷的两个本质特点是：<b>适应性而非预设性</b>，用反馈控制不可预测过程；<b>面向人而非面向过程</b>，重视一线人员的技术决策和面对面沟通。核心思想再加一条：<b>迭代增量式开发</b>，按优先级与风险规划小版本。</p><table class="tbl"><thead><tr><th>方法</th><th>必须识别的关键词</th></tr></thead><tbody><tr><td>XP 极限编程</td><td>价值观：交流、朴素、反馈、勇气；小周期、积极反馈</td></tr><tr><td>水晶系列 Crystal</td><td>以人为中心，按项目规模和环境选择不同家族成员</td></tr><tr><td>Scrum</td><td>产品 Backlog 按商业价值排序；Sprint 短迭代；结束交付潜在可用增量</td></tr><tr><td>FDD</td><td>人、过程、技术；五个核心过程，围绕“特征”设计、构建和迭代</td></tr></tbody></table><p>举例：Scrum 像按优先级整理采购清单，每个短周期只挑选最重要的一批物品采购并验收；它不是取消清单和计划，而是让计划随反馈滚动调整。 <b>4. RUP 统一过程</b> ⭐【重点】【高频考点】 RUP 的 9 个核心工作流中，前 6 个是工程工作流：<b>业务建模、需求、分析与设计、实现、测试、部署</b>；后 3 个是支持工作流：<b>配置与变更管理、项目管理、环境</b>。生命周期每个循环产生一个新版本，分为四阶段：</p><table class="tbl"><thead><tr><th>阶段</th><th>核心目标</th><th>记忆抓手</th></tr></thead><tbody><tr><td>初始 Inception</td><td>定义产品视图、业务模型和系统范围</td><td>想清楚“为什么做、做到哪”</td></tr><tr><td>细化 Elaboration</td><td>确定体系结构，制定计划和资源要求</td><td>搭稳架构、化解主要风险</td></tr><tr><td>构造 Construction</td><td>开发并演进需求、架构和计划，形成产品</td><td>把产品做出来</td></tr><tr><td>移交 Transition</td><td>产品交付用户使用</td><td>上线、培训、移交</td></tr></tbody></table><p>RUP 核心概念可用四问记忆：<b>角色 Role＝Who，活动 Activity＝How，制品 Artifact＝What，工作流 Workflow＝When</b>。每次迭代都是包含多个工作流的完整小开发过程，不是简单重复劳动。</p><div class="card mnemonic"><p><span class="tagline">助记</span>　RUP 三特点“用—架—迭”：用例驱动、以体系结构为中心、迭代与增量。</p></div><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="380" fill="#ffffff"/>
+  <text x="360" y="32" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f4e79">RUP“4+1”视图：用例视图串联四个视图</text>
+  <g text-anchor="middle">
+    <rect x="40" y="70" width="170" height="60" rx="7" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+    <text x="125" y="96" font-size="18" font-weight="bold" fill="#1f4e79">逻辑视图</text><text x="125" y="118" font-size="13" fill="#22303f">功能、类与对象</text>
+    <rect x="510" y="70" width="170" height="60" rx="7" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+    <text x="595" y="96" font-size="18" font-weight="bold" fill="#1f4e79">实现视图</text><text x="595" y="118" font-size="13" fill="#22303f">代码、构件与装配</text>
+    <rect x="270" y="145" width="180" height="70" rx="10" fill="#fdf0e6" stroke="#c05621" stroke-width="2"/>
+    <text x="360" y="175" font-size="20" font-weight="bold" fill="#c05621">用例视图</text><text x="360" y="199" font-size="14" fill="#22303f">系统做什么，驱动其他视图</text>
+    <rect x="40" y="250" width="170" height="60" rx="7" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+    <text x="125" y="276" font-size="18" font-weight="bold" fill="#1f4e79">进程视图</text><text x="125" y="298" font-size="13" fill="#22303f">并发、性能与伸缩</text>
+    <rect x="510" y="250" width="170" height="60" rx="7" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+    <text x="595" y="276" font-size="18" font-weight="bold" fill="#1f4e79">部署视图</text><text x="595" y="298" font-size="13" fill="#22303f">节点、拓扑与安装</text>
+  </g>
+  <g stroke="#c05621" stroke-width="1.5" fill="none">
+    <path d="M270 160 H240 V100 H221"/><path d="M450 160 H480 V100 H499"/>
+    <path d="M270 195 H240 V280 H221"/><path d="M450 195 H480 V280 H499"/>
+  </g>
+  <g fill="#c05621">
+    <polygon points="213,100 221,95.5 221,104.5"/><polygon points="507,100 499,95.5 499,104.5"/>
+    <polygon points="213,280 221,275.5 221,284.5"/><polygon points="507,280 499,275.5 499,284.5"/>
+  </g>
+  <text x="360" y="348" text-anchor="middle" font-size="14" fill="#6b7a8a">逻辑看功能｜实现看代码｜进程看并发｜部署看节点｜用例看价值</text>
+</svg>
+<figcaption>RUP“4+1”视图模型</figcaption></figure><table class="tbl"><thead><tr><th>视图</th><th>主要回答</th><th>重点关注者</th></tr></thead><tbody><tr><td>用例视图</td><td>系统为用户做什么，驱动并串联其他视图</td><td>分析人员、测试人员</td></tr><tr><td>逻辑视图</td><td>功能如何由类、对象和逻辑结构实现</td><td>最终用户、分析设计人员</td></tr><tr><td>实现视图</td><td>代码、构件如何组织、配置和装配</td><td>程序员</td></tr><tr><td>进程视图</td><td>并发、进程、性能、吞吐和可伸缩性</td><td>系统集成人员</td></tr><tr><td>部署视图</td><td>节点、网络拓扑、发布和安装</td><td>系统工程师</td></tr></tbody></table><p><b>5. CMMI 成熟度等级</b> ⭐【重点】【易错】</p><table class="tbl"><thead><tr><th>等级</th><th>名称</th><th>关键特征</th></tr></thead><tbody><tr><td>1</td><td>初始级</td><td>过程随意混乱，成功依赖个人能力与“英雄主义”</td></tr><tr><td>2</td><td>已管理级</td><td>项目级过程可计划、执行、监督和控制，管理成本进度质量</td></tr><tr><td>3</td><td>已定义级</td><td>组织级标准过程制度化，并积累组织过程资产</td></tr><tr><td>4</td><td>量化管理级</td><td>用定量目标管理质量和过程性能，强调可预测</td></tr><tr><td>5</td><td>优化级</td><td>用数据持续开展增量式和创新式改进</td></tr></tbody></table><div class="card mnemonic"><p><span class="tagline">助记</span>　成熟度“初—管—定—量—优”；二级管项目，三级有标准，四级看数据，五级持续优。</p></div></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>5</td><td>RUP</td><td>用例驱动、架构中心、迭代增量；四阶段九工作流</td><td>阶段不是九个工作流的简单串行替代</td></tr><tr><td>7</td><td>CMMI</td><td>初始、已管理、已定义、量化管理、优化</td><td>二级项目级，三级组织级，四级定量可预测</td></tr><tr><td>4</td><td>敏捷</td><td>适应性、以人为本、迭代增量</td><td>敏捷不等于无计划、无文档、无架构</td></tr><tr><td>1</td><td>软件危机</td><td>进度、成本、期望、质量、维护、文档六类问题</td><td>软件危机不是单纯“程序员技术差”</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>1.</b> 某项目需求大体明确，但关键技术方案存在很大不确定性，管理者希望每一轮都专门识别和处置风险。最适宜的软件过程模型是：</p></div><div class="quiz"><p class="q"><b>3.</b> 在 RUP 中，程序员最关心代码构件的组织、配置和装配，应重点查看：</p></div><div class="quiz"><p class="q"><b>4.</b> 某组织已建立统一的软件开发标准流程，并要求各项目按裁剪规则使用，同时持续沉淀组织过程资产。其 CMMI 成熟度至少达到：</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>1.</b> <b>B</b>。螺旋模型每圈都包含风险分析，适合大型、高风险和技术不确定性强的项目。</p><p><b>3.</b> <b>C</b>。实现视图关注代码和构件的组织、配置与装配；部署视图关注节点和物理拓扑。</p><p><b>4.</b> <b>C</b>。已定义级的标志是组织级标准过程制度化并积累过程资产，已管理级主要管单个项目。</p></div></details></section>
+  <footer>第 05 章 · 5.1 软件工程与过程模型 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a>下一讲：<a href="5.2需求工程精讲.html">5.2需求工程</a></footer>
+</div>
+</body>
+</html>

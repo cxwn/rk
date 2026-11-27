@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1.2 系统架构设计师概述 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;
+  }
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .hero{
+    background:linear-gradient(135deg,#0c4a6e 0%,#0369a1 55%,#0891b2 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(12,74,110,.28);
+  }
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:32px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{
+    background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;
+  }
+  nav.toc{
+    position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);
+  }
+  nav.toc a{
+    font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;
+  }
+  nav.toc a:hover{background:#cffafe; border-color:#67e8f9; text-decoration:none}
+  nav.toc a.hot{background:#ecfeff; border-color:#67e8f9; color:#0e7490}
+  section.sec{
+    background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);
+  }
+  h2.sec-title{
+    display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #dff2f7;
+  }
+  h2.sec-title .no{
+    background:#0891b2; color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;
+  }
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h3{font-size:17px; margin:26px 0 10px; color:#0c4a6e;
+     border-left:4px solid #06b6d4; padding-left:10px}
+  h4{font-size:15.5px; margin:18px 0 8px; color:#334155}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{
+    background:#0c4a6e; color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #b6e3ef; font-size:13.5px;
+  }
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  table.tbl td.c{text-align:center}
+  table.tbl tr.hot td{background:#fffbeb}
+  figure.fig{
+    background:#f7fdff; border:1px solid #d3edf3; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;
+  }
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ol.pit{padding-left:22px; margin:10px 0}
+  ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px; padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0}
+  .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:#0891b2; font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  @media (max-width:640px){
+    .wrap{padding:14px 10px 50px}
+    section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:25px}
+    nav.toc{justify-content:center}
+  }
+  @media print{
+    body{background:#fff}
+    nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid}
+    .card{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 1 章 绪论 · 第四讲</div>
+    <h1>1.2 系统架构设计师概述</h1>
+    <p class="sub">定义与分类 · 职责与任务 · 八项专业素质 · 知识结构十个方面（教材 1.2）</p>
+    <div class="tags">
+      <span class="tag">⭐ 重点小节</span>
+      <span class="tag">高频：三大任务</span>
+      <span class="tag">高频：八项素质</span>
+      <span class="tag">易错：两种分类口径</span>
+    </div>
+  </header>
+
+  <nav class="toc">
+    <a href="#c1">教材原文</a>
+    <a href="#c2">定义与关系</a>
+    <a href="#c3">职责与任务</a>
+    <a href="#c4">八项专业素质</a>
+    <a href="#c5">知识结构</a>
+    <a href="#pitfalls" class="hot">易错清单</a>
+    <a href="#quiz" class="hot">自测与答案</a>
+  </nav>
+
+  <!-- 教材原文 -->
+  <section class="sec" id="c1">
+    <h2 class="sec-title"><span class="no">第一步</span>教材原文（摘录）</h2>
+
+    <h3>1. 定义</h3>
+    <div class="quote card">
+      <p><b>架构设计师是负责系统架构的人、团队或组织（IEEE 1471-2000）</b>。架构设计师是系统或产品线的<b>设计责任人</b>，是一个负责<b>理解和管理并最终确认和评估非功能性系统需求</b>（如软件的可维护性、性能、复用性、可靠性、有效性和可测试性等），给出开发规范，搭建系统实现的核心构架，对整个软件架构、关键构件和接口进行<b>总体设计</b>并澄清关键技术细节的高级技术人员。</p>
+      <p>架构设计师可以是<b>一个人、一个小组或一个团队</b>。架构设计师通过执行一系列活动来实施<b>架构设计</b>；架构设计通过生成过程形成最终产品<b>架构</b>；<b>架构设计师的成果是创建架构</b>。系统开发中，架构设计师是整个系统的<b>核心</b>。</p>
+    </div>
+
+    <h3>2. 分类（两种口径）</h3>
+    <div class="quote card">
+      <p>从<b>组织上</b>划分，架构师通常可分为：<b>业务架构师、主题领域架构师、技术架构师、项目架构师和系统架构师</b>等 5 类。</p>
+      <p>参考<b>微软公司</b>按<b>关注的领域</b>不同，可将系统架构设计师分为 4 种：<b>企业架构师 EA（Enterprise Architect）、基础结构架构师 IA（Infrastructure Architect）、特定技术架构师 TSA（Technology Architect）和解决方案架构师 SA（Solution Architect）</b>。本书的培养对象重点围绕<b>系统架构师</b>的职责展开。</p>
+    </div>
+
+    <h3>3. 职责与任务</h3>
+    <div class="quote card">
+      <p>架构设计师的职责应该是<b>技术领导</b>：一方面在组织职位上拥有<b>技术决策的权威</b>（项目经理更关注<b>管理资源、进度和成本</b>，架构设计师和项目经理代表了这个项目的公共角色）；另一方面在品质上为他人树立榜样、指导培养团队成员，并确保技术决策被<b>传达、理解并始终被执行</b>。</p>
+      <p>主要任务三条：(1) <b>领导与协调</b>整个项目中的技术活动（分析、设计和实施等）；(2) <b>推动主要的技术决策</b>并最终表达为系统架构；(3) <b>确定系统架构</b>，并促使其架构设计的<b>文档化</b>（包括需求、设计、实施和部署等「视图」）。从技术角度看，架构设计师的职责就是<b>抽象设计、非功能设计和关键技术设计</b>等三大任务。</p>
+      <p>架构设计师角色可由一个人或一个团队履行。如果由团队履行，拥有一个<b>首席架构设计师</b>非常重要——他是架构团队的<b>单点协调人</b>，没有他，架构团队的成员要创造出内聚的架构或做出决策是困难的。<b>最优秀的架构通常由一个团队而不是个人创建</b>。</p>
+    </div>
+
+    <h3>4. 应具备的专业素质（8 项）</h3>
+    <div class="quote card">
+      <p>(1) 掌握<b>业务领域</b>的知识；(2) 掌握<b>技术</b>知识——关注技术的<b>重要因素而非细节</b>，不必理解每个 API 的细节，必须跟上技术发展；(3) 掌握<b>设计技能</b>——架构是关键设计决策的具体化，设计能力是多年经验积累的结果；(4) 具备<b>编程技能</b>——即使不必编写代码也要跟上更新，通常会有组织地参与开发并编写一定量的代码；(5) 具备<b>沟通能力</b>——所有软技能中<b>沟通最重要</b>；(6) 具备<b>决策能力</b>——信息不明确、时间不足时也要果断决策，并学会纠正错误决策；(7) 知道<b>组织策略</b>——对政治敏感，与恰当的人沟通，确保项目在适当周期中获得支持；(8) 应是<b>谈判专家</b>——尽早降低风险，通过精炼/回退需求与利益相关者达成一致，说清各种折中方案的后果。</p>
+    </div>
+
+    <h3>5. 知识结构（10 个方面）</h3>
+    <div class="quote card">
+      <p>(1) 战略规划能力；(2) 业务流程建模能力；(3) 信息数据架构能力；(4) 技术架构设计和实现能力；(5) 应用系统架构的解决和实现能力；(6) 基础 IT 知识及基础设施、资源调配的能力；(7) 信息安全技术支持与管理保障能力；(8) IT 审计、治理与基本需求的分析和获取能力；(9) 面向软件系统可靠性与系统生命周期的质量保障服务能力；(10) 对新技术与新概念的理解、掌握和分析能力。</p>
+      <p>系统架构设计师必须广泛了解各种技术并<b>精通一种特定技术</b>；知识维度满足<b>多层次</b>（体系结构、软硬件与网络、系统工程、信息系统、嵌入式、安全可靠性等知识层面 + 架构设计方法、模式、流程与模型经验）×<b>多方面</b>（业务领域及管理、商务、财务、法律等背景知识）。</p>
+    </div>
+  </section>
+
+  <!-- 定义与关系 -->
+  <section class="sec" id="c2">
+    <h2 class="sec-title"><span class="no">第二步</span>精讲：设计师、架构设计、架构三者关系</h2>
+
+    <figure class="fig">
+      <svg viewBox="0 0 900 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="架构设计师、架构设计与架构的关系">
+        <rect x="80" y="120" width="200" height="90" rx="14" fill="#0369a1" stroke="#075985" stroke-width="2"/>
+        <text x="180" y="158" text-anchor="middle" font-size="16.5" font-weight="bold" fill="#ffffff">架构设计师</text>
+        <text x="180" y="184" text-anchor="middle" font-size="11.5" fill="#bae6fd">负责系统架构的人/团队/组织</text>
+        <rect x="600" y="120" width="200" height="90" rx="14" fill="#0891b2" stroke="#0e7490" stroke-width="2"/>
+        <text x="700" y="158" text-anchor="middle" font-size="16.5" font-weight="bold" fill="#ffffff">架构设计</text>
+        <text x="700" y="184" text-anchor="middle" font-size="11.5" fill="#cffafe">一系列设计活动</text>
+        <rect x="340" y="250" width="200" height="70" rx="14" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+        <text x="440" y="280" text-anchor="middle" font-size="16.5" font-weight="bold" fill="#ffffff">架 构</text>
+        <text x="440" y="302" text-anchor="middle" font-size="11.5" fill="#fef3c7">最终产品 · 设计师成果是创建架构</text>
+        <line x1="282" y1="150" x2="594" y2="150" stroke="#475569" stroke-width="2.4"/>
+        <polygon points="600,150 590,145 590,155" fill="#475569"/>
+        <text x="438" y="138" text-anchor="middle" font-size="13" font-weight="bold" fill="#334155">执行</text>
+        <line x1="240" y1="210" x2="388" y2="262" stroke="#475569" stroke-width="2.4"/>
+        <polygon points="394,265 383,263 387,254" fill="#475569"/>
+        <line x1="762" y1="210" x2="564" y2="264" stroke="#475569" stroke-width="2.4"/>
+        <polygon points="558,266 569,268 565,275" fill="#475569"/>
+        <text x="290" y="256" font-size="13" font-weight="bold" fill="#334155">创建</text>
+        <text x="690" y="252" font-size="13" font-weight="bold" fill="#334155">生成</text>
+        <text x="450" y="60" text-anchor="middle" font-size="13.5" fill="#64748b">链条：设计师 —执行→ 架构设计 —生成→ 架构</text>
+        <text x="450" y="82" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#0369a1">系统开发中，架构设计师是整个系统的核心</text>
+      </svg>
+      <figcaption>架构设计师、架构设计和架构的关系（据教材图 1-8 重绘）</figcaption>
+    </figure>
+
+    <h4>架构师的两种分类口径 ⭐【易错】</h4>
+    <table class="tbl">
+      <thead><tr><th style="width:22%">划分口径</th><th>类别 ⭐</th></tr></thead>
+      <tbody>
+        <tr class="hot"><td>从<b>组织上</b>划分（5 类）</td><td><b>业务架构师、主题领域架构师、技术架构师、项目架构师、系统架构师</b></td></tr>
+        <tr class="hot"><td>参考<b>微软</b>按<b>关注领域</b>划分（4 种）</td><td><b>企业架构师 EA、基础结构架构师 IA、特定技术架构师 TSA、解决方案架构师 SA</b></td></tr>
+      </tbody>
+    </table>
+    <div class="mnemonic card">
+      <p><span class="tagline">助记</span>　组织五类口诀——「<b>业、域、技、项、系</b>」（业务、主题领域、技术、项目、系统）；微软四类记英文缩写——<b>EA 管企业、IA 管基础、TSA 管特定技术、SA 管解决方案</b>。题目若出现 EA/IA/TSA/SA 字样，就是考微软口径。</p>
+    </div>
+    <div class="example card">
+      <p><span class="tagline">举例</span>　把一个大型 IT 公司想象成一支球队：EA（企业架构师）是「总教练」，规划全队战术体系；IA（基础结构架构师）管「训练场和器材」（基础设施）；TSA（特定技术架构师）是「专项教练」（某项技术练到极致）；SA（解决方案架构师）是「针对某场比赛的战术设计师」（为特定问题出方案）。</p>
+    </div>
+  </section>
+
+  <!-- 职责与任务 -->
+  <section class="sec" id="c3">
+    <h2 class="sec-title"><span class="no">第三步</span>精讲：职责与三大任务 ⭐【高频考点】</h2>
+
+    <figure class="fig">
+      <svg viewBox="0 0 900 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="架构设计师三大任务">
+        <rect x="300" y="20" width="300" height="60" rx="12" fill="#0369a1" stroke="#075985" stroke-width="2"/>
+        <text x="450" y="46" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">架构设计师 = 技术领导</text>
+        <text x="450" y="68" text-anchor="middle" font-size="11" fill="#bae6fd">与项目经理共同代表项目的公共角色</text>
+        <line x1="450" y1="80" x2="240" y2="130" stroke="#64748b" stroke-width="2"/>
+        <line x1="450" y1="80" x2="450" y2="130" stroke="#64748b" stroke-width="2"/>
+        <line x1="450" y1="80" x2="660" y2="130" stroke="#64748b" stroke-width="2"/>
+        <rect x="60" y="134" width="360" height="120" rx="12" fill="#ecfeff" stroke="#0891b2" stroke-width="1.6"/>
+        <text x="240" y="160" text-anchor="middle" font-size="14" font-weight="bold" fill="#155e75">抽象设计</text>
+        <text x="240" y="186" text-anchor="middle" font-size="12" fill="#0e7490">把具体问题抽象成模型</text>
+        <text x="240" y="210" text-anchor="middle" font-size="12" fill="#0e7490">「复杂问题变简单」</text>
+        <text x="240" y="236" text-anchor="middle" font-size="11.5" fill="#64748b">首要工作是抽象建模</text>
+        <rect x="480" y="134" width="360" height="120" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.6"/>
+        <text x="660" y="160" text-anchor="middle" font-size="14" font-weight="bold" fill="#92400e">非功能设计</text>
+        <text x="660" y="186" text-anchor="middle" font-size="12" fill="#b45309">确认和评估可维护性、性能、</text>
+        <text x="660" y="210" text-anchor="middle" font-size="12" fill="#b45309">复用性、可靠性、有效性、可测试性</text>
+        <text x="660" y="236" text-anchor="middle" font-size="11.5" fill="#64748b">非功能需求是架构师的核心关切</text>
+        <rect x="270" y="20" width="0" height="0" fill="none"/>
+        <rect x="60" y="264" width="0" height="0"/>
+        <text x="450" y="272" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#0369a1">关键技术设计：对架构、关键构件和接口进行总体设计，澄清关键技术细节</text>
+      </svg>
+      <figcaption>技术角度看架构设计师的三大任务：抽象设计、非功能设计、关键技术设计（据教材 1.2.1 绘制）</figcaption>
+    </figure>
+
+    <table class="tbl">
+      <thead><tr><th style="width:30%">任务（教材原文 3 条）</th><th>要点</th></tr></thead>
+      <tbody>
+        <tr class="hot"><td>① 领导与协调</td><td>整个项目中的技术活动（分析、设计和实施等）</td></tr>
+        <tr class="hot"><td>② 推动技术决策</td><td>推动主要的技术决策并最终表达为系统架构</td></tr>
+        <tr class="hot"><td>③ 确定架构并文档化</td><td>促使其架构设计文档化，包括需求、设计、实施和部署等「视图」</td></tr>
+      </tbody>
+    </table>
+    <div class="warn card">
+      <p><span class="tagline">易错</span>　① <b>架构设计师 vs 项目经理</b>：架构师管<b>技术决策</b>，项目经理管<b>资源、进度和成本</b>——二者「共同代表项目的公共角色」，不是上下级；② 团队履行架构师角色时，<b>首席架构设计师</b>是「单点协调人」不可缺；③ 教材明确「<b>最优秀的架构通常由一个团队而不是个人创建</b>」——判断题常反着说。</p>
+    </div>
+  </section>
+
+  <!-- 八项素质 -->
+  <section class="sec" id="c4">
+    <h2 class="sec-title"><span class="no">第四步</span>精讲：八项专业素质 ⭐</h2>
+    <table class="tbl">
+      <thead><tr><th style="width:18%">素质</th><th>关键要求（教材原文要点）</th></tr></thead>
+      <tbody>
+        <tr class="hot"><td class="c">1. 业务领域知识</td><td>不懂业务只会做出满足自己熟悉内容、而非用户需求的方案；懂业务才能<b>预见可能发生的改变</b></td></tr>
+        <tr><td class="c">2. 技术知识</td><td>关注技术的<b>重要因素而非细节</b>；不必是每个 API 的专家，但必须跟上技术发展</td></tr>
+        <tr><td class="c">3. 设计技能</td><td>架构是<b>关键设计决策的具体化</b>；设计能力靠<b>多年经验积累</b>，不可能短期获得</td></tr>
+        <tr><td class="c">4. 编程技能</td><td>承认开发人员的工作价值；有组织地参与开发、<b>编写一定量的代码</b>；通过第一手结果反馈开发流程</td></tr>
+        <tr class="hot"><td class="c">5. 沟通能力</td><td>所有软技能中<b>沟通最重要</b>；有效口头与书面表达；激励团队<b>共享愿景</b>，而非只有架构师理解并相信</td></tr>
+        <tr><td class="c">6. 决策能力</td><td>信息不明确、时间不足也要<b>果断决策</b>；决策不总正确，但必须<b>学会纠正错误决策</b></td></tr>
+        <tr><td class="c">7. 组织策略</td><td>对政治敏感，与恰当的人沟通，确保项目在适当的周期中<b>获得支持</b></td></tr>
+        <tr><td class="c">8. 谈判专家</td><td>尽早把<b>风险降到最低</b>；通过<b>精炼/回退需求</b>与利益相关者达成一致；说清各种<b>折中方案</b>的后果</td></tr>
+      </tbody>
+    </table>
+    <div class="mnemonic card">
+      <p><span class="tagline">助记</span>　八项素质——「<b>业务技术会设计，能写代码善沟通；果断决策懂策略，谈判折中降风险</b>」。</p>
+    </div>
+    <div class="example card">
+      <p><span class="tagline">举例</span>　「谈判专家」怎么理解？客户要「又快又好又便宜」，架构师不能全盘接受也不能直接拒绝，而是把需求<b>精炼、回退</b>（砍掉影响不大的部分），并把「每条需求在成本/进度上的代价」摆到桌面——让客户在<b>知情</b>的情况下做选择，这就是谈判与折中。</p>
+    </div>
+  </section>
+
+  <!-- 知识结构 -->
+  <section class="sec" id="c5">
+    <h2 class="sec-title"><span class="no">第五步</span>精讲：知识结构十个方面</h2>
+    <div class="quote card">
+      <p>战略规划 · 业务流程建模 · 信息数据架构 · 技术架构设计与实现 · 应用系统架构解决与实现 · 基础 IT 知识与基础设施资源调配 · 信息安全支持与保障 · IT 审计治理与需求分析获取 · 可靠性与生命周期质量保障 · 新技术新概念理解掌握分析。</p>
+    </div>
+    <div class="mnemonic card">
+      <p><span class="tagline">助记</span>　总要求一句话——「<b>多层次 × 多方面，广泛了解各种技术并精通一种</b>」：多层次指体系结构、软硬件网络、系统工程、信息系统、嵌入式、安全可靠性等知识层面加架构方法与模式经验；多方面指业务领域及管理、商务、财务、法律等背景知识。</p>
+    </div>
+  </section>
+
+  <!-- 易错清单 -->
+  <section class="sec" id="pitfalls">
+    <h2 class="sec-title"><span class="no">汇总</span>易错清单（考前必读）</h2>
+    <ol class="pit">
+      <li><b>架构设计师的定义出处也是 IEEE 1471-2000</b>：「负责系统架构的人、团队或组织」——可以是团队，不只是个人。</li>
+      <li><b>两种分类口径别混</b>：组织上 5 类（业务/主题领域/技术/项目/系统）vs 微软 4 种（EA/IA/TSA/SA）；出现英文缩写选微软口径。</li>
+      <li><b>三大任务</b>：领导与协调技术活动、推动技术决策、确定架构并<b>文档化</b>；技术角度=抽象设计、非功能设计、关键技术设计。</li>
+      <li><b>非功能性需求清单</b>：可维护性、性能、复用性、可靠性、有效性、可测试性——架构师负责确认和评估的是<b>非功能</b>需求，不是功能需求本身。</li>
+      <li><b>软技能中沟通最重要</b>；沟通的目标是让愿景「为大家共享」。</li>
+      <li><b>首席架构设计师</b>是团队的单点协调人；最优秀的架构通常由<b>团队</b>创建。</li>
+      <li><b>知识结构总要求</b>：广泛了解各种技术并<b>精通一种</b>特定技术——不是样样精通。</li>
+    </ol>
+  </section>
+
+  <!-- 自测 -->
+  <section class="sec" id="quiz">
+    <h2 class="sec-title"><span class="no">自测</span>练习与答案（先做后看）</h2>
+    <div class="quiz">
+      <p class="q"><b>1.</b> 按微软对架构设计师的分类，EA、IA、TSA、SA 分别指（ ）。</p>
+      <p class="opts">A. 企业架构师、基础结构架构师、特定技术架构师、解决方案架构师　B. 业务架构师、技术架构师、项目架构师、系统架构师　C. 企业架构师、信息架构师、技术架构师、安全架构师　D. 业务架构师、集成架构师、测试架构师、软件架构师</p>
+    </div>
+    <div class="quiz">
+      <p class="q"><b>2.</b> 从技术角度看，架构设计师的职责不包括（ ）。</p>
+      <p class="opts">A. 抽象设计　B. 非功能设计　C. 关键技术设计　D. 项目成本核算</p>
+    </div>
+    <div class="quiz">
+      <p class="q"><b>3.</b> 架构设计师应确认和评估的系统需求类型是（ ）。</p>
+      <p class="opts">A. 功能性需求　B. 非功能性需求（可维护性、性能、复用性等）　C. 界面美化需求　D. 数据录入需求</p>
+    </div>
+    <div class="quiz">
+      <p class="q"><b>4.</b> 快速自查（口头作答）：</p>
+      <p class="opts">① 架构设计师的三条主要任务是什么？<br>② 八项专业素质是哪八项？其中「最重要的软技能」是哪项？<br>③ 架构设计师、架构设计、架构三者的关系链条是什么？</p>
+    </div>
+    <details>
+      <summary>点开核对参考答案</summary>
+      <div class="ans">
+        <p><b>1. A</b>　微软口径：EA=Enterprise Architect 企业架构师、IA=Infrastructure Architect 基础结构架构师、TSA=Technology Architect 特定技术架构师、SA=Solution Architect 解决方案架构师；B 是「组织上划分」的 5 类口径。</p>
+        <p><b>2. D</b>　成本、资源、进度归项目经理管；架构师三大任务是抽象设计、非功能设计、关键技术设计。</p>
+        <p><b>3. B</b>　架构设计师是负责理解、管理并最终确认和评估非功能性系统需求的设计责任人。</p>
+        <p><b>4.</b>　① 领导与协调整个项目中的技术活动；推动主要的技术决策并最终表达为系统架构；确定系统架构并促使其文档化（需求、设计、实施、部署等「视图」）。② 业务领域知识、技术知识、设计技能、编程技能、沟通能力、决策能力、组织策略、谈判专家；沟通最重要。③ 架构设计师—执行→架构设计—生成→架构，架构设计师的成果是创建架构，架构设计师是系统开发的核心。</p>
+      </div>
+    </details>
+  </section>
+
+  <footer>第 1 章 绪论 · 1.2 系统架构设计师概述 精讲页 · 依据《系统架构设计师教程（第 2 版）》1.2 节与考试大纲整理 · 下一讲：<a href="1.3如何成为好的系统架构设计师精讲.html">1.3 如何成为一名好的系统架构设计师</a></footer>
+</div>
+</body>
+</html>

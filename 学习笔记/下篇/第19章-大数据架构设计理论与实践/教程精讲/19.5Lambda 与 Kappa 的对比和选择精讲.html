@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>19.5 Lambda 与 Kappa 的对比和选择 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#1d4ed8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#153e75 0%,#1d4ed8 55%,#3b82f6 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 19 章 · 第 5 讲</div>
+    <h1>19.5 Lambda 与 Kappa 的对比和选择</h1>
+    <p class="sub">两种架构的特性对比与设计选择 19.5（表 19-1 与四类选择因素）</p>
+    <div class="tags"><span class="tag">⭐ 重点</span><span class="tag">高频考点</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">19.5</span>Lambda 与 Kappa 的对比和选择</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><table class="tbl"><thead><tr><th>对比维度</th><th>Lambda</th><th>Kappa</th></tr></thead><tbody><tr><td>系统/代码</td><td>批、实时两套系统与代码</td><td>一套流式系统与代码</td></tr><tr><td>开发维护成本</td><td>高，部署测试和口径一致性工作多</td><td>相对低，算法修改只改一处</td></tr><tr><td>计算开销</td><td>持续运行批与实时计算，教材认为较大</td><td>平时单流，必要时才全量重算，教材认为相对较小</td></tr><tr><td>实时性</td><td>能满足；实时视图与批视图结合</td><td>能满足；直接由流处理产出结果</td></tr><tr><td>历史数据能力</td><td>批式全量吞吐大，能力强</td><td>流式全量吞吐相对低，受日志保留和回溯能力制约</td></tr><tr><td>典型优势场景</td><td>海量历史探索分析 + 实时查询；批流逻辑无法统一</td><td>增量时序数据、天然时间窗口、统一流式代码</td></tr></tbody></table><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 405" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="26" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f4e79">Lambda 与 Kappa：按场景做设计选择</text>
+  <rect x="20" y="45" width="330" height="235" rx="8" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.4"/>
+  <text x="185" y="74" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f4e79">Lambda：双链路求能力</text>
+  <text x="45" y="106" font-size="12" font-weight="bold" fill="#1f4e79">优先选择信号</text>
+  <text x="45" y="133" font-size="11" fill="#22303f">• 十年级海量历史探索分析</text>
+  <text x="45" y="157" font-size="11" fill="#22303f">• 离线训练与实时验证逻辑不同</text>
+  <text x="45" y="181" font-size="11" fill="#22303f">• 强依赖 Hadoop / 批处理生态</text>
+  <text x="45" y="205" font-size="11" fill="#22303f">• 团队能承担两套部署测试运维</text>
+  <rect x="45" y="225" width="280" height="36" rx="5" fill="#ffffff" stroke="#1f4e79"/>
+  <text x="185" y="248" text-anchor="middle" font-size="11" fill="#c05621">代价：两套代码、合并视图、迁移成本高</text>
+  <rect x="370" y="45" width="330" height="235" rx="8" fill="#fdf0e6" stroke="#c05621" stroke-width="1.4"/>
+  <text x="535" y="74" text-anchor="middle" font-size="16" font-weight="bold" fill="#c05621">Kappa：单流链路求统一</text>
+  <text x="395" y="106" font-size="12" font-weight="bold" fill="#c05621">优先选择信号</text>
+  <text x="395" y="133" font-size="11" fill="#22303f">• 增量时序数据、天然时间窗口</text>
+  <text x="395" y="157" font-size="11" fill="#22303f">• 实时与回溯可共用一套算法</text>
+  <text x="395" y="181" font-size="11" fill="#22303f">• 偏好 Flink，算法修改较频繁</text>
+  <text x="395" y="205" font-size="11" fill="#22303f">• 历史规模与重放资源可控</text>
+  <rect x="395" y="225" width="280" height="36" rx="5" fill="#ffffff" stroke="#c05621"/>
+  <text x="535" y="248" text-anchor="middle" font-size="11" fill="#c05621">代价：日志保留、海量回溯、多流关联</text>
+  <text x="360" y="307" text-anchor="middle" font-size="12" font-weight="bold" fill="#4a6130">教材规定的四类主要选择因素</text>
+  <rect x="20" y="322" width="155" height="55" rx="6" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="97" y="344" text-anchor="middle" font-size="11" font-weight="bold" fill="#4a6130">业务与技术要求</text>
+  <text x="97" y="365" text-anchor="middle" font-size="10" fill="#22303f">数据处理与技术依赖</text>
+  <rect x="195" y="322" width="155" height="55" rx="6" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="272" y="344" text-anchor="middle" font-size="11" font-weight="bold" fill="#4a6130">复杂度</text>
+  <text x="272" y="365" text-anchor="middle" font-size="10" fill="#22303f">能否统一批流代码</text>
+  <rect x="370" y="322" width="155" height="55" rx="6" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="447" y="344" text-anchor="middle" font-size="11" font-weight="bold" fill="#4a6130">开发维护成本</text>
+  <text x="447" y="365" text-anchor="middle" font-size="10" fill="#22303f">人员、部署、测试</text>
+  <rect x="545" y="322" width="155" height="55" rx="6" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="622" y="344" text-anchor="middle" font-size="11" font-weight="bold" fill="#4a6130">历史数据能力</text>
+  <text x="622" y="365" text-anchor="middle" font-size="10" fill="#22303f">规模、频率、回溯</text>
+  <text x="360" y="397" text-anchor="middle" font-size="10" fill="#6b7a8a">注意：教材认为计算开销有差别，但不作为主要选择因素</text>
+</svg><figcaption>Lambda 与 Kappa 设计选择</figcaption></figure><p>设计选择看四项：<b>业务与技术要求、复杂度、开发维护成本、历史数据处理能力</b>。教材明确说计算开销虽有差别但不作为主要选择因素。</p><ul class="list"><li>依赖 Hadoop/Spark/Storm，或必须先离线训练模型再实时验证，选 <b>Lambda</b>。</li><li>偏好 Flink、希望一份代码同时承担实时和回溯，且数据规模与重放资源可控，选 <b>Kappa</b>。</li><li>频繁修改算法时 Lambda 要改两套；长期海量历史分析时 Kappa 的消息缓存和回溯压力更突出。</li></ul><div class="card mnemonic"><p><span class="tagline">助记</span>　「历史重、批流异，Lambda；增量流、求一统，Kappa」；选型四看「业务、复杂、成本、历史」。</p></div></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>17</td><td>选型因素</td><td>看业务技术、复杂度、维护成本、历史能力</td><td>按教材，计算开销不列为主要选择因素</td></tr><tr><td>11</td><td>Lambda 成本</td><td>两套代码、两套系统，维护与迁移成本高</td><td>查询灵活不代表实现简单</td></tr><tr><td>12</td><td>Kappa 本质</td><td>删除独立批层，用同一流链路处理实时与历史重放</td><td>不是 Lambda 的全场景替代品</td></tr><tr><td>14</td><td>Kappa 短板</td><td>长周期日志存储、海量回溯、多流关联压力大</td><td>一套代码不等于资源消耗一定低</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>11.</b> 某业务需要对十年海量历史数据频繁做探索性批分析，同时提供实时查询，优先考虑哪种架构？</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>11.</b> <b>A</b>。Lambda 的批处理层擅长大规模历史全量分析，加速层同时满足实时需求。</p></div></details></section>
+  <footer>第 19 章 · 19.5 Lambda 与 Kappa 的对比和选择 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="19.4Kappa 架构精讲.html">19.4Kappa 架构</a>　下一讲：<a href="19.6大数据架构设计案例分析精讲.html">19.6大数据架构设计案例分析</a></footer>
+</div>
+</body>
+</html>

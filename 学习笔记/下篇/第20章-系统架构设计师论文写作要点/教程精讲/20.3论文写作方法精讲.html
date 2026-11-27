@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>20.3 论文写作方法 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#9d174d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#831843 0%,#9d174d 55%,#be123c 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 20 章 · 第 3 讲</div>
+    <h1>20.3 论文写作方法</h1>
+    <p class="sub">本页内容出自《系统架构设计师教程（第 2 版）》第 20 章 20.3 小节，由主笔记整理。</p>
+    <div class="tags"><span class="tag">考点精讲</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">20.3</span>论文写作方法</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><h4>20.3.1 如何写好摘要 ⭐【重点】【高频考点】【易错】</h4><ul class="list"><li><b>摘要四要素</b>：<b>项目背景与功能＋本人角色＋采用的技术/方法/措施（各用一两句概括）＋效果与不足/改进/趋势</b>。标准是「读者不看正文，就知道文章的全部内容」。</li><li><b>扣分红线</b>：没写摘要、摘要过简或无实质内容，扣 <b>5～10 分</b>；少于 <b>120 字</b>直接不及格。只谈大道理、不写具体内容，也是「无实质性内容」。</li></ul><p>可直接套用的摘要模板：</p><div class="card quote"><p><span class="tagline">要点</span>　教材原文（模板 3）：「……年……月，我参加了……项目的开发，担任……（作者的工作角色）。该项目……（项目背景、简单功能介绍）。本文结合作者的实践，以……项目为例，讨论……（论文主题），包括……（技术、方法、工具、措施、手段）。」</p></div><ul class="list"><li><b>「戴帽子」规则</b>【易错】：一般不在开头堆砌「某某很重要」的空话；只有字数可能不足 300 字时，才可适当加约 50 字「帽子」。教材虽给出戴帽子模板，但正文建议少用。</li><li>举例：写「本文讨论架构，架构很重要」没有项目、角色和措施；改成「2025 年我担任某订单系统架构师，采用服务拆分与缓存降级……」才有实质信息。</li></ul><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 500" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="500" fill="#ffffff"/>
+  <text x="360" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f4e79">摘要：四要素与两条扣分红线</text>
+  <text x="360" y="62" text-anchor="middle" font-size="14" fill="#6b7a8a">300～400 字｜不看正文，也能知道全文做了什么</text>
+
+  <g text-anchor="middle">
+    <rect x="35" y="88" width="140" height="120" rx="8" fill="#eaf1f8" stroke="#1f4e79"/>
+    <text x="105" y="125" font-size="18" font-weight="bold" fill="#1f4e79">项目背景</text>
+    <text x="105" y="157" font-size="15" fill="#22303f">时间、功能</text>
+    <text x="105" y="183" font-size="15" fill="#22303f">规模与意义</text>
+    <rect x="205" y="88" width="140" height="120" rx="8" fill="#f3f6ee" stroke="#8aa15c"/>
+    <text x="275" y="125" font-size="18" font-weight="bold" fill="#4a6130">本人角色</text>
+    <text x="275" y="157" font-size="15" fill="#22303f">担任架构师</text>
+    <text x="275" y="183" font-size="15" fill="#22303f">负责哪些工作</text>
+    <rect x="375" y="88" width="140" height="120" rx="8" fill="#fdf0e6" stroke="#c05621"/>
+    <text x="445" y="125" font-size="18" font-weight="bold" fill="#c05621">技术措施</text>
+    <text x="445" y="157" font-size="15" fill="#22303f">2～3 个重点</text>
+    <text x="445" y="183" font-size="15" fill="#22303f">各概括一两句</text>
+    <rect x="545" y="88" width="140" height="120" rx="8" fill="#eaf1f8" stroke="#1f4e79"/>
+    <text x="615" y="125" font-size="18" font-weight="bold" fill="#1f4e79">效果改进</text>
+    <text x="615" y="157" font-size="15" fill="#22303f">真实实施效果</text>
+    <text x="615" y="183" font-size="15" fill="#22303f">不足或趋势</text>
+  </g>
+  <g font-size="27" font-weight="bold" text-anchor="middle" fill="#6b7a8a">
+    <text x="190" y="157">＋</text><text x="360" y="157">＋</text><text x="530" y="157">＋</text>
+  </g>
+
+  <rect x="45" y="250" width="300" height="196" rx="9" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.5"/>
+  <text x="195" y="283" text-anchor="middle" font-size="19" font-weight="bold" fill="#4a6130">合格摘要这样写</text>
+  <text x="72" y="319" font-size="15" fill="#22303f">1　直接压缩正文重点</text>
+  <text x="72" y="351" font-size="15" fill="#22303f">2　项目与本人贡献具体</text>
+  <text x="72" y="383" font-size="15" fill="#22303f">3　措施与效果互相对应</text>
+  <text x="72" y="415" font-size="15" fill="#22303f">4　一般不加空泛“帽子”</text>
+
+  <rect x="375" y="250" width="300" height="196" rx="9" fill="#fdf0e6" stroke="#c05621" stroke-width="1.5"/>
+  <text x="525" y="283" text-anchor="middle" font-size="19" font-weight="bold" fill="#c05621">教材明确的扣分红线</text>
+  <text x="525" y="328" text-anchor="middle" font-size="17" font-weight="bold" fill="#22303f">无摘要／过简／无实质内容</text>
+  <text x="525" y="361" text-anchor="middle" font-size="21" font-weight="bold" fill="#c05621">扣 5～10 分</text>
+  <line x1="405" y1="381" x2="645" y2="381" stroke="#c05621"/>
+  <text x="525" y="414" text-anchor="middle" font-size="17" font-weight="bold" fill="#22303f">摘要少于 120 字：直接不及格</text>
+  <text x="360" y="477" text-anchor="middle" font-size="14" fill="#c05621">“戴帽子”只用于不足 300 字时补约 50 字，不能替代实质内容</text>
+</svg>
+<figcaption>摘要写作要点与扣分红线</figcaption></figure><h4>20.3.2 如何写好正文 ⭐【重点】【高频考点】</h4><ul class="list"><li><b>正文 2000～3000 字，最佳约 2500 字</b>：少于 2000 显得没内容，多于 3000 答题纸写不完。</li></ul><table class="tbl"><thead><tr><th>#</th><th>写作技巧</th><th>核心要求</th></tr></thead><tbody><tr><td>1</td><td>以自我为中心</td><td>写清「我」做事的由来、问题、方法与效果；写明体制、规模、任务和贡献，<b>不罗列课本、不炫耀项目</b></td></tr><tr><td>2</td><td>站在架构师角度</td><td>从全局把握架构优缺点、设计过程、层间接口，<b>不停留在代码细节</b></td></tr><tr><td>3</td><td>忠实于论点</td><td>仔细审题，按试题问题展开，<b>绝对服从论点、不节外生枝</b></td></tr><tr><td>4</td><td>条理清晰、开门见山</td><td>先列提纲；项目概述精炼；不追求覆盖全部内涵、不懂装懂</td></tr><tr><td>5</td><td>标新立异、有主见</td><td>不刻意猎奇，也不拘泥教科书，写出个人见识与体会</td></tr><tr><td>6</td><td>图文并茂</td><td>紧要处画简洁草图；图不过草、不过大，线条箭头整洁</td></tr><tr><td>7</td><td>首尾一致</td><td>开头结尾呼应，<b>忌中途变卦</b>；写完检查错字漏字</td></tr></tbody></table><div class="card mnemonic"><p><span class="tagline">助记</span>　「我站论点上，条理新图尾」：我＝自我中心，站＝架构师角度，论点＝忠实论点，条理＝清晰，新＝有主见，图＝图文并茂，尾＝首尾一致。</p></div><ul class="list"><li><b>正文措施段模板</b>：「在……阶段，我们遇到……（真实问题/约束）。我负责……，比较……后选择……；实施时先……再……，通过……验证，最终……（真实效果）。该措施仍受……限制，后续……。」每个措施都按「由来→问题→做法→效果」展开。</li><li><b>结尾模板</b>：「综上所述，……项目通过……解决了……。实践表明，……（回扣论点）。目前……仍有不足，后续将……。」结尾不引入新论点，与摘要和开头一致。</li><li><b>专业知识素材库</b>：经典架构风格及场景（面向对象、面向过程、SOA、微服务等）；质量属性及提升策略；架构评估过程、方法与技术；架构建模和描述方式。具体理论回看前面章节。</li></ul><h4>20.3.3 摘要和正文的关系 ⭐【易错】</h4><p>先写摘要还是先写正文<b>没有固定法则</b>：</p><table class="tbl"><thead><tr><th>顺序</th><th>适合人群</th><th>优点</th><th>风险</th></tr></thead><tbody><tr><td>先正文后摘要</td><td>写作快、把握大</td><td>正文充分发挥，写完归纳摘要水到渠成</td><td>时间不够会缺摘要，可能直接不及格</td></tr><tr><td>先摘要后正文</td><td>写作慢、担心时间</td><td>时间不足可收束正文，避免正文完成而摘要缺失</td><td>可能限制正文，只在摘要圈子里扩写</td></tr></tbody></table><ul class="list"><li><b>正文不是摘要的延伸，而是摘要的扩展；摘要不是正文的一部分，而是正文的抽象</b>。举例：摘要像楼盘一页总览，正文是完整沙盘与样板间；沙盘不是把广告词逐句拉长，而是把每个卖点展开成实景。</li></ul></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>3</td><td>摘要扣分红线</td><td>无摘要/过简/无实质内容扣 5～10 分；少于 120 字不及格</td><td>先正文后摘要者尤其要防没时间写摘要</td></tr><tr><td>8</td><td>摘要与正文关系</td><td>正文是摘要的扩展；摘要是正文的抽象</td><td>不要把正文接着摘要逐句拉长</td></tr><tr><td>9</td><td>戴帽子</td><td>一般不加空话；不足 300 字时可加约 50 字</td><td>教材有帽子模板不等于推荐空谈重要性</td></tr><tr><td>11</td><td>人称与语体</td><td>书面语言，用「我们」替代部分「我」</td><td>「以自我为中心」指突出本人贡献，不是满篇写我</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>1.</b> 系统架构设计师论文科目的考试时长与选题方式，正确的是（ ）。</p></div><div class="quiz"><p class="q"><b>2.</b> 关于论文摘要与正文的字数要求，下列说法正确的是（ ）。</p></div><div class="quiz"><p class="q"><b>8.</b> 下列做法中，符合教材对论文正文写作要求的是（ ）。</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>1.</b> A。教材 20.1.2：论文考试下午 120 分钟，备选通常 4 题、任选 1 题作答。</p><p><b>2.</b> B。摘要 300～400 字、正文 2000～3000 字，教材建议正文最佳约 2500 字。</p><p><b>8.</b> C。深度优先，选 2～3 个特色措施深入展开且段落不超 8 行；其余分别犯深度不够、口语化、条目堆砌问题。</p></div></details></section>
+  <footer>第 20 章 · 20.3 论文写作方法 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="20.2如何解答试题精讲.html">20.2如何解答试题</a>　下一讲：<a href="20.4常见问题及解决办法精讲.html">20.4常见问题及解决办法</a></footer>
+</div>
+</body>
+</html>

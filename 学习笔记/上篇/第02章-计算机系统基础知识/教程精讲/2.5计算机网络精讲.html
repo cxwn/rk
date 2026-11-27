@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2.5 计算机网络 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;
+  }
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* 页头 */
+  .hero{
+    background:linear-gradient(135deg,#1e40af 0%,#2563eb 55%,#3b82f6 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(30,64,175,.28);
+  }
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:34px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{
+    background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;
+  }
+
+  /* 目录 */
+  nav.toc{
+    position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);
+  }
+  nav.toc a{
+    font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;
+  }
+  nav.toc a:hover{background:#e0e9ff; border-color:#bfdbfe; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+
+  /* 章节结构 */
+  section.sec{
+    background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);
+  }
+  h2.sec-title{
+    display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #eaf0fb;
+  }
+  h2.sec-title .no{
+    background:var(--blue); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;
+  }
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h3{font-size:17px; margin:26px 0 10px; color:#1e3a8a;
+     border-left:4px solid var(--blue); padding-left:10px}
+  h4{font-size:15.5px; margin:18px 0 8px; color:#334155}
+  .star{color:#c2410c; font-weight:bold}
+  .hi{color:#b45309; font-weight:bold}
+
+  /* 卡片 */
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+
+  /* 表格 */
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{
+    background:var(--deep); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #c7d6f5; font-size:13.5px;
+  }
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  table.tbl td.c{text-align:center}
+  table.tbl tr.hot td{background:#fffbeb}
+
+  /* 插图 */
+  figure.fig{
+    background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;
+  }
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{
+    text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px;
+  }
+  .topo-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(176px,1fr)); gap:12px}
+  figure.topo{
+    background:#fbfdff; border:1px solid #dbe7f7; border-radius:10px;
+    padding:8px 6px 4px; margin:0;
+  }
+  figure.topo svg{width:100%; height:auto; display:block}
+  figure.topo figcaption{text-align:center; font-size:12.8px; color:var(--gray); padding:5px 2px 6px}
+
+  .grid2{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px}
+
+  /* 易错清单 */
+  ol.pit{padding-left:22px; margin:10px 0}
+  ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+
+  /* 自测 */
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px; padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0}
+  .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px}
+
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+
+  @media (max-width:640px){
+    .wrap{padding:14px 10px 50px}
+    section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:26px}
+    nav.toc{justify-content:center}
+  }
+  @media print{
+    body{background:#fff}
+    nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig, figure.topo{break-inside:avoid}
+    .card{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 2 章 计算机系统基础知识 · 第四站</div>
+    <h1>2.5 计算机网络 · 章节精讲</h1>
+    <p class="sub">覆盖 2.5.1 基本概念 → 2.5.2 通信技术 → 2.5.3 网络技术 → 2.5.4 组网技术 → 2.5.5 网络工程，全部考点一页通览。</p>
+    <div class="tags">
+      <span class="tag">⭐ 重点章节</span>
+      <span class="tag">高频：香农公式</span>
+      <span class="tag">高频：最小帧长 64 字节</span>
+      <span class="tag">高频：OSI 与 TCP/IP 对照</span>
+      <span class="tag">高频：设备—层级配对</span>
+      <span class="tag">高频：IGP 与 EGP</span>
+    </div>
+  </header>
+
+  <nav class="toc">
+    <a href="#c1">2.5.1 基本概念</a>
+    <a href="#c2">2.5.2 通信技术</a>
+    <a href="#c3">2.5.3 网络技术</a>
+    <a href="#c4">2.5.4 组网技术</a>
+    <a href="#c5">2.5.5 网络工程</a>
+    <a href="#pitfalls">易错清单</a>
+    <a href="#quiz" class="hot">自测与答案</a>
+  </nav>
+
+  <!-- ================= 2.5.1 基本概念 ================= -->
+  <section class="sec" id="c1">
+    <h2 class="sec-title"><span class="no">2.5.1</span>基本概念 ⭐【重点】</h2>
+    <p class="sec-sub">网络的定义、发展四阶段、五大功能与性能指标（教材 2.5.1）</p>
+
+    <div class="quote card">
+      <p><span class="tagline">定义</span>　计算机网络是利用通信线路将地理上分散的、具有独立功能的计算机系统和通信设备按不同形式连接起来，并依靠网络软件及通信协议实现<b>资源共享</b>和<b>信息传递</b>的系统。网络技术涵盖<b>通信技术、网络技术、组网技术和网络工程</b>四方面——正好对应本页四节。</p>
+    </div>
+
+    <h3>1. 发展四阶段 ⭐</h3>
+
+    <figure class="fig">
+      <svg viewBox="0 0 880 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="网络发展四阶段时间线">
+        <line x1="30" y1="110" x2="836" y2="110" stroke="#94a3b8" stroke-width="2.5"/>
+        <polygon points="850,110 835,104 835,116" fill="#64748b"/>
+        <!-- 阶段1 -->
+        <rect x="45" y="18" width="170" height="58" rx="9" fill="#eff6ff" stroke="#93c5fd"/>
+        <text x="130" y="44" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a">诞生阶段</text>
+        <text x="130" y="64" text-anchor="middle" font-size="11.5" fill="#64748b">20 世纪 60 年代中期之前</text>
+        <line x1="130" y1="76" x2="130" y2="100" stroke="#93c5fd" stroke-width="2"/>
+        <circle cx="130" cy="110" r="8" fill="#2563eb"/>
+        <text x="130" y="136" text-anchor="middle" font-size="11.5" fill="#1d4ed8">单主机远程联机系统</text>
+        <!-- 阶段2 -->
+        <rect x="265" y="18" width="170" height="58" rx="9" fill="#eff6ff" stroke="#93c5fd"/>
+        <text x="350" y="44" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a">形成阶段</text>
+        <text x="350" y="64" text-anchor="middle" font-size="11.5" fill="#64748b">60 年代中期 ～ 70 年代</text>
+        <line x1="350" y1="76" x2="350" y2="100" stroke="#93c5fd" stroke-width="2"/>
+        <circle cx="350" cy="110" r="8" fill="#2563eb"/>
+        <text x="350" y="136" text-anchor="middle" font-size="11.5" fill="#1d4ed8">多主机互联 · ARPANET</text>
+        <!-- 阶段3 -->
+        <rect x="485" y="18" width="170" height="58" rx="9" fill="#eff6ff" stroke="#93c5fd"/>
+        <text x="570" y="44" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a">互联互通阶段</text>
+        <text x="570" y="64" text-anchor="middle" font-size="11.5" fill="#64748b">70 年代末 ～ 90 年代</text>
+        <line x1="570" y1="76" x2="570" y2="100" stroke="#93c5fd" stroke-width="2"/>
+        <circle cx="570" cy="110" r="8" fill="#2563eb"/>
+        <text x="570" y="136" text-anchor="middle" font-size="11.5" fill="#1d4ed8">开放标准化 · TCP/IP 与 OSI</text>
+        <!-- 阶段4 -->
+        <rect x="705" y="18" width="170" height="58" rx="9" fill="#fff7ed" stroke="#fdba74"/>
+        <text x="790" y="44" text-anchor="middle" font-size="14" font-weight="bold" fill="#b45309">高速发展阶段</text>
+        <text x="790" y="64" text-anchor="middle" font-size="11.5" fill="#92600a">90 年代至今</text>
+        <line x1="790" y1="76" x2="790" y2="100" stroke="#fdba74" stroke-width="2"/>
+        <circle cx="790" cy="110" r="8" fill="#f59e0b"/>
+        <text x="790" y="136" text-anchor="middle" font-size="11.5" fill="#b45309">Internet · 光纤与高速网络</text>
+      </svg>
+      <figcaption>计算机网络发展四阶段（据教材 2.5.1 绘制）</figcaption>
+    </figure>
+
+    <table class="tbl">
+      <thead><tr><th style="width:14%">阶段</th><th style="width:22%">时间</th><th>特征与代表 ⭐</th></tr></thead>
+      <tbody>
+        <tr><td class="c">诞生阶段</td><td class="c">20 世纪 60 年代中期之前</td><td><b>以单个计算机为中心的远程联机系统</b>（飞机订票系统：主机 + 2000 多终端，后出现前端机 FEP）</td></tr>
+        <tr><td class="c">形成阶段</td><td class="c">60 年代中期 ～ 70 年代</td><td><b>多个主机互联</b>，代表 <b>ARPANET</b>；IMP 转接构成<b>通信子网</b>，主机构成<b>资源子网</b></td></tr>
+        <tr><td class="c">互联互通阶段</td><td class="c">70 年代末 ～ 90 年代</td><td><b>开放式标准化网络</b>，产生 <b>TCP/IP 与 OSI</b> 两种国际通用体系结构</td></tr>
+        <tr><td class="c">高速发展阶段</td><td class="c">90 年代至今</td><td>光纤与高速网络技术，发展为以 <b>Internet</b> 为代表的互联网</td></tr>
+      </tbody>
+    </table>
+
+    <h3>2. 五大功能</h3>
+    <table class="tbl">
+      <thead><tr><th style="width:18%">功能</th><th>含义与例子</th></tr></thead>
+      <tbody>
+        <tr class="hot"><td class="c">数据通信</td><td><b>最主要功能之一</b>，信息以二进制形式在结点间传递（例：微信发消息）</td></tr>
+        <tr><td class="c">资源共享</td><td>共享<b>硬件</b>（打印机）、<b>软件</b>（应用许可）、<b>数据</b>（网盘文件）</td></tr>
+        <tr><td class="c">管理集中化</td><td>分散资源由网络统一管理与调度（例：域控集中管理员工电脑）</td></tr>
+        <tr class="hot"><td class="c">实现分布式处理</td><td><b>大课题拆分成小任务</b>，由不同计算机分工完成再集中汇总（例：地图渲染分片计算）</td></tr>
+        <tr class="hot"><td class="c">负荷均衡</td><td>某台计算机负荷<b>过重时自动把任务转移</b>到较空闲的计算机（例：负载均衡器分流请求）</td></tr>
+      </tbody>
+    </table>
+
+    <div class="warn card">
+      <p><span class="tagline">易错</span>　<b>分布式处理 ≠ 负荷均衡</b>：分布式处理是「任务拆开分给多机协作」；负荷均衡是「忙的把活匀给闲的」。做题时抓关键词「拆分课题/分工」还是「转移负荷」。</p>
+    </div>
+
+    <h3>3. 性能指标 ⭐【易错：带宽两种含义】</h3>
+    <table class="tbl">
+      <thead><tr><th style="width:14%">指标</th><th style="width:44%">含义</th><th>要点</th></tr></thead>
+      <tbody>
+        <tr><td class="c">速率</td><td>主机或通信设备在数字信道上传送数据的速率，又称数据率 / 比特率</td><td>单位 <b>b/s</b>，最重要指标之一</td></tr>
+        <tr class="hot"><td class="c">带宽</td><td>① 信号具有的<b>频带宽度</b>（单位 <b>Hz</b>，如电话信号 3.1kHz）；② 网络中通信线路传送数据的能力，即单位时间内结点到结点能通过的「<b>最高数据率</b>」</td><td>网络中带宽单位是 <b>b/s</b></td></tr>
+        <tr><td class="c">吞吐量</td><td>单位时间内通过某网络（信道、接口）的实际数据量</td><td>受带宽 / 额定速率限制，如 100Mb/s 以太网典型吞吐量可能只有 70Mb/s</td></tr>
+        <tr><td class="c">时延</td><td>数据从网络一端传送到另一端所需的时间</td><td>由<b>发送时延、传播时延、处理时延、排队时延</b>组成</td></tr>
+        <tr><td class="c">往返时间 RTT</td><td>从发送数据开始到收到接收方确认总共经历的时间</td><td>重要性能指标</td></tr>
+        <tr><td class="c">利用率</td><td>信道利用率（有数据通过的概率）与网络利用率（全网信道利用率的加权平均）</td><td>完全空闲的信道利用率为零</td></tr>
+      </tbody>
+    </table>
+    <p>非性能指标：费用、质量、标准化、可靠性、可扩展性、可升级性、易管理性和可维护性等。</p>
+
+    <div class="mnemonic card">
+      <p><span class="tagline">助记</span>　带宽看语境：说「信号的带宽」用 <b>Hz</b>（频带宽度），说「网络的带宽」用 <b>b/s</b>（最高数据率）。看到「带宽」先问单位，再定含义。</p>
+    </div>
+  </section>
+
+  <!-- ================= 2.5.2 通信技术 ================= -->
+  <section class="sec" id="c2">
+    <h2 class="sec-title"><span class="no">2.5.2</span>通信技术 ⭐【重点】</h2>
+    <p class="sec-sub">信道、香农公式、信号变换五环节、复用与多址、5G 特征技术（教材 2.5.2）</p>
+
+    <h3>1. 信道与信息传输过程</h3>
+    <div class="quote card">
+      <p><b>信道</b>分<b>物理信道</b>（由传输介质和设备组成，分无线和有线）与<b>逻辑信道</b>（发送端与接收端之间的虚拟线路，可连接或无连接，以物理信道为载体）。不是所有频率的信号都能通过信道，<b>频率响应决定哪些可以通过，可通过的频率范围大小就是信道带宽</b>。</p>
+    </div>
+
+    <figure class="fig">
+      <svg viewBox="0 0 900 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="信息传输过程与收发信机内部环节">
+        <!-- 主流程 -->
+        <rect x="30" y="35" width="100" height="50" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+        <text x="80" y="65" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e3a8a">信源</text>
+        <line x1="132" y1="60" x2="160" y2="60" stroke="#475569" stroke-width="2"/>
+        <polygon points="167,60 158,55 158,65" fill="#475569"/>
+        <rect x="170" y="35" width="120" height="50" rx="9" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.6"/>
+        <text x="230" y="65" text-anchor="middle" font-size="15" font-weight="bold" fill="#92400e">发信机</text>
+        <line x1="292" y1="60" x2="320" y2="60" stroke="#475569" stroke-width="2"/>
+        <polygon points="327,60 318,55 318,65" fill="#475569"/>
+        <rect x="330" y="35" width="120" height="50" rx="9" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+        <text x="390" y="65" text-anchor="middle" font-size="15" font-weight="bold" fill="#14532d">信道</text>
+        <line x1="452" y1="60" x2="480" y2="60" stroke="#475569" stroke-width="2"/>
+        <polygon points="487,60 478,55 478,65" fill="#475569"/>
+        <rect x="490" y="35" width="120" height="50" rx="9" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.6"/>
+        <text x="550" y="65" text-anchor="middle" font-size="15" font-weight="bold" fill="#92400e">收信机</text>
+        <line x1="612" y1="60" x2="640" y2="60" stroke="#475569" stroke-width="2"/>
+        <polygon points="647,60 638,55 638,65" fill="#475569"/>
+        <rect x="650" y="35" width="100" height="50" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+        <text x="700" y="65" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e3a8a">信宿</text>
+        <text x="390" y="106" text-anchor="middle" font-size="11.5" fill="#2563eb">频率响应决定可通过的频率范围，其大小 = 信道带宽</text>
+        <!-- 展开虚线 -->
+        <line x1="230" y1="85" x2="230" y2="138" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="5,4"/>
+        <line x1="550" y1="85" x2="550" y2="138" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="5,4"/>
+        <!-- 发送面板 -->
+        <rect x="130" y="140" width="200" height="175" rx="10" fill="#fffdf5" stroke="#f59e0b" stroke-dasharray="6,4" stroke-width="1.4"/>
+        <text x="230" y="164" text-anchor="middle" font-size="13" font-weight="bold" fill="#92400e">发送五步（发信机）</text>
+        <circle cx="152" cy="186" r="9" fill="#f59e0b"/><text x="152" y="190" text-anchor="middle" font-size="10.5" fill="#fff">1</text>
+        <text x="168" y="190" font-size="12.5" fill="#1e293b">信源编码</text>
+        <circle cx="152" cy="212" r="9" fill="#f59e0b"/><text x="152" y="216" text-anchor="middle" font-size="10.5" fill="#fff">2</text>
+        <text x="168" y="216" font-size="12.5" fill="#1e293b">信道编码</text>
+        <circle cx="152" cy="238" r="9" fill="#f59e0b"/><text x="152" y="242" text-anchor="middle" font-size="10.5" fill="#fff">3</text>
+        <text x="168" y="242" font-size="12.5" fill="#1e293b">交织</text>
+        <circle cx="152" cy="264" r="9" fill="#f59e0b"/><text x="152" y="268" text-anchor="middle" font-size="10.5" fill="#fff">4</text>
+        <text x="168" y="268" font-size="12.5" fill="#1e293b">脉冲成形</text>
+        <circle cx="152" cy="290" r="9" fill="#f59e0b"/><text x="152" y="294" text-anchor="middle" font-size="10.5" fill="#fff">5</text>
+        <text x="168" y="294" font-size="12.5" fill="#1e293b">调制</text>
+        <!-- 接收面板 -->
+        <rect x="450" y="140" width="200" height="175" rx="10" fill="#fffdf5" stroke="#f59e0b" stroke-dasharray="6,4" stroke-width="1.4"/>
+        <text x="550" y="164" text-anchor="middle" font-size="13" font-weight="bold" fill="#92400e">接收五步（收信机）</text>
+        <circle cx="472" cy="186" r="9" fill="#f59e0b"/><text x="472" y="190" text-anchor="middle" font-size="10.5" fill="#fff">1</text>
+        <text x="488" y="190" font-size="12.5" fill="#1e293b">解调</text>
+        <circle cx="472" cy="212" r="9" fill="#f59e0b"/><text x="472" y="216" text-anchor="middle" font-size="10.5" fill="#fff">2</text>
+        <text x="488" y="216" font-size="12.5" fill="#1e293b">采样判决</text>
+        <circle cx="472" cy="238" r="9" fill="#f59e0b"/><text x="472" y="242" text-anchor="middle" font-size="10.5" fill="#fff">3</text>
+        <text x="488" y="242" font-size="12.5" fill="#1e293b">去交织</text>
+        <circle cx="472" cy="264" r="9" fill="#f59e0b"/><text x="472" y="268" text-anchor="middle" font-size="10.5" fill="#fff">4</text>
+        <text x="488" y="268" font-size="12.5" fill="#1e293b">信道译码</text>
+        <circle cx="472" cy="290" r="9" fill="#f59e0b"/><text x="472" y="294" text-anchor="middle" font-size="10.5" fill="#fff">5</text>
+        <text x="488" y="294" font-size="12.5" fill="#1e293b">信源译码</text>
+        <!-- 侧注 -->
+        <text x="705" y="175" font-size="12" fill="#64748b">收信机按相反</text>
+        <text x="705" y="194" font-size="12" fill="#64748b">顺序复原信号</text>
+        <line x1="705" y1="205" x2="662" y2="222" stroke="#94a3b8" stroke-width="1.4"/>
+      </svg>
+      <figcaption>信息传输过程：信源 → 发信机（编码和调制）→ 信道 → 收信机（解调和译码）→ 信宿（据教材 2.5.2 绘制）</figcaption>
+    </figure>
+
+    <h3>2. 香农公式 ⭐【高频考点】</h3>
+    <div class="quote card">
+      <p style="text-align:center; font-size:18px; letter-spacing:1px"><b>C = B × log₂(1 + S/N)</b></p>
+      <p><b>C</b>：信道容量（最大传输速率，b/s）；<b>B</b>：信号带宽（Hz）；<b>S/N</b>：信噪比（信号平均功率 / 噪声平均功率）。<b>带宽越大、信噪比越高，信道容量越大</b>；实际工程中需在带宽与信噪比之间权衡（带宽增大往往伴随噪声功率上升）。</p>
+    </div>
+    <div class="example card">
+      <p><span class="tagline">举例</span>　电话线带宽 3.1kHz、信噪比 30dB（即 S/N = 1000），则 C = 3100 × log₂(1001) ≈ 3100 × 9.97 ≈ 30.9kb/s——这就是拨号上网时代 33.6kb/s 调制解调器逼近理论极限的原因。</p>
+    </div>
+    <div class="warn card">
+      <p><span class="tagline">易错</span>　题目给的信噪比常是<b>分贝值</b>，代入公式前必须换算成<b>功率比</b>：dB = 10 × lg(S/N)。30dB → S/N = 10³ = 1000；20dB → 100。直接把 30 代进公式必错。</p>
+    </div>
+
+    <h3>3. 信号变换五环节</h3>
+    <table class="tbl">
+      <thead><tr><th style="width:16%">环节</th><th style="width:46%">作用</th><th>通俗理解</th></tr></thead>
+      <tbody>
+        <tr><td class="c">信源编码</td><td>模拟信号模数转换 + 压缩编码去冗余，形成数字信号</td><td>先把话录成数字、再压缩瘦身（如 GSM 先 PCM 再 RPE-LPT 压缩）</td></tr>
+        <tr class="hot"><td class="c">信道编码</td><td><b>增加冗余信息</b>，以便接收端检错纠错</td><td>只能纠正<b>零星错误</b>，对连续误码无能为力</td></tr>
+        <tr class="hot"><td class="c">交织</td><td>把编码后数据顺序按规律打乱，接收端复原</td><td>把<b>连续误码打散成零星误码</b>，再配合信道译码纠错——「先打乱、再恢复」</td></tr>
+        <tr><td class="c">脉冲成形</td><td>把发送数据转换成合适波形</td><td><b>减小带宽需求</b>（矩形脉冲的竖边需要很高频率分量）</td></tr>
+        <tr><td class="c">调制</td><td>将信息承载到满足信号要求的<b>高频载波</b>上</td><td>把「低音」信息搬到「高音」载波上，便于天线辐射与信道传输</td></tr>
+      </tbody>
+    </table>
+
+    <div class="mnemonic card">
+      <p><span class="tagline">助记</span>　发送五步口诀：「<b>源</b>码去冗、<b>信</b>码加冗、<b>交织</b>打乱、<b>成形</b>瘦身、<b>调制</b>上船」。信道编码「加冗余」与信源编码「去冗余」方向相反，是最爱考的对比点。</p>
+    </div>
+
+    <h3>4. 复用技术与多址技术 ⭐【易错】</h3>
+
+    <figure class="fig">
+      <svg viewBox="0 0 900 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="复用技术示意">
+        <rect x="30" y="30" width="90" height="36" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+        <text x="75" y="53" text-anchor="middle" font-size="12.5" fill="#1e3a8a">数据 A</text>
+        <rect x="30" y="77" width="90" height="36" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+        <text x="75" y="100" text-anchor="middle" font-size="12.5" fill="#1e3a8a">数据 B</text>
+        <rect x="30" y="124" width="90" height="36" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+        <text x="75" y="147" text-anchor="middle" font-size="12.5" fill="#1e3a8a">数据 C</text>
+        <!-- 输入折线 -->
+        <polyline points="120,48 150,48 150,75 172,75" fill="none" stroke="#475569" stroke-width="2"/>
+        <polygon points="177,75 168,70 168,80" fill="#475569"/>
+        <line x1="120" y1="95" x2="172" y2="95" stroke="#475569" stroke-width="2"/>
+        <polygon points="177,95 168,90 168,100" fill="#475569"/>
+        <polyline points="120,142 150,142 150,115 172,115" fill="none" stroke="#475569" stroke-width="2"/>
+        <polygon points="177,115 168,110 168,120" fill="#475569"/>
+        <!-- 复用器 -->
+        <rect x="180" y="55" width="90" height="80" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.6"/>
+        <text x="225" y="85" text-anchor="middle" font-size="13" font-weight="bold" fill="#92400e">复</text>
+        <text x="225" y="103" text-anchor="middle" font-size="13" font-weight="bold" fill="#92400e">用</text>
+        <text x="225" y="121" text-anchor="middle" font-size="13" font-weight="bold" fill="#92400e">器</text>
+        <line x1="270" y1="95" x2="312" y2="95" stroke="#475569" stroke-width="2"/>
+        <polygon points="317,95 308,90 308,100" fill="#475569"/>
+        <!-- 信道 -->
+        <rect x="320" y="70" width="220" height="50" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+        <text x="430" y="90" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#14532d">一条物理信道</text>
+        <text x="430" y="109" text-anchor="middle" font-size="12" fill="#166534">同时传输 A + B + C</text>
+        <line x1="540" y1="95" x2="582" y2="95" stroke="#475569" stroke-width="2"/>
+        <polygon points="587,95 578,90 578,100" fill="#475569"/>
+        <!-- 分用器 -->
+        <rect x="590" y="55" width="90" height="80" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.6"/>
+        <text x="635" y="85" text-anchor="middle" font-size="13" font-weight="bold" fill="#92400e">分</text>
+        <text x="635" y="103" text-anchor="middle" font-size="13" font-weight="bold" fill="#92400e">用</text>
+        <text x="635" y="121" text-anchor="middle" font-size="13" font-weight="bold" fill="#92400e">器</text>
+        <!-- 输出折线 -->
+        <polyline points="680,75 720,75 720,48 752,48" fill="none" stroke="#475569" stroke-width="2"/>
+        <polygon points="757,48 748,43 748,53" fill="#475569"/>
+        <line x1="680" y1="95" x2="752" y2="95" stroke="#475569" stroke-width="2"/>
+        <polygon points="757,95 748,90 748,100" fill="#475569"/>
+        <polyline points="680,115 720,115 720,142 752,142" fill="none" stroke="#475569" stroke-width="2"/>
+        <polygon points="757,142 748,137 748,147" fill="#475569"/>
+        <rect x="760" y="30" width="110" height="36" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+        <text x="815" y="53" text-anchor="middle" font-size="12.5" fill="#1e3a8a">数据 A</text>
+        <rect x="760" y="77" width="110" height="36" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+        <text x="815" y="100" text-anchor="middle" font-size="12.5" fill="#1e3a8a">数据 B</text>
+        <rect x="760" y="124" width="110" height="36" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+        <text x="815" y="147" text-anchor="middle" font-size="12.5" fill="#1e3a8a">数据 C</text>
+        <text x="450" y="180" text-anchor="middle" font-size="12" fill="#2563eb">复用：一条信道同时传输多路数据（FDM / TDM / CDM）</text>
+      </svg>
+      <figcaption>复用技术示意：多路数据经复用器共享一条信道，再由分用器分离（据教材 2.5.2 绘制）</figcaption>
+    </figure>
+
+    <table class="tbl">
+      <thead><tr><th style="width:16%">技术</th><th style="width:42%">含义</th><th>要点</th></tr></thead>
+      <tbody>
+        <tr><td class="c">复用技术</td><td>在<b>一条信道上同时传输多路数据</b>：TDM 时分复用、FDM 频分复用、CDM 码分复用</td><td>ADSL 用 FDM 使语音与上/下行数据占不同带宽</td></tr>
+        <tr><td class="c">多址技术</td><td>在一条线上同时传输<b>多个用户</b>的数据并在接收端分离：TDMA、FDMA、CDMA</td><td>还涉及信道资源分配算法（如 Walsh 码分配）</td></tr>
+        <tr class="hot"><td class="c">两者关系</td><td colspan="2"><b>多路复用技术是多址技术的基础</b> ⭐</td></tr>
+      </tbody>
+    </table>
+    <div class="warn card">
+      <p><span class="tagline">易错</span>　「FDM」属于<b>复用</b>，「FDMA」属于<b>多址</b>——差一个 A，含义不同：复用面对的是「多路数据」，多址面对的是「多个用户」。</p>
+    </div>
+
+    <h3>5. 5G 通信网络的特征技术（8 项）</h3>
+    <table class="tbl">
+      <thead><tr><th style="width:34%">技术</th><th>要点 ⭐</th></tr></thead>
+      <tbody>
+        <tr><td>基于 OFDM 优化的波形和多址接入</td><td>4G LTE / WiFi 广泛采用，可扩展大带宽、高频谱效率</td></tr>
+        <tr><td>可扩展的 OFDM 间隔参数配置</td><td>5G NR，适应丰富频谱与多样部署</td></tr>
+        <tr><td>OFDM 加窗</td><td>提高多路传输效率，应对大规模物联网，降低带外辐射</td></tr>
+        <tr><td>灵活框架设计</td><td>STTI、自包含集成子帧</td></tr>
+        <tr class="hot"><td><b>大规模 MIMO</b></td><td>基站端最多 <b>256 根天线</b>，二维排布实现 3D 波束成型</td></tr>
+        <tr class="hot"><td><b>毫米波</b></td><td>首次将 <b>&gt;24GHz</b> 频段用于移动宽带；速率高但易受阻、难穿墙</td></tr>
+        <tr><td>频谱共享</td><td>授权与非授权频谱的利用</td></tr>
+        <tr class="hot"><td>先进信道编码</td><td><b>LDPC 码</b>：稀疏校验矩阵、性能逼近香农极限、译码可并行；<b>Polar 码</b>：信道极化、选近完美信道传输、可靠性 99.999%，<b>用作 5G 控制信道的主要编码方式</b></td></tr>
+      </tbody>
+    </table>
+    <div class="mnemonic card">
+      <p><span class="tagline">助记</span>　5G 双码记「<b>数 L 控 P</b>」——数据信道用 <b>L</b>DPC，控制信道用 <b>P</b>olar。MIMO 记「256 根天线」、毫米波记「24GHz 起步」。</p>
+    </div>
+  </section>
+
+  <!-- ================= 2.5.3 网络技术 ================= -->
+  <section class="sec" id="c3">
+    <h2 class="sec-title"><span class="no">2.5.3</span>网络技术 ⭐【重点】【高频考点】</h2>
+    <p class="sec-sub">按覆盖区域与通信介质分类：局域网 LAN、无线局域网 WLAN、城域网 MAN、广域网 WAN 与移动通信网（教材 2.5.3）</p>
+
+    <h3>1. 局域网（LAN）与五种拓扑结构</h3>
+    <div class="quote card">
+      <p>局域网（LAN）是在<b>有限地理范围内</b>将若干计算机通过传输介质互联成的计算机组，通过网软件实现文件管理、应用软件共享、打印机共享、电子邮件和传真通信服务等功能，是<b>封闭型</b>网络（一个办公室、一个公司内部）。</p>
+    </div>
+
+    <div class="topo-grid">
+      <figure class="topo">
+        <svg viewBox="0 0 200 170" xmlns="http://www.w3.org/2000/svg">
+          <line x1="100" y1="40" x2="100" y2="70" stroke="#64748b" stroke-width="1.8"/>
+          <line x1="52" y1="68" x2="86" y2="80" stroke="#64748b" stroke-width="1.8"/>
+          <line x1="148" y1="68" x2="114" y2="80" stroke="#64748b" stroke-width="1.8"/>
+          <line x1="72" y1="134" x2="93" y2="98" stroke="#64748b" stroke-width="1.8"/>
+          <line x1="128" y1="134" x2="107" y2="98" stroke="#64748b" stroke-width="1.8"/>
+          <circle cx="100" cy="85" r="14" fill="#f59e0b" stroke="#b45309" stroke-width="1.5"/>
+          <circle cx="100" cy="25" r="13" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+          <circle cx="38" cy="63" r="13" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+          <circle cx="162" cy="63" r="13" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+          <circle cx="65" cy="147" r="13" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+          <circle cx="135" cy="147" r="13" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+          <text x="100" y="90" text-anchor="middle" font-size="10" fill="#fff">中心</text>
+        </svg>
+        <figcaption><b>星状结构</b><br>任意两结点通信最多两步</figcaption>
+      </figure>
+      <figure class="topo">
+        <svg viewBox="0 0 200 170" xmlns="http://www.w3.org/2000/svg">
+          <line x1="91" y1="40" x2="69" y2="73" stroke="#64748b" stroke-width="1.8"/>
+          <line x1="109" y1="40" x2="131" y2="73" stroke="#64748b" stroke-width="1.8"/>
+          <line x1="54" y1="99" x2="41" y2="126" stroke="#64748b" stroke-width="1.8"/>
+          <line x1="66" y1="99" x2="79" y2="126" stroke="#64748b" stroke-width="1.8"/>
+          <line x1="134" y1="99" x2="121" y2="126" stroke="#64748b" stroke-width="1.8"/>
+          <line x1="146" y1="99" x2="159" y2="126" stroke="#64748b" stroke-width="1.8"/>
+          <circle cx="100" cy="28" r="13" fill="#f59e0b" stroke="#b45309" stroke-width="1.5"/>
+          <circle cx="60" cy="85" r="13" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+          <circle cx="140" cy="85" r="13" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+          <circle cx="35" cy="140" r="11" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+          <circle cx="85" cy="140" r="11" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+          <circle cx="115" cy="140" r="11" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+          <circle cx="165" cy="140" r="11" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+        </svg>
+        <figcaption><b>树状结构</b><br>分级的集中式网络</figcaption>
+      </figure>
+      <figure class="topo">
+        <svg viewBox="0 0 200 170" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="80" width="160" height="10" rx="3" fill="#475569"/>
+          <line x1="45" y1="50" x2="45" y2="80" stroke="#64748b" stroke-width="1.8"/>
+          <line x1="70" y1="50" x2="70" y2="80" stroke="#64748b" stroke-width="1.8"/>
+          <line x1="95" y1="50" x2="95" y2="80" stroke="#64748b" stroke-width="1.8"/>
+          <line x1="120" y1="50" x2="120" y2="80" stroke="#64748b" stroke-width="1.8"/>
+          <line x1="145" y1="50" x2="145" y2="80" stroke="#64748b" stroke-width="1.8"/>
+          <circle cx="45" cy="40" r="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+          <circle cx="70" cy="40" r="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+          <circle cx="95" cy="40" r="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+          <circle cx="120" cy="40" r="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+          <circle cx="145" cy="40" r="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+          <text x="100" y="125" text-anchor="middle" font-size="10.5" fill="#64748b">所有结点共用一根总线</text>
+        </svg>
+        <figcaption><b>总线结构</b><br>所有结点挂在总线上</figcaption>
+      </figure>
+      <figure class="topo">
+        <svg viewBox="0 0 200 170" xmlns="http://www.w3.org/2000/svg">
+          <line x1="112" y1="37" x2="136" y2="51" stroke="#64748b" stroke-width="1.8"/>
+          <line x1="148" y1="73" x2="148" y2="98" stroke="#64748b" stroke-width="1.8"/>
+          <line x1="136" y1="119" x2="112" y2="133" stroke="#64748b" stroke-width="1.8"/>
+          <line x1="88" y1="133" x2="64" y2="119" stroke="#64748b" stroke-width="1.8"/>
+          <line x1="52" y1="98" x2="52" y2="73" stroke="#64748b" stroke-width="1.8"/>
+          <line x1="64" y1="51" x2="88" y2="37" stroke="#64748b" stroke-width="1.8"/>
+          <circle cx="100" cy="30" r="13" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+          <circle cx="148" cy="58" r="13" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+          <circle cx="148" cy="113" r="13" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+          <circle cx="100" cy="140" r="13" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+          <circle cx="52" cy="113" r="13" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+          <circle cx="52" cy="58" r="13" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+        </svg>
+        <figcaption><b>环形结构</b><br>信息沿固定方向单向流动</figcaption>
+      </figure>
+      <figure class="topo">
+        <svg viewBox="0 0 200 170" xmlns="http://www.w3.org/2000/svg">
+          <line x1="70" y1="55" x2="130" y2="55" stroke="#64748b" stroke-width="1.8"/>
+          <line x1="145" y1="70" x2="145" y2="100" stroke="#64748b" stroke-width="1.8"/>
+          <line x1="130" y1="115" x2="70" y2="115" stroke="#64748b" stroke-width="1.8"/>
+          <line x1="55" y1="100" x2="55" y2="70" stroke="#64748b" stroke-width="1.8"/>
+          <line x1="69" y1="64" x2="131" y2="106" stroke="#64748b" stroke-width="1.4"/>
+          <line x1="131" y1="64" x2="69" y2="106" stroke="#64748b" stroke-width="1.4"/>
+          <circle cx="55" cy="55" r="13" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+          <circle cx="145" cy="55" r="13" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+          <circle cx="145" cy="115" r="13" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+          <circle cx="55" cy="115" r="13" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+          <text x="100" y="148" text-anchor="middle" font-size="10.5" fill="#64748b">任何结点彼此之间均存在链路</text>
+        </svg>
+        <figcaption><b>网状结构</b><br>可靠性最高、成本也最高</figcaption>
+      </figure>
+    </div>
+
+    <table class="tbl">
+      <thead><tr><th style="width:12%">拓扑</th><th style="width:30%">结构特点</th><th style="width:29%">优点</th><th>缺点 ⭐【易错：优缺点配对】</th></tr></thead>
+      <tbody>
+        <tr class="hot"><td class="c">星状</td><td>每个结点连到<b>中心结点</b>，任意两结点通信最多两步</td><td>传输快、结构简单、建网易、便于控制管理</td><td><b>中心结点故障则全网瘫痪</b>；可靠性低、共享能力差</td></tr>
+        <tr class="hot"><td class="c">树状</td><td>分级的集中式网络，任意两结点间<b>不产生回路</b>，链路双向传输</td><td>成本低、结构简单、扩充灵活、便于寻查路径</td><td>除叶结点及链路外，<b>任一工作站或链路故障都影响全网</b></td></tr>
+        <tr><td class="c">总线</td><td>所有结点连到<b>一根总线</b>上，都通过总线传输</td><td>结构简单、布线少</td><td>总线负载能力有限，<b>总线故障影响每个结点</b></td></tr>
+        <tr class="hot"><td class="c">环形</td><td>各结点首尾相连成<b>闭合环</b>，信息<b>固定方向单向流动</b>，两结点仅一条通路</td><td>无信道选择问题、各结点地位相同</td><td><b>任一结点故障导致物理瘫痪</b>；不便扩充、响应延时长、效率较低</td></tr>
+        <tr class="hot"><td class="c">网状</td><td>任何结点彼此之间<b>均存在通信链路</b></td><td><b>任一结点故障不影响其他结点通信</b>，可靠性最高</td><td>布线烦琐、建设成本高、控制复杂</td></tr>
+      </tbody>
+    </table>
+    <div class="mnemonic card">
+      <p><span class="tagline">助记</span>　可靠性排序：「<b>网</b>状最可靠、<b>星</b>状怕中心、<b>树</b>状怕中间、<b>环</b>形怕断点、<b>总线</b>怕干道」——单点故障点各不相同，题目问「哪种拓扑可靠性最高」选网状。</p>
+    </div>
+
+    <h3>2. 以太网技术（IEEE 802.3）</h3>
+    <div class="quote card">
+      <p>以太网是一种计算机局域网组网技术。IEEE 制定的 <b>802.3 标准</b>规定了物理层的连线、电信号和介质访问层协议，是<b>当前应用最普遍的局域网技术</b>。在以太网链路上的数据包称作<b>以太帧</b>。</p>
+    </div>
+
+    <figure class="fig">
+      <svg viewBox="0 0 900 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="以太网帧结构">
+        <rect x="40" y="28" width="130" height="46" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+        <text x="105" y="57" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a">DMAC</text>
+        <rect x="170" y="28" width="130" height="46" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+        <text x="235" y="57" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a">SMAC</text>
+        <rect x="300" y="28" width="140" height="46" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+        <text x="370" y="57" text-anchor="middle" font-size="14" font-weight="bold" fill="#92400e">Length/Type</text>
+        <rect x="440" y="28" width="280" height="46" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+        <text x="580" y="57" text-anchor="middle" font-size="14" font-weight="bold" fill="#14532d">DATA/PAD</text>
+        <rect x="720" y="28" width="140" height="46" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+        <text x="790" y="57" text-anchor="middle" font-size="14" font-weight="bold" fill="#7f1d1d">FCS</text>
+        <!-- 标注 -->
+        <text x="105" y="95" text-anchor="middle" font-size="11.2" fill="#475569">目的终端 MAC 地址</text>
+        <text x="105" y="112" text-anchor="middle" font-size="11.2" fill="#94a3b8">（接收方）</text>
+        <text x="235" y="95" text-anchor="middle" font-size="11.2" fill="#475569">源 MAC 地址</text>
+        <text x="235" y="112" text-anchor="middle" font-size="11.2" fill="#94a3b8">（发送方）</text>
+        <text x="370" y="95" text-anchor="middle" font-size="11.2" fill="#b45309">&gt; 1500：表示帧类型</text>
+        <text x="370" y="112" text-anchor="middle" font-size="11.2" fill="#b45309">&lt; 1500：表示帧长度</text>
+        <text x="580" y="95" text-anchor="middle" font-size="11.2" fill="#166534">具体数据 · 不足 64 字节</text>
+        <text x="580" y="112" text-anchor="middle" font-size="11.2" fill="#166534">须填充（PAD）</text>
+        <text x="790" y="95" text-anchor="middle" font-size="11.2" fill="#991b1b">帧校验字段</text>
+        <text x="790" y="112" text-anchor="middle" font-size="11.2" fill="#991b1b">判断帧是否出错</text>
+        <!-- 底部要点 -->
+        <rect x="40" y="132" width="820" height="32" rx="8" fill="#fff7ed" stroke="#fdba74"/>
+        <text x="450" y="153" text-anchor="middle" font-size="12.5" fill="#b45309" font-weight="bold">⭐ 最小帧长 64 字节（CSMA/CD 限制） · Length/Type 字段 2 字节 · 数据域长度上限通常 1500 字节</text>
+      </svg>
+      <figcaption>以太帧结构（据教材图 2-20 重绘），当前流行 ETHERNET_II 结构</figcaption>
+    </figure>
+
+    <div class="example card">
+      <p><span class="tagline">举例</span>　<b>为什么最小帧长必须是 64 字节？</b>CSMA/CD 要求「冲突必须在帧还没发完时被发现」。如果帧太短，发送方把最后一个 bit 都发完了，第一个 bit 却还没传到最远的结点——远端结点一听线路「空闲」，也开始发送，冲突就发生了，而这个冲突发送方已经「收不到通知」。</p>
+    </div>
+    <table class="tbl">
+      <tbody>
+        <tr class="hot"><td style="width:26%"><b>最小帧长 64 字节</b> ⭐【高频】</td><td>受 <b>CSMA/CD</b> 算法限制；实际数据不足 64 字节时，<b>高层协议必须填充</b>。规定原因：避免某结点已把数据包最后一个 bit 发完，而第一个 bit 还未到达较远结点，使对方误以为线路空闲而发送数据造成<b>冲突</b></td></tr>
+        <tr><td><b>Length/Type 字段</b>（2 字节）</td><td>值<b>大于 1500 表示帧类型</b>（属于哪个上层协议，MAC 子层可直接提交上层分帧处理，即流行的 ETHERNET_II）；<b>小于 1500 表示数据帧长度</b></td></tr>
+        <tr><td><b>最大传输距离</b></td><td>没有严格限制，由线路质量、信号衰减程度等因素决定</td></tr>
+        <tr><td><b>流量控制</b>（防阻塞丢帧）</td><td>半双工：<b>反压（Back-Pressure）技术</b>——模拟产生碰撞使信源降低发送速度；全双工：遵循 <b>IEEE 802.3x</b>，用 <b>64 字节「PAUSE」MAC 控制帧</b>通知信源暂停一段时间再发送</td></tr>
+      </tbody>
+    </table>
+
+    <h3>3. 无线局域网（WLAN）</h3>
+    <table class="tbl">
+      <thead><tr><th style="width:20%">标准</th><th style="width:22%">速率</th><th>要点 ⭐</th></tr></thead>
+      <tbody>
+        <tr><td class="c">IEEE 802.11</td><td class="c">1～2Mb/s</td><td>最早的无线局域网标准，采用<b>无连接</b>的协议</td></tr>
+        <tr><td class="c">802.11b</td><td class="c">11Mb/s</td><td>速率提升</td></tr>
+        <tr><td class="c">802.11a</td><td class="c">54Mb/s</td><td>速率大幅提升</td></tr>
+        <tr class="hot"><td class="c">802.11g</td><td class="c">54Mb/s</td><td>与 a 同速率、<b>兼容 b</b>、工作在<b>免费的 2.4GHz</b> 频段、价格比 a 更便宜</td></tr>
+        <tr><td class="c">802.11n</td><td class="c">200Mb/s 以上</td><td>新一代标准</td></tr>
+      </tbody>
+    </table>
+    <table class="tbl">
+      <thead><tr><th style="width:16%">拓扑</th><th style="width:42%">结构</th><th>特点</th></tr></thead>
+      <tbody>
+        <tr><td class="c">点对点型</td><td>无线链路连接<b>两个固定有线 LAN 网段</b>（经桥路器 / 中继器），实为网络互联方案</td><td>结构简单，获<b>中远距离高速率</b>链路；无移动性问题、波束可很窄</td></tr>
+        <tr class="hot"><td class="c">HUB 型</td><td>中心结点 HUB + 若干外围结点，任何两外围结点通信<b>须经 HUB</b>，典型集中控制式</td><td>设备简单、维护费用低、管理单一，可结合微蜂窝实现空间和频率复用；但<b>延迟增加、抗毁差，中心故障易全网瘫痪</b></td></tr>
+        <tr><td class="c">完全分布型</td><td>各结点协助转发、分布路由、多跳，类似分组无线网</td><td><b>抗毁好、移动强</b>，适合较低速率中小型网络；复杂性和成本高、管理困难、<b>尚处于理论探讨阶段</b>，军事领域前景好</td></tr>
+      </tbody>
+    </table>
+
+    <h3>4. 广域网（WAN）</h3>
+    <div class="quote card">
+      <p>广域网把分布于<b>更广区域</b>（一个城市、一个国家甚至国家之间）的计算机设备联接起来，通常由<b>电信部门</b>组建、经营和管理，向公众提供<b>有偿</b>通信服务；由<b>通信子网</b>（通信结点设备 + 链路）与<b>资源子网</b>（资源设备与软件）组成。</p>
+    </div>
+    <table class="tbl">
+      <thead><tr><th style="width:20%">技术</th><th>要点 ⭐</th></tr></thead>
+      <tbody>
+        <tr><td class="c">SONET / SDH<br>同步光网络</td><td><b>SONET 是美国标准、SDH 由 ITU 颁布、从 SONET 发展而来</b>；两者均为<b>传输网络物理层技术</b>；SONET 用于美国和加拿大，SDH 用于其他国家；都能封装 PDH 等较早标准或支持 ATM、POS</td></tr>
+        <tr class="hot"><td class="c">DDN<br>数字数据网</td><td>利用数字信道提供<b>半永久性连接电路</b>，满足租用数据专线需要；速率高、质量高、协议简单、可靠性高；<b>租用期间用户独占线路带宽</b></td></tr>
+        <tr><td class="c">FR<br>帧中继</td><td>运行于 OSI 的<b>物理层和数据链路层</b>，是 <b>X.25 的简化版</b>，更高性能与效率；采用<b>虚电路</b>技术，吞吐量高、时延低、适合突发性业务</td></tr>
+        <tr class="hot"><td class="c">ATM<br>异步传输模式</td><td>以<b>信元</b>为基础的<b>面向连接</b>的分组交换和复用技术；<b>信元长度固定 53 字节</b>，可高速处理交换，典型速率 <b>150Mb/s</b>，支持语音、数据、传真、实时视频等多业务</td></tr>
+      </tbody>
+    </table>
+    <div class="grid2">
+      <div class="quote card">
+        <p><b>广域网三个特点</b>：① 主要提供面向数据通信的服务；② 覆盖范围广、通信距离远，<b>没有固定拓扑结构</b>；③ 由电信部门或公司负责组建、管理和维护，提供有偿服务。</p>
+      </div>
+      <div class="quote card">
+        <p><b>广域网分类</b>：① <b>公共传输网络</b>（电信部门组建，分<b>电路交换</b>和<b>分组交换</b>两类）；② <b>专用传输网络</b>（单个组织自建私有，主要是 <b>DDN</b>）；③ <b>无线传输网络</b>（GSM、TD-SCDMA / WCDMA / CDMA2000、LTE、5G）。</p>
+      </div>
+    </div>
+
+    <h3>5. 城域网（MAN）</h3>
+    <div class="quote card">
+      <p>城域网是在<b>单个城市范围</b>内建立的计算机通信网，为<b>整个城市而非特定部门</b>服务；向上与骨干网相连，向下把本地用户接入城市骨干网。传输媒介主要采用<b>光缆</b>，速率 <b>100Mb/s 以上</b>，基于大型 LAN 相似技术；标准为<b>分布式队列双总线 DQDB（IEEE 802.6）</b>。通常分三层：<b>核心层</b>（高带宽业务承载与互联互通）、<b>汇聚层</b>（业务汇聚分发与服务等级分类）、<b>接入层</b>（多种接入技术实现用户接入）。</p>
+    </div>
+
+    <h3>6. 移动通信网与 5G</h3>
+    <figure class="fig">
+      <svg viewBox="0 0 900 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="移动通信网 1G 至 5G 演进">
+        <text x="110" y="64" text-anchor="middle" font-size="11.5" fill="#64748b">模拟调制</text>
+        <text x="275" y="64" text-anchor="middle" font-size="11.5" fill="#64748b">9.6～14.4kb/s</text>
+        <text x="445" y="64" text-anchor="middle" font-size="11.5" fill="#64748b">384kb/s（室内 2Mb/s）</text>
+        <text x="620" y="64" text-anchor="middle" font-size="11.5" fill="#64748b">体验 ≈ 20Mb/s 宽带</text>
+        <text x="800" y="64" text-anchor="middle" font-size="11.5" fill="#b91c1c" font-weight="bold">峰值 &gt; 20Gb/s</text>
+        <rect x="45" y="78" width="130" height="52" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+        <text x="110" y="109" text-anchor="middle" font-size="17" font-weight="bold" fill="#475569">1G</text>
+        <rect x="210" y="78" width="130" height="52" rx="10" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+        <text x="275" y="109" text-anchor="middle" font-size="17" font-weight="bold" fill="#1e40af">2G</text>
+        <rect x="380" y="78" width="130" height="52" rx="10" fill="#bfdbfe" stroke="#3b82f6" stroke-width="1.5"/>
+        <text x="445" y="109" text-anchor="middle" font-size="17" font-weight="bold" fill="#1e3a8a">3G</text>
+        <rect x="555" y="78" width="130" height="52" rx="10" fill="#93c5fd" stroke="#2563eb" stroke-width="1.5"/>
+        <text x="620" y="109" text-anchor="middle" font-size="17" font-weight="bold" fill="#172554">4G</text>
+        <rect x="735" y="78" width="130" height="52" rx="10" fill="#dc2626" stroke="#991b1b" stroke-width="1.5"/>
+        <text x="800" y="109" text-anchor="middle" font-size="17" font-weight="bold" fill="#ffffff">5G</text>
+        <line x1="177" y1="104" x2="202" y2="104" stroke="#475569" stroke-width="2"/>
+        <polygon points="206,104 197,99 197,109" fill="#475569"/>
+        <line x1="342" y1="104" x2="372" y2="104" stroke="#475569" stroke-width="2"/>
+        <polygon points="376,104 367,99 367,109" fill="#475569"/>
+        <line x1="512" y1="104" x2="547" y2="104" stroke="#475569" stroke-width="2"/>
+        <polygon points="551,104 542,99 542,109" fill="#475569"/>
+        <line x1="687" y1="104" x2="727" y2="104" stroke="#475569" stroke-width="2"/>
+        <polygon points="731,104 722,99 722,109" fill="#475569"/>
+        <text x="110" y="160" text-anchor="middle" font-size="11" fill="#64748b">容量有限 · 安全性差</text>
+        <text x="110" y="178" text-anchor="middle" font-size="11" fill="#64748b">仅语音 · 品质低</text>
+        <text x="275" y="160" text-anchor="middle" font-size="11" fill="#64748b">数字调制 · 可传文字</text>
+        <text x="275" y="178" text-anchor="middle" font-size="11" fill="#64748b">移动互联网的起点</text>
+        <text x="445" y="160" text-anchor="middle" font-size="11" fill="#64748b">频带更宽 · 稳定性提高</text>
+        <text x="445" y="178" text-anchor="middle" font-size="11" fill="#64748b">大数据传送成为可能</text>
+        <text x="620" y="160" text-anchor="middle" font-size="11" fill="#64748b">移动互联网时代</text>
+        <text x="620" y="178" text-anchor="middle" font-size="11" fill="#64748b">高清视频 · 移动支付</text>
+        <text x="800" y="160" text-anchor="middle" font-size="11" fill="#b91c1c">时延 1ms（4G 为 50ms）</text>
+        <text x="800" y="178" text-anchor="middle" font-size="11" fill="#b91c1c">千亿连接 · 低功耗</text>
+      </svg>
+      <figcaption>移动通信网 1G → 5G 演进（据教材 2.5.3 绘制）</figcaption>
+    </figure>
+
+    <div class="quote card">
+      <p><span class="tagline">5G 基本特征 ⭐</span>　<b>高速率</b>（峰值可大于 20Gb/s，约为 4G 的 20 倍）、<b>低时延</b>（从 4G 的 50ms 缩减到 1ms）、<b>海量设备连接</b>（1000 亿量级）、<b>低功耗</b>（基站更节能、终端更省电）。5G 不再由某项业务或技术特征定义，而是多业务、多技术融合、面向业务应用和用户体验的智能网络。</p>
+    </div>
+
+    <h4>5G 架构特征一：服务化架构 SBA</h4>
+    <div class="quote card">
+      <p>3GPP 在 5G 核心网引入 <b>SBA（Service-based Architecture）服务化架构</b>，实现网络功能灵活定制、按需组合，支持软件快速迭代、低成本试错。控制面网元（AMF、SMF、NRF、NSSF 等）之间采用<b>服务化接口 SBI、以 HTTP 为承载协议</b>；AMF 与接入网采用点到点通信，使用 <b>SCTP</b>；SMF 与 UPF、UPF 与 (R)AN 使用 <b>UDP</b>；UPF 与 DN 基于 <b>IP</b>。</p>
+    </div>
+
+    <h4>5G 架构特征二：网络切片 ⭐【高频考点】</h4>
+    <figure class="fig">
+      <svg viewBox="0 0 900 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="5G 网络三类切片">
+        <rect x="60" y="26" width="780" height="288" rx="14" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="8,5"/>
+        <text x="82" y="50" font-size="13" font-weight="bold" fill="#475569">5G 物理网络（共享基础设施）</text>
+        <rect x="100" y="64" width="700" height="70" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+        <text x="120" y="90" font-size="14" font-weight="bold" fill="#1e3a8a">eMBB 切片 · 移动宽带</text>
+        <text x="120" y="118" font-size="12" fill="#1e40af">4K/8K 超高清 · AR/VR · 全息投影 —— 高带宽、高速率</text>
+        <rect x="100" y="150" width="700" height="70" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+        <text x="120" y="176" font-size="14" font-weight="bold" fill="#14532d">mMTC 切片 · 海量物联网</text>
+        <text x="120" y="204" font-size="12" fill="#166534">智慧城市 · 物流 · 农业等海量传感器（多为静止）—— 连接密集、对时延和移动性要求不高</text>
+        <rect x="100" y="236" width="700" height="70" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+        <text x="120" y="262" font-size="14" font-weight="bold" fill="#7f1d1d">uRLLC 切片 · 关键任务物联网</text>
+        <text x="120" y="290" font-size="12" fill="#991b1b">无人驾驶 · 远程医疗 · 自动工厂 —— 超低时延、超高可靠性</text>
+      </svg>
+      <figcaption>5G 网络切片：在单个物理网络上切分出多个逻辑网络（据教材图 2-22 重绘）</figcaption>
+    </figure>
+    <div class="quote card">
+      <p>网络切片在<b>单个物理网络上切分出多个逻辑网络</b>，避免为每个服务建专用物理网，极大降低建网运维成本。为满足切片组网需要，引入 <b>SPN（切片分组网）</b>技术，含基于 <b>FlexE（灵活以太网）的硬切片</b>：提供<b>刚性管道隔离</b>、带宽灵活分配，业务隔离从端口级扩展到网络级；基于 FlexE Channel 的<b>保护倒换可达 1ms 以内</b>，把电信级保护提升到工业控制级。</p>
+    </div>
+    <div class="mnemonic card">
+      <p><span class="tagline">助记</span>　三类切片记「<b>宽、密、急</b>」——<b>eMBB 要带宽</b>（大视频）、<b>mMTC 要密度</b>（海量静止传感器）、<b>uRLLC 要急而稳</b>（无人驾驶、远程医疗，超低时延超高可靠）。</p>
+    </div>
+  </section>
+
+  <!--PART2-->
+  <!-- ================= 2.5.4 组网技术 ================= -->
+  <section class="sec" id="c4">
+    <h2 class="sec-title"><span class="no">2.5.4</span>组网技术 ⭐【重点】【高频考点】</h2>
+    <p class="sec-sub">网络设备与工作层级、OSI 与 TCP/IP 协议集、交换技术、路由技术（教材 2.5.4）</p>
+
+    <h3>1. 基本网络设备及工作层级 ⭐【易错：设备与层级配对】</h3>
+    <table class="tbl">
+      <thead><tr><th style="width:13%">设备</th><th style="width:19%">工作层级</th><th style="width:38%">核心功能</th><th>生活比喻</th></tr></thead>
+      <tbody>
+        <tr><td class="c">集线器</td><td class="c">物理层（最简单）</td><td>一个端口收到的数据<b>转送到所有其他端口</b>，无论相连系统是否准备好；另有上联端口连接更大网络</td><td>大喇叭群喊：谁都要听一遍，不管是不是找你</td></tr>
+        <tr class="hot"><td class="c">中继器</td><td class="c"><b>物理层</b></td><td>接收识别并<b>再生信号</b>后发送到其他分支；要求各分支数据包和逻辑链路协议相同；可连接不同物理介质</td><td>高速服务区「加油站」：信号跑累了加满油再出发</td></tr>
+        <tr class="hot"><td class="c">网桥</td><td class="c"><b>数据链路层</b></td><td><b>包含中继器的功能和特性</b>；可连接多种介质与不同物理分支（以太网、令牌网）；链路层以上信息对其透明</td><td>两个小区间的「联络桥」，不管楼上住的是谁</td></tr>
+        <tr><td class="c">交换机</td><td class="c">数据链路层</td><td>为任意两结点提供<b>独享转发通路</b>，从一个端口收数据经内部处理<b>转发到指定端口</b>；自动寻址、避免端口冲突、提高吞吐</td><td>快递分拣员：看门牌号（MAC）直接送到户</td></tr>
+        <tr class="hot"><td class="c">路由器</td><td class="c"><b>网络层</b></td><td>在多个网络上<b>交换和路由数据包</b>；交换路由信息生成<b>路由表</b>进行路径选择（含网络地址、连接信息、路径信息、发送代价）；常用于广域网或广域网与局域网互连</td><td>跨城中转中心：看城市邮编（IP）决定下一站</td></tr>
+        <tr><td class="c">防火墙</td><td class="c">网络门户</td><td>设安全规则对进出网络的数据<b>监视和过滤</b>；硬件防火墙把程序做到芯片里，减轻 CPU 负担、路由更稳定</td><td>小区门卫：对照访客名单放行或拦截</td></tr>
+      </tbody>
+    </table>
+    <div class="warn card">
+      <p><span class="tagline">易错</span>　① <b>网桥在数据链路层</b>，别被写成物理层；② 交换机看 <b>MAC</b>（数据链路层），路由器看 <b>IP</b>（网络层）——一句话区分；③ 集线器与交换机都在局域网用，但<b>层级不同</b>：集线器所有人抢一条路（共享带宽），交换机各走各的独享车道（隔离冲突域）。</p>
+    </div>
+
+    <h3>2. OSI 七层模型与 TCP/IP 协议集</h3>
+
+    <figure class="fig">
+      <svg viewBox="0 0 960 465" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="OSI 七层与 TCP/IP 四层对照">
+        <text x="95" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="#64748b">常用设备</text>
+        <text x="260" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="#64748b">OSI 七层参考模型</text>
+        <text x="490" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="#b45309">TCP/IP 四层模型</text>
+        <text x="780" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">对应主要协议</text>
+        <!-- OSI 七层 -->
+        <rect x="180" y="40" width="160" height="46" fill="#f0f7ff" stroke="#93c5fd" stroke-width="1.4"/>
+        <text x="260" y="68" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a">应用层</text>
+        <rect x="180" y="92" width="160" height="46" fill="#e3efff" stroke="#93c5fd" stroke-width="1.4"/>
+        <text x="260" y="120" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a">表示层</text>
+        <rect x="180" y="144" width="160" height="46" fill="#d5e7ff" stroke="#93c5fd" stroke-width="1.4"/>
+        <text x="260" y="172" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a">会话层</text>
+        <rect x="180" y="196" width="160" height="46" fill="#c7dfff" stroke="#93c5fd" stroke-width="1.4"/>
+        <text x="260" y="224" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a">传输层</text>
+        <rect x="180" y="248" width="160" height="46" fill="#b9d7ff" stroke="#93c5fd" stroke-width="1.4"/>
+        <text x="260" y="276" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a">网络层</text>
+        <rect x="180" y="300" width="160" height="46" fill="#abd0ff" stroke="#93c5fd" stroke-width="1.4"/>
+        <text x="260" y="328" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a">数据链路层</text>
+        <rect x="180" y="352" width="160" height="46" fill="#9dc9ff" stroke="#93c5fd" stroke-width="1.4"/>
+        <text x="260" y="380" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a">物理层</text>
+        <!-- OSI→TCP 连线 -->
+        <line x1="340" y1="63" x2="416" y2="63" stroke="#64748b" stroke-width="1.8"/>
+        <line x1="340" y1="115" x2="416" y2="115" stroke="#64748b" stroke-width="1.8"/>
+        <line x1="340" y1="167" x2="416" y2="167" stroke="#64748b" stroke-width="1.8"/>
+        <line x1="340" y1="219" x2="416" y2="219" stroke="#64748b" stroke-width="1.8"/>
+        <line x1="340" y1="271" x2="416" y2="271" stroke="#64748b" stroke-width="1.8"/>
+        <line x1="340" y1="323" x2="416" y2="323" stroke="#64748b" stroke-width="1.8"/>
+        <line x1="340" y1="375" x2="416" y2="375" stroke="#64748b" stroke-width="1.8"/>
+        <!-- TCP/IP 四层 -->
+        <rect x="420" y="40" width="140" height="150" fill="#fff7ed" stroke="#f59e0b" stroke-width="1.6"/>
+        <text x="490" y="120" text-anchor="middle" font-size="14" font-weight="bold" fill="#92400e">应用层</text>
+        <rect x="420" y="196" width="140" height="46" fill="#fff7ed" stroke="#f59e0b" stroke-width="1.6"/>
+        <text x="490" y="224" text-anchor="middle" font-size="14" font-weight="bold" fill="#92400e">传输层</text>
+        <rect x="420" y="248" width="140" height="46" fill="#fff7ed" stroke="#f59e0b" stroke-width="1.6"/>
+        <text x="490" y="276" text-anchor="middle" font-size="14" font-weight="bold" fill="#92400e">网际层</text>
+        <rect x="420" y="300" width="140" height="98" fill="#fff7ed" stroke="#f59e0b" stroke-width="1.6"/>
+        <text x="490" y="352" text-anchor="middle" font-size="14" font-weight="bold" fill="#92400e">网络接口层</text>
+        <!-- TCP→协议 连线 -->
+        <line x1="560" y1="115" x2="646" y2="115" stroke="#94a3b8" stroke-width="1.6"/>
+        <line x1="560" y1="219" x2="646" y2="219" stroke="#94a3b8" stroke-width="1.6"/>
+        <line x1="560" y1="271" x2="646" y2="271" stroke="#94a3b8" stroke-width="1.6"/>
+        <line x1="560" y1="349" x2="646" y2="349" stroke="#94a3b8" stroke-width="1.6"/>
+        <!-- 协议块 -->
+        <rect x="650" y="40" width="260" height="150" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+        <text x="780" y="78" text-anchor="middle" font-size="12.5" fill="#14532d">FTP · Telnet · SMTP</text>
+        <text x="780" y="105" text-anchor="middle" font-size="12.5" fill="#14532d">NFS · SNMP · HTTP</text>
+        <text x="780" y="140" text-anchor="middle" font-size="11.5" fill="#64748b">（应用层协议举例）</text>
+        <rect x="650" y="196" width="260" height="46" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+        <text x="780" y="224" text-anchor="middle" font-size="12.5" fill="#14532d">TCP · UDP</text>
+        <rect x="650" y="248" width="260" height="46" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+        <text x="780" y="276" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#14532d">IP · ICMP · ARP · RARP</text>
+        <rect x="650" y="300" width="260" height="98" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+        <text x="780" y="338" text-anchor="middle" font-size="12.5" fill="#14532d">Ethernet/IEEE 802.3 · FDDI</text>
+        <text x="780" y="365" text-anchor="middle" font-size="12.5" fill="#14532d">Token-Ring · PPP/SLIP</text>
+        <!-- 设备 -->
+        <text x="158" y="276" text-anchor="end" font-size="12.5" font-weight="bold" fill="#334155">路由器</text>
+        <line x1="164" y1="271" x2="176" y2="271" stroke="#94a3b8" stroke-width="1.4"/>
+        <text x="158" y="328" text-anchor="end" font-size="12.5" font-weight="bold" fill="#334155">网桥 · 交换机</text>
+        <line x1="164" y1="323" x2="176" y2="323" stroke="#94a3b8" stroke-width="1.4"/>
+        <text x="158" y="380" text-anchor="end" font-size="12.5" font-weight="bold" fill="#334155">中继器 · 集线器</text>
+        <line x1="164" y1="375" x2="176" y2="375" stroke="#94a3b8" stroke-width="1.4"/>
+        <text x="480" y="443" text-anchor="middle" font-size="12" fill="#64748b">防火墙：网络的门户，按安全规则对进出数据监视与过滤，不特属某一层</text>
+      </svg>
+      <figcaption>OSI 七层模型与 TCP/IP 四层模型对照（据教材图 2-23 与表 2-6 重绘）</figcaption>
+    </figure>
+
+    <div class="quote card">
+      <p><b>OSI/RM</b>：ISO 公布的开放系统互连参考模型，由低层至高层为<b>物理层、数据链路层、网络层、传输层、会话层、表示层、应用层</b>。分层思想：每一层在下层服务基础上提供更高级的增值服务，通过分层把复杂问题分解、保持层次独立。</p>
+    </div>
+    <div class="mnemonic card">
+      <p><span class="tagline">助记</span>　七层从下到上——「<b>物、数、网、传、会、表、应</b>」。想象快递系统：物理层是马路卡车、数据链路层是两站间的搬运规则、网络层是选路线、传输层保证送达不丢件、会话层建立双方通话、表示层统一语言格式、应用层是你真正要办的事。</p>
+    </div>
+    <div class="quote card">
+      <p><b>TCP/IP 协议集</b>：Internet 核心协议，特性为逻辑编址、路由选择、域名解析、错误检测和流量控制及应用支持；是协议族，主要包括 <b>IP、TCP、UDP、TELNET、FTP、SMTP、NNTP、HTTP</b> 等 8 个。模型分<b>网络接口层、网际层、传输层、应用层</b> 4 层；<b>网际层是整个体系结构的关键部分</b>，使主机可把分组发往任何网络并独立传向目标；传输层定义两个端到端协议 <b>TCP 和 UDP</b>。</p>
+    </div>
+    <div class="quote card">
+      <p>Internet 地址有<b>域名格式和 IP 地址格式</b>两种表示，域名与 IP 地址<b>一一对应</b>；IP 版本号 4 为 <b>IPv4</b>、版本号 6 为 <b>IPv6</b>。WWW 万维网以超文本为基础，采用统一资源定位器 <b>URL</b>；常用服务包括 <b>DNS、WWW、E-mail、FTP、Telnet</b> 等。</p>
+    </div>
+    <div class="warn card">
+      <p><span class="tagline">易错</span>　考题问「ICMP、ARP、RARP 工作在 TCP/IP 模型的哪一层」——答案是<b>网际层</b>，不是「网络层」（那是 OSI 的叫法，选项里常用来挖坑）。ARP 像「查号台」：IP 查 MAC；RARP 反过来：MAC 查 IP；ICMP 是控制报文协议（ping 就是它）。</p>
+    </div>
+
+    <h3>3. 交换技术</h3>
+    <div class="quote card">
+      <p>交换机四项功能：<b>集线功能</b>（多端口部署星状拓扑）、<b>中继功能</b>（转发帧时重新产生不失真的电信号）、<b>桥接功能</b>、<b>隔离冲突域功能</b>（每个冲突域有自己独立的带宽，提高带宽利用效率）。交换机是<b>基于 MAC 地址识别</b>、能完成封装转发数据包功能的网络设备。</p>
+    </div>
+
+    <figure class="fig">
+      <svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="交换机基本交换原理">
+        <rect x="40" y="120" width="110" height="44" rx="22" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+        <text x="95" y="147" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#334155">收到数据帧</text>
+        <line x1="152" y1="142" x2="180" y2="142" stroke="#475569" stroke-width="2"/>
+        <polygon points="186,142 177,137 177,147" fill="#475569"/>
+        <rect x="190" y="120" width="160" height="44" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+        <text x="270" y="138" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1e3a8a">① 学习源 MAC</text>
+        <text x="270" y="157" text-anchor="middle" font-size="11.5" fill="#1e40af">写入 MAC 地址表</text>
+        <line x1="352" y1="142" x2="362" y2="142" stroke="#475569" stroke-width="2"/>
+        <polygon points="367,142 358,137 358,147" fill="#475569"/>
+        <polygon points="375,142 470,90 565,142 470,194" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.6"/>
+        <text x="470" y="136" text-anchor="middle" font-size="13" font-weight="bold" fill="#713f12">目的 MAC</text>
+        <text x="470" y="156" text-anchor="middle" font-size="13" font-weight="bold" fill="#713f12">在表中？</text>
+        <line x1="569" y1="142" x2="640" y2="142" stroke="#475569" stroke-width="2"/>
+        <polygon points="645,142 636,137 636,147" fill="#475569"/>
+        <text x="604" y="132" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#166534">是</text>
+        <rect x="650" y="120" width="170" height="44" rx="9" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+        <text x="735" y="138" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#14532d">② 数据转发</text>
+        <text x="735" y="157" text-anchor="middle" font-size="11.5" fill="#166534">查到 → 对应端口转发</text>
+        <polyline points="470,194 470,240 612,240" fill="none" stroke="#475569" stroke-width="2"/>
+        <polygon points="617,240 608,235 608,245" fill="#475569"/>
+        <text x="486" y="224" font-size="12.5" font-weight="bold" fill="#b45309">否</text>
+        <rect x="620" y="218" width="240" height="44" rx="9" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+        <text x="740" y="234" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#92400e">③ 数据泛洪</text>
+        <text x="740" y="254" text-anchor="middle" font-size="11.5" fill="#b45309">不在表中 → 所有端口（不含源端口）</text>
+        <line x1="270" y1="164" x2="270" y2="214" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="5,4"/>
+        <text x="290" y="194" font-size="11.5" fill="#1d4ed8">每 300s 定期刷新</text>
+        <rect x="190" y="218" width="170" height="44" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+        <text x="275" y="234" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1e3a8a">④ 链路地址更新</text>
+        <text x="275" y="254" text-anchor="middle" font-size="11.5" fill="#1e40af">MAC 地址表定期更新</text>
+      </svg>
+      <figcaption>交换机基本交换原理：学习、转发、泛洪、更新四步（据教材 2.5.4 绘制）</figcaption>
+    </figure>
+
+    <table class="tbl">
+      <thead><tr><th style="width:20%">步骤</th><th>原理 ⭐</th></tr></thead>
+      <tbody>
+        <tr><td class="c">① 转发路径学习</td><td>根据收到帧的<b>源 MAC 地址</b>建立该地址与端口的映射，写入 MAC 地址表——记的是「寄件人」的门牌，不是收件人</td></tr>
+        <tr><td class="c">② 数据转发</td><td>目的 MAC 在表中<b>查到</b>，则向<b>对应端口</b>精准转发</td></tr>
+        <tr class="hot"><td class="c">③ 数据泛洪</td><td>目的 MAC <b>不在表中，则向所有端口转发（泛洪）</b>；广播帧和组播帧向所有端口（<b>不包括源端口</b>）转发 ⭐易错</td></tr>
+        <tr><td class="c">④ 链路地址更新</td><td>MAC 地址表每隔一定时间（如 <b>300s</b>）更新一次，防止表项陈旧</td></tr>
+      </tbody>
+    </table>
+    <div class="quote card">
+      <p>交换机组网中为保证可靠性常连接<b>多条物理链路</b>，多条链路会形成<b>环路</b>，导致数据转发异常——<b>生成树协议 STP 可解决链路环路问题</b> ⭐。为提高链路可靠性或提升邻接设备间的端口带宽，可采用<b>链路聚合协议（如 802.3ad）</b>。</p>
+    </div>
+    <div class="mnemonic card">
+      <p><span class="tagline">助记</span>　<b>STP 防「环」，802.3ad 造「束」</b>——生成树把冗余环路修剪成树；链路聚合把几根线捆成一根粗线。</p>
+    </div>
+
+    <h3>4. 路由技术</h3>
+    <div class="quote card">
+      <p>路由器功能七项：<b>异种网络互连</b>、<b>子网协议转换</b>（局域网与广域网之间）、<b>数据路由</b>、<b>速率适配</b>（缓存与流控）、<b>隔离网络</b>（防广播风暴、实现防火墙）、<b>报文分片和重组</b>（超 MTU 报文被分片，<b>到达目的地之后</b>才重组）、<b>备份与流量控制</b>。</p>
+    </div>
+    <div class="quote card">
+      <p><b>路由原理</b>：路由器工作在 OSI 第 3 层（网络层），根据数据包<b>目的地址</b>查<b>路由表</b>决定<b>下一跳地址</b>；路由表可<b>静态配置</b>（小网络人工指定即可），也可由<b>动态路由协议</b>自动生成（大网络必用）。<b>路由协议</b>是运行在路由器上、让路由器自动学习其他路由器的网络、并在拓扑变化后自动更新路由表的协议。</p>
+    </div>
+
+    <figure class="fig">
+      <svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="路由协议分类">
+        <rect x="380" y="36" width="140" height="44" rx="9" fill="#1d4ed8"/>
+        <text x="450" y="63" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#ffffff">路由协议</text>
+        <polyline points="420,80 420,106 320,106 320,127" fill="none" stroke="#64748b" stroke-width="2"/>
+        <polygon points="320,136 315,127 325,127" fill="#64748b"/>
+        <polyline points="480,80 480,106 680,106 680,127" fill="none" stroke="#64748b" stroke-width="2"/>
+        <polygon points="680,136 675,127 685,127" fill="#64748b"/>
+        <rect x="200" y="140" width="240" height="52" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+        <text x="320" y="162" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a">内部网关协议 IGP</text>
+        <text x="320" y="181" text-anchor="middle" font-size="11.5" fill="#1e40af">在一个自治系统 AS 内运行</text>
+        <rect x="560" y="140" width="240" height="52" rx="9" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.6"/>
+        <text x="680" y="162" text-anchor="middle" font-size="14" font-weight="bold" fill="#92400e">外部网关协议 EGP</text>
+        <text x="680" y="181" text-anchor="middle" font-size="11.5" fill="#b45309">在自治系统 AS 之间运行</text>
+        <polyline points="290,192 290,212 190,212 190,217" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
+        <polygon points="190,226 185,217 195,217" fill="#94a3b8"/>
+        <polyline points="350,192 350,212 470,212 470,217" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
+        <polygon points="470,226 465,217 475,217" fill="#94a3b8"/>
+        <rect x="80" y="230" width="220" height="60" rx="9" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5"/>
+        <text x="190" y="252" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">距离矢量路由协议</text>
+        <text x="190" y="271" text-anchor="middle" font-size="10.8" fill="#475569">小型网络易配置管理；大型网络环路难、带宽占用大</text>
+        <text x="190" y="286" text-anchor="middle" font-size="10.8" fill="#64748b">采用距离向量算法</text>
+        <rect x="360" y="230" width="220" height="60" rx="9" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5"/>
+        <text x="470" y="252" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">链路状态路由协议</text>
+        <text x="470" y="271" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d4ed8">IS-IS、OSPF</text>
+        <text x="470" y="286" text-anchor="middle" font-size="10.8" fill="#475569">大型网络更有效、应用最广</text>
+        <line x1="680" y1="192" x2="680" y2="217" stroke="#94a3b8" stroke-width="1.8"/>
+        <polygon points="680,226 675,217 685,217" fill="#94a3b8"/>
+        <rect x="560" y="230" width="240" height="60" rx="9" fill="#fffbeb" stroke="#fbbf24" stroke-width="1.5"/>
+        <text x="680" y="252" text-anchor="middle" font-size="13" font-weight="bold" fill="#92400e">边界网关协议 BGP（IETF 标准）</text>
+        <text x="680" y="271" text-anchor="middle" font-size="10.8" fill="#475569">早期 EGP 为简单树形拓扑设计、局限多</text>
+        <text x="680" y="286" text-anchor="middle" font-size="10.8" fill="#64748b">BGP 为摆脱 EGP 局限而制定，AS 间标准协议</text>
+      </svg>
+      <figcaption>路由协议分类：IGP（AS 内）与 EGP（AS 间）（据教材 2.5.4 绘制）</figcaption>
+    </figure>
+
+    <div class="example card">
+      <p><span class="tagline">举例</span>　自治系统 AS 像一个个独立的「快递公司」（各运营商 / 大企业）：IGP 是<b>公司内部</b>网点之间怎么走货——小公司用距离矢量（照着邻居的账本抄路由），大公司用 OSPF / IS-IS（人人握全网地图）；EGP 是<b>公司之间</b>怎么交接货物——旧 EGP 只会简单树形对接，BGP 是国际通用的谈判规则。</p>
+    </div>
+    <div class="warn card">
+      <p><span class="tagline">易错</span>　① 教材原话「<b>IS-IS 和 OSPF 采用链路状态算法</b>」——两者都属于 <b>IGP</b>，别把 IS-IS 误当外部网关协议（BGP 才是 EGP 的标准协议）；② 报文分片重组：分片在途中，<b>重组在目的地</b>，不是每台路由器都重组。</p>
+    </div>
+  </section>
+
+  <!-- ================= 2.5.5 网络工程 ================= -->
+  <section class="sec" id="c5">
+    <h2 class="sec-title"><span class="no">2.5.5</span>网络工程</h2>
+    <p class="sec-sub">网络建设是复杂的系统工程：网络规划、网络设计、网络实施三个环节（教材 2.5.5）</p>
+
+    <figure class="fig">
+      <svg viewBox="0 0 900 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="网络工程三环节">
+        <rect x="40" y="40" width="250" height="160" rx="12" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.6"/>
+        <text x="165" y="70" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e3a8a">① 网络规划</text>
+        <text x="165" y="91" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#b45309">首要环节 · 至关重要</text>
+        <text x="165" y="118" text-anchor="middle" font-size="12" fill="#475569">· 网络需求分析</text>
+        <text x="165" y="140" text-anchor="middle" font-size="12" fill="#475569">· 可行性分析</text>
+        <text x="165" y="162" text-anchor="middle" font-size="12" fill="#475569">· 现有网络分析（升级时）</text>
+        <text x="165" y="187" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1d4ed8">以需求为导向</text>
+        <line x1="292" y1="120" x2="320" y2="120" stroke="#475569" stroke-width="2"/>
+        <polygon points="326,120 317,115 317,125" fill="#475569"/>
+        <rect x="330" y="40" width="250" height="160" rx="12" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.6"/>
+        <text x="455" y="70" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e3a8a">② 网络设计</text>
+        <text x="455" y="91" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#b45309">在规划基础上出方案</text>
+        <text x="455" y="116" text-anchor="middle" font-size="12" fill="#334155">· 总体目标与设计原则确定</text>
+        <text x="455" y="138" text-anchor="middle" font-size="12" fill="#334155">· 通信子网设计</text>
+        <text x="455" y="160" text-anchor="middle" font-size="12" fill="#334155">· 设备选型</text>
+        <text x="455" y="182" text-anchor="middle" font-size="12" fill="#334155">· 网络安全设计</text>
+        <line x1="582" y1="120" x2="610" y2="120" stroke="#475569" stroke-width="2"/>
+        <polygon points="616,120 607,115 607,125" fill="#475569"/>
+        <rect x="620" y="40" width="250" height="160" rx="12" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.6"/>
+        <text x="745" y="70" text-anchor="middle" font-size="15" font-weight="bold" fill="#172554">③ 网络实施</text>
+        <text x="745" y="91" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#b45309">按设计结果落地</text>
+        <text x="745" y="116" text-anchor="middle" font-size="12" fill="#1e293b">· 工程实施计划 · 设备验收</text>
+        <text x="745" y="138" text-anchor="middle" font-size="12" fill="#1e293b">· 设备安装和调试</text>
+        <text x="745" y="160" text-anchor="middle" font-size="12" fill="#1e293b">· 系统试运行和切换</text>
+        <text x="745" y="182" text-anchor="middle" font-size="12" fill="#1e293b">· 用户培训</text>
+      </svg>
+      <figcaption>网络工程三环节：规划 → 设计 → 实施（据教材 2.5.5 绘制）</figcaption>
+    </figure>
+
+    <div class="mnemonic card">
+      <p><span class="tagline">助记</span>　「<b>规划想清楚 → 设计画出来 → 实施干出来</b>」，对应盖房子「选址立项 → 画图纸 → 施工装修交付」；考试爱考「<b>网络规划是首要环节</b>」和「<b>以需求为导向</b>」两句原文。</p>
+    </div>
+  </section>
+
+  <!-- ================= 易错清单 ================= -->
+  <section class="sec" id="pitfalls">
+    <h2 class="sec-title"><span class="no">汇总</span>易错清单（考前必读）</h2>
+    <ol class="pit">
+      <li><b>分布式处理 ≠ 负荷均衡</b>：前者「任务拆分、多机协作」，后者「忙的把活转移给闲的」。</li>
+      <li><b>带宽两含义</b>：信号带宽用 Hz；网络带宽（最高数据率）用 b/s。</li>
+      <li><b>香农公式的信噪比是功率比</b>：30dB → S/N = 1000（dB = 10·lg(S/N)），别把分贝值直接代入。</li>
+      <li><b>信道编码纠「零星」误码，交织把「连续」误码打散成零星</b>——两者配合对抗突发误码；信源编码是「去冗余」、信道编码是「加冗余」，方向相反。</li>
+      <li><b>FDM 属复用、FDMA 属多址</b>；多路复用技术是多址技术的基础。</li>
+      <li><b>5G 双码</b>：LDPC 用于数据信道（逼近香农极限），Polar 码是 5G <b>控制信道</b>主要编码方式。</li>
+      <li><b>五种拓扑单点故障各不同</b>：星怕中心、树怕中间、总线怕干道、环怕任一结点（物理瘫痪）、网状无单点（最可靠）。</li>
+      <li><b>最小帧长 64 字节源于 CSMA/CD</b>：防止「发完了冲突还没传到」；Length/Type：<b>&gt;1500 表类型、&lt;1500 表长度</b>。</li>
+      <li><b>802.11g 三关键词</b>：54Mb/s（与 a 同）、兼容 b、工作在<b>免费 2.4GHz</b>。</li>
+      <li><b>广域网四技术数字</b>：ATM 信元固定 <b>53 字节</b>、典型 150Mb/s；DDN <b>半永久连接、独占带宽</b>；FR 是 <b>X.25 简化版</b>（物理层+数据链路层）；SDH 由 <b>ITU</b> 颁布、从 SONET 发展而来。</li>
+      <li><b>设备—层级配对</b>：中继器/集线器=物理层，网桥/交换机=数据链路层（<b>网桥包含中继器功能</b>），路由器=网络层；交换机认 MAC、路由器认 IP。</li>
+      <li><b>TCP/IP 八协议别漏 NNTP</b>（网上新闻传输协议）；ICMP、ARP、RARP 住<b>网际层</b>——选项写「网络层」是 OSI 陷阱。</li>
+      <li><b>IS-IS 和 OSPF 是 IGP 中的链路状态协议</b>（大型网络有效）；BGP 是 <b>AS 之间</b>的标准外部网关协议。</li>
+      <li><b>泛洪不含源端口</b>；MAC 地址表约 <b>300s</b> 更新；STP 防环路、802.3ad 链路聚合。</li>
+    </ol>
+  </section>
+
+  <!-- ================= 自测 ================= -->
+  <section class="sec" id="quiz">
+    <h2 class="sec-title"><span class="no">自测</span>练习与答案（先做后看）</h2>
+
+    <div class="quiz">
+      <p class="q"><b>1.</b> 以太网规定最小帧长为 64 字节，其主要原因是（ ）。</p>
+      <p class="opts">A. 提高信道利用率　B. 便于进行帧校验　C. 避免发送结点发完数据后，远端结点因未收到报文而误判线路空闲、发送数据造成冲突　D. 与数据域上限 1500 字节保持一致</p>
+    </div>
+    <div class="quiz">
+      <p class="q"><b>2.</b> 在 TCP/IP 模型中，ICMP、ARP 和 RARP 协议工作的层次是（ ）。</p>
+      <p class="opts">A. 应用层　B. 传输层　C. 网际层　D. 网络接口层</p>
+    </div>
+    <div class="quiz">
+      <p class="q"><b>3.</b> 关于路由协议，下列说法正确的是（ ）。</p>
+      <p class="opts">A. OSPF 是外部网关协议　B. IS-IS 和 OSPF 采用链路状态算法，对大型网络更为有效　C. BGP 在一个自治系统 AS 内部运行　D. 距离矢量路由协议最适合大型网络</p>
+    </div>
+    <div class="quiz">
+      <p class="q"><b>4.</b> 工作在 OSI 数据链路层、包含中继器功能、可连接以太网与令牌网等不同物理分支的设备是（ ）。</p>
+      <p class="opts">A. 集线器　B. 网桥　C. 路由器　D. 防火墙</p>
+    </div>
+    <div class="quiz">
+      <p class="q"><b>5.</b> 快速自查（口头作答）：</p>
+      <p class="opts">① 交换机、网桥、路由器分别工作在 OSI 哪一层？网桥包含谁的功能？<br>② OSI 七层压扁成 TCP/IP 四层，哪三层合成应用层？哪两层合成网络接口层？<br>③ OSPF 与 BGP 的分工边界是什么？</p>
+    </div>
+
+    <details>
+      <summary>点开核对参考答案</summary>
+      <div class="ans">
+        <p><b>1. C</b>　CSMA/CD 要求「冲突必须在帧发完之前被发现」。帧太短时最后一个 bit 已发完、第一个 bit 还没到达远端结点，对方误以为线路空闲而发送数据，造成冲突（对应教材 2.5.3 最小帧长原文）。</p>
+        <p><b>2. C</b>　TCP/IP 四层中与 OSI 网络层对应的是<b>网际层</b>，IP、ICMP、ARP、RARP 都住这一层；选项若写「网络层」是 OSI 的叫法陷阱。</p>
+        <p><b>3. B</b>　IS-IS 和 OSPF 采用链路状态算法，属 IGP，对大型网络更为有效；距离矢量只适合小型网络；BGP 是 AS <b>之间</b>的外部网关协议。</p>
+        <p><b>4. B</b>　网桥工作在数据链路层，包含中继器的功能和特性，可连接以太网、令牌网等不同物理分支。</p>
+        <p><b>5.</b>　① 交换机、网桥都在<b>数据链路层</b>，路由器在<b>网络层</b>；网桥包含<b>中继器</b>的功能。② <b>应用 + 表示 + 会话</b>三层合成应用层；<b>数据链路 + 物理</b>两层合成网络接口层。③ OSPF 是 AS <b>内部</b>的 IGP（链路状态）；BGP 是 AS <b>之间</b>的标准 EGP。</p>
+      </div>
+    </details>
+  </section>
+
+  <!--PART3-->
+
+  <footer>第 2 章 计算机系统基础知识 · 第四站 2.5 计算机网络 精讲页 · 依据《系统架构设计师教程（第 2 版）》2.5 节与考试大纲整理</footer>
+</div>
+</body>
+</html>

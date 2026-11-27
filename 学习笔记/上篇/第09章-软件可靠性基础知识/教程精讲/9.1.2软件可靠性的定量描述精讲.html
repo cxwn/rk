@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>9.1.2 软件可靠性的定量描述 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#0f766e;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#134e4a 0%,#0f766e 55%,#14b8a6 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 09 章 · 第 2 讲</div>
+    <h1>9.1.2 软件可靠性的定量描述</h1>
+    <p class="sub">度量方法与意义；失效概率、可靠度、失效强度、MTTF、MTTR、MTBF 9.1.2 三种时间；R(t)=1−F(t)；MTBF=MTTF+MTTR</p>
+    <div class="tags"><span class="tag">考点精讲</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">9.1.2</span>软件可靠性的定量描述</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><p>⭐【重点】「规定时间」有三种概念，用<b>执行时间</b>度量可靠性最准确：</p><table class="tbl"><thead><tr><th>时间概念</th><th>含义</th><th>财务软件一例（9:00 开机、17:00 退出）</th></tr></thead><tbody><tr><td>自然时间（日历时间）</td><td>年月周日等自然流逝的时间段</td><td>一天 24 小时</td></tr><tr><td>运行时间</td><td>软件从启动到运行结束的时间段</td><td>8 小时</td></tr><tr><td>执行时间</td><td>CPU 执行程序指令所用的时间总和</td><td>不足 2 小时，视业务频度与设计而定</td></tr></tbody></table><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="400" fill="#ffffff"/>
+  <text x="360" y="32" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f4e79">“规定时间”的三种概念</text>
+  <text x="40" y="64" font-size="13.5" fill="#22303f">举例：财务软件 9:00 开机运行，17:00 下班退出，CPU 实际执行程序指令不足 2 小时</text>
+  <g font-size="11" fill="#6b7a8a" text-anchor="middle">
+    <text x="120" y="100">0 时</text>
+    <text x="187.5" y="100">3 时</text>
+    <text x="255" y="100">6 时</text>
+    <text x="322.5" y="100">9 时</text>
+    <text x="390" y="100">12 时</text>
+    <text x="457.5" y="100">15 时</text>
+    <text x="525" y="100">18 时</text>
+    <text x="592.5" y="100">21 时</text>
+    <text x="660" y="100">24 时</text>
+  </g>
+  <g stroke="#6b7a8a" stroke-width="1">
+    <line x1="120" y1="106" x2="120" y2="114"/>
+    <line x1="187.5" y1="106" x2="187.5" y2="114"/>
+    <line x1="255" y1="106" x2="255" y2="114"/>
+    <line x1="322.5" y1="106" x2="322.5" y2="114"/>
+    <line x1="390" y1="106" x2="390" y2="114"/>
+    <line x1="457.5" y1="106" x2="457.5" y2="114"/>
+    <line x1="525" y1="106" x2="525" y2="114"/>
+    <line x1="592.5" y1="106" x2="592.5" y2="114"/>
+    <line x1="660" y1="106" x2="660" y2="114"/>
+  </g>
+  <text x="40" y="152" font-size="15" font-weight="bold" fill="#1f4e79">自然时间</text>
+  <rect x="120" y="130" width="540" height="30" rx="4" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="390" y="150" text-anchor="middle" font-size="13" fill="#1f4e79">日历时间：一整天 24 小时</text>
+  <text x="40" y="207" font-size="15" font-weight="bold" fill="#4a6130">运行时间</text>
+  <rect x="322.5" y="185" width="180" height="30" rx="4" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.5"/>
+  <text x="412.5" y="205" text-anchor="middle" font-size="13" fill="#4a6130">8 小时</text>
+  <text x="515" y="205" font-size="12.5" fill="#22303f">启动到退出：9:00～17:00</text>
+  <text x="40" y="262" font-size="15" font-weight="bold" fill="#c05621">执行时间</text>
+  <g fill="#fdf0e6" stroke="#c05621" stroke-width="1.5">
+    <rect x="333.75" y="240" width="22.5" height="30" rx="3"/>
+    <rect x="367.5" y="240" width="33.75" height="30" rx="3"/>
+    <rect x="435" y="240" width="45" height="30" rx="3"/>
+  </g>
+  <text x="515" y="260" font-size="12.5" fill="#22303f">CPU 执行指令累计 &lt; 2 小时</text>
+  <rect x="40" y="300" width="640" height="72" rx="8" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="360" y="330" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#1f4e79">用执行时间度量软件可靠性最准确、效果最好</text>
+  <text x="360" y="356" text-anchor="middle" font-size="12.5" fill="#22303f">软件处于相对稳定的工作状态时，可按经验换算比例在三种时间之间折算</text>
+</svg>
+<figcaption>三种时间概念的对比</figcaption></figure><p>⭐【重点】【高频考点】六个定量指标必须记牢公式与方向：</p><table class="tbl"><thead><tr><th>指标</th><th>公式/定义</th><th>记忆要点</th></tr></thead><tbody><tr><td>失效概率 F(t)</td><td>运行开始到时刻 t 出现失效的概率</td><td>F(0)=0，单调递增，F(+∞)=1（任何软件都有缺陷）</td></tr><tr><td>可靠度 R(t)</td><td>R(t)=1−F(t)，规定条件下、规定时间内不失效的概率</td><td>R(0)=1，R(+∞)=0</td></tr><tr><td>失效强度 f(t)</td><td>f(t)=F′(t)，单位时间出现失效的概率</td><td>是 F(t) 的导数，不是 F(t) 本身</td></tr><tr><td>MTTF 平均失效前时间</td><td>MTTF=∫0^∞ R(t)dt，持续运行时间的期望</td><td>不可修复系统即平均寿命，不含老化失效</td></tr><tr><td>MTTR 平均恢复前时间</td><td>恢复时间的期望，含确认失效、记录任务、重新投入使用的时间</td><td>MTTR 越短，易恢复性越好</td></tr><tr><td>MTBF 平均故障间隔时间</td><td>失效或维护所需平均时间，含故障时间及检测维护时间</td><td>指数分布时 MTBF=MTTF+MTTR</td></tr></tbody></table><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 435" width="720" height="435" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="435" fill="#ffffff"/>
+  <text x="360" y="32" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f4e79">可靠度、失效强度与 MTTF / MTTR / MTBF</text>
+  <rect x="40" y="55" width="305" height="64" rx="8" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="192" y="83" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f4e79">R(t) = 1 − F(t)</text>
+  <text x="192" y="106" text-anchor="middle" font-size="12" fill="#22303f">可靠度＝规定条件下、时间内不失效的概率</text>
+  <rect x="375" y="55" width="305" height="64" rx="8" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="527" y="83" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f4e79">f(t) = F′(t)</text>
+  <text x="527" y="106" text-anchor="middle" font-size="12" fill="#22303f">失效强度＝单位时间出现失效的概率</text>
+  <rect x="40" y="135" width="305" height="64" rx="8" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="192" y="163" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f4e79">MTTF = ∫0^∞ R(t) dt</text>
+  <text x="192" y="186" text-anchor="middle" font-size="12" fill="#22303f">平均失效前时间：持续运行时间的期望</text>
+  <rect x="375" y="135" width="305" height="64" rx="8" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="527" y="163" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f4e79">MTBF = MTTF + MTTR</text>
+  <text x="527" y="186" text-anchor="middle" font-size="12" fill="#22303f">平均故障间隔时间（指数分布时成立）</text>
+  <text x="360" y="240" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f4e79">运行—失效—修复周期</text>
+  <text x="300" y="263" text-anchor="middle" font-size="12.5" fill="#22303f">MTBF：两次相邻失效之间</text>
+  <g stroke="#6b7a8a" stroke-width="1.2" fill="none">
+    <line x1="200" y1="272" x2="200" y2="280"/>
+    <line x1="200" y1="272" x2="400" y2="272"/>
+    <line x1="400" y1="272" x2="400" y2="280"/>
+  </g>
+  <rect x="60" y="292" width="140" height="16" fill="#8aa15c"/>
+  <rect x="200" y="292" width="50" height="16" fill="#c05621"/>
+  <rect x="250" y="292" width="150" height="16" fill="#8aa15c"/>
+  <rect x="400" y="292" width="50" height="16" fill="#c05621"/>
+  <rect x="450" y="292" width="190" height="16" fill="#8aa15c"/>
+  <line x1="640" y1="300" x2="662" y2="300" stroke="#1f4e79" stroke-width="1.5"/>
+  <polygon points="670,300 662,295.5 662,304.5" fill="#1f4e79"/>
+  <text x="200" y="286" text-anchor="middle" font-size="11" fill="#c05621">失效 1</text>
+  <text x="400" y="286" text-anchor="middle" font-size="11" fill="#c05621">失效 2</text>
+  <text x="250" y="325" text-anchor="middle" font-size="11" fill="#6b7a8a">恢复</text>
+  <text x="450" y="325" text-anchor="middle" font-size="11" fill="#6b7a8a">恢复</text>
+  <line x1="60" y1="335" x2="200" y2="335" stroke="#4a6130" stroke-width="1.2"/>
+  <text x="130" y="355" text-anchor="middle" font-size="12" fill="#4a6130">MTTF：平均失效前时间</text>
+  <text x="300" y="378" text-anchor="middle" font-size="12" fill="#c05621">MTTR：平均恢复前时间（检测＋修复，越短越好）</text>
+  <rect x="520" y="330" width="14" height="10" fill="#8aa15c"/>
+  <text x="540" y="339" font-size="11" fill="#22303f">运行</text>
+  <rect x="580" y="330" width="14" height="10" fill="#c05621"/>
+  <text x="600" y="339" font-size="11" fill="#22303f">修复</text>
+  <text x="360" y="415" text-anchor="middle" font-size="12.5" fill="#22303f">MTTF 对不可修复系统即平均寿命；MTTR 含确认失效、记录任务与重新投入使用的时间</text>
+</svg>
+<figcaption>定量指标与运行失效修复周期</figcaption></figure><div class="card mnemonic"><p><span class="tagline">助记</span>　失效概率 F 单调升到 1，可靠度 R 等于 1−F；失效强度 f 是 F 的导数；故障间隔 MTBF＝失效前 MTTF＋恢复前 MTTR。</p></div><p>两个补充概念：</p><ul class="list"><li><b>软件回合（Run）</b>：软件在规定环境下的一个基本执行过程（给定输入到给出输出），是最小的、不可分的执行单位。在数据域上可把可靠度定义为「成功执行一个回合的概率」，属于静态（表态）度量；时间域上的可靠度则是动态度量。</li><li><b>软件运行剖面（Operational Profile）</b>：对系统使用条件的定义，输入值用按时间的分布或在可能输入范围内出现概率的分布来描述。它量化了定义中的「规定条件」，对应可靠性测试的测试环境与测试数据设计。</li></ul></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>2</td><td>三种时间</td><td>执行时间（CPU 时间）度量可靠性最准确</td><td>运行时间含挂起空闲，不等于执行时间</td></tr><tr><td>4</td><td>MTBF</td><td>指数分布时 MTBF=MTTF+MTTR</td><td>不要记成相减；MTTR 越短易恢复性越好</td></tr><tr><td>1</td><td>可靠性定义</td><td>规定条件＋规定时间＋规定功能，缺一不可</td><td>「规定时间」不是单指日历时间</td></tr><tr><td>7</td><td>广义/狭义测试</td><td>狭义＝软件可靠性试验，面向缺陷获取数据</td><td>广义还包含建模、分析与可靠性评价</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>1.</b> 软件可靠性定义中的「规定时间」，用于度量软件可靠性最准确的是（ ）。</p></div><div class="quiz"><p class="q"><b>2.</b> 某财务软件上午 9:00 开机运行、下午 17:00 退出，期间 CPU 执行指令不足 2 小时，这里的「8 小时」属于（ ）。</p></div><div class="quiz"><p class="q"><b>13.</b> 定义软件运行剖面时，将输入域编码为使用状态集、用弧表示激励转换并分配转换概率，常用的建模方法是（ ）。</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>1.</b> C。执行时间是 CPU 执行程序指令的时间总和，用它度量软件可靠性最准确、效果最好。</p><p><b>2.</b> B。运行时间指软件从启动到运行结束的时间段；24 小时是自然时间，CPU 执行不足 2 小时是执行时间。</p><p><b>13.</b> B。运行剖面用马尔可夫链建模：状态集代表用户使用方式，弧表示激励转换并分配转换概率。</p></div></details></section>
+  <footer>第 09 章 · 9.1.2 软件可靠性的定量描述 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="9.1.1软件可靠性定义精讲.html">9.1.1软件可靠性定义</a>　下一讲：<a href="9.1.3可靠性目标精讲.html">9.1.3可靠性目标</a></footer>
+</div>
+</body>
+</html>

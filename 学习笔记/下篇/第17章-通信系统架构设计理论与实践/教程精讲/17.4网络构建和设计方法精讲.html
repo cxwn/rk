@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>17.4 网络构建和设计方法 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#334155;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#0f172a 0%,#334155 55%,#475569 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 17 章 · 第 4 讲</div>
+    <h1>17.4 网络构建和设计方法</h1>
+    <p class="sub">网络需求分析步骤（业务、用户、计算机平台、网络需求） 17.4.1（教材另含「应用需求」，共 5 项）；网络技术遴选（局域、广域、地址规划、路由协议、层次化模型、高可用设计） 17.4.2；绿色网络设计方法（目的、作用和设计原则） 17.4.4；防火墙布设、VPN、访问控制、安全隔离、安全协议（SSL/SET/HTTP</p>
+    <div class="tags"><span class="tag">考点精讲</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">17.4</span>网络构建和设计方法</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><h4>17.4.1 网络需求分析 ⭐【重点】</h4><ul class="list"><li>需求分析是网络构建的<b>起始环节</b>，作用：更准确评价现有网络、客观做出建网决策、功能更贴近用户、便于功能移植、合理使用用户资源。</li><li>围绕<b>五个方面</b>开展（教材 5 项，大纲列 4 项，考试以教材为准）：</li></ul><table class="tbl"><thead><tr><th>需求</th><th>主要工作</th><th>输出物</th></tr></thead><tbody><tr><td>业务需求</td><td>确定干系人、关键时间点、投资规模；明确业务活动、预测增长率；确定可靠性/可用性/安全性/远程访问指标</td><td>业务需求清单</td></tr><tr><td>用户需求</td><td>观察、问卷调查、集中访谈、采访关键干系人；从碎片化模糊描述中提取真实需要；需求归档</td><td>用户服务表</td></tr><tr><td>应用需求</td><td>应用类型和地点、使用方法、需求增长性、可靠性可用性、响应时间；量化指标</td><td>应用需求表</td></tr><tr><td>计算机平台需求</td><td>明晰接入设备类型：PC、工作站、小型机、中型机、大型机</td><td>设备类型需求表</td></tr><tr><td>网络需求</td><td>考虑<b>网络管理员需求</b>：局域网功能、拓扑、性能、网络管理、安全、城域/广域连接方案</td><td>网络需求分项需求表</td></tr></tbody></table><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="26" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f4e79">网络需求分析：五个方面与输出物</text>
+  <!-- 卡1 业务需求 -->
+  <rect x="20" y="40" width="128" height="150" rx="8" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="84" y="64" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f4e79">业务需求</text>
+  <text x="84" y="88" text-anchor="middle" font-size="10" fill="#22303f">干系人/时间点</text>
+  <text x="84" y="106" text-anchor="middle" font-size="10" fill="#22303f">投资与增长率</text>
+  <text x="84" y="124" text-anchor="middle" font-size="10" fill="#22303f">可靠性/安全指标</text>
+  <text x="84" y="170" text-anchor="middle" font-size="10" fill="#c05621">输出：业务需求清单</text>
+  <!-- 卡2 用户需求 -->
+  <rect x="158" y="40" width="128" height="150" rx="8" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="222" y="64" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f4e79">用户需求</text>
+  <text x="222" y="88" text-anchor="middle" font-size="10" fill="#22303f">观察/问卷/访谈</text>
+  <text x="222" y="106" text-anchor="middle" font-size="10" fill="#22303f">提取真实需要</text>
+  <text x="222" y="124" text-anchor="middle" font-size="10" fill="#22303f">需求归档</text>
+  <text x="222" y="170" text-anchor="middle" font-size="10" fill="#c05621">输出：用户服务表</text>
+  <!-- 卡3 应用需求 -->
+  <rect x="296" y="40" width="128" height="150" rx="8" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="360" y="64" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f4e79">应用需求</text>
+  <text x="360" y="88" text-anchor="middle" font-size="10" fill="#22303f">应用类型/地点</text>
+  <text x="360" y="106" text-anchor="middle" font-size="10" fill="#22303f">使用方法/增长性</text>
+  <text x="360" y="124" text-anchor="middle" font-size="10" fill="#22303f">响应时间要求</text>
+  <text x="360" y="170" text-anchor="middle" font-size="10" fill="#c05621">输出：应用需求表</text>
+  <!-- 卡4 计算机平台需求 -->
+  <rect x="434" y="40" width="128" height="150" rx="8" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="498" y="64" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f4e79">计算机平台需求</text>
+  <text x="498" y="88" text-anchor="middle" font-size="10" fill="#22303f">PC / 工作站</text>
+  <text x="498" y="106" text-anchor="middle" font-size="10" fill="#22303f">小型机/大型机</text>
+  <text x="498" y="124" text-anchor="middle" font-size="10" fill="#22303f">设备类型统计</text>
+  <text x="498" y="170" text-anchor="middle" font-size="10" fill="#c05621">输出：设备类型需求表</text>
+  <!-- 卡5 网络需求 -->
+  <rect x="572" y="40" width="128" height="150" rx="8" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="636" y="64" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f4e79">网络需求</text>
+  <text x="636" y="88" text-anchor="middle" font-size="10" fill="#22303f">拓扑/性能</text>
+  <text x="636" y="106" text-anchor="middle" font-size="10" fill="#22303f">管理/安全</text>
+  <text x="636" y="124" text-anchor="middle" font-size="10" fill="#22303f">WAN 连接方案</text>
+  <text x="636" y="170" text-anchor="middle" font-size="10" fill="#c05621">输出：分项需求表</text>
+  <!-- 汇聚线 -->
+  <line x1="84" y1="190" x2="84" y2="212" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="222" y1="190" x2="222" y2="212" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="360" y1="190" x2="360" y2="212" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="498" y1="190" x2="498" y2="212" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="636" y1="190" x2="636" y2="212" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="84" y1="212" x2="636" y2="212" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="360" y1="212" x2="360" y2="219" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="360,227 355.5,219 364.5,219" fill="#1f4e79"/>
+  <rect x="210" y="230" width="300" height="34" rx="6" fill="#fdf0e6" stroke="#c05621" stroke-width="1.5"/>
+  <text x="360" y="251" text-anchor="middle" font-size="13" font-weight="bold" fill="#c05621">网络需求规格说明书</text>
+  <text x="360" y="286" text-anchor="middle" font-size="11" fill="#4a6130">助记：业务→用户→应用→平台→网络；先明确「为谁建、用来干什么」，再落到技术与设备</text>
+</svg>
+<figcaption>网络需求分析五个方面与输出物</figcaption></figure><ul class="list"><li>五项分析最终形成<b>网络需求规格说明书</b>，约束后续网络设计。</li></ul><h4>17.4.2 网络技术遴选及设计 ⭐【重点】</h4><p><b>1. 局域网技术遴选</b></p><ul class="list"><li><b>STP</b>：冗余/可扩展结构易成环路，二层交换机上用 STP 防环，IEEE 802 系列有 .1d/.1w/.1s 等版本。<b>VLAN</b>：把一个物理网络划分为若干相互隔离的逻辑网络，形成不同<b>广播域</b>，实现部门/用途间访问隔离。</li><li><b>无线局域网设计四要点</b>：①定位 AP 实现最大覆盖率；②无线虚拟网规划（尽量所有无线接入设备划入同一虚拟网）；③冗余 AP 布放（一区多 AP 覆盖，故障接替）；④<b>同一园区所有 AP 设置同一 SSID</b>。</li><li><b>线路冗余两种方式</b>【易错】：<b>备份方式</b>用 STP 防环，提升可用性但冗余链路闲置、浪费资源；<b>负荷分担方式</b>设置均衡策略让业务分担到不同链路，避免闲置。</li><li>交换设备特殊功能：链路聚合、冗余网关、以太网供电（PoE）、多业务模块等。</li><li><b>服务器冗余/负载均衡四种方式</b>⭐：</li></ul><table class="tbl"><thead><tr><th>方式</th><th>原理一句话</th></tr></thead><tbody><tr><td>负载均衡器</td><td>前置负载均衡设备把服务请求均衡分发到各业务服务器</td></tr><tr><td>网络地址转换</td><td>负载均衡 NAT 网关把外部请求地址转换为多个内部服务器地址</td></tr><tr><td>DNS 服务器</td><td>一组服务器（不同 IP）映射同一域名，DNS <b>循环返回</b>地址实现均衡</td></tr><tr><td>高可用技术</td><td>双机热备（高可用集群）：<b>单活 Active-Standby（一主一备）/ 双活 Active-Active</b></td></tr></tbody></table><p><b>2. 广域网技术遴选</b></p><ul class="list"><li>远程接入技术：PSTN、ISDN、电缆调制解调器、DSL、PON（无源光网络）、无线宽带、小区宽带、PLC（电力通信）等，按现有网络、业务需求、费用取舍。广域网互连技术：<b>DDN（数字数据网）、SDH（同步数字体系）、MSTP（多业务传送平台）、VPN</b>；性能优化可用预留带宽、数据压缩、链路聚合、优先级排序、基于协议带宽预留等。</li></ul><p><b>3. 地址规划模型（5 原则）</b>：①结构化（层次化）编址；②中心授权机构统一管理全局编址模型；③编址授权下发给分支机构；④移动终端用户指派<b>动态地址</b>；⑤合理使用<b>私有地址</b>（内部互访安全，访问外网需 NAT 并规划地址池）。合理地址规划便于网络管理，也有利于<b>路由协议收敛</b>。 <b>4. 路由协议选择</b>：类型（距离矢量/链路状态）、度量值设置、协议顺序、层次化与非层次化、内部与外部、分类与无类、静态路由指定。 <b>5. 层次化网络模型设计</b>⭐【高频考点】</p><ul class="list"><li>优点：各层只考虑自身功能、成本最低；利用成熟模块化设备、利于稳定；需求变化时更易演化。层次局域网、层次子域广域网即其在局域网/广域网的应用，是园区网经典模型。</li></ul><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 325" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="26" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f4e79">三层层次化网络模型：各层职责与设计要点</text>
+  <!-- 核心层 -->
+  <rect x="60" y="50" width="600" height="64" rx="8" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="110" y="86" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f4e79">核心层</text>
+  <text x="170" y="74" font-size="11" fill="#22303f">高速转发、最优路径；冗余保高可用，覆盖范围不宜过大</text>
+  <text x="170" y="96" font-size="11" fill="#22303f">避免包过滤/策略路由等高开销功能；选高端路由/交换机</text>
+  <line x1="360" y1="114" x2="360" y2="129" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="360,137 355.5,129 364.5,129" fill="#1f4e79"/>
+  <!-- 汇聚层 -->
+  <rect x="60" y="140" width="600" height="64" rx="8" fill="#fdf0e6" stroke="#c05621" stroke-width="1.5"/>
+  <text x="110" y="176" text-anchor="middle" font-size="14" font-weight="bold" fill="#c05621">汇聚层</text>
+  <text x="170" y="164" font-size="11" fill="#22303f">执行安全、流量负载、路由策略；部署防火墙/负载均衡</text>
+  <text x="170" y="186" font-size="11" fill="#22303f">对核心屏蔽接入细节（路由汇总），对接入仅宣告默认路由</text>
+  <line x1="360" y1="204" x2="360" y2="219" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <polygon points="360,227 355.5,219 364.5,219" fill="#c05621"/>
+  <!-- 接入层 -->
+  <rect x="60" y="230" width="600" height="64" rx="8" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.5"/>
+  <text x="110" y="266" text-anchor="middle" font-size="14" font-weight="bold" fill="#4a6130">接入层</text>
+  <text x="170" y="254" font-size="11" fill="#22303f">用户接入与带宽保障；地址认证、用户认证、计费管理</text>
+  <text x="170" y="276" font-size="11" fill="#22303f">收集用户 IP/MAC、访问日志；选低端交换机连接用户</text>
+  <text x="360" y="314" text-anchor="middle" font-size="11" fill="#4a6130">助记：先从接入层设计→逐层向上做容量规划；控制层次、模块化、禁止跨层私接</text>
+</svg>
+<figcaption>三层层次化网络模型</figcaption></figure><ul class="list"><li>设计原则：①控制网络层次，避免性能下降、时延增加；②<b>首先从接入层设计</b>，据流量负荷行为逐层向上做容量规划；③模块化实现各层功能、边界清晰；④接入层严格控制网络结构，防止用户绕道获取非法带宽；⑤严格控制层次结构，<b>避免跨层加入额外连接</b>导致非法访问或异常。</li></ul><p><b>6. 网络高可用设计方法</b>⭐【易错】</p><ul class="list"><li><b>可靠性</b>：连续无故障运行时间长短；<b>可用性</b>：较长时间里可用时间的长短。</li><li>教材极端例子：可靠性很高（稳定运行 10 年）但故障后恢复要 1 年 → 可用性仅 <b>90%</b>；可靠性差（平均 10 秒异常一次）但 1ms 恢复 → 可用性 <b>99.99%</b>。可见<b>高可靠 ≠ 高可用</b>。</li><li>两条途径：提高可靠性（<b>软件 Bug 是影响可靠性最主要因素</b>，提高软件质量比换更可靠硬件更具成本优势）；缩短恢复时间（秒级甚至毫秒级恢复）。核心思想：合理组网+冗余备份、自动检测、快速恢复并权衡成本，<b>不是简单叠加和无限制冗余</b>；网络层次越高影响面越广、可靠性可用性要求越高，分层解决不同级别问题。</li></ul><h4>17.4.3 网络安全</h4><table class="tbl"><thead><tr><th>技术</th><th>要点</th></tr></thead><tbody><tr><td>恶意代码</td><td>共性：<b>目的恶意、形态为计算机程序、通过执行发生作用</b>；种类含病毒、蠕虫、木马、后门、DDoS 程序、僵尸进程、Rootkit、间谍/广告软件等</td></tr><tr><td>防火墙布设</td><td>网络间安全屏障，允许/拒绝/重定向数据流并审计；技术分<b>包过滤型、应用层网关、代理服务型</b>；体系结构分<b>双重宿主机、被屏蔽主机、被屏蔽子网</b></td></tr><tr><td>VPN</td><td>利用公共网络建立私有专用网络，数据经<b>安全加密通道</b>传送；省成本、便远程、易扩展；主要技术 <b>IPSec、GRE、MPLS VPN、VPDN</b></td></tr><tr><td>访问控制</td><td>主体依据策略/权限对客体授权访问；涉及<b>认证、控制策略实现、审计</b>三环节；实现有访问控制矩阵/表、能力表；模型有自主型、强制型、基于角色/任务/对象</td></tr><tr><td>网络安全隔离</td><td>把攻击隔离在可信网络之外且防信息外泄；分<b>子网隔离、VLAN 隔离、逻辑隔离、物理隔离</b></td></tr><tr><td>安全协议</td><td><b>SSL</b>：网景提出，位于应用层与 TCP/IP 之间，提供加密/认证/完整性，含<b>记录、告警、握手</b>三协议；<b>SET</b>：VISA/MasterCard 等推出，解决信用卡支付交易安全；<b>HTTPS</b>：基于 SSL/TLS 的 HTTP，需电子证书完成双向身份认证</td></tr><tr><td>安全审计</td><td>测试评估分析网络脆弱性；功能含自动响应、数据生成、分析、浏览、事件存储与选择</td></tr></tbody></table><h4>17.4.4 绿色网络设计方法</h4><ul class="list"><li>思路：不仅设备节能，更要<b>方案级架构优化</b>，可能带来节能环保质的飞跃；设备侧遵循全生命周期「精简、重用、回收」设计。</li><li><b>四大设计原则</b>⭐【高频考点】：<b>标准化</b>（减少异构转换设备与能耗、兼容已有资源）、<b>集成化</b>（大容量高密度端口、减少层级与设备数量、集成板卡、扁平化）、<b>虚拟化</b>（设备虚拟化 + 端到端方案级虚拟化、IT 资源化）、<b>智能化</b>（统一管理、故障诊断网络自愈、减少人力与资源占用）。四原则外还需兼顾<b>安全性、可靠性</b>两指标；方案级效率优化对绿色的意义往往比设备级降耗更大。</li></ul><div class="card mnemonic"><p><span class="tagline">助记</span>　「标集虚智，安全可靠」——标准化、集成化、虚拟化、智能化，外加安全性、可靠性。</p></div></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>12</td><td>需求分析</td><td>业务/用户/应用/计算机平台/网络 5 项 → 网络需求规格说明书</td><td>大纲只列 4 项（无应用需求），<b>考试以教材 5 项为准</b>；网络需求是最后一项</td></tr><tr><td>15</td><td>高可用指标与绿色网络</td><td>核心&lt;500ms、汇聚&lt;1s、双主控&lt;200ms、链路&lt;500ms、聚合&lt;1s；绿色四原则「标集虚智」</td><td>双主控切换最快（200ms）；绿色是「方案级」四原则+安全可靠，不只是设备节能</td></tr><tr><td>1</td><td>局域网四架构</td><td>单核心省投资有单点故障；双核心热切换；环型 RPR <b>50ms 自愈</b>；层次易扩展</td><td>双核心是「VLAN 间访问经两台核心」，接入仅二层转发；RPR <b>多环间只能经业务接口互通</b></td></tr><tr><td>9</td><td>可用性公式</td><td>A=MTBF/(MTBF+MTTR)；提高 MTBF、缩短 MTTR 两途径</td><td><b>软件 Bug 是可靠性最主要因素</b>；高可靠≠高可用（10 年修 1 年仅 90%）</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>2.</b> 某广域网由多台核心路由设备网状互连，任意核心路由设备至少存在两条以上连接至其他路由设备的链路，该架构属于（ ）。</p></div><div class="quiz"><p class="q"><b>11.</b> 在层次化网络设计中，关于各层设计思路，下列说法<b>不正确</b>的是（ ）。</p></div><div class="quiz"><p class="q"><b>12.</b> 接入—汇聚层间四种高可用组网模型中，教材建议对高要求设备接入采用的模型及其配套协议是（ ）。</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>2.</b> C。半冗余定义即「任意核心至少两条以上链路」；任意两核心均互连则为其特例全冗余。</p><p><b>11.</b> D。层次化设计应<b>首先从接入层开始</b>，据流量负荷与行为逐层向上做容量规划，D 顺序颠倒。</p><p><b>12.</b> D。三角形模型提供冗余链路+冗余路径、VLAN 可跨汇聚，推荐高要求接入；需使能 <b>MSTP</b> 防环并在汇聚部署 <b>VRRP</b> 提供网关冗余。</p></div></details></section>
+  <footer>第 17 章 · 17.4 网络构建和设计方法 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="17.3网络构建关键技术精讲.html">17.3网络构建关键技术</a>　下一讲：<a href="17.5通信网络构建案例分析精讲.html">17.5通信网络构建案例分析</a></footer>
+</div>
+</body>
+</html>

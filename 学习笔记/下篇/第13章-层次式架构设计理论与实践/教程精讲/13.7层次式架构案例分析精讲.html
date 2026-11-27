@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>13.7 层次式架构案例分析 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#78350f;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#422006 0%,#78350f 55%,#a16207 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 13 章 · 第 7 讲</div>
+    <h1>13.7 层次式架构案例分析</h1>
+    <p class="sub">电子商务网站；电子小票服务系统 13.7.1～13.7.2 PetShop演进原因；IDAL解耦；小票数据流</p>
+    <div class="tags"><span class="tag">考点精讲</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">13.7</span>层次式架构案例分析</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><h4>13.7.1 电子商务网站PetShop</h4><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 600" width="720" height="600">
+  <rect width="720" height="600" fill="#ffffff"/>
+  <text x="360" y="32" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="22" font-weight="bold" fill="#22303f">PetShop演进与面向接口的数据访问（重绘图13-17、13-19、13-20）</text>
+  <rect x="38" y="56" width="200" height="92" rx="8" fill="#fdf0e6" stroke="#c05621" stroke-width="1.5"/>
+  <text x="138" y="85" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="17" font-weight="bold" fill="#c05621">PetShop 2.0</text>
+  <text x="138" y="111" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="13" fill="#22303f">无明显数据访问层</text>
+  <text x="138" y="134" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="13" fill="#22303f">职责混乱，迁移代价大</text>
+  <rect x="260" y="56" width="200" height="92" rx="8" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="360" y="85" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="17" font-weight="bold" fill="#1f4e79">PetShop 3.0</text>
+  <text x="360" y="111" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="13" fill="#22303f">独立数据访问层</text>
+  <text x="360" y="134" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="13" fill="#22303f">DAL接口 + DAL工厂</text>
+  <rect x="482" y="56" width="200" height="92" rx="8" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.5"/>
+  <text x="582" y="85" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="17" font-weight="bold" fill="#4a6130">PetShop 4.0</text>
+  <text x="582" y="111" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="13" fill="#22303f">延续3.0核心结构</text>
+  <text x="582" y="134" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="13" fill="#22303f">缓存 · 异步 · Membership</text>
+  <line x1="238" y1="102" x2="248" y2="102" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="256,102 248,97.5 248,106.5" fill="#1f4e79"/>
+  <line x1="460" y1="102" x2="470" y2="102" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="478,102 470,97.5 470,106.5" fill="#1f4e79"/>
+  <rect x="42" y="184" width="636" height="374" rx="10" fill="#eaf1f8" stroke="#6b7a8a" stroke-width="1.2"/>
+  <text x="360" y="214" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="17" font-weight="bold" fill="#1f4e79">核心业务模块与依赖方向</text>
+  <rect x="210" y="236" width="300" height="56" rx="8" fill="#fdf0e6" stroke="#c05621" stroke-width="1.5"/>
+  <text x="360" y="271" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="16" font-weight="bold" fill="#c05621">IBLLStrategy：同步 / 异步订单策略</text>
+  <rect x="250" y="322" width="220" height="56" rx="8" fill="#ffffff" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="360" y="357" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="18" font-weight="bold" fill="#1f4e79">BLL：核心业务逻辑</text>
+  <line x1="360" y1="292" x2="360" y2="310" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="360,318 355.5,310 364.5,310" fill="#1f4e79"/>
+  <rect x="72" y="414" width="136" height="54" rx="7" fill="#ffffff" stroke="#1f4e79"/>
+  <text x="140" y="447" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="16" font-weight="bold" fill="#1f4e79">DALFactory</text>
+  <rect x="252" y="414" width="136" height="54" rx="7" fill="#ffffff" stroke="#1f4e79"/>
+  <text x="320" y="447" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="17" font-weight="bold" fill="#1f4e79">IDAL接口</text>
+  <rect x="432" y="414" width="136" height="54" rx="7" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="500" y="447" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="16" font-weight="bold" fill="#4a6130">Model实体</text>
+  <line x1="330" y1="378" x2="197" y2="406" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="189,410 196,403 199,410" fill="#1f4e79"/>
+  <line x1="360" y1="378" x2="330" y2="402" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="324,410 327,401 334,405" fill="#1f4e79"/>
+  <line x1="140" y1="468" x2="140" y2="490" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="140" y1="490" x2="284" y2="490" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="284" y1="490" x2="312" y2="476" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="320,472 311,472 314,479" fill="#1f4e79"/>
+  <rect x="78" y="510" width="222" height="36" rx="6" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="189" y="534" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="14" fill="#4a6130">SQLServerDAL：实现IDAL</text>
+  <rect x="340" y="510" width="222" height="36" rx="6" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="451" y="534" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="14" fill="#4a6130">OracleDAL：实现IDAL</text>
+  <text x="360" y="582" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="14" fill="#c05621">BLL不直接访问数据库；更换具体DAL且IDAL不变时，BLL不受影响</text>
+</svg>
+<figcaption>PetShop演进与模块结构</figcaption></figure><table class="tbl"><thead><tr><th>版本</th><th>结构特点</th><th>案例结论</th></tr></thead><tbody><tr><td>2.0</td><td>无明显数据访问层，访问性能较直接</td><td>业务与数据访问职责混乱，数据库或访问逻辑变化会引起大改</td></tr><tr><td>3.0</td><td>独立DAL，使用DAL Interface与DAL Factory</td><td>纠正层次不清，支持不同数据库实现</td></tr><tr><td>4.0</td><td>核心结构延续3.0，引入缓存、异步和Membership</td><td>性能改进不应以破坏分层为代价</td></tr></tbody></table><ul class="list"><li>IDAL抽象CRUD，DALFactory负责创建，SQLServerDAL与OracleDAL实现接口；Model只有持久对象属性。</li><li>BLL必须通过IDAL访问数据，不能直接访问数据库；接口不变时替换DAL实现不影响BLL。</li><li>IBLLStrategy把同步/异步订单策略统一成相同调用接口，是“对变化抽象”。</li><li>Messaging配合MSMQ支持异步订单，CacheDependency提供缓存；表现层与业务层仍有较高耦合，是案例不足。</li></ul><h4>13.7.2 电子小票服务系统</h4><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" width="720" height="540">
+  <rect width="720" height="540" fill="#ffffff"/>
+  <text x="360" y="34" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="22" font-weight="bold" fill="#22303f">电子小票物联网三层架构（重绘图13-22）</text>
+  <rect x="50" y="60" width="620" height="132" rx="10" fill="#eaf1f8" stroke="#1f4e79" stroke-width="2"/>
+  <text x="360" y="90" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="19" font-weight="bold" fill="#1f4e79">应用层：云平台小票服务 + 云平台数据服务</text>
+  <rect x="82" y="110" width="258" height="58" rx="7" fill="#ffffff" stroke="#1f4e79"/>
+  <text x="211" y="134" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="14" fill="#22303f">顾客：实时推送 · 历史小票</text>
+  <text x="211" y="156" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="14" fill="#22303f">会员积分查询</text>
+  <rect x="380" y="110" width="258" height="58" rx="7" fill="#ffffff" stroke="#1f4e79"/>
+  <text x="509" y="134" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="14" fill="#22303f">商家：可视化经营 · 精准推荐</text>
+  <text x="509" y="156" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="14" fill="#22303f">区域畅销品排名</text>
+  <line x1="360" y1="192" x2="360" y2="213" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="360,221 355.5,213 364.5,213" fill="#1f4e79"/>
+  <rect x="50" y="224" width="620" height="126" rx="10" fill="#fdf0e6" stroke="#c05621" stroke-width="2"/>
+  <text x="360" y="254" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="19" font-weight="bold" fill="#c05621">网络层：互联网 + 电子小票云平台基础服务</text>
+  <text x="360" y="284" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="14" fill="#22303f">数据传输与处理 · 数据存储 · Wi-Fi/GPRS传输</text>
+  <text x="360" y="313" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="14" fill="#22303f">智能硬件管理 · 设备管理 · 商家 / 会员 / 商品管理</text>
+  <line x1="360" y1="350" x2="360" y2="371" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="360,379 355.5,371 364.5,371" fill="#1f4e79"/>
+  <rect x="50" y="382" width="620" height="112" rx="10" fill="#f3f6ee" stroke="#8aa15c" stroke-width="2"/>
+  <text x="360" y="414" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="19" font-weight="bold" fill="#4a6130">感知层：小票智能硬件</text>
+  <text x="360" y="444" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="14" fill="#22303f">采集收银机待打印的购物小票，不改变原有收银系统</text>
+  <text x="360" y="472" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="14" fill="#22303f">系统设计 · 驱动程序 · 控制程序</text>
+  <text x="360" y="522" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="14" fill="#6b7a8a">数据主线：收银机待打印数据 → 网络与云平台 → 顾客和商家服务</text>
+</svg>
+<figcaption>电子小票物联网架构</figcaption></figure><p>系统不改原收银系统，智能硬件采集待打印小票，经Wi-Fi/GPRS上传云平台；网络层负责传输、处理、存储和设备/商家/会员/商品管理，应用层向顾客推送和查询小票，向商家提供经营分析。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 590" width="720" height="590">
+  <rect width="720" height="590" fill="#ffffff"/>
+  <text x="360" y="32" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="22" font-weight="bold" fill="#22303f">电子小票服务系统结构（重绘图13-23）</text>
+  <rect x="34" y="64" width="652" height="222" rx="10" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.5"/>
+  <text x="360" y="92" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="18" font-weight="bold" fill="#4a6130">小票智能硬件</text>
+  <rect x="66" y="120" width="138" height="58" rx="7" fill="#ffffff" stroke="#1f4e79"/>
+  <text x="135" y="146" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="15" font-weight="bold" fill="#1f4e79">商家收银机</text>
+  <text x="135" y="167" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="12" fill="#22303f">安装硬件驱动</text>
+  <rect x="286" y="112" width="148" height="76" rx="7" fill="#fdf0e6" stroke="#c05621" stroke-width="1.5"/>
+  <text x="360" y="142" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="17" font-weight="bold" fill="#c05621">STM32控制器</text>
+  <text x="360" y="169" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="13" fill="#22303f">完整性判断与控制</text>
+  <rect x="510" y="120" width="138" height="58" rx="7" fill="#ffffff" stroke="#1f4e79"/>
+  <text x="579" y="146" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="15" font-weight="bold" fill="#1f4e79">字模存储Flash</text>
+  <text x="579" y="167" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="12" fill="#22303f">SPI读取字模</text>
+  <line x1="204" y1="149" x2="274" y2="149" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="282,149 274,144.5 274,153.5" fill="#1f4e79"/>
+  <text x="243" y="137" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="12" fill="#1f4e79">串口</text>
+  <line x1="510" y1="149" x2="446" y2="149" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="438,149 446,144.5 446,153.5" fill="#1f4e79"/>
+  <rect x="110" y="214" width="148" height="48" rx="7" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="184" y="244" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="15" font-weight="bold" fill="#1f4e79">TFTLCD屏</text>
+  <rect x="462" y="214" width="148" height="48" rx="7" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="536" y="244" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="13" font-weight="bold" fill="#1f4e79">无线模块 Wi-Fi/GPRS</text>
+  <line x1="320" y1="188" x2="218" y2="206" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="210,209 217,202 220,209" fill="#1f4e79"/>
+  <text x="150" y="202" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="12" fill="#1f4e79">GPIO模拟8080</text>
+  <line x1="400" y1="188" x2="502" y2="206" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="510,209 500,209 503,202" fill="#1f4e79"/>
+  <rect x="282" y="334" width="156" height="58" rx="8" fill="#fdf0e6" stroke="#c05621" stroke-width="2"/>
+  <text x="360" y="370" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="18" font-weight="bold" fill="#c05621">电子小票云平台</text>
+  <line x1="536" y1="262" x2="536" y2="307" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="536" y1="307" x2="360" y2="307" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="360" y1="307" x2="360" y2="322" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="360,330 355.5,322 364.5,322" fill="#1f4e79"/>
+  <rect x="282" y="440" width="156" height="54" rx="8" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="360" y="474" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="17" font-weight="bold" fill="#1f4e79">微信公众平台</text>
+  <line x1="360" y1="392" x2="360" y2="428" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="360,436 355.5,428 364.5,428" fill="#1f4e79"/>
+  <rect x="42" y="522" width="172" height="48" rx="8" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="128" y="552" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="16" font-weight="bold" fill="#4a6130">消费者智能手机</text>
+  <rect x="506" y="522" width="172" height="48" rx="8" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="592" y="552" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="16" font-weight="bold" fill="#4a6130">商家PC终端</text>
+  <line x1="318" y1="494" x2="164" y2="514" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="156,517 163,510 166,517" fill="#1f4e79"/>
+  <line x1="402" y1="494" x2="556" y2="514" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="564,517 554,517 557,510" fill="#1f4e79"/>
+  <text x="404" y="418" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="12" fill="#6b7a8a">实时推送</text>
+</svg>
+<figcaption>电子小票服务系统结构</figcaption></figure><p>硬件数据流：收银机串口→STM32完整性判断→SPI读取Flash字模→GPIO模拟8080总线→TFTLCD显示；同时无线模块上传云平台，再经微信公众平台推送手机，商家PC查询经营数据。案例题要同时会画<b>三层业务视图</b>和<b>硬件数据流视图</b>。</p></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>20</td><td>物联网</td><td>感知采集、网络传输处理、应用行业智能</td><td>RFID属感知层，云数据平台属网络层</td></tr><tr><td>1</td><td>四层职责</td><td>表现、中间、数据访问、数据层各司其职</td><td>数据访问层不等于数据库本身</td></tr><tr><td>5</td><td>MVC</td><td>Controller调用模型并选择视图；View可查询Model</td><td>View不处理实际业务，也不能改Model</td></tr><tr><td>12</td><td>业务实体</td><td>不直接访问数据库，不启动事务</td><td>实体不是DAO，也不是事务管理器</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>1.</b> 在典型四层架构中，负责封装SQL、对象关系转换和数据库连接管理的是哪一层？</p></div><div class="quiz"><p class="q"><b>10.</b> 某对象只承载跨网络传输的数据，不含具体业务逻辑；另一对象封装特定数据库CRUD。二者分别是什么？</p></div><div class="quiz"><p class="q"><b>12.</b> 在电子小票系统中，RFID读写器、小票采集硬件和云平台感知数据分析功能依次主要归属哪组层次？</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>1.</b> C。数据访问层封装持久化细节，数据层才是实际保存数据的数据库或文件。</p><p><b>10.</b> A。DTO是跨边界数据容器，DAO封装具体数据源访问逻辑。</p><p><b>12.</b> A。识别采集设备属于感知层，感知数据的云端存储分析主要属于网络层。</p></div></details></section><section class="sec" id="quiz-all"><h2 class="sec-title"><span class="no">全章</span>全章练习与参考答案</h2><div class="quiz"><p class="q"><b>1.</b> 在典型四层架构中，负责封装SQL、对象关系转换和数据库连接管理的是哪一层？</p></div><div class="quiz"><p class="q"><b>2.</b> 某系统大量请求仅被业务层原样转发给持久层，且此类请求占比超过20%。依据教材，优先考虑哪项措施？</p></div><div class="quiz"><p class="q"><b>3.</b> 关于MVC模式，下列说法正确的是哪一项？</p></div><div class="quiz"><p class="q"><b>4.</b> 某团队希望View与Model完全不直接交互，并能用IView替身测试UI逻辑，最适宜选择哪种模式？</p></div><div class="quiz"><p class="q"><b>5.</b> MVVM中实现View与Model状态自动同步的核心机制是什么？</p></div><div class="quiz"><p class="q"><b>6.</b> 用同一XML控件描述分别生成Web和Windows界面，再按运行环境选择解析器，主要体现哪种设计思想？</p></div><div class="quiz"><p class="q"><b>7.</b> UIP框架中，负责导航、工作流控制和用户过程状态保存的是哪类组件？</p></div><div class="quiz"><p class="q"><b>8.</b> 工作流参考模型中，用于不同厂商工作流引擎之间协同传递任务的是哪个接口？</p></div><div class="quiz"><p class="q"><b>9.</b> 关于业务逻辑层实体，下列做法正确的是哪一项？</p></div><div class="quiz"><p class="q"><b>10.</b> 某对象只承载跨网络传输的数据，不含具体业务逻辑；另一对象封装特定数据库CRUD。二者分别是什么？</p></div><div class="quiz"><p class="q"><b>11.</b> 已提交事务在系统故障后仍应保留结果，体现ACID中的哪种特性？</p></div><div class="quiz"><p class="q"><b>12.</b> 在电子小票系统中，RFID读写器、小票采集硬件和云平台感知数据分析功能依次主要归属哪组层次？</p></div><details><summary>点开核对全章参考答案</summary><div class="ans"><p><b>1.</b> C。数据访问层封装持久化细节，数据层才是实际保存数据的数据库或文件。</p><p><b>2.</b> B。大量无逻辑透传是污水池信号，教材建议超过20%时考虑开放部分层。</p><p><b>3.</b> C。Controller解释用户输入、调用模型并选择视图，View不做实际业务处理。</p><p><b>4.</b> B。MVP让View与Model都经Presenter交互，并以IView抽象提升UI逻辑可测试性。</p><p><b>5.</b> A。ViewModel通过DataBinding及事件机制实现双向绑定和响应式更新。</p><p><b>6.</b> A。不同表现技术解析器是可替换策略，统一的XML描述无需随客户端重写。</p><p><b>7.</b> B。UI Process Components不可见，负责流程、导航、状态和视图管理。</p><p><b>8.</b> C。interface 4是工作流机协作接口，支持不同产品的引擎协同。</p><p><b>9.</b> C。业务实体不直接访问数据库，也不启动事务，持久化由数据访问组件完成。</p><p><b>10.</b> A。DTO是跨边界数据容器，DAO封装具体数据源访问逻辑。</p><p><b>11.</b> D。持久性保证提交后的结果在故障后仍能保存和恢复。</p><p><b>12.</b> A。识别采集设备属于感知层，感知数据的云端存储分析主要属于网络层。</p></div></details></section>
+  <footer>第 13 章 · 13.7 层次式架构案例分析 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="13.6物联网层次架构设计精讲.html">13.6物联网层次架构设计</a></footer>
+</div>
+</body>
+</html>

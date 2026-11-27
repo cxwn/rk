@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2.4 嵌入式系统及软件 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#0369a1;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#0c4a6e 0%,#0369a1 55%,#0891b2 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 02 章 · 第 4 讲</div>
+    <h1>2.4 嵌入式系统及软件</h1>
+    <p class="sub">嵌入式系统定义、组成、用途、特点；嵌入式处理器及支撑硬件、环境要求；嵌入式软件集成开发环境；嵌入式系统分类（嵌入式、强/弱实时、安全攸关系统）；嵌入式软件架构和特点、与传统开发的差异；**安全攸关软件的安全性设计（DO-178 目的、安全等级划分和生命周期）** 2.4</p>
+    <div class="tags"><span class="tag">⭐ 重点</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">2.4</span>嵌入式系统及软件</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><h4>1. 组成及特点</h4><p><b>嵌入式系统（Embedded System）是为了特定应用而专门构建且将信息处理过程和物理过程紧密结合为一体的专用计算机系统</b>；以应用为中心、以计算机技术为基础，软硬件<b>可配置可裁减</b>，需满足功能、可靠性、成本、体积和功耗的严格要求。嵌入式软件指可运行在嵌入式系统中的程序代码和帮助这些软件开发所用的工具或环境软件的总称。 基本工作原理：通过外部接口采集输入信息或人机接口输入的命令，对数据加工计算，将结果通过外部接口输出<b>控制受控对象</b>。组成 5 部分：</p><table class="tbl"><thead><tr><th>组成</th><th>要点</th></tr></thead><tbody><tr><td>嵌入式处理器</td><td>抵抗高温、寒冷、电磁、加速度等<b>恶劣环境</b>，低功耗、体积小；工艺分<b>民用、工业、军用</b>三档</td></tr><tr><td>相关支撑硬件</td><td>处理器以外的<b>存储器、定时器、总线、I/O 接口及专用硬件</b>（教材 ARM 实例：Flash/SDRAM/硬盘、LCD、键盘、RS-232/USB/JTAG、TCP/IP 与 CAN 总线）</td></tr><tr><td>嵌入式操作系统</td><td>管理计算机资源和应用软件，应具备<b>实时性、可剪裁性和安全性</b></td></tr><tr><td>支撑软件</td><td>为应用开发运行提供公共服务与开发调试能力，通常以<b>库</b>的方式被引用</td></tr><tr><td>应用软件</td><td>为完成嵌入式系统某一特定目标开发</td></tr></tbody></table><p>特点 8 条：<b>专用性强；技术融合；软硬一体、软件为主（有 IP 核）；比通用计算机资源少；程序代码固化在非易失存储器中；需专门开发工具和环境（本身不具备开发能力）；体积小、价格低、工艺先进、性能价格比高、配置要求低、实时性强；对安全性和可靠性要求高</b>。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <!-- 上半：基本工作原理 -->
+  <text x="360" y="26" font-size="14" font-weight="bold" fill="#1f4e79" text-anchor="middle">基本工作原理</text>
+  <g font-size="13" fill="#22303f">
+    <rect x="10" y="50" width="120" height="56" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+    <text x="70" y="84" text-anchor="middle">操作者</text>
+    <rect x="150" y="50" width="120" height="56" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+    <text x="210" y="84" text-anchor="middle">人-机接口</text>
+    <rect x="290" y="50" width="120" height="56" rx="6" fill="#fdf0e6" stroke="#c05621" stroke-width="1.2"/>
+    <text x="350" y="76" text-anchor="middle" font-weight="bold" fill="#c05621">嵌入式</text>
+    <text x="350" y="94" text-anchor="middle" font-weight="bold" fill="#c05621">计算机</text>
+    <rect x="430" y="50" width="120" height="56" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+    <text x="490" y="76" text-anchor="middle">数字/模拟</text>
+    <text x="490" y="94" text-anchor="middle">接口</text>
+    <rect x="570" y="50" width="120" height="56" rx="6" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.2"/>
+    <text x="630" y="84" text-anchor="middle">受控对象</text>
+  </g>
+  <g stroke="#1f4e79" stroke-width="1.5" fill="none">
+    <line x1="133" y1="78" x2="139" y2="78"/>
+    <polygon points="147,78 139,73.5 139,82.5" fill="#1f4e79"/>
+    <line x1="273" y1="78" x2="279" y2="78"/>
+    <polygon points="287,78 279,73.5 279,82.5" fill="#1f4e79"/>
+    <line x1="413" y1="78" x2="419" y2="78"/>
+    <polygon points="427,78 419,73.5 419,82.5" fill="#1f4e79"/>
+    <line x1="553" y1="78" x2="559" y2="78"/>
+    <polygon points="567,78 559,73.5 559,82.5" fill="#1f4e79"/>
+  </g>
+  <text x="360" y="136" font-size="11" fill="#6b7a8a" text-anchor="middle">采集输入信息/命令 → 加工计算 → 输出结果控制受控对象</text>
+  <!-- 下半：开发环境 -->
+  <text x="360" y="186" font-size="14" font-weight="bold" fill="#1f4e79" text-anchor="middle">开发环境：宿主机开发 → 目标机运行/固化</text>
+  <rect x="100" y="210" width="170" height="80" rx="8" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.4"/>
+  <text x="185" y="242" font-size="15" font-weight="bold" fill="#1f4e79" text-anchor="middle">宿主机</text>
+  <text x="185" y="266" font-size="11" fill="#22303f" text-anchor="middle">PC/工作站 + 专用工具</text>
+  <rect x="450" y="210" width="170" height="80" rx="8" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.4"/>
+  <text x="535" y="242" font-size="15" font-weight="bold" fill="#4a6130" text-anchor="middle">目标机</text>
+  <text x="535" y="266" font-size="11" fill="#22303f" text-anchor="middle">嵌入式设备运行环境</text>
+  <g stroke="#1f4e79" stroke-width="1.5" fill="none">
+    <line x1="273" y1="250" x2="439" y2="250"/>
+    <polygon points="447,250 439,245.5 439,254.5" fill="#1f4e79"/>
+  </g>
+  <text x="360" y="236" font-size="11" fill="#22303f" text-anchor="middle">串口 / 网络 / JTAG</text>
+  <text x="360" y="324" font-size="11" fill="#6b7a8a" text-anchor="middle">生成二进制代码后下载到目标机或固化在其存储器上运行</text>
+  <text x="360" y="352" font-size="12" fill="#c05621" text-anchor="middle">嵌入式系统最大特点：运行和开发在不同环境中进行</text>
+</svg>
+<figcaption>嵌入式系统的基本工作原理与开发环境（据教材图 2-10、2-13 重绘）</figcaption></figure><h4>2. 分类</h4><ul class="list"><li>按用途分<b>嵌入式实时系统和嵌入式非实时系统</b>，实时系统又分<b>强实时（Hard Real-Time）和弱实时（Weak Real-Time）</b>。<b>实时系统是指能够在指定或确定的时间内完成系统功能并对外部或内部、同步或异步事件做出响应的系统</b>：计算正确性<b>不仅取决于逻辑正确性，也取决于结果产生的时间</b>，时间约束不满足就是系统错误。</li><li>按安全性要求分<b>安全攸关（Safety-Critical/Life-Critical）系统和非安全攸关系统</b>。<b>安全攸关系统是指其不正确的功能或失效会导致人员伤亡、财产损失等严重后果的计算机系统</b>。</li></ul><h4>3. 嵌入式软件的组成及特点 ⭐【高频考点】</h4><p>嵌入式系统最大特点：<b>运行和开发在不同环境中进行</b>——运行环境称「<b>目标机</b>」，开发环境称「<b>宿主机</b>」，经串口/网络/JTAG 连接，生成二进制代码后卸载到目标机或固化运行。软件组成采用<b>层次化结构</b>，分 5 层 ⭐：</p><table class="tbl"><thead><tr><th>层次</th><th>内容</th><th>记忆要点</th></tr></thead><tbody><tr><td>应用层</td><td>工业控制、军事、物联网、移动设备等具体应用</td><td>面向最终业务</td></tr><tr><td>中间件层</td><td>嵌入式数据库、OpenGL、JAVA、虚拟机、<b>DDS/CORBA</b>、Hadoop 等</td><td>连接两个独立应用的桥梁，常分服务/集成/数据/消息/安全中间件</td></tr><tr><td>操作系统层</td><td><b>嵌入式（实时）操作系统 E(RT)OS</b>（任务管理、存储管理、任务间通信、时钟/中断管理）+ 可配置组件（文件系统、设备管理、运行时库 RTL、GUI、网络管理、目标机代理 Agent）</td><td>组件可配置可剪裁</td></tr><tr><td>抽象层</td><td><b>硬件抽象 HAL</b>（为上层提供虚拟硬件资源）+ <b>板级支持包 BSP</b>（硬件驱动软件，面向芯片/电路驱动）</td><td>屏蔽硬件差异、支撑易移植</td></tr><tr><td>硬件层</td><td>微处理器、存储器（ROM/SDRAM/Flash）、I/O（A/D、D/A）、通用设备、总线、电源、时钟</td><td>运行支撑的硬件环境</td></tr></tbody></table><p>嵌入式软件主要特点 6 条 ⭐【易错：安全性 vs 可靠性表述】：</p><table class="tbl"><thead><tr><th>特点</th><th>含义</th><th>常用设计方法</th></tr></thead><tbody><tr><td>可剪裁性</td><td>按功能需求增减软件模块，使系统更紧凑</td><td>静态编译、动态库、控制函数流程</td></tr><tr><td>可配置性</td><td>按运行功能/性能需要被配置，扩展、变更和增量服务</td><td>数据驱动、静态编译、配置表</td></tr><tr><td>强实时性</td><td>任务必须在规定时限（Deadline）内完成，算法优劣是主要影响</td><td>表驱动、配置、静/动态结合、汇编语言</td></tr><tr><td>安全性（Safety）</td><td>规定条件和时间内<b>不发生事故</b>的能力，反映失效后损失大小；机载 DO-178 分 A～E 5 个安全等级</td><td>编码标准、安全保障机制、FMECA</td></tr><tr><td>可靠性</td><td>规定条件和时间周期内<b>程序执行所要求功能</b>的能力；软件不随时间老化，与硬件可靠性衡量指标完全不同</td><td>容错技术、余度技术、鲁棒性设计</td></tr><tr><td>高确定性</td><td>任务、资源、状态、错误和时限都预先规划，运行期间不得出现资源枯竭和未预计状态</td><td>静态分配资源、越界检查、状态机、静态任务调度</td></tr></tbody></table><p>嵌入式软件开发与传统开发的差异：在<b>宿主机上用专门工具开发</b>、代码需<b>固化到目标机</b>；强调软硬件协同效率与稳定性；需要专门开发工具、目标系统和测试设备；实时性、安全性和可靠性要求更高；考虑代码规模；安全攸关系统还须满足领域<b>设计和代码审定</b>；采用<b>模块化设计</b>。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <!-- 应用层 -->
+  <rect x="60" y="24" width="600" height="68" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="90" y="50" font-size="14" font-weight="bold" fill="#1f4e79">应用层</text>
+  <text x="90" y="74" font-size="11" fill="#22303f">工业控制应用 ｜ 军事应用 ｜ 物联网应用 ｜ 移动设备应用</text>
+  <!-- 中间件层 -->
+  <rect x="60" y="116" width="600" height="68" rx="6" fill="#fdf0e6" stroke="#c05621" stroke-width="1.2"/>
+  <text x="90" y="142" font-size="14" font-weight="bold" fill="#c05621">中间件层</text>
+  <text x="90" y="166" font-size="11" fill="#22303f">嵌入式数据库、OpenGL、JAVA、虚拟机（VM）、DDS/CORBA、Hadoop</text>
+  <!-- 操作系统层 -->
+  <rect x="60" y="208" width="600" height="80" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="90" y="234" font-size="14" font-weight="bold" fill="#1f4e79">操作系统层</text>
+  <text x="90" y="256" font-size="11" fill="#22303f">嵌入式（实时）操作系统 E(RT)OS：任务管理、存储管理、任务间通信、时钟/中断管理</text>
+  <text x="90" y="276" font-size="11" fill="#22303f">可配置组件：文件系统、设备管理、运行时库 RTL、GUI、网络管理、目标机代理 Agent</text>
+  <!-- 抽象层 -->
+  <rect x="60" y="312" width="600" height="68" rx="6" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.2"/>
+  <text x="90" y="338" font-size="14" font-weight="bold" fill="#4a6130">抽象层</text>
+  <text x="90" y="362" font-size="11" fill="#22303f">硬件抽象 HAL（提供虚拟硬件资源）＋ 板级支持包 BSP（硬件驱动软件）</text>
+  <!-- 硬件层 -->
+  <rect x="60" y="404" width="600" height="68" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="90" y="430" font-size="14" font-weight="bold" fill="#1f4e79">硬件层</text>
+  <text x="90" y="454" font-size="11" fill="#22303f">微处理器、ROM/SDRAM/Flash、A/D、D/A、I/O、通用设备、总线、电源、时钟</text>
+  <!-- 层间箭头（每层间两条独立竖线） -->
+  <g stroke="#6b7a8a" stroke-width="1.4" fill="none">
+    <line x1="150" y1="95" x2="150" y2="108"/>
+    <polygon points="150,113 145.5,105 154.5,105" fill="#6b7a8a"/>
+    <line x1="570" y1="95" x2="570" y2="108"/>
+    <polygon points="570,113 565.5,105 574.5,105" fill="#6b7a8a"/>
+    <line x1="150" y1="187" x2="150" y2="200"/>
+    <polygon points="150,205 145.5,197 154.5,197" fill="#6b7a8a"/>
+    <line x1="570" y1="187" x2="570" y2="200"/>
+    <polygon points="570,205 565.5,197 574.5,197" fill="#6b7a8a"/>
+    <line x1="150" y1="291" x2="150" y2="304"/>
+    <polygon points="150,309 145.5,301 154.5,301" fill="#6b7a8a"/>
+    <line x1="570" y1="291" x2="570" y2="304"/>
+    <polygon points="570,309 565.5,301 574.5,301" fill="#6b7a8a"/>
+    <line x1="150" y1="383" x2="150" y2="396"/>
+    <polygon points="150,401 145.5,393 154.5,393" fill="#6b7a8a"/>
+    <line x1="570" y1="383" x2="570" y2="396"/>
+    <polygon points="570,401 565.5,393 574.5,393" fill="#6b7a8a"/>
+  </g>
+</svg>
+<figcaption>嵌入式系统软件的五层组成架构（据教材图 2-14 重绘）</figcaption></figure><h4>4. 安全攸关软件的安全性设计（DO-178）⭐【高频考点】</h4><p>IEEE 将<b>安全攸关软件</b>定义为「用于一个系统中，<b>可能导致不可接受的风险</b>的软件」。安全性属于<b>系统特性</b>，软件自身无所谓安全与否，但作为安全攸关系统的一部分时可能助长不安全因素；安全性分析应<b>自上而下、结合场景</b>。应按软件对安全性的影响程度分配<b>开发保证级别</b>：级别越高，要求的开发和验证活动、依赖性证据、错误识别排除越多，<b>成本也越高，并非越高越好</b>。 <b>DO-178 是美国 FAA 民用飞机适航标准中针对机载软件的标准</b>（《机载系统/设备合格审定中的软件考虑》），被航空、航天等安全攸关领域普遍采用。1982 年首版、<b>1992 年 DO-178B</b> 成为国际公认机载软件开发标准、<b>2011 年 DO-178C</b> 新增工具鉴定、基于模型的开发验证、面向对象技术和形式化验证。 <b>DO-178B 的目的</b>：为机载软件提供指导，使其在满足适航要求的安全性水平下完成预期功能。精髓是<b>目标、过程、数据</b>三要素 ⭐：</p><table class="tbl"><thead><tr><th>要素</th><th>内容</th><th>关键点</th></tr></thead><tbody><tr><td>目标</td><td>软件生命周期需达到的 <b>66 个目标</b>，按 A～E 安全等级分布</td><td>选择该标准就必须满足其全部适用目标</td></tr><tr><td>过程</td><td>为满足目标要进行的活动</td><td>生命周期分为<b>软件计划、软件开发、软件综合</b>三大过程</td></tr><tr><td>数据</td><td>证明目标达到的证据，即<b>软件生命周期数据</b>（文档、代码、报表、记录等）</td><td>数据组织与配置管理要求具体</td></tr></tbody></table><p><b>软件安全等级与目标数量</b> ⭐【易错：数字常考】：</p><table class="tbl"><thead><tr><th>等级</th><th>失效状态</th><th>后果简要说明</th><th>目标数量</th></tr></thead><tbody><tr><td>A 级</td><td>灾难性的</td><td>航空器<b>无法安全飞行和着陆</b></td><td><b>66</b></td></tr><tr><td>B 级</td><td>危害性的</td><td><b>严重</b>降低航空器或机组克服不利运行情况的能力</td><td><b>65</b></td></tr><tr><td>C 级</td><td>严重的</td><td><b>显著</b>降低上述能力</td><td><b>56</b></td></tr><tr><td>D 级</td><td>不严重的</td><td><b>轻微</b>降低上述能力</td><td><b>28</b></td></tr><tr><td>E 级</td><td>没有影响的</td><td>不会影响航空器或机组任何能力</td><td><b>0</b></td></tr></tbody></table><p><b>软件生命周期三大过程</b> ⭐：</p><table class="tbl"><thead><tr><th>过程</th><th>职责</th><th>子过程</th></tr></thead><tbody><tr><td>软件计划过程</td><td>策划协调全部生命周期活动，制订软件计划和标准</td><td>指导开发与综合过程</td></tr><tr><td>软件开发过程</td><td>生产软件产品：自顶向下、由粗及细、从无到有</td><td><b>软件需求</b>（开发高层需求）、<b>软件设计</b>（细化体系结构和低层需求）、<b>软件编码</b>（编写源代码）、<b>集成</b>（编译链接加载到目标机）4 个子过程</td></tr><tr><td>软件综合过程</td><td>验证、管理、控制软件产品，保证正确、受控、可信</td><td><b>软件验证</b>（技术评估）、<b>软件配置管理</b>（标识、基线、更改控制、归档）、<b>软件质量保证</b>（数据和过程审计）、<b>审定联络</b>（与合格审查机构沟通）4 个子过程</td></tr></tbody></table><p>软件生存周期与系统生存周期的关系：<b>系统需求 → 软件高层需求 → 软件架构（低层需求）→ 源程序代码 → 可执行目标代码</b>；软件需求来自系统分解，二者密不可分。 <b>DO-178 与 CMMI 的差异</b> ⭐【易错】：</p><table class="tbl"><thead><tr><th>对比项</th><th>CMMI</th><th>DO-178</th></tr></thead><tbody><tr><td>视角</td><td><b>过程改进</b>：覆盖个人、项目、组织三层次，关注组织整体能力提升</td><td><b>适航审定</b>：关注项目软件质量对安全性的影响</td></tr><tr><td>组成</td><td>主要由<b>实践</b>组成（各行业最佳实践抽象）</td><td>由<b>目标、活动与数据</b>组成，活动要求具体，对输出数据要求明确</td></tr><tr><td>覆盖面</td><td>集成系统、软件、硬件视角，措辞须兼顾多场景</td><td><b>聚焦软件</b>，更易被软件工程师理解；过程范围比 CMMI 少（如项目监控、风险管理、培训未明确要求）</td></tr></tbody></table><p>结论：<b>DO-178 比 CMMI 目标更清晰、要求更具体，且专门针对安全攸关软件</b>；两者都侧重「要求」而非具体方法步骤；企业要持续商业成功，CMMI 的过程改进更有指导性。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <!-- 顶部输入 -->
+  <rect x="190" y="18" width="340" height="44" rx="6" fill="#1f4e79"/>
+  <text x="360" y="45" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">系统生命周期：系统需求 ＋ 软件级别</text>
+  <!-- 计划过程 -->
+  <rect x="30" y="118" width="190" height="180" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="125" y="146" font-size="14" font-weight="bold" fill="#1f4e79" text-anchor="middle">软件计划过程</text>
+  <text x="125" y="180" font-size="11" fill="#22303f" text-anchor="middle">策划协调全部活动</text>
+  <text x="125" y="202" font-size="11" fill="#22303f" text-anchor="middle">制订软件计划与标准</text>
+  <text x="125" y="240" font-size="11" fill="#6b7a8a" text-anchor="middle">指导开发过程与</text>
+  <text x="125" y="260" font-size="11" fill="#6b7a8a" text-anchor="middle">综合过程</text>
+  <!-- 开发过程 -->
+  <rect x="265" y="118" width="190" height="180" rx="6" fill="#fdf0e6" stroke="#c05621" stroke-width="1.2"/>
+  <text x="360" y="144" font-size="14" font-weight="bold" fill="#c05621" text-anchor="middle">软件开发过程</text>
+  <g font-size="11" fill="#22303f">
+    <rect x="285" y="156" width="150" height="28" rx="4" fill="#ffffff" stroke="#c05621"/>
+    <text x="360" y="175" text-anchor="middle">软件需求（高层需求）</text>
+    <rect x="285" y="190" width="150" height="28" rx="4" fill="#ffffff" stroke="#c05621"/>
+    <text x="360" y="209" text-anchor="middle">软件设计（低层需求）</text>
+    <rect x="285" y="224" width="150" height="28" rx="4" fill="#ffffff" stroke="#c05621"/>
+    <text x="360" y="243" text-anchor="middle">软件编码（源代码）</text>
+    <rect x="285" y="258" width="150" height="28" rx="4" fill="#ffffff" stroke="#c05621"/>
+    <text x="360" y="277" text-anchor="middle">集成（目标机）</text>
+  </g>
+  <!-- 综合过程 -->
+  <rect x="500" y="118" width="190" height="180" rx="6" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.2"/>
+  <text x="595" y="144" font-size="14" font-weight="bold" fill="#4a6130" text-anchor="middle">软件综合过程</text>
+  <g font-size="11" fill="#22303f">
+    <rect x="520" y="156" width="150" height="28" rx="4" fill="#ffffff" stroke="#8aa15c"/>
+    <text x="595" y="175" text-anchor="middle">软件验证</text>
+    <rect x="520" y="190" width="150" height="28" rx="4" fill="#ffffff" stroke="#8aa15c"/>
+    <text x="595" y="209" text-anchor="middle">软件配置管理</text>
+    <rect x="520" y="224" width="150" height="28" rx="4" fill="#ffffff" stroke="#8aa15c"/>
+    <text x="595" y="243" text-anchor="middle">软件质量保证</text>
+    <rect x="520" y="258" width="150" height="28" rx="4" fill="#ffffff" stroke="#8aa15c"/>
+    <text x="595" y="277" text-anchor="middle">审定联络</text>
+  </g>
+  <!-- 顶部 -> 三过程（顶框底缘三个独立连接点，直角折线） -->
+  <g stroke="#1f4e79" stroke-width="1.5" fill="none">
+    <polyline points="270,65 270,90 125,90 125,110"/>
+    <polygon points="125,115 120.5,107 129.5,107" fill="#1f4e79"/>
+    <line x1="360" y1="65" x2="360" y2="110"/>
+    <polygon points="360,115 355.5,107 364.5,107" fill="#1f4e79"/>
+    <polyline points="450,65 450,90 595,90 595,110"/>
+    <polygon points="595,115 590.5,107 599.5,107" fill="#1f4e79"/>
+    <!-- 计划 -> 开发 -> 综合 -->
+    <line x1="223" y1="208" x2="257" y2="208"/>
+    <polygon points="262,208 254,203.5 254,212.5" fill="#1f4e79"/>
+    <line x1="458" y1="208" x2="492" y2="208"/>
+    <polygon points="497,208 489,203.5 489,212.5" fill="#1f4e79"/>
+  </g>
+  <text x="360" y="336" font-size="12" fill="#22303f" text-anchor="middle">DO-178B 三要素：目标（66 个，A～E 级分布）· 过程（三大过程）· 数据（软件生命周期数据）</text>
+  <text x="360" y="362" font-size="11" fill="#6b7a8a" text-anchor="middle">（据教材图 2-16 简化重绘）</text>
+</svg>
+<figcaption>DO-178B 软件生命周期三大过程（据教材图 2-16 简化重绘）</figcaption></figure></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>9</td><td>嵌入式 5 层与软件 6 特点</td><td>硬件层 → 抽象层（HAL+BSP）→ 操作系统层 → 中间件层 → 应用层；可剪裁、可配置、强实时、安全性、可靠性、高确定性</td><td><b>安全性 = 不发生事故</b>，<b>可靠性 = 执行所要求功能的能力</b>；开发在宿主机、运行在目标机</td></tr><tr><td>10</td><td>DO-178B</td><td>目标、过程、数据三要素；A66/B65/C56/D28/E0；三大过程：计划、开发（需求/设计/编码/集成）、综合（验证/配置管理/质量保证/审定联络）</td><td>DO-178C 于 2011 年发布；与 CMMI 区别在<b>适航审定 vs 过程改进</b></td></tr><tr><td>4</td><td>操作系统特征与分类</td><td>四特征：并发、共享、虚拟、不确定；分时四特点：多路、独立、交互、及时</td><td>嵌入式 OS 五特点：微型化、可定制、实时、可靠、<b>易移植（HAL+BSP）</b></td></tr><tr><td>5</td><td>数据库设计 6 阶段与分布式 4 层</td><td>需求 → 概念（E-R）→ 逻辑（转数据模型）→ 物理 → 应用程序设计 → 运行维护；分布式 4 层：全局外层/全局概念层/局部概念层/局部内层</td><td>全局概念层含<b>分片模式与分配模式</b>；概念结构设计与 DBMS 无关</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>7.</b> 嵌入式系统软件通常采用层次化结构，其中硬件抽象（HAL）和板级支持包（BSP）位于（ ）。</p></div><div class="quiz"><p class="q"><b>8.</b> 按 DO-178B 标准，软件安全等级与需要达到的目标数量对应关系正确的是（ ）。</p></div><div class="quiz"><p class="q"><b>13.</b> 某系统中，可采用增强方式改进的部件占总执行时间的 60%，增强后该部分速度提高到原来的 10 倍。根据阿姆达尔定律，系统的总加速比约为（ ）。</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>7.</b> <b>B</b>。抽象层由硬件抽象（HAL）和板级支持包（BSP）组成，为上层提供虚拟硬件资源与驱动支持。</p><p><b>8.</b> <b>B</b>。正确对应为 A66/B65/C56/D28/E0，只有 B 项完全正确。</p><p><b>13.</b> <b>B</b>。总加速比 = 1/[(1−0.6) + 0.6/10] = 1/0.46 ≈ 2.17。</p></div></details></section>
+  <footer>第 02 章 · 2.4 嵌入式系统及软件 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="2.3计算机软件精讲.html">2.3计算机软件</a>　下一讲：<a href="2.6计算机语言精讲.html">2.6计算机语言</a></footer>
+</div>
+</body>
+</html>

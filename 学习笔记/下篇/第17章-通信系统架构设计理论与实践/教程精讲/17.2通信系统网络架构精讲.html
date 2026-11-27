@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>17.2 通信系统网络架构 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#334155;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#0f172a 0%,#334155 55%,#475569 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 17 章 · 第 2 讲</div>
+    <h1>17.2 通信系统网络架构</h1>
+    <p class="sub">局域网架构（单核心、双核心、环型、层次） 17.2.1（图 17-1～17-4）；局域网协议应用：主备 VRRP/HSRP/GLBP；二层 STP/LACP；三层 OSPF/RIP/BGP 17.2.1 之「网络协议的应用」；广域网架构（单核心、双核心、环型、半冗余、对等子域、层次子域） 17.2.2（图 17-5～1</p>
+    <div class="tags"><span class="tag">考点精讲</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">17.2</span>通信系统网络架构</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><h4>17.2.1 局域网网络架构 ⭐【重点】</h4><ul class="list"><li><b>局域网特点</b>：覆盖范围小（通常 2.5km 内）、速率高（10Mb/s 以上，典型 1G/10G）、误码率低可靠性高、单一机构所有；拓扑有总线型、环型、星型、树型；由计算机、交换机、路由器等组成，从二层交换发展到「二层交换+三层路由」。现代局域网多用于园区网构建，某种意义上<b>局域网也称园区网</b>。</li></ul><p>四种典型架构对比（⭐【高频考点】，案例题常要求按场景选型）：</p><table class="tbl"><thead><tr><th>架构</th><th>结构要点</th><th>优点</th><th>不足</th></tr></thead><tbody><tr><td>单核心</td><td>一台核心（二层/三层）+ 若干接入交换机</td><td>结构简单、省投资、部门接入方便</td><td>核心<b>单点故障</b>；地理范围受限；扩展有限；核心端口密度要求高</td></tr><tr><td>双核心</td><td>两台核心互连，接入双归属，服务器同时接两台核心</td><td>网关保护/负载均衡、业务路由热切换、多路径可靠性高</td><td>投资比单核心高；端口密度要求高</td></tr><tr><td>环型</td><td>多台核心构成<b>双 RPR 弹性分组环</b></td><td>MAC 层 <b>50ms 自愈</b>；双向双光纤省资源；空间重用带宽利用率高；多等级 QoS</td><td>投资高；冗余设计难、易成环；<b>多环之间只能经业务接口互通</b>，不能直接网络互通</td></tr><tr><td>层次（多层）</td><td>核心层 + 汇聚层 + 接入层 + 用户设备</td><td>核心高速转发、汇聚互访控制并减轻核心压力、接入用户；易扩展、故障分级排查</td><td>层次多会带来时延，需控制层数</td></tr></tbody></table><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 500" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="26" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f4e79">局域网四种典型架构对比（教材图 17-1～17-4 重绘）</text>
+  <!-- 格1 单核心 -->
+  <rect x="20" y="40" width="330" height="205" rx="8" fill="#f7fafc" stroke="#6b7a8a" stroke-width="1"/>
+  <text x="185" y="62" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f4e79">① 单核心架构</text>
+  <rect x="125" y="74" width="120" height="28" rx="5" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="185" y="92" text-anchor="middle" font-size="11" fill="#1f4e79">核心交换设备</text>
+  <line x1="185" y1="102" x2="185" y2="120" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="110" y1="120" x2="260" y2="120" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="110" y1="120" x2="110" y2="129" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="110,137 105.5,129 114.5,129" fill="#1f4e79"/>
+  <line x1="260" y1="120" x2="260" y2="129" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="260,137 255.5,129 264.5,129" fill="#1f4e79"/>
+  <rect x="55" y="140" width="110" height="26" rx="4" fill="#ffffff" stroke="#1f4e79" stroke-width="1"/>
+  <text x="110" y="157" text-anchor="middle" font-size="10" fill="#22303f">接入交换设备</text>
+  <rect x="205" y="140" width="110" height="26" rx="4" fill="#ffffff" stroke="#1f4e79" stroke-width="1"/>
+  <text x="260" y="157" text-anchor="middle" font-size="10" fill="#22303f">接入交换设备</text>
+  <line x1="110" y1="166" x2="110" y2="172" stroke="#6b7a8a" stroke-width="1.5" fill="none"/>
+  <polygon points="110,177 105.5,172 114.5,172" fill="#6b7a8a"/>
+  <line x1="260" y1="166" x2="260" y2="172" stroke="#6b7a8a" stroke-width="1.5" fill="none"/>
+  <polygon points="260,177 255.5,172 264.5,172" fill="#6b7a8a"/>
+  <rect x="70" y="180" width="80" height="22" rx="4" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1"/>
+  <text x="110" y="195" text-anchor="middle" font-size="10" fill="#4a6130">用户设备</text>
+  <rect x="220" y="180" width="80" height="22" rx="4" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1"/>
+  <text x="260" y="195" text-anchor="middle" font-size="10" fill="#4a6130">用户设备</text>
+  <text x="185" y="222" text-anchor="middle" font-size="11" fill="#22303f">结构简单、省投资、接入方便</text>
+  <text x="185" y="238" text-anchor="middle" font-size="11" fill="#c05621">核心单点故障；扩展与端口密度受限</text>
+  <!-- 格2 双核心 -->
+  <rect x="370" y="40" width="330" height="205" rx="8" fill="#f7fafc" stroke="#6b7a8a" stroke-width="1"/>
+  <text x="535" y="62" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f4e79">② 双核心架构</text>
+  <rect x="415" y="74" width="105" height="28" rx="5" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="467" y="92" text-anchor="middle" font-size="10" fill="#1f4e79">核心交换设备</text>
+  <rect x="550" y="74" width="105" height="28" rx="5" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="602" y="92" text-anchor="middle" font-size="10" fill="#1f4e79">核心交换设备</text>
+  <line x1="520" y1="88" x2="550" y2="88" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="467" y1="102" x2="467" y2="120" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="602" y1="102" x2="602" y2="120" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="460" y1="120" x2="610" y2="120" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="460" y1="120" x2="460" y2="129" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="460,137 455.5,129 464.5,129" fill="#1f4e79"/>
+  <line x1="610" y1="120" x2="610" y2="129" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="610,137 605.5,129 614.5,129" fill="#1f4e79"/>
+  <rect x="405" y="140" width="110" height="26" rx="4" fill="#ffffff" stroke="#1f4e79" stroke-width="1"/>
+  <text x="460" y="157" text-anchor="middle" font-size="10" fill="#22303f">接入交换设备</text>
+  <rect x="555" y="140" width="110" height="26" rx="4" fill="#ffffff" stroke="#1f4e79" stroke-width="1"/>
+  <text x="610" y="157" text-anchor="middle" font-size="10" fill="#22303f">接入交换设备</text>
+  <line x1="460" y1="166" x2="460" y2="172" stroke="#6b7a8a" stroke-width="1.5" fill="none"/>
+  <polygon points="460,177 455.5,172 464.5,172" fill="#6b7a8a"/>
+  <line x1="610" y1="166" x2="610" y2="172" stroke="#6b7a8a" stroke-width="1.5" fill="none"/>
+  <polygon points="610,177 605.5,172 614.5,172" fill="#6b7a8a"/>
+  <rect x="420" y="180" width="80" height="22" rx="4" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1"/>
+  <text x="460" y="195" text-anchor="middle" font-size="10" fill="#4a6130">用户设备</text>
+  <rect x="570" y="180" width="80" height="22" rx="4" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1"/>
+  <text x="610" y="195" text-anchor="middle" font-size="10" fill="#4a6130">用户设备</text>
+  <text x="535" y="222" text-anchor="middle" font-size="11" fill="#22303f">网关保护/负载均衡，业务路由热切换</text>
+  <text x="535" y="238" text-anchor="middle" font-size="11" fill="#4a6130">可靠性高；投资较大、端口密度要求高</text>
+  <!-- 格3 环型 -->
+  <rect x="20" y="265" width="330" height="205" rx="8" fill="#f7fafc" stroke="#6b7a8a" stroke-width="1"/>
+  <text x="185" y="287" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f4e79">③ 环型架构（RPR 双环）</text>
+  <text x="185" y="306" text-anchor="middle" font-size="10" fill="#6b7a8a">两根反向光纤组成环，双向可达</text>
+  <line x1="67" y1="330" x2="67" y2="314" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <line x1="143" y1="330" x2="143" y2="314" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <line x1="219" y1="330" x2="219" y2="314" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <line x1="295" y1="330" x2="295" y2="314" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <line x1="67" y1="314" x2="295" y2="314" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <rect x="35" y="330" width="64" height="26" rx="4" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="67" y="347" text-anchor="middle" font-size="10" fill="#1f4e79">核心</text>
+  <rect x="111" y="330" width="64" height="26" rx="4" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="143" y="347" text-anchor="middle" font-size="10" fill="#1f4e79">核心</text>
+  <rect x="187" y="330" width="64" height="26" rx="4" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="219" y="347" text-anchor="middle" font-size="10" fill="#1f4e79">核心</text>
+  <rect x="263" y="330" width="64" height="26" rx="4" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="295" y="347" text-anchor="middle" font-size="10" fill="#1f4e79">核心</text>
+  <line x1="67" y1="356" x2="67" y2="372" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <line x1="143" y1="356" x2="143" y2="372" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <line x1="219" y1="356" x2="219" y2="372" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <line x1="295" y1="356" x2="295" y2="372" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <line x1="67" y1="372" x2="295" y2="372" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <line x1="185" y1="372" x2="185" y2="391" stroke="#6b7a8a" stroke-width="1.5" fill="none"/>
+  <polygon points="185,399 180.5,391 189.5,391" fill="#6b7a8a"/>
+  <rect x="135" y="402" width="100" height="24" rx="4" fill="#ffffff" stroke="#1f4e79" stroke-width="1"/>
+  <text x="185" y="418" text-anchor="middle" font-size="10" fill="#22303f">接入交换设备</text>
+  <text x="185" y="446" text-anchor="middle" font-size="11" fill="#22303f">MAC 层 50ms 自愈、空间重用省光纤</text>
+  <text x="185" y="463" text-anchor="middle" font-size="11" fill="#c05621">投资较高；多环间只能经业务接口互通</text>
+  <!-- 格4 层次 -->
+  <rect x="370" y="265" width="330" height="205" rx="8" fill="#f7fafc" stroke="#6b7a8a" stroke-width="1"/>
+  <text x="535" y="287" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f4e79">④ 层次局域网架构</text>
+  <text x="382" y="316" font-size="10" fill="#6b7a8a">核心层</text>
+  <text x="382" y="368" font-size="10" fill="#6b7a8a">汇聚层</text>
+  <text x="382" y="420" font-size="10" fill="#6b7a8a">接入层</text>
+  <rect x="430" y="299" width="90" height="26" rx="4" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="475" y="316" text-anchor="middle" font-size="10" fill="#1f4e79">核心交换</text>
+  <rect x="550" y="299" width="90" height="26" rx="4" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="595" y="316" text-anchor="middle" font-size="10" fill="#1f4e79">核心交换</text>
+  <line x1="520" y1="312" x2="550" y2="312" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="475" y1="325" x2="475" y2="340" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="475,348 470.5,340 479.5,340" fill="#1f4e79"/>
+  <line x1="595" y1="325" x2="595" y2="340" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="595,348 590.5,340 599.5,340" fill="#1f4e79"/>
+  <rect x="430" y="351" width="90" height="26" rx="4" fill="#fdf0e6" stroke="#c05621" stroke-width="1.2"/>
+  <text x="475" y="368" text-anchor="middle" font-size="10" fill="#c05621">汇聚交换</text>
+  <rect x="550" y="351" width="90" height="26" rx="4" fill="#fdf0e6" stroke="#c05621" stroke-width="1.2"/>
+  <text x="595" y="368" text-anchor="middle" font-size="10" fill="#c05621">汇聚交换</text>
+  <line x1="520" y1="364" x2="550" y2="364" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <line x1="475" y1="377" x2="475" y2="392" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="475,400 470.5,392 479.5,392" fill="#1f4e79"/>
+  <line x1="595" y1="377" x2="595" y2="392" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="595,400 590.5,392 599.5,392" fill="#1f4e79"/>
+  <rect x="430" y="403" width="90" height="26" rx="4" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.2"/>
+  <text x="475" y="420" text-anchor="middle" font-size="10" fill="#4a6130">接入交换</text>
+  <rect x="550" y="403" width="90" height="26" rx="4" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.2"/>
+  <text x="595" y="420" text-anchor="middle" font-size="10" fill="#4a6130">接入交换</text>
+  <text x="535" y="446" text-anchor="middle" font-size="11" fill="#22303f">核心高速转发、汇聚互访控制、接入用户</text>
+  <text x="535" y="463" text-anchor="middle" font-size="11" fill="#4a6130">易扩展、故障分级排查，园区网经典模型</text>
+  <text x="360" y="492" text-anchor="middle" font-size="11" fill="#22303f">VLAN 内二层转发、VLAN 间三层路由；小规模单核心可变通为用户设备直连核心</text>
+</svg>
+<figcaption>局域网四种典型架构对比</figcaption></figure><ul class="list"><li>VLAN 规则：核心用三层及以上交换机时可划分 VLAN，<b>VLAN 内二层转发、VLAN 间三层路由</b>；接入设备用二层交换机仅做二层转发；小规模单核心网可让用户设备直连核心省成本。局域网经边界路由器/防火墙接入广域网，实现跨网业务访问。</li></ul><p><b>网络协议的应用</b>⭐【高频考点】（按「用在哪一层、解决什么问题」记）：</p><table class="tbl"><thead><tr><th>应用位置</th><th>协议</th><th>作用</th></tr></thead><tbody><tr><td>互为主备的交换/路由设备之间</td><td>VRRP、HSRP、GLBP</td><td>网关冗余保护（HSRP/GLBP 为思科私有，GLBP 兼负载均衡）</td></tr><tr><td>二层网络多链路保护/带宽扩展</td><td>STP、LACP</td><td>STP 防环路；LACP 链路聚合扩带宽</td></tr><tr><td>三层设备动态路由</td><td>OSPF、RIP、BGP</td><td>OSPF 链路状态（域内主流）；RIP 距离矢量；BGP 域间</td></tr></tbody></table><div class="card mnemonic"><p><span class="tagline">助记</span>　「主备 V 哈 G（VRRP/HSRP/GLBP），二层 S 加 L（STP/LACP），三层 O  R  B（OSPF/RIP/BGP）」。</p></div><h4>17.2.2 广域网网络架构 ⭐【重点】</h4><ul class="list"><li><b>组成</b>：广域网 = 通信子网 + 资源子网，通信子网可用公用分组交换网、卫星通信网、无线分组交换网构建。<b>多级结构</b>：通常由<b>骨干网、分布网、接入网</b>三级组成，规模较小时可仅骨干网+接入网。举例：省银行广域网——骨干网提供全行高速可靠通信，分布网负责数据中心与分行/支行数据交换和长途复用，接入网负责网点终端接入。</li></ul><p>六种构建模型（能根据描述识别架构名称）：</p><table class="tbl"><thead><tr><th>架构</th><th>识别要点</th><th>主要优缺点</th></tr></thead><tbody><tr><td>单核心</td><td>一台核心路由设备 + 各局域网，局域网间访问必经核心</td><td>简单省投资、互访效率高；核心单点故障、扩展差</td></tr><tr><td>双核心</td><td>两台核心互连，局域网间访问经两台核心</td><td>多路径、热切换、可靠性高；投资高、易成路由环路</td></tr><tr><td>环型</td><td><b>三台以上</b>核心路由器构成路由环路</td><td>多路径、无缝热切换；占端口多、投资比双核心高</td></tr><tr><td>半冗余</td><td>多台核心网状互连，<b>任意核心至少两条以上链路</b>到其他设备；任意两核心均互连则为其特例<b>全冗余</b></td><td>结构灵活、多路径、适合部署 OSPF；结构零散、不便管理排障</td></tr><tr><td>对等子域</td><td>路由设备划分为<b>两个独立子域</b>，域内半冗余、域间一条或多条链路互连</td><td>域间路由汇总/明细匹配控制灵活；<b>域间链路带宽应高于域内</b>；适合可明显划分为两个区域且内部访问独立的场景</td></tr><tr><td>层次子域</td><td>多个子域存在<b>层次关系</b>，高层次子域连接多个低层次子域</td><td>扩展性好；<b>低层子域互访须经高层子域</b>；域边界路由性能要求高</td></tr></tbody></table><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 460" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="26" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f4e79">广域网六种架构（蓝点＝核心路由设备，绿点＝局域网）</text>
+  <!-- 格1 单核心 -->
+  <rect x="20" y="40" width="220" height="200" rx="8" fill="#f7fafc" stroke="#6b7a8a" stroke-width="1"/>
+  <text x="130" y="62" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f4e79">① 单核心</text>
+  <line x1="130" y1="118" x2="130" y2="140" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="60" y1="140" x2="200" y2="140" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="60" y1="140" x2="60" y2="158" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="130" y1="140" x2="130" y2="158" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="200" y1="140" x2="200" y2="158" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <circle cx="130" cy="110" r="8" fill="#1f4e79"/>
+  <circle cx="60" cy="165" r="7" fill="#8aa15c"/>
+  <circle cx="130" cy="165" r="7" fill="#8aa15c"/>
+  <circle cx="200" cy="165" r="7" fill="#8aa15c"/>
+  <text x="130" y="204" text-anchor="middle" font-size="11" fill="#22303f">结构简单、访问效率高、接入方便</text>
+  <text x="130" y="222" text-anchor="middle" font-size="11" fill="#c05621">核心单点故障、扩展能力欠佳</text>
+  <!-- 格2 双核心 -->
+  <rect x="250" y="40" width="220" height="200" rx="8" fill="#f7fafc" stroke="#6b7a8a" stroke-width="1"/>
+  <text x="360" y="62" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f4e79">② 双核心</text>
+  <line x1="328" y1="110" x2="392" y2="110" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="320" y1="118" x2="320" y2="140" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="400" y1="118" x2="400" y2="140" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="290" y1="140" x2="430" y2="140" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="290" y1="140" x2="290" y2="158" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="360" y1="140" x2="360" y2="158" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="430" y1="140" x2="430" y2="158" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <circle cx="320" cy="110" r="8" fill="#1f4e79"/>
+  <circle cx="400" cy="110" r="8" fill="#1f4e79"/>
+  <circle cx="290" cy="165" r="7" fill="#8aa15c"/>
+  <circle cx="360" cy="165" r="7" fill="#8aa15c"/>
+  <circle cx="430" cy="165" r="7" fill="#8aa15c"/>
+  <text x="360" y="204" text-anchor="middle" font-size="11" fill="#22303f">多路径、路由热切换、可靠性高</text>
+  <text x="360" y="222" text-anchor="middle" font-size="11" fill="#c05621">投资高、冗余设计难、易成环路</text>
+  <!-- 格3 环型 -->
+  <rect x="480" y="40" width="220" height="200" rx="8" fill="#f7fafc" stroke="#6b7a8a" stroke-width="1"/>
+  <text x="590" y="62" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f4e79">③ 环型</text>
+  <line x1="538" y1="95" x2="642" y2="95" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="538" y1="145" x2="642" y2="145" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="530" y1="103" x2="530" y2="137" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="650" y1="103" x2="650" y2="137" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="590" y1="145" x2="590" y2="178" stroke="#8aa15c" stroke-width="1.5" fill="none"/>
+  <circle cx="530" cy="95" r="8" fill="#1f4e79"/>
+  <circle cx="650" cy="95" r="8" fill="#1f4e79"/>
+  <circle cx="530" cy="145" r="8" fill="#1f4e79"/>
+  <circle cx="650" cy="145" r="8" fill="#1f4e79"/>
+  <circle cx="590" cy="185" r="7" fill="#8aa15c"/>
+  <text x="590" y="204" text-anchor="middle" font-size="11" fill="#22303f">多路径、无缝热切换、环路控制</text>
+  <text x="590" y="222" text-anchor="middle" font-size="11" fill="#c05621">占用端口多、投资高于双核心</text>
+  <!-- 格4 半冗余 -->
+  <rect x="20" y="250" width="220" height="200" rx="8" fill="#f7fafc" stroke="#6b7a8a" stroke-width="1"/>
+  <text x="130" y="272" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f4e79">④ 半冗余</text>
+  <line x1="78" y1="312" x2="182" y2="312" stroke="#1f4e79" stroke-width="1.2" fill="none"/>
+  <line x1="77" y1="316" x2="123" y2="348" stroke="#1f4e79" stroke-width="1.2" fill="none"/>
+  <line x1="183" y1="316" x2="137" y2="348" stroke="#1f4e79" stroke-width="1.2" fill="none"/>
+  <line x1="70" y1="320" x2="70" y2="384" stroke="#1f4e79" stroke-width="1.2" fill="none"/>
+  <line x1="190" y1="320" x2="190" y2="384" stroke="#1f4e79" stroke-width="1.2" fill="none"/>
+  <line x1="123" y1="356" x2="77" y2="388" stroke="#1f4e79" stroke-width="1.2" fill="none"/>
+  <line x1="137" y1="356" x2="183" y2="388" stroke="#1f4e79" stroke-width="1.2" fill="none"/>
+  <line x1="78" y1="392" x2="182" y2="392" stroke="#1f4e79" stroke-width="1.2" fill="none"/>
+  <circle cx="70" cy="312" r="8" fill="#1f4e79"/>
+  <circle cx="190" cy="312" r="8" fill="#1f4e79"/>
+  <circle cx="130" cy="352" r="8" fill="#1f4e79"/>
+  <circle cx="70" cy="392" r="8" fill="#1f4e79"/>
+  <circle cx="190" cy="392" r="8" fill="#1f4e79"/>
+  <text x="130" y="414" text-anchor="middle" font-size="11" fill="#22303f">任意节点≥2 条链路；全互连即全冗余</text>
+  <text x="130" y="432" text-anchor="middle" font-size="11" fill="#c05621">灵活、适合 OSPF；结构零散难排障</text>
+  <!-- 格5 对等子域 -->
+  <rect x="250" y="250" width="220" height="200" rx="8" fill="#f7fafc" stroke="#6b7a8a" stroke-width="1"/>
+  <text x="360" y="272" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f4e79">⑤ 对等子域</text>
+  <rect x="270" y="292" width="110" height="100" rx="8" fill="none" stroke="#6b7a8a" stroke-width="1" stroke-dasharray="4,3"/>
+  <rect x="390" y="292" width="110" height="100" rx="8" fill="none" stroke="#6b7a8a" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="325" y="306" text-anchor="middle" font-size="10" fill="#6b7a8a">子域 A</text>
+  <text x="445" y="306" text-anchor="middle" font-size="10" fill="#6b7a8a">子域 B</text>
+  <line x1="302" y1="320" x2="358" y2="320" stroke="#1f4e79" stroke-width="1.2" fill="none"/>
+  <line x1="300" y1="326" x2="325" y2="354" stroke="#1f4e79" stroke-width="1.2" fill="none"/>
+  <line x1="360" y1="326" x2="335" y2="354" stroke="#1f4e79" stroke-width="1.2" fill="none"/>
+  <line x1="422" y1="320" x2="468" y2="320" stroke="#1f4e79" stroke-width="1.2" fill="none"/>
+  <line x1="420" y1="326" x2="440" y2="354" stroke="#1f4e79" stroke-width="1.2" fill="none"/>
+  <line x1="470" y1="326" x2="450" y2="354" stroke="#1f4e79" stroke-width="1.2" fill="none"/>
+  <line x1="373" y1="320" x2="407" y2="320" stroke="#c05621" stroke-width="2" fill="none"/>
+  <circle cx="295" cy="320" r="8" fill="#1f4e79"/>
+  <circle cx="365" cy="320" r="8" fill="#1f4e79"/>
+  <circle cx="330" cy="360" r="8" fill="#1f4e79"/>
+  <circle cx="415" cy="320" r="8" fill="#1f4e79"/>
+  <circle cx="475" cy="320" r="8" fill="#1f4e79"/>
+  <circle cx="445" cy="360" r="8" fill="#1f4e79"/>
+  <text x="360" y="414" text-anchor="middle" font-size="11" fill="#22303f">两子域内各半冗余，域间链路互联</text>
+  <text x="360" y="432" text-anchor="middle" font-size="11" fill="#c05621">域间带宽应高于域内；边界性能要求高</text>
+  <!-- 格6 层次子域 -->
+  <rect x="480" y="250" width="220" height="200" rx="8" fill="#f7fafc" stroke="#6b7a8a" stroke-width="1"/>
+  <text x="590" y="272" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f4e79">⑥ 层次子域</text>
+  <rect x="510" y="290" width="160" height="54" rx="8" fill="none" stroke="#6b7a8a" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="590" y="304" text-anchor="middle" font-size="10" fill="#6b7a8a">高层子域</text>
+  <line x1="558" y1="317" x2="622" y2="317" stroke="#1f4e79" stroke-width="1.2" fill="none"/>
+  <circle cx="550" cy="317" r="8" fill="#1f4e79"/>
+  <circle cx="630" cy="317" r="8" fill="#1f4e79"/>
+  <line x1="550" y1="325" x2="550" y2="364" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <polygon points="550,372 545.5,364 554.5,364" fill="#c05621"/>
+  <line x1="630" y1="325" x2="630" y2="364" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <polygon points="630,372 625.5,364 634.5,364" fill="#c05621"/>
+  <rect x="495" y="375" width="105" height="55" rx="8" fill="none" stroke="#6b7a8a" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="547" y="390" text-anchor="middle" font-size="10" fill="#6b7a8a">低层子域</text>
+  <line x1="528" y1="405" x2="562" y2="405" stroke="#1f4e79" stroke-width="1.2" fill="none"/>
+  <circle cx="520" cy="405" r="8" fill="#1f4e79"/>
+  <circle cx="570" cy="405" r="8" fill="#1f4e79"/>
+  <rect x="600" y="375" width="105" height="55" rx="8" fill="none" stroke="#6b7a8a" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="652" y="390" text-anchor="middle" font-size="10" fill="#6b7a8a">低层子域</text>
+  <line x1="633" y1="405" x2="667" y2="405" stroke="#1f4e79" stroke-width="1.2" fill="none"/>
+  <circle cx="625" cy="405" r="8" fill="#1f4e79"/>
+  <circle cx="675" cy="405" r="8" fill="#1f4e79"/>
+  <text x="590" y="446" text-anchor="middle" font-size="11" fill="#c05621">低层互访须经高层；扩展性好</text>
+</svg>
+<figcaption>广域网六种架构</figcaption></figure><div class="card mnemonic"><p><span class="tagline">助记</span>　「单双环半对层」——单核心、双核心、环型、半冗余、对等子域、层次子域；「对等两域平起平坐，层次低域必经高域」。</p></div><h4>17.2.3 移动通信网网络架构 ⭐【重点】</h4><p><b>1. 5GS 与 DN 互连</b></p><ul class="list"><li>5GS（5G System）为 UE 提供服务时通常要与 DN（Data Network，如 Internet、IMS、专网）互连；<b>UPF（用户面功能）网元是 DN 的接入点，5GS 与 DN 之间通过 N6 接口互连</b>⭐【高频考点】。</li><li>从 DN 看 UPF 是普通路由器，5GS 与 DN 之间是<b>路由关系</b>：UL（上行）＝UE→DN，经 UPF 上配置的路由转发；DL（下行）＝DN→UE，经与 UPF 邻近路由器上的路由转发至 UPF。5G 网络功能实体还有 AMF/SMF/PCF/NRF/NSSF 等。</li></ul><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="26" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f4e79">5GS 与 DN 互连（教材图 17-11 重绘）</text>
+  <rect x="110" y="60" width="360" height="150" rx="10" fill="#f7fafc" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="290" y="82" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f4e79">5G Network（5G 系统）</text>
+  <rect x="20" y="110" width="70" height="40" rx="6" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.2"/>
+  <text x="55" y="132" text-anchor="middle" font-size="12" font-weight="bold" fill="#4a6130">UE</text>
+  <text x="55" y="146" text-anchor="middle" font-size="10" fill="#4a6130">用户设备</text>
+  <rect x="140" y="110" width="90" height="40" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="185" y="133" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f4e79">5G-AN</text>
+  <text x="185" y="148" text-anchor="middle" font-size="10" fill="#1f4e79">接入网</text>
+  <rect x="300" y="110" width="90" height="40" rx="6" fill="#fdf0e6" stroke="#c05621" stroke-width="1.5"/>
+  <text x="345" y="133" text-anchor="middle" font-size="12" font-weight="bold" fill="#c05621">UPF</text>
+  <text x="345" y="148" text-anchor="middle" font-size="10" fill="#c05621">用户面功能</text>
+  <rect x="140" y="165" width="120" height="30" rx="5" fill="#ffffff" stroke="#6b7a8a" stroke-width="1"/>
+  <text x="200" y="184" text-anchor="middle" font-size="10" fill="#22303f">SMF（会话管理）</text>
+  <text x="405" y="184" text-anchor="middle" font-size="10" fill="#6b7a8a">AMF/PCF/NRF 等</text>
+  <rect x="540" y="100" width="140" height="60" rx="8" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="610" y="126" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f4e79">DN 数据网络</text>
+  <text x="610" y="146" text-anchor="middle" font-size="10" fill="#22303f">Internet/IMS/专网</text>
+  <line x1="90" y1="130" x2="129" y2="130" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="137,130 129,125.5 129,134.5" fill="#1f4e79"/>
+  <line x1="230" y1="130" x2="289" y2="130" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="297,130 289,125.5 289,134.5" fill="#1f4e79"/>
+  <line x1="390" y1="130" x2="529" y2="130" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <polygon points="537,130 529,125.5 529,134.5" fill="#c05621"/>
+  <text x="460" y="118" text-anchor="middle" font-size="11" font-weight="bold" fill="#c05621">N6 接口</text>
+  <line x1="260" y1="180" x2="345" y2="180" stroke="#6b7a8a" stroke-width="1.2" stroke-dasharray="4,3" fill="none"/>
+  <line x1="345" y1="180" x2="345" y2="161" stroke="#6b7a8a" stroke-width="1.2" stroke-dasharray="4,3" fill="none"/>
+  <polygon points="345,153 340.5,161 349.5,161" fill="#6b7a8a"/>
+  <text x="360" y="240" text-anchor="middle" font-size="11" fill="#22303f">UPF 是 DN 的接入点，5GS 与 DN 之间是路由关系；UL＝UE→DN 上行，DL＝DN→UE 下行</text>
+  <text x="360" y="262" text-anchor="middle" font-size="11" fill="#22303f">透明模式：UE 用运营商地址、不触发 DN-AAA；非透明模式：UE 用 Intranet/ISP 地址、SMF 触发认证</text>
+</svg>
+<figcaption>5GS与DN互连</figcaption></figure><p>UE 接入 DN 的两种模式⭐【高频考点】【易错】：</p><table class="tbl"><thead><tr><th>对比项</th><th>透明模式</th><th>非透明模式</th></tr></thead><tbody><tr><td>接入路径</td><td>UPF 经 N6 直连运营商特定 IP 网络，再经防火墙/代理到外部 DN</td><td>直接接入 Intranet/ISP，或经 Internet 等其他 IP 网络间接接入（UPF 与 Intranet/ISP 间建专用隧道）</td></tr><tr><td>UE 地址</td><td><b>运营商规划的地址空间</b></td><td><b>Intranet/ISP 地址空间</b>，用于业务在 UPF、Intranet/ISP 中转发</td></tr><tr><td>认证</td><td>通常<b>不触发</b>外部 DN-AAA 认证</td><td>SMF 通常向外部 <b>DN-AAA</b>（Radius/Diameter）发起认证，成功后才完成会话建立</td></tr><tr><td>服务要求</td><td>5GS 只须提供基本隧道 QoS 流服务，UE 级配置对 5GS 透明</td><td>安全协议由运营商与 Intranet/ISP 提供商协商，即使经过不安全的 Internet 也无妨</td></tr></tbody></table><p><b>2. 5G 网络边缘计算（MEC）</b></p><ul class="list"><li>5G 倡导以用户为中心、注重 QoE（体验质量）；MEC 在<b>靠近 UE 的移动网络边缘部署 UPF</b>，并结合边缘计算平台 MEP，为垂直行业提供<b>时间敏感、高带宽业务的就近分流</b>，既提升体验又降低后端压力。</li><li>策略生成链：运营商/第三方 <b>AF → NEF（能力开放）→ PCF（策略控制）→ SMF</b>；SMF 根据用户位置变化<b>动态插入/移除边缘 UPF</b> 并配置分流规则⭐。</li><li><b>SSC（会话与服务连续性）三种模式</b>【易错】：模式 1＝移动中会话 IP 接入点<b>始终不变</b>；模式 2＝<b>先释放旧会话、立即再建新会话</b>（先断后建）；模式 3＝<b>先建新会话、再释放旧会话</b>（先建后断）。</li></ul><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="26" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f4e79">5G 网络边缘计算（MEC）架构（教材图 17-14 简化重绘）</text>
+  <!-- 左 移动边缘云 -->
+  <rect x="40" y="50" width="290" height="170" rx="10" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.5"/>
+  <text x="185" y="72" text-anchor="middle" font-size="13" font-weight="bold" fill="#4a6130">移动边缘云</text>
+  <rect x="60" y="85" width="120" height="34" rx="5" fill="#ffffff" stroke="#8aa15c" stroke-width="1.2"/>
+  <text x="120" y="106" text-anchor="middle" font-size="11" fill="#4a6130">MEP 边缘平台</text>
+  <rect x="200" y="85" width="110" height="34" rx="5" fill="#ffffff" stroke="#8aa15c" stroke-width="1.2"/>
+  <text x="255" y="106" text-anchor="middle" font-size="11" fill="#4a6130">边缘应用</text>
+  <rect x="120" y="160" width="120" height="36" rx="5" fill="#fdf0e6" stroke="#c05621" stroke-width="1.5"/>
+  <text x="180" y="183" text-anchor="middle" font-size="11" font-weight="bold" fill="#c05621">UPF（边缘下沉）</text>
+  <!-- 中间控制面 -->
+  <rect x="345" y="60" width="90" height="30" rx="5" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="390" y="79" text-anchor="middle" font-size="11" fill="#1f4e79">AF / NEF</text>
+  <line x1="390" y1="90" x2="390" y2="99" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="390,107 385.5,99 394.5,99" fill="#1f4e79"/>
+  <rect x="345" y="110" width="90" height="30" rx="5" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="390" y="129" text-anchor="middle" font-size="11" fill="#1f4e79">PCF 策略</text>
+  <line x1="390" y1="140" x2="390" y2="149" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="390,157 385.5,149 394.5,149" fill="#1f4e79"/>
+  <rect x="345" y="160" width="90" height="36" rx="5" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="390" y="182" text-anchor="middle" font-size="11" fill="#1f4e79">SMF 会话</text>
+  <line x1="345" y1="178" x2="251" y2="178" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="243,178 251,173.5 251,182.5" fill="#1f4e79"/>
+  <!-- 右 移动中心云 -->
+  <rect x="450" y="50" width="240" height="170" rx="10" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="570" y="72" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f4e79">移动中心云</text>
+  <rect x="490" y="85" width="140" height="36" rx="5" fill="#fdf0e6" stroke="#c05621" stroke-width="1.5"/>
+  <text x="560" y="108" text-anchor="middle" font-size="11" font-weight="bold" fill="#c05621">UPF（中心）</text>
+  <line x1="560" y1="121" x2="560" y2="149" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <polygon points="560,157 555.5,149 564.5,149" fill="#c05621"/>
+  <rect x="490" y="160" width="140" height="36" rx="5" fill="#ffffff" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="560" y="183" text-anchor="middle" font-size="11" fill="#22303f">中心 DN / 应用</text>
+  <!-- 底部接入 -->
+  <rect x="40" y="280" width="70" height="36" rx="6" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.2"/>
+  <text x="75" y="302" text-anchor="middle" font-size="12" font-weight="bold" fill="#4a6130">UE</text>
+  <line x1="110" y1="298" x2="149" y2="298" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="157,298 149,293.5 149,302.5" fill="#1f4e79"/>
+  <rect x="160" y="280" width="100" height="36" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="210" y="302" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f4e79">5G-AN</text>
+  <!-- 绿线 本地分流 -->
+  <line x1="210" y1="280" x2="210" y2="250" stroke="#4a6130" stroke-width="1.5" fill="none"/>
+  <line x1="210" y1="250" x2="180" y2="250" stroke="#4a6130" stroke-width="1.5" fill="none"/>
+  <line x1="180" y1="250" x2="180" y2="207" stroke="#4a6130" stroke-width="1.5" fill="none"/>
+  <polygon points="180,199 175.5,207 184.5,207" fill="#4a6130"/>
+  <text x="150" y="240" text-anchor="middle" font-size="10" fill="#4a6130">本地分流</text>
+  <!-- 灰线 到中心 -->
+  <line x1="240" y1="280" x2="240" y2="250" stroke="#6b7a8a" stroke-width="1.5" fill="none"/>
+  <line x1="240" y1="250" x2="560" y2="250" stroke="#6b7a8a" stroke-width="1.5" fill="none"/>
+  <line x1="560" y1="250" x2="560" y2="231" stroke="#6b7a8a" stroke-width="1.5" fill="none"/>
+  <polygon points="560,223 555.5,231 564.5,231" fill="#6b7a8a"/>
+  <text x="400" y="242" text-anchor="middle" font-size="10" fill="#6b7a8a">业务流（到中心应用）</text>
+  <text x="360" y="342" text-anchor="middle" font-size="11" fill="#22303f">UPF 下沉边缘 + MEP 平台：就近分流、降时延、减后端压力；SSC 模式 1/2/3 保障移动中业务连续性</text>
+</svg>
+<figcaption>5G网络边缘计算架构</figcaption></figure><p>举例：MEC 就像把「快递分拣站」建到小区门口——包裹（数据）不用先运回市中心总站（中心云）再折返，楼下就能分发，所以快且省运力；SSC 模式 3 则像搬家「先入住新房再退旧房」，业务不中断。</p><h4>17.2.4 存储网络架构 ⭐【重点】【高频考点】</h4><p>计算机访问磁盘存储的 3 种方式：</p><table class="tbl"><thead><tr><th>对比项</th><th>DAS 直连式存储</th><th>NAS 网络连接存储</th><th>SAN 存储区域网络</th></tr></thead><tbody><tr><td>访问方式</td><td>通过 I/O 端口直接访问存储设备</td><td>通过<b>分布式文件系统</b>访问</td><td>通过构建的<b>独立存储网络</b>访问</td></tr><tr><td>粒度</td><td>块级（逻辑数据块读写）</td><td><b>文件级</b></td><td><b>块级</b>（LDU 逻辑磁盘单元，服务器分区格式化后像本地盘使用）</td></tr><tr><td>连接</td><td>I/O 总线（IDE/ATA 等）</td><td>以太网（LAN/WAN/5G），RPC 远程过程调用（TCP/UDP）</td><td>专用高速网络，<b>用存储协议而非网络协议</b>连接</td></tr><tr><td>协议</td><td>总线 I/O 指令</td><td><b>CIFS/SMB（Windows）、NFS（UNIX/Linux）</b></td><td>FCP、iSCSI、FCoE、FC-NVMe</td></tr><tr><td>特点</td><td>简单直连，共享扩展差</td><td>注重<b>易用、易管理、可扩展、低 TCO</b>，访问效率性能相对较差</td><td>注重<b>高性能、低延迟</b>；消除单点故障、高可用；适合高吞吐业务关键型应用</td></tr></tbody></table><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="26" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f4e79">三种存储访问方式对比（教材图 17-15、17-16 重绘）</text>
+  <text x="130" y="56" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f4e79">DAS 直连式存储</text>
+  <text x="360" y="56" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f4e79">NAS 网络连接存储</text>
+  <text x="590" y="56" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f4e79">SAN 存储区域网络</text>
+  <!-- DAS -->
+  <rect x="60" y="80" width="140" height="40" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="130" y="104" text-anchor="middle" font-size="12" fill="#22303f">服务器 / 主机</text>
+  <line x1="130" y1="120" x2="130" y2="159" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="130,167 125.5,159 134.5,159" fill="#1f4e79"/>
+  <text x="140" y="148" font-size="10" fill="#6b7a8a">I/O 总线（IDE/ATA）</text>
+  <rect x="60" y="170" width="140" height="40" rx="6" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.2"/>
+  <text x="130" y="192" text-anchor="middle" font-size="12" fill="#4a6130">存储设备</text>
+  <text x="130" y="206" text-anchor="middle" font-size="9" fill="#4a6130">硬盘/RAID/磁带</text>
+  <text x="130" y="290" text-anchor="middle" font-size="11" fill="#22303f">直连块级 I/O；扩展共享性差</text>
+  <!-- NAS -->
+  <rect x="290" y="80" width="140" height="40" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="360" y="104" text-anchor="middle" font-size="12" fill="#22303f">客户机</text>
+  <line x1="360" y1="120" x2="360" y2="139" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="360,147 355.5,139 364.5,139" fill="#1f4e79"/>
+  <rect x="290" y="150" width="140" height="34" rx="6" fill="#f4f6f8" stroke="#6b7a8a" stroke-width="1.2"/>
+  <text x="360" y="171" text-anchor="middle" font-size="11" fill="#22303f">LAN/WAN/5G 网络</text>
+  <line x1="360" y1="184" x2="360" y2="209" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="360,217 355.5,209 364.5,209" fill="#1f4e79"/>
+  <text x="370" y="206" font-size="10" fill="#6b7a8a">CIFS/SMB · NFS</text>
+  <rect x="290" y="220" width="140" height="40" rx="6" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.2"/>
+  <text x="360" y="242" text-anchor="middle" font-size="12" fill="#4a6130">NAS 存储单元</text>
+  <text x="360" y="256" text-anchor="middle" font-size="10" fill="#4a6130">文件级 · RPC</text>
+  <text x="360" y="290" text-anchor="middle" font-size="11" fill="#22303f">以太网文件共享；易用低成本、性能较弱</text>
+  <!-- SAN -->
+  <rect x="520" y="80" width="140" height="40" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="590" y="104" text-anchor="middle" font-size="12" fill="#22303f">服务器</text>
+  <line x1="590" y1="120" x2="590" y2="139" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="590,147 585.5,139 594.5,139" fill="#1f4e79"/>
+  <rect x="520" y="150" width="140" height="34" rx="6" fill="#fdf0e6" stroke="#c05621" stroke-width="1.2"/>
+  <text x="590" y="171" text-anchor="middle" font-size="11" fill="#c05621">SAN 专用网络</text>
+  <line x1="590" y1="184" x2="590" y2="209" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <polygon points="590,217 585.5,209 594.5,209" fill="#c05621"/>
+  <text x="600" y="206" font-size="10" fill="#6b7a8a">FC / IP（iSCSI）</text>
+  <rect x="520" y="220" width="140" height="40" rx="6" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.2"/>
+  <text x="590" y="242" text-anchor="middle" font-size="12" fill="#4a6130">存储设施 LDU</text>
+  <text x="590" y="256" text-anchor="middle" font-size="10" fill="#4a6130">块级 · SCSI</text>
+  <text x="590" y="290" text-anchor="middle" font-size="11" fill="#22303f">专用网络块级；高性能低时延、高可用</text>
+  <text x="360" y="316" text-anchor="middle" font-size="11" fill="#22303f">SAN 协议：FCP 应用最广泛、iSCSI 第二、FCoE 较少、FC-NVMe 面向闪存</text>
+</svg>
+<figcaption>三种存储访问方式对比</figcaption></figure><ul class="list"><li><b>FC-SAN</b> 通过光纤通道协议转发 SCSI，<b>IP-SAN</b> 通过 TCP 协议转发 SCSI【易错】。SAN 四种协议：①<b>FCP（光纤通道协议）应用最广泛</b>，嵌入式 SCSI 命令；②<b>iSCSI 第二大</b>，SCSI 命令封装在以太网帧内经 IP 传输；③FCoE 应用较少，FC 帧封装在以太网数据报中经 IP 传输；④FC-NVMe 通过 PCIe 总线访问闪存，支持多并行队列与并发命令。</li><li>共同点：NAS 与 SAN 都可集中管理存储、供多主机共享；SAN 典型应用于 ISP、银行等存储量大的场景，5G 网元「业务处理与数据存储分离」架构中用 SAN 避免故障切换后业务数据丢失。</li></ul><div class="card mnemonic"><p><span class="tagline">助记</span>　「NAS 文件级走以太（NFS/CIFS），SAN 块级走专网（FC/iSCSI），DAS 直连总线最省事」。</p></div><h4>17.2.5 软件定义网络架构 ⭐【重点】【高频考点】</h4><div class="card quote"><p><span class="tagline">要点</span>　教材原文：软件定义网络（SDN）的核心思想是通过对网络设备的控制面与数据面进行分离，控制面集中化管控，同时对外提供开放的可编程接口；而数据面则通用化、轻量化，高效转发，以提升网络的整体运行效能。</p></div><ul class="list"><li>由斯坦福大学 Clean State 课题组提出；控制层掌握全局信息、方便配置网络部署新协议；数据层是<b>哑交换机</b>，只按规则快速转发；两层间用开放统一接口（如 OpenFlow）交互，控制器下发标准转发规则。价值：降低转发设备复杂度与运营成本、打破传统设备封闭性。</li></ul><p>三平面与接口（方向题高频）：</p><table class="tbl"><thead><tr><th>平面/接口</th><th>位置</th><th>职责</th></tr></thead><tbody><tr><td>应用平面</td><td>最上</td><td>各种 SDN 网络应用，无须关心底层细节即可编程部署</td></tr><tr><td><b>北向接口 NBI</b></td><td>应用平面与控制平面之间</td><td>对应用开放，允许定制开发网络管理应用，调用网络资源快速配置部署</td></tr><tr><td>控制平面</td><td>中间</td><td>逻辑上集中的 SDN 控制器，掌握全局信息、下发转发规则</td></tr><tr><td><b>南向接口 SBI</b></td><td>控制平面与数据平面之间</td><td>统一通信标准，把控制器转发规则下发至转发设备；<b>OpenFlow 是最主流南向协议</b></td></tr><tr><td>数据平面</td><td>最下</td><td>通用硬件转发设备，设备间由不同规则形成 SDN 数据通路</td></tr><tr><td><b>东西向接口</b></td><td>多控制器之间</td><td>使控制器可扩展，支撑负载均衡与性能提升</td></tr></tbody></table><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 385" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="24" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f4e79">SDN 网络架构：三平面与三类接口（教材图 17-17 重绘）</text>
+  <!-- 应用平面 -->
+  <rect x="100" y="40" width="520" height="56" rx="8" fill="#fdf0e6" stroke="#c05621" stroke-width="1.5"/>
+  <text x="360" y="64" text-anchor="middle" font-size="13" font-weight="bold" fill="#c05621">应用平面</text>
+  <text x="360" y="84" text-anchor="middle" font-size="10" fill="#22303f">SDN 网络应用：无须关心底层细节即可编程、部署新应用</text>
+  <!-- 北向接口 -->
+  <line x1="360" y1="107" x2="360" y2="139" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <polygon points="360,99 355.5,107 364.5,107" fill="#c05621"/>
+  <polygon points="360,147 355.5,139 364.5,139" fill="#c05621"/>
+  <text x="375" y="126" font-size="11" fill="#c05621">北向接口 NBI（对应用开放，定制网络管理应用）</text>
+  <!-- 控制平面 -->
+  <rect x="100" y="150" width="520" height="56" rx="8" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="360" y="174" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f4e79">控制平面：SDN 控制器</text>
+  <text x="360" y="194" text-anchor="middle" font-size="10" fill="#22303f">逻辑集中、掌握网络全局信息、负责转发规则下发</text>
+  <!-- 东西向接口 -->
+  <text x="672" y="146" text-anchor="middle" font-size="10" fill="#6b7a8a">东西向接口</text>
+  <line x1="620" y1="178" x2="633" y2="178" stroke="#6b7a8a" stroke-width="1.5" fill="none"/>
+  <rect x="636" y="158" width="72" height="40" rx="6" fill="#f4f6f8" stroke="#6b7a8a" stroke-width="1.2"/>
+  <text x="672" y="182" text-anchor="middle" font-size="10" fill="#22303f">其他控制器</text>
+  <!-- 南向接口 -->
+  <line x1="360" y1="206" x2="360" y2="245" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="360,253 355.5,245 364.5,245" fill="#1f4e79"/>
+  <text x="375" y="232" font-size="11" fill="#1f4e79">南向接口 SBI（OpenFlow 最主流，流表规则下发）</text>
+  <!-- 数据平面 -->
+  <rect x="100" y="256" width="520" height="90" rx="8" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.5"/>
+  <text x="360" y="278" text-anchor="middle" font-size="12" font-weight="bold" fill="#4a6130">数据平面（通用硬件转发设备 / 哑交换机）</text>
+  <line x1="230" y1="313" x2="250" y2="313" stroke="#8aa15c" stroke-width="1.5" fill="none"/>
+  <line x1="360" y1="313" x2="380" y2="313" stroke="#8aa15c" stroke-width="1.5" fill="none"/>
+  <line x1="490" y1="313" x2="510" y2="313" stroke="#8aa15c" stroke-width="1.5" fill="none"/>
+  <rect x="120" y="296" width="110" height="34" rx="5" fill="#ffffff" stroke="#8aa15c" stroke-width="1.2"/>
+  <text x="175" y="317" text-anchor="middle" font-size="11" fill="#4a6130">转发设备</text>
+  <rect x="250" y="296" width="110" height="34" rx="5" fill="#ffffff" stroke="#8aa15c" stroke-width="1.2"/>
+  <text x="305" y="317" text-anchor="middle" font-size="11" fill="#4a6130">转发设备</text>
+  <rect x="380" y="296" width="110" height="34" rx="5" fill="#ffffff" stroke="#8aa15c" stroke-width="1.2"/>
+  <text x="435" y="317" text-anchor="middle" font-size="11" fill="#4a6130">转发设备</text>
+  <rect x="510" y="296" width="110" height="34" rx="5" fill="#ffffff" stroke="#8aa15c" stroke-width="1.2"/>
+  <text x="565" y="317" text-anchor="middle" font-size="11" fill="#4a6130">转发设备</text>
+  <text x="360" y="370" text-anchor="middle" font-size="11" fill="#22303f">OpenFlow 基于流（Flow）匹配：流表由控制器建立、维护并下发，转发设备按表执行动作</text>
+</svg>
+<figcaption>SDN网络架构</figcaption></figure><ul class="list"><li><b>OpenFlow 最基本特点是基于流（Flow）匹配转发规则</b>：每个转发设备维护<b>流表</b>，按流表转发；<b>流表的建立、维护和下发都由控制器完成</b>⭐。</li></ul><p>举例：SDN 像「导航打车」——司机（哑交换机）不再自己认路，只按平台（控制器）下发的路线（流表）开车；平台统一掌握全城路况（全局信息），第三方还能通过开放接口（北向）开发新的用车应用。</p></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>1</td><td>局域网四架构</td><td>单核心省投资有单点故障；双核心热切换；环型 RPR <b>50ms 自愈</b>；层次易扩展</td><td>双核心是「VLAN 间访问经两台核心」，接入仅二层转发；RPR <b>多环间只能经业务接口互通</b></td></tr><tr><td>7</td><td>DAS/NAS/SAN</td><td>NAS 文件级走以太网（NFS/CIFS）；SAN 块级走专网传 SCSI；<b>FCP 最广泛、iSCSI 第二</b></td><td>NAS 重易用低 TCO，SAN 重高性能低延迟；FC-SAN 光纤通道转 SCSI、IP-SAN 走 TCP 转 SCSI</td></tr><tr><td>3</td><td>广域网六架构</td><td>半冗余＝任意核心≥2 条链路；全冗余是其特例</td><td>对等子域两域平等；层次子域<b>低层互访必经高层</b>，勿混淆</td></tr><tr><td>8</td><td>SDN 三接口</td><td>南向 SBI 下发规则（OpenFlow 最主流）；北向 NBI 对应用开放；东西向多控制器互联</td><td>「南北以控制器为参照」：下南上北；流表由控制器建立维护下发</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>2.</b> 某广域网由多台核心路由设备网状互连，任意核心路由设备至少存在两条以上连接至其他路由设备的链路，该架构属于（ ）。</p></div><div class="quiz"><p class="q"><b>6.</b> 在 SDN 架构中，负责将控制器转发规则下发至转发设备的接口及其最主流协议是（ ）。</p></div><div class="quiz"><p class="q"><b>12.</b> 接入—汇聚层间四种高可用组网模型中，教材建议对高要求设备接入采用的模型及其配套协议是（ ）。</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>2.</b> C。半冗余定义即「任意核心至少两条以上链路」；任意两核心均互连则为其特例全冗余。</p><p><b>6.</b> B。南向接口 SBI 负责向数据平面下发转发规则，<b>OpenFlow 是最主流南向协议</b>，基于流表匹配转发。</p><p><b>12.</b> D。三角形模型提供冗余链路+冗余路径、VLAN 可跨汇聚，推荐高要求接入；需使能 <b>MSTP</b> 防环并在汇聚部署 <b>VRRP</b> 提供网关冗余。</p></div></details></section>
+  <footer>第 17 章 · 17.2 通信系统网络架构 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="17.1通信系统概述精讲.html">17.1通信系统概述</a>　下一讲：<a href="17.3网络构建关键技术精讲.html">17.3网络构建关键技术</a></footer>
+</div>
+</body>
+</html>

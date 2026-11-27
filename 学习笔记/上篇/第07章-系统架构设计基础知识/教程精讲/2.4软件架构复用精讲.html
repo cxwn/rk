@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2.4 软件架构复用 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#be185d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#831843 0%,#be185d 55%,#ec4899 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 07 章 · 第 4 讲</div>
+    <h1>2.4 软件架构复用</h1>
+    <p class="sub">⭐需求获取、**标识构件**（生成类图→对类分组→打包成构件）、架构需求评审 7.2.4</p>
+    <div class="tags"><span class="tag">考点精讲</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">2.4</span>软件架构复用</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><h4>1. 定义与分类（7.4.1）⭐</h4><ul class="list"><li><b>软件产品线</b>：一组软件密集型系统，共享公共可管理的特性集，以规定方式用<b>公共核心资产</b>集成开发。核心资产库包括软件架构及可剪裁元素，还包括设计文档、用户手册、项目管理历史记录、测试计划与用例等。</li><li><b>软件复用</b>：系统化的软件开发过程——通过<b>识别、开发、分类、获取和修改</b>软件实体，在不同开发过程中重复使用它们。</li><li><b>复用分类</b> ⭐【高频考点】：<b>机会复用</b>（开发过程中发现可复用资产就复用）与<b>系统复用</b>（<b>开发之前</b>就规划决定哪些需要复用）。</li></ul><p>举例：写代码时顺手把上个项目的工具函数拷过来，是机会复用；公司立项时就规划「支付、鉴权两个模块全线产品统一复用」，是系统复用。</p><h4>2. 复用的原因（7.4.2）</h4><p>减少开发工作、缩短时间、降低成本、提高生产力；提高产品质量与<b>互操作性</b>；使维护更简单。复用核心资产并采用产品线可显著提高效率、缩短上市时间。</p><h4>3. 复用的对象及形式（7.4.3）</h4><p>可复用资产非常广，共<b>十类</b>：<b>需求、架构设计、元素、建模与分析、测试、项目规划、过程方法工具、人员、样本系统、缺陷消除</b>。一般形式复用包括函数、库、类/接口/包的复用；趋势是复用体<b>由小粒度向大粒度发展</b>。</p><h4>4. 复用的基本过程（7.4.4）⭐【高频考点】</h4><table class="tbl"><thead><tr><th>阶段</th><th>做什么</th><th>关键点</th></tr></thead><tbody><tr><td>① 构造/获取可复用资产</td><td>构造恰当可复用资产</td><td>资产须<b>可靠、可被广泛使用、易于理解和修改</b></td></tr><tr><td>② 管理可复用资产</td><td>用<b>构件库</b>存储管理</td><td>构件库功能：存储、管理、检索、浏览维护；两个关键问题：<b>构件分类</b>（按特定方式组织）与<b>构件检索</b>（快速准确找到构件）</td></tr><tr><td>③ 使用可复用资产</td><td>检索→获取→定制（<b>修改、扩展、配置</b>）→<b>组装与集成</b>成最终系统</td><td>以需求为导向</td></tr></tbody></table><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 205" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect x="0" y="0" width="720" height="205" fill="#ffffff"/>
+  <text x="360" y="26" text-anchor="middle" font-size="15" font-weight="bold" fill="#22303f">软件架构复用的基本过程</text>
+  <rect x="30" y="60" width="180" height="60" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="120" y="86" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f4e79">① 构造/获取</text>
+  <text x="120" y="106" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f4e79">可复用资产</text>
+  <rect x="280" y="60" width="170" height="60" rx="6" fill="#fdf0e6" stroke="#c05621" stroke-width="1.2"/>
+  <text x="365" y="86" text-anchor="middle" font-size="13" font-weight="bold" fill="#c05621">② 可复用资产库</text>
+  <text x="365" y="106" text-anchor="middle" font-size="12" fill="#22303f">构件库</text>
+  <rect x="520" y="60" width="170" height="60" rx="6" fill="#f3f6ee" stroke="#4a6130" stroke-width="1.2"/>
+  <text x="605" y="86" text-anchor="middle" font-size="13" font-weight="bold" fill="#4a6130">③ 复用这些资产</text>
+  <text x="605" y="106" text-anchor="middle" font-size="12" fill="#22303f">定制后组装集成</text>
+  <line x1="210" y1="90" x2="269" y2="90" stroke="#1f4e79" stroke-width="1.5"/>
+  <polygon points="277,90 269,85.5 269,94.5" fill="#1f4e79"/>
+  <text x="243" y="76" text-anchor="middle" font-size="11" fill="#6b7a8a">入库</text>
+  <line x1="450" y1="90" x2="509" y2="90" stroke="#1f4e79" stroke-width="1.5"/>
+  <polygon points="517,90 509,85.5 509,94.5" fill="#1f4e79"/>
+  <text x="485" y="76" text-anchor="middle" font-size="10" fill="#6b7a8a">选择/定制/组装</text>
+  <text x="360" y="150" text-anchor="middle" font-size="11" fill="#22303f">获取：资产须可靠、可被广泛使用、易于理解和修改</text>
+  <text x="360" y="170" text-anchor="middle" font-size="11" fill="#22303f">管理：构件库支持存储、管理、检索与浏览维护；关键是构件分类与构件检索</text>
+  <text x="360" y="190" text-anchor="middle" font-size="11" fill="#22303f">使用：检索获取后修改、扩展、配置，再组装与集成形成最终系统</text>
+</svg>
+<figcaption>软件架构复用的基本过程（据教材图 7-18 重绘）</figcaption></figure></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>16</td><td>复用分类与过程</td><td>机会复用/系统复用；获取→管理（构件库）→使用</td><td>管理两关键：构件分类、构件检索</td></tr><tr><td>9</td><td>ABSD 六子过程</td><td>需求、设计、文档化、复审、实现、演化</td><td>文档化输出<b>两个</b>文档：规格说明+质量设计说明书</td></tr><tr><td>3</td><td>生命周期六阶段</td><td>需求、设计、实现、构件组装、部署、后开发</td><td>「构件组装」独立成阶段，别漏</td></tr><tr><td>11</td><td>架构演化六步</td><td>归类→计划→构件变动→更新交互→组装测试→技术评审</td><td>不符合需求在第②～⑥步间迭代</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>9.</b> 某系统由词法分析、语法分析、语义分析、代码生成等步骤组成，前一步的输出作为后一步的输入，数据以流的方式传递。该系统采用的架构风格是？</p></div><div class="quiz"><p class="q"><b>10.</b> 语音识别系统通常综合多种知识源，围绕共享数据结构逐步求解复杂的非结构化问题，最适合采用的架构风格是？</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>9.</b> B。步骤间以数据流连接、流式传递是管道-过滤器；批处理要求数据完整整体传递。</p><p><b>10.</b> B。黑板适用于复杂非结构化问题，综合多种知识源，传统应用即语音识别、模式识别。</p></div></details></section>
+  <footer>第 07 章 · 2.4 软件架构复用 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="2.3软件架构风格精讲.html">2.3软件架构风格</a>　下一讲：<a href="2.5特定领域软件体系结构 DSSA精讲.html">2.5特定领域软件体系结构 DSSA</a></footer>
+</div>
+</body>
+</html>

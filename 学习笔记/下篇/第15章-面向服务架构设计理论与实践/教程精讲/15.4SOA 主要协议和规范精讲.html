@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>15.4 SOA 主要协议和规范 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#6d28d9;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#3b0764 0%,#6d28d9 55%,#8b5cf6 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 15 章 · 第 4 讲</div>
+    <h1>15.4 SOA 主要协议和规范</h1>
+    <p class="sub">主要协议和规范：UDDI、WSDL、SOAP、REST 15.4.1～15.4.4</p>
+    <div class="tags"><span class="tag">⭐ 重点</span><span class="tag">高频考点</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">15.4</span>SOA 主要协议和规范</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><table class="tbl"><thead><tr><th>协议/规范</th><th>核心定位</th><th>必记细节</th></tr></thead><tbody><tr><td>UDDI</td><td>服务描述、发布、发现与集成的注册框架</td><td>帮消费者找到合适服务；基于 XML、HTTP、DNS、SOAP 等标准</td></tr><tr><td>WSDL</td><td>描述 Web 服务及通信方式的 XML 接口定义语言</td><td>三属性：做什么、如何访问、位于何处；文档分服务接口与服务实现</td></tr><tr><td>SOAP</td><td>分布式环境中基于 XML 交换信息的协议</td><td>信封、编码规则、RPC 表示、绑定四部分；目标是简单性和可扩展性</td></tr><tr><td>REST</td><td>以资源为中心的架构设计风格</td><td>URI 标识资源，以 JSON/XML 等表述资源，通过 HTTP 方法引起状态转移，超链接驱动后续操作</td></tr></tbody></table><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f4e79">基本 Web 服务协议：发布、发现、调用</text>
+  <rect x="260" y="50" width="200" height="55" rx="7" fill="#fdf0e6" stroke="#c05621" stroke-width="1.5"/>
+  <text x="360" y="73" text-anchor="middle" font-size="14" font-weight="bold" fill="#c05621">服务注册中心</text>
+  <text x="360" y="93" text-anchor="middle" font-size="11" fill="#22303f">UDDI · 服务目录</text>
+  <rect x="50" y="250" width="180" height="60" rx="7" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="140" y="276" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f4e79">服务请求者</text>
+  <text x="140" y="297" text-anchor="middle" font-size="11" fill="#22303f">发现并按契约调用</text>
+  <rect x="490" y="250" width="180" height="60" rx="7" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.5"/>
+  <text x="580" y="276" text-anchor="middle" font-size="14" font-weight="bold" fill="#4a6130">服务提供者</text>
+  <text x="580" y="297" text-anchor="middle" font-size="11" fill="#22303f">发布服务与 WSDL</text>
+  <line x1="580" y1="250" x2="580" y2="90" stroke="#8aa15c" stroke-width="1.5" fill="none"/>
+  <line x1="580" y1="90" x2="468" y2="90" stroke="#8aa15c" stroke-width="1.5" fill="none"/>
+  <polygon points="463,90 471,85.5 471,94.5" fill="#8aa15c"/>
+  <text x="568" y="177" text-anchor="end" font-size="12" fill="#4a6130">发布 WSDL</text>
+  <line x1="140" y1="250" x2="140" y2="90" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="140" y1="90" x2="252" y2="90" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="257,90 249,85.5 249,94.5" fill="#1f4e79"/>
+  <text x="152" y="177" font-size="12" fill="#1f4e79">查询 / 发现 WSDL</text>
+  <line x1="230" y1="280" x2="482" y2="280" stroke="#c05621" stroke-width="1.8" fill="none"/>
+  <polygon points="487,280 479,275.5 479,284.5" fill="#c05621"/>
+  <rect x="290" y="255" width="140" height="28" rx="4" fill="#ffffff"/>
+  <text x="360" y="274" text-anchor="middle" font-size="12" font-weight="bold" fill="#c05621">SOAP 调用 / 响应</text>
+  <rect x="95" y="333" width="530" height="30" rx="6" fill="#f4f6f8" stroke="#6b7a8a"/>
+  <text x="360" y="353" text-anchor="middle" font-size="11" fill="#22303f">UDDI 找服务 · WSDL 描述接口与地址 · SOAP 传输 XML 消息</text>
+</svg>
+<figcaption>基本Web服务协议协作关系（教材图15-4重绘）</figcaption></figure><div class="card mnemonic"><p><span class="tagline">助记</span>　「UDDI 找，WSDL 描，SOAP 传，REST 以资源为中心」。</p></div><h4>15.4.2 WSDL 文档结构</h4><p>WSDL 文档以<b>端口集合</b>描述服务：抽象定义操作和消息，再把它们绑定到具体协议与网络端点。</p><table class="tbl"><thead><tr><th>元素</th><th>作用</th><th>记忆抓手</th></tr></thead><tbody><tr><td>types</td><td>定义消息使用的数据类型，通常用 XML Schema</td><td>数据类型</td></tr><tr><td>message</td><td>抽象、类型化地定义通信消息结构</td><td>消息内容</td></tr><tr><td>operation</td><td>描述一个操作，常见为请求/响应消息对</td><td>一个动作</td></tr><tr><td>portType</td><td>某个访问入口类型支持的操作集合</td><td>抽象接口</td></tr><tr><td>binding</td><td>把 portType 绑定到具体数据格式和协议</td><td>如何通信</td></tr><tr><td>port</td><td>binding 与具体 Web 地址组合成单个访问点</td><td>在哪里访问</td></tr><tr><td>service</td><td>相关端口的集合</td><td>服务总入口</td></tr></tbody></table><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 620" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f4e79">WSDL 文档基本结构：从服务访问点到抽象数据类型</text>
+  <rect x="40" y="55" width="170" height="200" rx="8" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="125" y="135" text-anchor="middle" font-size="14" font-weight="bold" fill="#c05621">服务实现</text>
+  <text x="125" y="160" text-anchor="middle" font-size="12" fill="#22303f">具体访问点</text>
+  <text x="125" y="182" text-anchor="middle" font-size="12" fill="#22303f">协议与地址</text>
+  <rect x="40" y="295" width="170" height="265" rx="8" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="125" y="400" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f4e79">服务接口</text>
+  <text x="125" y="425" text-anchor="middle" font-size="12" fill="#22303f">抽象操作</text>
+  <text x="125" y="447" text-anchor="middle" font-size="12" fill="#22303f">消息与类型</text>
+  <rect x="250" y="55" width="300" height="48" rx="6" fill="#fdf0e6" stroke="#c05621" stroke-width="1.5"/>
+  <text x="400" y="85" text-anchor="middle" font-size="13" font-weight="bold" fill="#22303f">service 服务 · 端口集合</text>
+  <rect x="250" y="125" width="300" height="48" rx="6" fill="#fdf0e6" stroke="#c05621" stroke-width="1.5"/>
+  <text x="400" y="155" text-anchor="middle" font-size="13" font-weight="bold" fill="#22303f">port 端口 · binding + 访问地址</text>
+  <rect x="250" y="195" width="300" height="48" rx="6" fill="#fdf0e6" stroke="#c05621" stroke-width="1.5"/>
+  <text x="400" y="225" text-anchor="middle" font-size="13" font-weight="bold" fill="#22303f">binding 绑定 · 协议 + 数据格式</text>
+  <rect x="250" y="285" width="300" height="48" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="400" y="315" text-anchor="middle" font-size="13" font-weight="bold" fill="#22303f">portType 接口类型 · 操作集合</text>
+  <rect x="250" y="355" width="300" height="48" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="400" y="385" text-anchor="middle" font-size="13" font-weight="bold" fill="#22303f">operation 操作 · 请求 / 响应</text>
+  <rect x="250" y="425" width="300" height="48" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="400" y="455" text-anchor="middle" font-size="13" font-weight="bold" fill="#22303f">message 消息 · 数据结构</text>
+  <rect x="250" y="495" width="300" height="48" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="400" y="525" text-anchor="middle" font-size="13" font-weight="bold" fill="#22303f">types 类型 · XML Schema</text>
+  <line x1="400" y1="103" x2="400" y2="117" stroke="#6b7a8a" stroke-width="1.5" fill="none"/>
+  <polygon points="400,122 395.5,114 404.5,114" fill="#6b7a8a"/>
+  <line x1="400" y1="173" x2="400" y2="187" stroke="#6b7a8a" stroke-width="1.5" fill="none"/>
+  <polygon points="400,192 395.5,184 404.5,184" fill="#6b7a8a"/>
+  <line x1="400" y1="243" x2="400" y2="277" stroke="#6b7a8a" stroke-width="1.5" fill="none"/>
+  <polygon points="400,282 395.5,274 404.5,274" fill="#6b7a8a"/>
+  <line x1="400" y1="333" x2="400" y2="347" stroke="#6b7a8a" stroke-width="1.5" fill="none"/>
+  <polygon points="400,352 395.5,344 404.5,344" fill="#6b7a8a"/>
+  <line x1="400" y1="403" x2="400" y2="417" stroke="#6b7a8a" stroke-width="1.5" fill="none"/>
+  <polygon points="400,422 395.5,414 404.5,414" fill="#6b7a8a"/>
+  <line x1="400" y1="473" x2="400" y2="487" stroke="#6b7a8a" stroke-width="1.5" fill="none"/>
+  <polygon points="400,492 395.5,484 404.5,484" fill="#6b7a8a"/>
+  <text x="585" y="150" font-size="11" fill="#6b7a8a">在哪里</text>
+  <text x="585" y="220" font-size="11" fill="#6b7a8a">如何访问</text>
+  <text x="585" y="310" font-size="11" fill="#6b7a8a">做什么</text>
+  <rect x="245" y="570" width="310" height="30" rx="5" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="400" y="590" text-anchor="middle" font-size="11" fill="#4a6130">抽象定义复用，具体绑定决定通信与访问端点</text>
+</svg>
+<figcaption>WSDL文档基本结构（教材图15-5重绘）</figcaption></figure><h4>15.4.3 SOAP 四部分</h4><ul class="list"><li><b>Envelope（信封）</b>：说明消息内容、发送者、接收处理者及处理框架。</li><li><b>Encoding Rules（编码规则）</b>：表示应用数据类型实例。</li><li><b>RPC Representation</b>：约定远程过程调用与应答。</li><li><b>Binding</b>：约定如何用底层协议交换信息；四部分功能相交但彼此独立，信封与编码规则位于不同 XML 命名空间。</li></ul><h4>15.4.4 REST 的四个核心概念 ⭐【易错】</h4><ol class="list"><li><b>资源（Resource）</b>：订单、图片等暴露给客户端的事物；URI 标识资源。一个资源可有多个 URI，但一个 URI 只对应一种资源。</li><li><b>表述（Representation）</b>：资源在某一时刻状态的表现，如 HTML、JSON、XML、纯文本；传输的是「资源表述」，不是把服务端对象原样搬走。</li><li><b>状态转移（State Transfer）</b>：<b>应用状态保存在客户端</b>，<b>资源状态保存在服务端</b>；借助 GET、POST、DELETE 等 HTTP 方法操作资源。</li><li><b>超链接</b>：表述中附带相关资源 URI，客户端据此发现后续可执行操作，驱动应用状态转移。</li></ol><p>举例：把订单看作「资源」，JSON 是它此刻的「照片」；客户端拿到照片和「支付、取消」链接后选择下一步，服务端只保存订单本身的状态，不必记住每个客户端看到了哪一步。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f4e79">REST：资源、表述、状态转移与超链接</text>
+  <rect x="300" y="45" width="120" height="40" rx="6" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="360" y="62" text-anchor="middle" font-size="12" font-weight="bold" fill="#c05621">URI 标识资源</text>
+  <text x="360" y="78" text-anchor="middle" font-size="9" fill="#22303f">一个 URI 一种资源</text>
+  <rect x="40" y="100" width="220" height="220" rx="9" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="150" y="126" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f4e79">客户端</text>
+  <rect x="70" y="145" width="160" height="55" rx="5" fill="#ffffff" stroke="#1f4e79"/>
+  <text x="150" y="168" text-anchor="middle" font-size="12" font-weight="bold" fill="#22303f">应用状态</text>
+  <text x="150" y="188" text-anchor="middle" font-size="10" fill="#6b7a8a">由客户端维护</text>
+  <rect x="70" y="220" width="160" height="65" rx="5" fill="#ffffff" stroke="#1f4e79"/>
+  <text x="150" y="244" text-anchor="middle" font-size="12" font-weight="bold" fill="#22303f">超链接</text>
+  <text x="150" y="264" text-anchor="middle" font-size="10" fill="#6b7a8a">发现相关资源 URI</text>
+  <text x="150" y="280" text-anchor="middle" font-size="10" fill="#6b7a8a">驱动下一步操作</text>
+  <rect x="460" y="100" width="220" height="220" rx="9" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.5"/>
+  <text x="570" y="126" text-anchor="middle" font-size="15" font-weight="bold" fill="#4a6130">服务端</text>
+  <rect x="490" y="145" width="160" height="55" rx="5" fill="#ffffff" stroke="#8aa15c"/>
+  <text x="570" y="168" text-anchor="middle" font-size="12" font-weight="bold" fill="#22303f">资源 Resource</text>
+  <text x="570" y="188" text-anchor="middle" font-size="10" fill="#4a6130">订单 / 图片 / 文件</text>
+  <rect x="490" y="220" width="160" height="65" rx="5" fill="#ffffff" stroke="#8aa15c"/>
+  <text x="570" y="244" text-anchor="middle" font-size="12" font-weight="bold" fill="#22303f">资源状态</text>
+  <text x="570" y="264" text-anchor="middle" font-size="10" fill="#4a6130">由服务端保存</text>
+  <text x="570" y="280" text-anchor="middle" font-size="10" fill="#4a6130">HTTP 方法引起转移</text>
+  <rect x="285" y="125" width="150" height="50" rx="5" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="360" y="146" text-anchor="middle" font-size="11" font-weight="bold" fill="#c05621">HTTP 方法</text>
+  <text x="360" y="164" text-anchor="middle" font-size="10" fill="#22303f">GET / POST / DELETE</text>
+  <line x1="260" y1="150" x2="277" y2="150" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <polygon points="282,150 274,145.5 274,154.5" fill="#c05621"/>
+  <line x1="435" y1="150" x2="452" y2="150" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <polygon points="457,150 449,145.5 449,154.5" fill="#c05621"/>
+  <rect x="285" y="235" width="150" height="50" rx="5" fill="#f4f6f8" stroke="#6b7a8a"/>
+  <text x="360" y="256" text-anchor="middle" font-size="11" font-weight="bold" fill="#22303f">资源表述</text>
+  <text x="360" y="274" text-anchor="middle" font-size="10" fill="#6b7a8a">JSON / XML / HTML</text>
+  <line x1="460" y1="260" x2="446" y2="260" stroke="#6b7a8a" stroke-width="1.5" fill="none"/>
+  <polygon points="438,260 446,255.5 446,264.5" fill="#6b7a8a"/>
+  <line x1="285" y1="260" x2="271" y2="260" stroke="#6b7a8a" stroke-width="1.5" fill="none"/>
+  <polygon points="263,260 271,255.5 271,264.5" fill="#6b7a8a"/>
+  <rect x="85" y="345" width="550" height="34" rx="6" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="360" y="367" text-anchor="middle" font-size="11" fill="#4a6130">传输的是资源某时刻的表述；REST 是架构设计风格，不是具体协议</text>
+</svg>
+<figcaption>REST资源、表述与状态转移</figcaption></figure></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>11</td><td>REST 状态</td><td>应用状态在客户端，资源状态在服务端</td><td>一个资源可多 URI，一个 URI 只对应一种资源</td></tr><tr><td>9</td><td>WSDL 三属性</td><td>做什么、如何访问、位于何处</td><td>port=binding+地址，portType 才是抽象操作集合</td></tr><tr><td>10</td><td>SOAP 四部分</td><td>信封、编码规则、RPC 表示、绑定</td><td>SOAP 基于 XML，不等于 HTTP 本身</td></tr><tr><td>3</td><td>三阶段规范</td><td>XML/XSD/XSLT → SOAP/WSDL/UDDI → SCA/SDO/WS-Policy</td><td>XML 是数据交换基石，不是消息通信协议</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>2.</b> 某企业希望把库存、支付、物流三个 Web 服务按订单流程组合成一个新的复合服务，最适合使用（ ）。</p></div><div class="quiz"><p class="q"><b>11.</b> 某团队通过盘点已有系统功能目录，找出多个系统重复实现且可复用的模块并包装成服务。这种服务建模方法是（ ）。</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>2.</b> <b>A</b>。BPEL 用于组合、编排和协调多个 Web 服务，形成可执行的复合业务流程。</p><p><b>11.</b> <b>C</b>。自底向上分析从遗留资产中发现重复、可复用功能并验证服务实现可行性。</p></div></details></section>
+  <footer>第 15 章 · 15.4 SOA 主要协议和规范 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="15.3SOA 的参考架构精讲.html">15.3SOA 的参考架构</a>　下一讲：<a href="15.5SOA 设计的标准要求精讲.html">15.5SOA 设计的标准要求</a></footer>
+</div>
+</body>
+</html>

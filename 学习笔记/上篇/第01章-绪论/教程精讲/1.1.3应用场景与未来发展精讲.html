@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1.1.3 软件架构的应用场景与未来发展 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;
+  }
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .hero{
+    background:linear-gradient(135deg,#1e3a8a 0%,#3730a3 55%,#6366f1 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(30,58,138,.28);
+  }
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{
+    background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;
+  }
+  nav.toc{
+    position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);
+  }
+  nav.toc a{
+    font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;
+  }
+  nav.toc a:hover{background:#e0e7ff; border-color:#a5b4fc; text-decoration:none}
+  nav.toc a.hot{background:#eef2ff; border-color:#a5b4fc; color:#3730a3}
+  section.sec{
+    background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);
+  }
+  h2.sec-title{
+    display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e5e9f8;
+  }
+  h2.sec-title .no{
+    background:#4f46e5; color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;
+  }
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h3{font-size:17px; margin:26px 0 10px; color:#312e81;
+     border-left:4px solid #6366f1; padding-left:10px}
+  h4{font-size:15.5px; margin:18px 0 8px; color:#334155}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{
+    background:#312e81; color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #c7d2f5; font-size:13.5px;
+  }
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  table.tbl td.c{text-align:center}
+  table.tbl tr.hot td{background:#fffbeb}
+  figure.fig{
+    background:#fafaff; border:1px solid #ddd9f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;
+  }
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ol.pit{padding-left:22px; margin:10px 0}
+  ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px; padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0}
+  .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:#4f46e5; font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  @media (max-width:640px){
+    .wrap{padding:14px 10px 50px}
+    section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px}
+    nav.toc{justify-content:center}
+  }
+  @media print{
+    body{background:#fff}
+    nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid}
+    .card{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 1 章 绪论 · 第三讲</div>
+    <h1>1.1.3 应用场景 与 1.1.4 未来发展</h1>
+    <p class="sub">架构风格与场景配对（常考）· 现代软件混合多风格 · 技术发展主线与新技术融入</p>
+    <div class="tags">
+      <span class="tag">常考：风格—场景配对</span>
+      <span class="tag">主线：模块化→构件→SOA→云</span>
+      <span class="tag">易错：单一风格 vs 混合风格</span>
+    </div>
+  </header>
+
+  <nav class="toc">
+    <a href="#c1">教材原文</a>
+    <a href="#c2">精讲：风格—场景配对</a>
+    <a href="#c3">精讲：发展主线</a>
+    <a href="#pitfalls" class="hot">易错清单</a>
+    <a href="#quiz" class="hot">自测与答案</a>
+  </nav>
+
+  <!-- 教材原文 -->
+  <section class="sec" id="c1">
+    <h2 class="sec-title"><span class="no">第一步</span>教材原文（摘录）</h2>
+
+    <h3>1.1.3 软件架构的应用场景</h3>
+    <div class="quote card">
+      <p>软件架构风格在实践中已被反复使用，不同的架构风格具有各自的优缺点和应用场景，比如<b>管道-过滤器风格</b>适用于将系统分成若干独立的步骤；<b>主程序/子系统和面向对象</b>的架构风格可用于对组件内部进行设计；<b>虚拟机风格</b>经常用于构造解释器或专家系统；<b>C/S 和 B/S 风格</b>适合于数据和处理分布在一定范围，通过网络连接构成系统；<b>平台/插件风格</b>适用于具有插件扩展功能的应用程序；<b>MVC 风格</b>被广泛地应用于用户交互程序的设计；<b>SOA 风格</b>应用在企业集成等方面；<b>C2 风格</b>适用于 GUI 软件开发，用以构建灵活和可扩展的应用系统等。</p>
+      <p>而对于现代大型软件，<b>很少使用单一的架构风格</b>进行设计与开发，而是<b>混合多种风格</b>，从不同视角描述大型软件系统的能力，并可保证软件系统的可靠性、可扩展性、可维护性等非功能属性的正确描述。</p>
+    </div>
+
+    <h3>1.1.4 软件架构的发展未来</h3>
+    <div class="quote card">
+      <p>从 20 世纪 40 年代出现编程算法算起，软件架构及相关技术经历了 70 余年的发展。架构发展的主线可以归纳为<b>模块化编程/面向对象编程、构件技术、面向服务开发技术和云技术</b>。这些阶段一方面引起了软件开发方法的演变，另一方面引发了领域工程相关技术的广泛应用。针对架构本身的描述、建模和验证技术也在其中扮演着至关重要的角色。</p>
+      <p>任何新技术、新方向和新思想的出现都会融入软件架构的发展历程中，如<b>微服务架构、数据驱动架构以及智能架构</b>等。随着人类认识能力的增强，在不远的将来，一定会出现更具价值的新型软件架构来指引相应的软件开发工作。</p>
+    </div>
+  </section>
+
+  <!-- 风格-场景配对 -->
+  <section class="sec" id="c2">
+    <h2 class="sec-title"><span class="no">第二步</span>精讲：架构风格—应用场景配对 ⭐【常考】</h2>
+    <p class="sec-sub">选择题最爱考「哪种风格适合哪种场景」，用生活类比一次记牢</p>
+
+    <table class="tbl">
+      <thead><tr><th style="width:26%">架构风格</th><th style="width:40%">适用场景（教材原文）</th><th>生活类比</th></tr></thead>
+      <tbody>
+        <tr class="hot"><td class="c">管道-过滤器</td><td>将系统分成若干<b>独立的步骤</b></td><td>工厂流水线：上一道工序的产出直接进下一道</td></tr>
+        <tr><td class="c">主程序/子系统、面向对象</td><td>对<b>组件内部</b>进行设计</td><td>车间内部排班：管好自己车间里的事</td></tr>
+        <tr class="hot"><td class="c">虚拟机风格</td><td>构造<b>解释器或专家系统</b></td><td>同声传译员：逐句「翻译执行」你的指令</td></tr>
+        <tr><td class="c">C/S、B/S</td><td>数据和处理分布在一定范围，通过<b>网络连接</b>构成系统</td><td>连锁店：各地分店（客户端）连总部（服务器）</td></tr>
+        <tr><td class="c">平台/插件</td><td>具有<b>插件扩展</b>功能的应用程序</td><td>手机壳+模块：主机不变，按需加装镜头/音箱</td></tr>
+        <tr><td class="c">MVC</td><td><b>用户交互</b>程序的设计</td><td>模特（View）、导演（Controller）、剧本（Model）各司其职</td></tr>
+        <tr class="hot"><td class="c">SOA</td><td><b>企业集成</b></td><td>企业服务总线：各系统当「服务」挂到总线上互通</td></tr>
+        <tr class="hot"><td class="c">C2</td><td><b>GUI 软件</b>开发，构建灵活可扩展的应用系统</td><td>乐高底板：界面组件像积木按规则拼装替换</td></tr>
+      </tbody>
+    </table>
+
+    <div class="mnemonic card">
+      <p><span class="tagline">助记</span>　风格—场景口诀——「<b>管分步、内面向、虚解释、网 CS、插即用、MVC 交互、SOA 集成、C2 界面</b>」。</p>
+    </div>
+    <div class="warn card">
+      <p><span class="tagline">易错</span>　现代大型软件<b>很少使用单一架构风格</b>，而是<b>混合多种风格</b>，从不同视角描述系统——判断题若写「大型软件通常采用单一架构风格」必错。</p>
+    </div>
+    <div class="example card">
+      <p><span class="tagline">举例</span>　一个电商大系统实际是「混搭」：前端界面用 MVC，订单处理用事件驱动，支付走 SOA 集成多个外部服务，日志分析用管道-过滤器——这正是「混合多种风格」的含义。</p>
+    </div>
+  </section>
+
+  <!-- 发展主线 -->
+  <section class="sec" id="c3">
+    <h2 class="sec-title"><span class="no">第三步</span>精讲：软件架构技术发展主线 ⭐</h2>
+    <p class="sec-sub">一条主线记 70 年：模块化/面向对象 → 构件技术 → 面向服务 → 云技术</p>
+
+    <figure class="fig">
+      <svg viewBox="0 0 920 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="软件架构技术发展主线">
+        <line x1="40" y1="150" x2="880" y2="150" stroke="#94a3b8" stroke-width="2.5"/>
+        <polygon points="892,150 877,144 877,156" fill="#64748b"/>
+        <rect x="45" y="95" width="185" height="110" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+        <text x="137" y="122" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a">模块化编程 /</text>
+        <text x="137" y="142" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a">面向对象编程</text>
+        <text x="137" y="168" text-anchor="middle" font-size="11" fill="#1e40af">分而治之 · 封装继承多态</text>
+        <text x="137" y="188" text-anchor="middle" font-size="11" fill="#64748b">1950s—1980s 起</text>
+        <circle cx="230" cy="150" r="9" fill="#2563eb"/>
+        <rect x="245" y="95" width="185" height="110" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.8"/>
+        <text x="337" y="122" text-anchor="middle" font-size="14" font-weight="bold" fill="#92400e">构件技术</text>
+        <text x="337" y="148" text-anchor="middle" font-size="11" fill="#b45309">可组装 · 可插拔</text>
+        <text x="337" y="168" text-anchor="middle" font-size="11" fill="#b45309">COM / CORBA / EJB</text>
+        <text x="337" y="188" text-anchor="middle" font-size="11" fill="#64748b">1990s</text>
+        <circle cx="430" cy="150" r="9" fill="#f59e0b"/>
+        <rect x="445" y="95" width="185" height="110" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+        <text x="537" y="122" text-anchor="middle" font-size="14" font-weight="bold" fill="#14532d">面向服务开发</text>
+        <text x="537" y="148" text-anchor="middle" font-size="11" fill="#166534">SOA：服务组件化</text>
+        <text x="537" y="168" text-anchor="middle" font-size="11" fill="#166534">快速组装新业务</text>
+        <text x="537" y="188" text-anchor="middle" font-size="11" fill="#64748b">2000s</text>
+        <circle cx="630" cy="150" r="9" fill="#16a34a"/>
+        <rect x="645" y="95" width="185" height="110" rx="12" fill="#cffafe" stroke="#06b6d4" stroke-width="1.8"/>
+        <text x="737" y="122" text-anchor="middle" font-size="14" font-weight="bold" fill="#155e75">云技术</text>
+        <text x="737" y="148" text-anchor="middle" font-size="11" fill="#0e7490">弹性伸缩 · 容器化</text>
+        <text x="737" y="168" text-anchor="middle" font-size="11" fill="#0e7490">云原生 · 微服务</text>
+        <text x="737" y="188" text-anchor="middle" font-size="11" fill="#64748b">2010s 起</text>
+        <circle cx="830" cy="150" r="9" fill="#06b6d4"/>
+        <text x="460" y="245" text-anchor="middle" font-size="13" fill="#64748b">伴随始终：架构的描述、建模和验证技术（ADL、4+1、UML、评估方法）扮演至关重要的角色</text>
+        <text x="460" y="275" text-anchor="middle" font-size="13" font-weight="bold" fill="#4f46e5">新技术不断融入：微服务架构 · 数据驱动架构 · 智能架构（未来还会出现更具价值的新型软件架构）</text>
+      </svg>
+      <figcaption>软件架构技术发展主线（据教材 1.1.4 与图 1-7 简化重绘）</figcaption>
+    </figure>
+
+    <div class="mnemonic card">
+      <p><span class="tagline">助记</span>　发展主线口诀——「<b>模块对象打地基、构件盖房、服务通水、云上扩容</b>」：先学会切小件（模块化/OOP），再把零件做成标准件（构件），然后把标准件发布成服务互通（SOA），最后搬上云端弹性伸缩（云技术）。</p>
+    </div>
+    <div class="example card">
+      <p><span class="tagline">举例</span>　对照教材图 1-7 的代表技术：分层架构、瀑布模型（1970s）→ COM/CORBA、软件产品线（1990s）→ SOA、MDA、敏捷开发（2000s）→ Docker/容器、Cloud Native、DevOps、Serverless（2010s—2017）——考试记<b>主线四步</b>即可，具体年份不抠。</p>
+    </div>
+  </section>
+
+  <!-- 易错清单 -->
+  <section class="sec" id="pitfalls">
+    <h2 class="sec-title"><span class="no">汇总</span>易错清单（考前必读）</h2>
+    <ol class="pit">
+      <li><b>虚拟机风格 ≠ 虚拟化技术</b>：这里的「虚拟机风格」指构造<b>解释器或专家系统</b>的架构风格，不是 VMware/Docker 那种虚拟化。</li>
+      <li><b>C2 风格对应 GUI 软件</b>、MVC 对应<b>用户交互</b>设计、SOA 对应<b>企业集成</b>——三个「界面/集成」相关的配对最易混。</li>
+      <li><b>管道-过滤器=独立步骤</b>：关键词是「步骤」，常与数据流风格一起在第 7 章深入。</li>
+      <li><b>大型软件=混合风格</b>：很少使用单一架构风格，从不同视角描述，保证可靠性、可扩展性、可维护性等非功能属性。</li>
+      <li><b>发展主线四步</b>：模块化/面向对象编程 → 构件技术 → 面向服务开发技术 → 云技术；「描述、建模和验证」技术贯穿始终。</li>
+      <li><b>新技术三例</b>：微服务架构、数据驱动架构、智能架构——都是「融入」发展主线的新思想。</li>
+    </ol>
+  </section>
+
+  <!-- 自测 -->
+  <section class="sec" id="quiz">
+    <h2 class="sec-title"><span class="no">自测</span>练习与答案（先做后看）</h2>
+    <div class="quiz">
+      <p class="q"><b>1.</b> 经常用于构造解释器或专家系统的架构风格是（ ）。</p>
+      <p class="opts">A. 管道-过滤器风格　B. 虚拟机风格　C. C2 风格　D. 主程序/子系统风格</p>
+    </div>
+    <div class="quiz">
+      <p class="q"><b>2.</b> 适用于 GUI 软件开发、构建灵活可扩展应用系统的架构风格是（ ）。</p>
+      <p class="opts">A. MVC　B. SOA　C. C2　D. B/S</p>
+    </div>
+    <div class="quiz">
+      <p class="q"><b>3.</b> 关于软件架构的发展，下列说法错误的是（ ）。</p>
+      <p class="opts">A. 架构发展主线可归纳为模块化/面向对象、构件技术、面向服务开发、云技术　B. 现代大型软件通常只采用单一架构风格　C. 架构的描述、建模和验证技术扮演至关重要的角色　D. 微服务、数据驱动、智能架构等新思想会不断融入架构发展历程</p>
+    </div>
+    <div class="quiz">
+      <p class="q"><b>4.</b> 快速自查（口头作答）：</p>
+      <p class="opts">① SOA 风格与 MVC 风格分别适用什么场景？<br>② 「管道-过滤器」风格的关键词是什么？<br>③ 架构发展主线的四个阶段是什么？</p>
+    </div>
+    <details>
+      <summary>点开核对参考答案</summary>
+      <div class="ans">
+        <p><b>1. B</b>　虚拟机风格经常用于构造解释器或专家系统。</p>
+        <p><b>2. C</b>　C2 风格适用于 GUI 软件开发，构建灵活和可扩展的应用系统；MVC 对应用户交互程序设计，注意区分。</p>
+        <p><b>3. B</b>　现代大型软件<b>很少使用单一架构风格</b>，而是混合多种风格、从不同视角描述系统。</p>
+        <p><b>4.</b>　① SOA→企业集成；MVC→用户交互程序设计。② 将系统分成若干独立的步骤（流水线式）。③ 模块化编程/面向对象编程 → 构件技术 → 面向服务开发技术 → 云技术。</p>
+      </div>
+    </details>
+  </section>
+
+  <footer>第 1 章 绪论 · 1.1.3/1.1.4 应用场景与未来发展 精讲页 · 依据《系统架构设计师教程（第 2 版）》1.1.3～1.1.4 节与考试大纲整理 · 下一讲：<a href="1.2系统架构设计师概述精讲.html">1.2 系统架构设计师概述</a></footer>
+</div>
+</body>
+</html>

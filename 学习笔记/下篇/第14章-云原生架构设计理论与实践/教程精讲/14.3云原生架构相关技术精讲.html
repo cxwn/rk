@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>14.3 云原生架构相关技术 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#14532d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#052e16 0%,#14532d 55%,#16a34a 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 14 章 · 第 3 讲</div>
+    <h1>14.3 云原生架构相关技术</h1>
+    <p class="sub">容器技术 14.3.1（Docker、Kubernetes）；云原生微服务技术 14.3.2（设计约束与主流框架）；无服务器技术 14.3.3（Serverless/FaaS）；服务网格 14.3.4（Istio、Envoy 等）</p>
+    <div class="tags"><span class="tag">考点精讲</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">14.3</span>云原生架构相关技术</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><h4>14.3.1 容器技术 ⭐【重点】</h4><ul class="list"><li><b>容器价值</b>：容器是标准化软件单元，将应用及其所有依赖打包，使应用不受环境限制、在不同计算环境间快速可靠运行。2008 年 Linux 提供 Cgroups（资源管理）与 NameSpace（视图隔离），直到 <b>Docker 开源</b>才大幅降低使用复杂性。</li><li><b>Docker 特点</b>：基于操作系统虚拟化，<b>共享操作系统内核、轻量、秒级启动</b>，提升部署密度与弹性；创新提出 <b>Docker 镜像</b>打包规范，解耦应用与运行环境，容器镜像成为应用分发的工业标准。</li><li><b>Kubernetes 地位</b>：容器编排的事实标准，成为分布式资源调度和自动化运维的事实标准；屏蔽 IaaS 差异、支持多云/混合云，免厂商锁定。生态上层有 Istio（服务网格）、Kubeflow（机器学习）、Knative（无服务器框架）等。CNCF 推出 Kubernetes 一致性认证保障不同 K8s 实现兼容。</li><li>容器三大核心价值：<b>敏捷、弹性、可移植性</b>（可获 3～10 倍交付效率提升）。</li></ul><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <!-- 列标题 -->
+  <text x="125" y="26" text-anchor="middle" font-size="15" font-weight="bold" fill="#6b7a8a">传统部署</text>
+  <text x="125" y="44" text-anchor="middle" font-size="10" fill="#6b7a8a">Traditional Deployment</text>
+  <text x="360" y="26" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f4e79">虚拟化部署</text>
+  <text x="360" y="44" text-anchor="middle" font-size="10" fill="#6b7a8a">Virtualized Deployment</text>
+  <text x="595" y="26" text-anchor="middle" font-size="15" font-weight="bold" fill="#c05621">容器部署</text>
+  <text x="595" y="44" text-anchor="middle" font-size="10" fill="#6b7a8a">Container Deployment</text>
+  <!-- 传统列 APP -->
+  <rect x="20" y="56" width="100" height="76" rx="5" fill="#f4f6f8" stroke="#6b7a8a" stroke-width="1.2"/>
+  <text x="70" y="88" text-anchor="middle" font-size="12" font-weight="bold" fill="#22303f">APP</text>
+  <text x="70" y="110" text-anchor="middle" font-size="10" fill="#22303f">Bin/Library</text>
+  <rect x="125" y="56" width="100" height="76" rx="5" fill="#f4f6f8" stroke="#6b7a8a" stroke-width="1.2"/>
+  <text x="175" y="88" text-anchor="middle" font-size="12" font-weight="bold" fill="#22303f">APP</text>
+  <text x="175" y="110" text-anchor="middle" font-size="10" fill="#22303f">Bin/Library</text>
+  <rect x="20" y="148" width="205" height="34" rx="5" fill="#e4e9ee" stroke="#6b7a8a" stroke-width="1.2"/>
+  <text x="122" y="170" text-anchor="middle" font-size="11" fill="#22303f">Operating System</text>
+  <rect x="20" y="198" width="205" height="34" rx="5" fill="#dfe5ea" stroke="#6b7a8a" stroke-width="1.2"/>
+  <text x="122" y="220" text-anchor="middle" font-size="11" fill="#22303f">HardWare</text>
+  <!-- 虚拟化列 VM -->
+  <rect x="255" y="56" width="100" height="76" rx="5" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="305" y="68" text-anchor="middle" font-size="8.5" fill="#1f4e79">Virtual Machine</text>
+  <rect x="260" y="74" width="90" height="52" rx="4" fill="#ffffff" stroke="#1f4e79" stroke-width="1"/>
+  <text x="305" y="94" text-anchor="middle" font-size="11" font-weight="bold" fill="#22303f">APP</text>
+  <text x="305" y="114" text-anchor="middle" font-size="9.5" fill="#22303f">Bin/Library</text>
+  <rect x="360" y="56" width="100" height="76" rx="5" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="410" y="68" text-anchor="middle" font-size="8.5" fill="#1f4e79">Virtual Machine</text>
+  <rect x="365" y="74" width="90" height="52" rx="4" fill="#ffffff" stroke="#1f4e79" stroke-width="1"/>
+  <text x="410" y="94" text-anchor="middle" font-size="11" font-weight="bold" fill="#22303f">APP</text>
+  <text x="410" y="114" text-anchor="middle" font-size="9.5" fill="#22303f">Bin/Library</text>
+  <rect x="255" y="148" width="205" height="34" rx="5" fill="#e4e9ee" stroke="#6b7a8a" stroke-width="1.2"/>
+  <text x="357" y="170" text-anchor="middle" font-size="11" fill="#22303f">Operating System</text>
+  <rect x="255" y="198" width="205" height="34" rx="5" fill="#dfe5ea" stroke="#6b7a8a" stroke-width="1.2"/>
+  <text x="357" y="220" text-anchor="middle" font-size="11" fill="#22303f">HardWare</text>
+  <!-- 容器列 Container -->
+  <rect x="490" y="56" width="100" height="76" rx="5" fill="#fdf0e6" stroke="#c05621" stroke-width="1.2"/>
+  <text x="540" y="68" text-anchor="middle" font-size="8.5" fill="#c05621">Container</text>
+  <rect x="495" y="74" width="90" height="52" rx="4" fill="#ffffff" stroke="#c05621" stroke-width="1"/>
+  <text x="540" y="94" text-anchor="middle" font-size="11" font-weight="bold" fill="#22303f">APP</text>
+  <text x="540" y="114" text-anchor="middle" font-size="9.5" fill="#22303f">Bin/Library</text>
+  <rect x="595" y="56" width="100" height="76" rx="5" fill="#fdf0e6" stroke="#c05621" stroke-width="1.2"/>
+  <text x="645" y="68" text-anchor="middle" font-size="8.5" fill="#c05621">Container</text>
+  <rect x="600" y="74" width="90" height="52" rx="4" fill="#ffffff" stroke="#c05621" stroke-width="1"/>
+  <text x="645" y="94" text-anchor="middle" font-size="11" font-weight="bold" fill="#22303f">APP</text>
+  <text x="645" y="114" text-anchor="middle" font-size="9.5" fill="#22303f">Bin/Library</text>
+  <rect x="490" y="148" width="205" height="34" rx="5" fill="#fdf0e6" stroke="#c05621" stroke-width="1.2"/>
+  <text x="592" y="170" text-anchor="middle" font-size="11" fill="#c05621">Container Runtime</text>
+  <rect x="490" y="198" width="205" height="34" rx="5" fill="#e4e9ee" stroke="#6b7a8a" stroke-width="1.2"/>
+  <text x="592" y="220" text-anchor="middle" font-size="11" fill="#22303f">Operating System</text>
+  <rect x="490" y="248" width="205" height="34" rx="5" fill="#dfe5ea" stroke="#6b7a8a" stroke-width="1.2"/>
+  <text x="592" y="270" text-anchor="middle" font-size="11" fill="#22303f">HardWare</text>
+  <!-- 底部特点 -->
+  <text x="125" y="308" text-anchor="middle" font-size="11" fill="#6b7a8a">环境不一致、迁移困难</text>
+  <text x="360" y="308" text-anchor="middle" font-size="11" fill="#1f4e79">每 VM 带完整 Guest OS，开销大</text>
+  <text x="595" y="308" text-anchor="middle" font-size="11" fill="#c05621">共享 OS 内核、轻量、秒级启动</text>
+</svg>
+<figcaption>传统、虚拟化、容器部署模式比较（教材图14-3重绘）</figcaption></figure><p>⭐【高频考点】<b>Kubernetes 五大核心能力</b>：</p><table class="tbl"><thead><tr><th>能力</th><th>说明</th></tr></thead><tbody><tr><td>资源调度</td><td>按应用请求的 CPU、Memory、GPU 等资源在集群中选择合适节点运行</td></tr><tr><td>应用部署与管理</td><td>自动发布与回滚、配置管理、存储卷编排（与容器生命周期关联）</td></tr><tr><td>自动修复</td><td>宿主机/OS 故障时健康检查自动迁移应用，支持应用自愈</td></tr><tr><td>服务发现与负载均衡</td><td>通过 Service 资源暴露服务，结合 DNS 与多种负载均衡机制互通</td></tr><tr><td>弹性伸缩</td><td>监测业务负载（CPU 利用率过高、响应过长）自动扩容</td></tr></tbody></table><p><b>K8s 控制平面四组件</b>：APIServer、Controller、Scheduler、etcd。三大架构特性：①<b>声明式 API</b>——Deployment（无状态）、StatefulSet（有状态）、Job（任务类）等资源抽象工作负载，「level-triggered」实现比「edge-triggered」更健壮；②<b>可扩展性架构</b>——组件基于一致开放 API 交互，三方可用 CRD/Operator 扩展；③<b>可移植性</b>——通过 Load Balance Service、CNI（容器网络接口）、CSI（容器存储接口）屏蔽底层差异。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <!-- 集群大框 -->
+  <rect x="30" y="20" width="660" height="240" rx="10" fill="#fbfcfd" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="360" y="42" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f4e79">Kubernetes 集群（容器编排事实标准）</text>
+  <!-- 控制平面 -->
+  <rect x="50" y="54" width="400" height="120" rx="8" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="250" y="76" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f4e79">控制平面 Control Plane（四组件）</text>
+  <rect x="60" y="90" width="88" height="40" rx="5" fill="#ffffff" stroke="#1f4e79" stroke-width="1"/>
+  <text x="104" y="114" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f4e79">APIServer</text>
+  <rect x="158" y="90" width="88" height="40" rx="5" fill="#ffffff" stroke="#1f4e79" stroke-width="1"/>
+  <text x="202" y="114" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f4e79">Controller</text>
+  <rect x="256" y="90" width="88" height="40" rx="5" fill="#ffffff" stroke="#1f4e79" stroke-width="1"/>
+  <text x="300" y="114" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f4e79">Scheduler</text>
+  <rect x="354" y="90" width="88" height="40" rx="5" fill="#ffffff" stroke="#1f4e79" stroke-width="1"/>
+  <text x="398" y="114" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f4e79">etcd</text>
+  <text x="250" y="156" text-anchor="middle" font-size="10.5" fill="#6b7a8a">声明式 API · CRD/Operator 可扩展 · CNI/CSI 可移植</text>
+  <!-- 工作节点 -->
+  <rect x="480" y="54" width="190" height="120" rx="8" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.5"/>
+  <text x="575" y="76" text-anchor="middle" font-size="13" font-weight="bold" fill="#4a6130">工作节点 Node</text>
+  <rect x="495" y="90" width="160" height="32" rx="5" fill="#ffffff" stroke="#8aa15c" stroke-width="1"/>
+  <text x="575" y="111" text-anchor="middle" font-size="11" fill="#4a6130">应用 Pod</text>
+  <text x="575" y="146" text-anchor="middle" font-size="10.5" fill="#6b7a8a">无状态/有状态/任务负载</text>
+  <text x="575" y="164" text-anchor="middle" font-size="10.5" fill="#6b7a8a">kubelet + 容器运行时</text>
+  <!-- 控制平面到节点箭头 -->
+  <line x1="454" y1="114" x2="469" y2="114" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="477,114 469,109.5 469,118.5" fill="#1f4e79"/>
+  <!-- 集群内底部说明 -->
+  <text x="360" y="196" text-anchor="middle" font-size="11" fill="#22303f">屏蔽 IaaS 差异，支持多云/混合云；CNCF 一致性认证保障不同实现兼容</text>
+  <text x="360" y="222" text-anchor="middle" font-size="11" fill="#6b7a8a">上层生态：Istio 服务网格 · Kubeflow 机器学习 · Knative 无服务器框架</text>
+  <text x="360" y="246" text-anchor="middle" font-size="11" fill="#6b7a8a">容器三大核心价值：敏捷 · 弹性 · 可移植性</text>
+  <!-- 五大核心能力 -->
+  <text x="360" y="292" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f4e79">分布式应用管理五大核心能力</text>
+  <rect x="30" y="306" width="124" height="64" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="92" y="332" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f4e79">资源调度</text>
+  <text x="92" y="354" text-anchor="middle" font-size="10" fill="#22303f">按资源请求选节点</text>
+  <rect x="164" y="306" width="124" height="64" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="226" y="332" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f4e79">应用部署与管理</text>
+  <text x="226" y="354" text-anchor="middle" font-size="10" fill="#22303f">发布、回滚、配置</text>
+  <rect x="298" y="306" width="124" height="64" rx="6" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.2"/>
+  <text x="360" y="332" text-anchor="middle" font-size="12" font-weight="bold" fill="#4a6130">自动修复</text>
+  <text x="360" y="354" text-anchor="middle" font-size="10" fill="#22303f">故障迁移与自愈</text>
+  <rect x="432" y="306" width="124" height="64" rx="6" fill="#fdf0e6" stroke="#c05621" stroke-width="1.2"/>
+  <text x="494" y="326" text-anchor="middle" font-size="11" font-weight="bold" fill="#c05621">服务发现与</text>
+  <text x="494" y="342" text-anchor="middle" font-size="11" font-weight="bold" fill="#c05621">负载均衡</text>
+  <text x="494" y="362" text-anchor="middle" font-size="10" fill="#22303f">Service + DNS</text>
+  <rect x="566" y="306" width="124" height="64" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="628" y="332" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f4e79">弹性伸缩</text>
+  <text x="628" y="354" text-anchor="middle" font-size="10" fill="#22303f">按负载自动扩缩容</text>
+</svg>
+<figcaption>Kubernetes控制平面组件与核心能力</figcaption></figure><h4>14.3.2 云原生微服务</h4><p>微服务模式将单体后端拆为松耦合一组子应用，物理独立但逻辑完整；通过分布式水平扩展与冗余部署解决单体扩展性、稳定性先天缺陷，但也带来远程调用、容量预估、负载均衡、集成测试、大规模部署运维等分布式挑战。⭐【重点】<b>微服务设计四大约束</b>：</p><table class="tbl"><thead><tr><th>约束</th><th>核心要求</th><th>关键词/标准</th></tr></thead><tbody><tr><td>微服务个体约束</td><td>业务域相互独立、按问题域合理拆分，正交分解、单一职责</td><td>「两张披萨饼」团队、「至少两周完成一次迭代」；SRP 单一职责，修改发布不影响其他服务</td></tr><tr><td>服务间横向关系</td><td>可发现性 + 可交互性</td><td>第三方<b>服务注册中心</b>感知发布/扩缩容；与语言无关的远程协议（REST，或高性能场景基于 IDL 的二进制协议）；独立元数据中心；面向失败设计（限流、熔断、隔仓、负载均衡标配）</td></tr><tr><td>服务与数据层纵向约束</td><td>数据存储隔离 DSS，数据是微服务私有资产，只能经 API 访问</td><td>读写分离 CQRS；尽量无状态设计，有状态则计算存储分离、数据下沉分布式存储</td></tr><tr><td>全局分布式约束</td><td>从设计之初考虑高效运维</td><td>全自动化 CI/CD，蓝绿/金丝雀发布；全链路实时多维度可观测；中心化监控、多维展现，快速发现故障定位根因</td></tr></tbody></table><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 370" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="22" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f4e79">微服务设计四大约束</text>
+  <!-- 上卡片 个体约束 -->
+  <rect x="210" y="36" width="300" height="64" rx="8" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="360" y="56" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f4e79">① 微服务个体约束</text>
+  <text x="360" y="74" text-anchor="middle" font-size="10.5" fill="#22303f">业务域独立、SRP 单一职责、正交分解</text>
+  <text x="360" y="90" text-anchor="middle" font-size="10.5" fill="#6b7a8a">两张披萨团队、两周完成一次迭代</text>
+  <!-- 中心 -->
+  <rect x="270" y="150" width="180" height="80" rx="10" fill="#1f4e79"/>
+  <text x="360" y="184" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">优秀的</text>
+  <text x="360" y="208" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">微服务系统</text>
+  <!-- 左卡片 横向关系 -->
+  <rect x="30" y="140" width="200" height="100" rx="8" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.5"/>
+  <text x="130" y="162" text-anchor="middle" font-size="13" font-weight="bold" fill="#4a6130">② 横向关系（服务间）</text>
+  <text x="130" y="184" text-anchor="middle" font-size="10.5" fill="#22303f">可发现：服务注册中心</text>
+  <text x="130" y="202" text-anchor="middle" font-size="10.5" fill="#22303f">可交互：REST / IDL 协议</text>
+  <text x="130" y="222" text-anchor="middle" font-size="10.5" fill="#6b7a8a">面向失败：限流熔断隔仓</text>
+  <!-- 右卡片 纵向约束 -->
+  <rect x="490" y="140" width="200" height="100" rx="8" fill="#fdf0e6" stroke="#c05621" stroke-width="1.5"/>
+  <text x="590" y="162" text-anchor="middle" font-size="13" font-weight="bold" fill="#c05621">③ 纵向约束（数据层）</text>
+  <text x="590" y="184" text-anchor="middle" font-size="10.5" fill="#22303f">DSS：数据私有、API 访问</text>
+  <text x="590" y="202" text-anchor="middle" font-size="10.5" fill="#22303f">无状态设计、存算分离</text>
+  <text x="590" y="222" text-anchor="middle" font-size="10.5" fill="#6b7a8a">CQRS 读写分离</text>
+  <!-- 下卡片 全局约束 -->
+  <rect x="210" y="280" width="300" height="64" rx="8" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="360" y="300" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f4e79">④ 全局分布式约束</text>
+  <text x="360" y="318" text-anchor="middle" font-size="10.5" fill="#22303f">自动化 CI/CD、蓝绿/金丝雀发布</text>
+  <text x="360" y="334" text-anchor="middle" font-size="10.5" fill="#6b7a8a">全链路可观测、中心化监控、快速定位根因</text>
+  <!-- 上->中心 -->
+  <line x1="360" y1="104" x2="360" y2="139" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="360,147 355.5,139 364.5,139" fill="#1f4e79"/>
+  <!-- 中心->下 -->
+  <line x1="360" y1="234" x2="360" y2="269" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="360,277 355.5,269 364.5,269" fill="#1f4e79"/>
+  <!-- 左->中心 -->
+  <line x1="234" y1="190" x2="259" y2="190" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="267,190 259,185.5 259,194.5" fill="#1f4e79"/>
+  <!-- 中心->右 -->
+  <line x1="454" y1="190" x2="479" y2="190" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="487,190 479,185.5 479,194.5" fill="#1f4e79"/>
+</svg>
+<figcaption>微服务设计四大约束</figcaption></figure><p>主要微服务技术（识记选型即可）：<b>Apache Dubbo</b>（阿里开源高性能 RPC 框架，透明接口 RPC、智能负载均衡、自动服务注册发现；配套 Spring Cloud Alibaba、Nacos、Sentinel、Seata、Chaosblade）；<b>Spring Cloud</b>（配置管理、服务发现、断路器、智能路由等全家桶）；<b>Eclipse MicroProfile</b>（企业 Java 微服务规范与基础编程模型）；<b>Tars</b>（腾讯开源，多语言、兼顾高性能与服务治理）；<b>SOFAStack</b>（蚂蚁金融级分布式中间件，MOSN 为 Go 语言服务网格数据平面代理，类似 Envoy）；<b>DAPR</b>（微软分布式应用运行时，可移植、事件驱动，构建云与边缘上的弹性微服务）。</p><h4>14.3.3 无服务器技术（Serverless）</h4><p>⭐【高频考点】<b>Serverless 计算四特征</b>：①全托管计算服务，只写代码不管服务器运维；②通用性，结合云 BaaS API 支撑云上重要应用类型；③自动弹性伸缩，无需提前容量规划；④按量计费，不为闲置资源付费。</p><ul class="list"><li><b>FaaS（函数计算）</b>：Serverless 最具代表性产品形态。应用逻辑拆成多个函数，由事件驱动触发执行，如对象存储 OSS 上传/删除事件自动触发函数，实现大规模数据实时并行处理。</li><li><b>普及困难</b>：事件驱动改变架构与研发流程；函数生态不成熟；<b>冷启动导致响应延迟</b>、按需建数据库连接成本高等新挑战【易错】。</li><li><b>容器融合形态</b>：以容器镜像为载体、无需修改即可部署到 Serverless 环境，如阿里云 ECI/SAE、Google Cloud Run、开源 Knative，兼享全托管免运维、自动弹性、按量计费。</li><li><b>技术关注点</b>：①计算资源弹性调度——以应用负载特征做「白盒」调度，放置算法要兼顾容错（跨节点/可用区分布）、资源利用率（碎片整理）、性能（复用节点与缓存加速启动）、数据驱动（离线分析优化在线调度）；②负载均衡和流控——调度分片横向扩展，多租户流量隔离；③安全性——权限、网络、数据、运行时全维度保障，轻量安全容器实现更小隔离粒度。</li></ul><h4>14.3.4 服务网格（ServiceMesh）⭐【重点】</h4><p>服务网格把微服务间的<b>连接、安全、流量控制和可观测</b>等通用功能下沉为平台基础设施，实现应用与平台解耦，以<b>无侵入</b>方式实现应用轻量化。服务 A 调用 B 的请求被其下服务代理（Sidecar）截获，由代理完成服务发现、熔断、限流等，策略总控在控制平面配置。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="28" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f4e79">Istio 服务网格：数据平面 + 控制平面</text>
+  <!-- 数据平面大框 -->
+  <rect x="30" y="50" width="400" height="230" rx="10" fill="#fbfcfd" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="230" y="72" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f4e79">数据平面 Data plane</text>
+  <!-- Service A / Proxy A -->
+  <rect x="50" y="90" width="130" height="50" rx="6" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.5"/>
+  <text x="115" y="120" text-anchor="middle" font-size="13" font-weight="bold" fill="#4a6130">Service A</text>
+  <rect x="50" y="170" width="130" height="50" rx="6" fill="#fdf0e6" stroke="#c05621" stroke-width="1.5"/>
+  <text x="115" y="200" text-anchor="middle" font-size="12" font-weight="bold" fill="#c05621">Proxy（Envoy）</text>
+  <!-- Service B / Proxy B -->
+  <rect x="280" y="90" width="130" height="50" rx="6" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.5"/>
+  <text x="345" y="120" text-anchor="middle" font-size="13" font-weight="bold" fill="#4a6130">Service B</text>
+  <rect x="280" y="170" width="130" height="50" rx="6" fill="#fdf0e6" stroke="#c05621" stroke-width="1.5"/>
+  <text x="345" y="200" text-anchor="middle" font-size="12" font-weight="bold" fill="#c05621">Proxy（Envoy）</text>
+  <!-- A->ProxyA B->ProxyB -->
+  <line x1="115" y1="144" x2="115" y2="159" stroke="#8aa15c" stroke-width="1.5" fill="none"/>
+  <polygon points="115,167 110.5,159 119.5,159" fill="#8aa15c"/>
+  <line x1="345" y1="144" x2="345" y2="159" stroke="#8aa15c" stroke-width="1.5" fill="none"/>
+  <polygon points="345,167 340.5,159 349.5,159" fill="#8aa15c"/>
+  <!-- ProxyA->ProxyB mesh traffic -->
+  <text x="230" y="184" text-anchor="middle" font-size="10" fill="#6b7a8a">Mesh traffic</text>
+  <line x1="184" y1="195" x2="269" y2="195" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <polygon points="277,195 269,190.5 269,199.5" fill="#c05621"/>
+  <!-- Ingress / Egress -->
+  <text x="36" y="160" text-anchor="middle" font-size="9" fill="#6b7a8a">Ingress</text>
+  <text x="36" y="172" text-anchor="middle" font-size="9" fill="#6b7a8a">Traffic</text>
+  <line x1="8" y1="195" x2="39" y2="195" stroke="#6b7a8a" stroke-width="1.5" fill="none"/>
+  <polygon points="47,195 39,190.5 39,199.5" fill="#6b7a8a"/>
+  <text x="424" y="160" text-anchor="middle" font-size="9" fill="#6b7a8a">Egress</text>
+  <text x="424" y="172" text-anchor="middle" font-size="9" fill="#6b7a8a">Traffic</text>
+  <line x1="414" y1="195" x2="441" y2="195" stroke="#6b7a8a" stroke-width="1.5" fill="none"/>
+  <polygon points="449,195 441,190.5 441,199.5" fill="#6b7a8a"/>
+  <!-- 数据平面说明 -->
+  <text x="230" y="250" text-anchor="middle" font-size="10.5" fill="#6b7a8a">请求被 Sidecar 代理截获：服务发现、熔断、限流</text>
+  <text x="230" y="268" text-anchor="middle" font-size="10.5" fill="#6b7a8a">业务零改造获得流量治理、可观测、安全能力</text>
+  <!-- 控制平面大框 -->
+  <rect x="470" y="50" width="220" height="230" rx="10" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="580" y="72" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f4e79">控制平面（Istiod）</text>
+  <rect x="490" y="90" width="180" height="44" rx="5" fill="#ffffff" stroke="#1f4e79" stroke-width="1"/>
+  <text x="580" y="108" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f4e79">Pilot</text>
+  <text x="580" y="124" text-anchor="middle" font-size="10" fill="#22303f">服务发现、流量管理</text>
+  <rect x="490" y="146" width="180" height="44" rx="5" fill="#ffffff" stroke="#1f4e79" stroke-width="1"/>
+  <text x="580" y="164" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f4e79">Citadel</text>
+  <text x="580" y="180" text-anchor="middle" font-size="10" fill="#22303f">终端用户认证、流量加密</text>
+  <rect x="490" y="202" width="180" height="44" rx="5" fill="#ffffff" stroke="#1f4e79" stroke-width="1"/>
+  <text x="580" y="220" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f4e79">Mixer / Galley</text>
+  <text x="580" y="236" text-anchor="middle" font-size="10" fill="#22303f">访问控制、可观测、配置</text>
+  <!-- 控制平面 -> 数据平面 配置下发（虚线） -->
+  <line x1="466" y1="118" x2="441" y2="118" stroke="#1f4e79" stroke-width="1.5" stroke-dasharray="5,4" fill="none"/>
+  <polygon points="433,118 441,113.5 441,122.5" fill="#1f4e79"/>
+  <!-- 底部说明 -->
+  <text x="360" y="300" text-anchor="middle" font-size="12" fill="#22303f">控制平面经 xDS 协议向 Proxy 下发服务发现、配置与证书；数据平面与控制平面标准化是趋势</text>
+  <text x="360" y="320" text-anchor="middle" font-size="11" fill="#6b7a8a">安全：POD Identity、mTLS 链路加密、RPC 上 RBAC 的 ACL、基于 Identity 的微隔离</text>
+</svg>
+<figcaption>服务网格典型架构（教材图14-4重绘）</figcaption></figure><ul class="list"><li><b>Istio 主要组件</b>：Pilot（服务发现、流量管理）、Mixer（访问控制、可观测性）、Citadel（终端用户认证、流量加密）；数据平面由 <b>Envoy</b> 承载。网格关注连接与流量控制、可观测性、安全与可运维性；额外 IPC 成本对百毫秒级业务调用延迟影响可控制在 2% 以内，整体收益远大于支出。</li><li><b>标准化趋势</b>：Istio 采纳 Envoy 的 <b>xDS</b> 协议作为数据平面与控制平面间标准协议；微软提出 <b>SMI</b>（Service Mesh Interface）做更高层抽象；<b>UDPA</b> 基于 xDS 发展便于各云厂商扩展。数据平面用 <b>Wasm</b> 做插件沙箱隔离并支持多语言；安全上与零信任天然结合（POD Identity、mTLS 链路加密、RPC 上 RBAC 的 ACL、基于 Identity 的微隔离）。</li><li><b>其他方案对比</b>：Linkerd（数据平面 Rust 实现 linkerd-proxy，控制平面 Go，时延与资源消耗优于 Istio）；Consul（控制面用 Consul Server，数据面可选 Envoy）；Conduit（K8s 超轻量网格，Rust 数据平面+Go 控制平面，倾向低资源部署）。三者功能完整度均不如 Istio。</li></ul></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>16</td><td>服务网格收益</td><td>治理功能下沉基础设施、无侵入轻量化；Istio=Envoy 数据平面+控制平面</td><td>Pilot 管发现与流量、Mixer 管访问控制与观测、Citadel 管认证加密</td></tr><tr><td>14</td><td>K8s 控制平面</td><td>APIServer、Controller、Scheduler、etcd 四组件</td><td>工作负载抽象：Deployment 无状态、StatefulSet 有状态、Job 任务类</td></tr><tr><td>15</td><td>微服务数据约束</td><td>DSS 数据存储隔离：数据私有、只能经本服务 API 访问</td><td>多服务共享数据库是「硬拆微服务」反模式</td></tr><tr><td>13</td><td>容器与虚拟机</td><td>容器共享 OS 内核、轻量、秒级启动；虚拟机带完整 Guest OS</td><td>Docker 基于操作系统级虚拟化，不是硬件虚拟化</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>2.</b> 云原生应用代码通常包括业务代码、三方软件和处理非功能特性的代码三部分，其中对业务真正带来价值的核心是（ ）。</p></div><div class="quiz"><p class="q"><b>13.</b> 在 Istio 服务网格中，负责服务发现与流量管理、终端用户认证与流量加密的组件分别是（ ）。</p></div><div class="quiz"><p class="q"><b>14.</b> 某团队把强耦合模块强行拆成多个微服务后，原来本地调用变成分布式调用、响应时间急剧恶化，且各服务仍共享数据库。这属于（ ）反模式。</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>2.</b> C。三部分中只有业务代码真正为业务带来价值，三方软件与非功能代码属附属物，应最大化剥离给云设施。</p><p><b>13.</b> B。Pilot 负责服务发现与流量管理，Citadel 负责终端用户认证与流量加密，Mixer 负责访问控制与可观测性。</p><p><b>14.</b> B。强行拆分强耦合模块导致性能下降、共享数据库造成数据依赖，是典型的「硬拆微服务」反模式。</p></div></details></section>
+  <footer>第 14 章 · 14.3 云原生架构相关技术 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="14.2云原生架构内涵精讲.html">14.2云原生架构内涵</a>　下一讲：<a href="14.4云原生架构案例分析精讲.html">14.4云原生架构案例分析</a></footer>
+</div>
+</body>
+</html>

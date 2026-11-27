@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3.7 企业资源规划（ERP） · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#059669;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#065f46 0%,#059669 55%,#10b981 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 03 章 · 第 7 讲</div>
+    <h1>3.7 企业资源规划（ERP）</h1>
+    <p class="sub">ERP、WMS、MES/SFC、PDM 3.1.3、3.7 企业资源、仓储、制造、研发边界；概念、结构、功能及 PDM/CRM 应用 3.7 三流集成、计划层级、11 个模块</p>
+    <div class="tags"><span class="tag">考点精讲</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">3.7</span>企业资源规划（ERP）</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><h4>3.7.1 概念与三流集成</h4><p>ERP 由 Gartner Group 于 1990 年提出，是 MRPⅡ 的下一代制造业系统和资源计划系统软件。它集成企业所有资源信息，为决策、计划、控制和经营业绩评估提供平台，也是管理理论和管理思想，不只是一套软件。 ⭐【高频考点】企业「三流」是<b>物流、资金流、信息流</b>。MRPⅡ 的核心是物流、主线是计划；ERP 的管理重心转向财务，并贯穿财务成本控制，管理范围扩展到整个供需链。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="390" fill="#ffffff"/>
+  <text x="360" y="28" text-anchor="middle" font-size="20" font-weight="bold" fill="#22303f">ERP 企业运作供需链：三流集成</text>
+  <polyline points="60,139 60,85 620,85 620,139" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="60,147 55.5,139 64.5,139" fill="#1f4e79"/>
+  <polygon points="620,147 615.5,139 624.5,139" fill="#1f4e79"/>
+  <text x="340" y="74" text-anchor="middle" font-size="12" fill="#1f4e79">信息流：双向共享与传递</text>
+  <g text-anchor="middle">
+    <rect x="20" y="150" width="120" height="70" rx="7" fill="#eaf1f8" stroke="#1f4e79"/>
+    <text x="80" y="180" font-size="15" font-weight="bold" fill="#1f4e79">供应市场</text><text x="80" y="203" font-size="12" fill="#22303f">原材料／服务</text>
+    <rect x="160" y="150" width="120" height="70" rx="7" fill="#f3f6ee" stroke="#8aa15c"/>
+    <text x="220" y="192" font-size="16" font-weight="bold" fill="#4a6130">采购</text>
+    <rect x="300" y="150" width="120" height="70" rx="7" fill="#fdf0e6" stroke="#c05621"/>
+    <text x="360" y="192" font-size="16" font-weight="bold" fill="#c05621">加工</text>
+    <rect x="440" y="150" width="120" height="70" rx="7" fill="#f3f6ee" stroke="#8aa15c"/>
+    <text x="500" y="192" font-size="16" font-weight="bold" fill="#4a6130">销售</text>
+    <rect x="580" y="150" width="120" height="70" rx="7" fill="#eaf1f8" stroke="#1f4e79"/>
+    <text x="640" y="180" font-size="15" font-weight="bold" fill="#1f4e79">需求市场</text><text x="640" y="203" font-size="12" fill="#22303f">客户／消费者</text>
+  </g>
+  <g stroke="#c05621" stroke-width="1.8" fill="none">
+    <line x1="140" y1="185" x2="149" y2="185"/><line x1="280" y1="185" x2="289" y2="185"/>
+    <line x1="420" y1="185" x2="429" y2="185"/><line x1="560" y1="185" x2="569" y2="185"/>
+  </g>
+  <g fill="#c05621">
+    <polygon points="157,185 149,180.5 149,189.5"/><polygon points="297,185 289,180.5 289,189.5"/>
+    <polygon points="437,185 429,180.5 429,189.5"/><polygon points="577,185 569,180.5 569,189.5"/>
+  </g>
+  <text x="360" y="246" text-anchor="middle" font-size="13" fill="#c05621">物流过程：采购 → 加工 → 销售</text>
+  <polyline points="640,220 640,290 80,290 80,233" stroke="#4a6130" stroke-width="1.5" fill="none"/>
+  <polygon points="80,223 75.5,231 84.5,231" fill="#4a6130"/>
+  <text x="360" y="280" text-anchor="middle" font-size="13" fill="#4a6130">资金流过程：资金由需求侧流向供应侧</text>
+  <rect x="100" y="325" width="520" height="42" rx="8" fill="#f8fafc" stroke="#6b7a8a"/>
+  <text x="360" y="352" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f4e79">ERP 对物流、资金流、信息流进行全面集成管理</text>
+</svg>
+<figcaption>ERP 企业运作供需链</figcaption></figure><h4>3.7.2 计划层级与 11 个基本模块</h4><table class="tbl"><thead><tr><th>层级或模块</th><th>核心问题</th><th>必记结论</th></tr></thead><tbody><tr><td>生产预测</td><td>未来市场需求怎样</td><td>经营计划、生产计划大纲、MPS 都依赖预测</td></tr><tr><td>销售管理</td><td>怎样连接市场与客户</td><td>属于最高层计划范畴之一</td></tr><tr><td>经营计划与生产计划大纲（PP）</td><td>在资源约束下计划多少产量</td><td>PP 承上启下，细化经营计划并指导 MPS</td></tr><tr><td>主生产计划（MPS）</td><td>生产什么、多少、何时交货</td><td>汇总应等同生产计划大纲，是 MRP 依据</td></tr><tr><td>物料需求计划（MRP）</td><td>需要哪些零部件、多少、何时要</td><td>生产管理核心，分解为自制与采购计划</td></tr><tr><td>能力需求计划（CRP）</td><td>现有能力能否满足 MRP</td><td>核算能力、发现瓶颈</td></tr><tr><td>车间作业计划（PAC）</td><td>工单交给哪个车间、按何优先级执行</td><td>执行层计划，主流模式包括 JIT</td></tr><tr><td>采购与库存管理</td><td>采购全过程及物料进、出、存</td><td>ERP 基本模块</td></tr><tr><td>质量与设备管理</td><td>全过程质量与设备寿命周期</td><td>TQM 强调全员质量责任</td></tr><tr><td>财务管理</td><td>反映、监督经济活动与资金运动</td><td>渗透全部经济活动</td></tr><tr><td>扩展应用</td><td>CRM、分销资源、供应链、电子商务等</td><td>也常作为独立产品实施</td></tr></tbody></table><p>⭐【重点】计划主线：<b>经营计划 → 生产计划大纲 → MPS → MRP → CRP → PAC</b>。MRP 展开物料需求，CRP 校验能力，PAC 下达到车间执行，三者不可混淆。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="520" fill="#ffffff"/>
+  <text x="360" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#22303f">ERP 计划层级与模块协同</text>
+  <text x="170" y="57" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f4e79">计划主线：从战略到执行</text>
+  <g text-anchor="middle" font-size="14">
+    <rect x="40" y="72" width="260" height="42" rx="6" fill="#eaf1f8" stroke="#1f4e79"/><text x="170" y="99">经营计划</text>
+    <rect x="40" y="134" width="260" height="42" rx="6" fill="#eaf1f8" stroke="#1f4e79"/><text x="170" y="161">生产计划大纲（PP）</text>
+    <rect x="40" y="196" width="260" height="42" rx="6" fill="#fdf0e6" stroke="#c05621"/><text x="170" y="223">主生产计划（MPS）</text>
+    <rect x="40" y="258" width="260" height="42" rx="6" fill="#fdf0e6" stroke="#c05621"/><text x="170" y="285">物料需求计划（MRP）</text>
+    <rect x="40" y="320" width="260" height="42" rx="6" fill="#f3f6ee" stroke="#8aa15c"/><text x="170" y="347">能力需求计划（CRP）</text>
+    <rect x="40" y="382" width="260" height="42" rx="6" fill="#f3f6ee" stroke="#8aa15c"/><text x="170" y="409">车间作业计划（PAC）</text>
+  </g>
+  <g stroke="#1f4e79" stroke-width="1.5" fill="none">
+    <line x1="170" y1="114" x2="170" y2="123"/><line x1="170" y1="176" x2="170" y2="185"/>
+    <line x1="170" y1="238" x2="170" y2="247"/><line x1="170" y1="300" x2="170" y2="309"/>
+    <line x1="170" y1="362" x2="170" y2="371"/>
+  </g>
+  <g fill="#1f4e79">
+    <polygon points="170,131 165.5,123 174.5,123"/><polygon points="170,193 165.5,185 174.5,185"/>
+    <polygon points="170,255 165.5,247 174.5,247"/><polygon points="170,317 165.5,309 174.5,309"/>
+    <polygon points="170,379 165.5,371 174.5,371"/>
+  </g>
+  <rect x="340" y="55" width="340" height="390" rx="10" fill="#f8fafc" stroke="#6b7a8a"/>
+  <text x="510" y="84" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f4e79">协同的基本与扩展模块</text>
+  <g text-anchor="middle" font-size="13" fill="#22303f">
+    <rect x="365" y="110" width="135" height="48" rx="6" fill="#eaf1f8" stroke="#1f4e79"/><text x="432.5" y="140">生产预测</text>
+    <rect x="520" y="110" width="135" height="48" rx="6" fill="#eaf1f8" stroke="#1f4e79"/><text x="587.5" y="140">销售管理</text>
+    <rect x="365" y="180" width="135" height="48" rx="6" fill="#f3f6ee" stroke="#8aa15c"/><text x="432.5" y="210">采购与库存</text>
+    <rect x="520" y="180" width="135" height="48" rx="6" fill="#f3f6ee" stroke="#8aa15c"/><text x="587.5" y="210">质量与设备</text>
+    <rect x="365" y="250" width="290" height="48" rx="6" fill="#fdf0e6" stroke="#c05621"/><text x="510" y="280">财务管理：贯穿资金运动与成本控制</text>
+    <rect x="365" y="320" width="290" height="70" rx="6" fill="#ffffff" stroke="#6b7a8a"/>
+    <text x="510" y="348">扩展应用</text><text x="510" y="374">CRM／SCM／PDM／电子商务</text>
+  </g>
+  <rect x="40" y="458" width="640" height="42" rx="7" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="360" y="484" text-anchor="middle" font-size="14" font-weight="bold" fill="#c05621">MPS 定产品 → MRP 算物料 → CRP 核能力 → PAC 下达到车间执行</text>
+</svg>
+<figcaption>ERP 计划层级与模块协同</figcaption></figure><h4>3.7.3 ERP 的功能</h4><p>ERP 主要提供三类价值：把制造、营销、财务等结合起来支持各层决策；为不同行业提供有针对性的 IT 解决方案；从企业内部供应链扩展到全行业、跨行业供应链协同。PDM 偏研发产品数据，CRM 偏客户关系，均可与 ERP 集成但不是同一管理边界。</p></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>19</td><td>ERP 计划</td><td>MPS 定产品数量交期，MRP 算物料，CRP 核能力，PAC 执行</td><td>不要把 CRP 当成物料展开</td></tr><tr><td>1</td><td>信息系统组成</td><td>硬件、网络通信、软件、信息资源、用户、规章制度</td><td>不等同于计算机或软件</td></tr><tr><td>3</td><td>诺兰模型</td><td>初始、传播、控制、集成、数据管理、成熟</td><td>「数据管理」与「成熟」不可倒序</td></tr><tr><td>5</td><td>生命周期</td><td>产生、开发、运行、消亡；开发含规分设实施验</td><td>系统分析出逻辑模型，设计出实施方案</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>1.</b> 某信息系统能够自动校验录入数据、限制越权操作并监控报表输出，这最直接体现其哪项基本功能？</p></div><div class="quiz"><p class="q"><b>6.</b> 某生产系统在排产执行中持续收集销量和库存，并据此调整本次排产方案，该 MIS 结构属于哪种？</p></div><div class="quiz"><p class="q"><b>11.</b> ERP 中负责根据 MPS 推导零部件和材料需求数量、需求时期的是哪项？</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>1.</b> <b>C</b>。校验、权限约束与环节监控属于控制功能。</p><p><b>6.</b> <b>B</b>。执行过程中持续反馈并调整本次决策是闭环结构。</p><p><b>11.</b> <b>A</b>。MRP 将最终产品计划展开为自制件、采购件的数量与时间计划。</p></div></details></section>
+  <footer>第 03 章 · 3.7 企业资源规划（ERP） 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="3.6办公自动化系统（OAS）精讲.html">3.6办公自动化系统（OAS）</a>　下一讲：<a href="3.8典型信息系统架构模型精讲.html">3.8典型信息系统架构模型</a></footer>
+</div>
+</body>
+</html>

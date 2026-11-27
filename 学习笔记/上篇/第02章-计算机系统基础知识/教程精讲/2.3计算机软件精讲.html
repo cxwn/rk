@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2.3 计算机软件 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#0369a1;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#0c4a6e 0%,#0369a1 55%,#0891b2 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 02 章 · 第 3 讲</div>
+    <h1>2.3 计算机软件</h1>
+    <p class="sub">软件的定义、作用和分类（系统软件和应用软件）；操作系统的组成、作用、类型、特点和基本原理，批处理/分时/网络/分布式/嵌入式/实时操作系统；数据库定义、作用、类型，DBMS 基本原理，关系型数据库（数据模型、关系描述和数据库设计），分布式数据库（结构和应用），常见 DBMS 产品；文件系统定义、组成、原理、存取方式和存</p>
+    <div class="tags"><span class="tag">考点精讲</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">2.3</span>计算机软件</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><h4>1. 软件概述</h4><p><b>计算机软件是指计算机系统中的程序及其文档</b>，是计算任务的处理对象和处理规则的描述。处理对象是<b>数据</b>（数字、文字、图形等，只是表示而无含义）或<b>信息</b>（数据及有关的含义）；处理规则指处理的动作和步骤；文档是便于了解程序的阐述性资料。软件按作用和运行环境分为<b>系统软件</b>（不依赖特定应用领域的通用软件，可再分操作系统、程序设计语言翻译系统、数据库管理系统和网络软件）和<b>应用软件</b>（为某类应用需要设计，可再分专用与通用）。</p><h4>2. 操作系统 ⭐【重点】</h4><p><b>操作系统是计算机系统的资源管理者</b>，首要作用是通过 <b>CPU 管理、存储管理、设备管理和文件管理</b>合理分配资源，是配置在计算机硬件上的<b>第 1 层软件</b>：向下管理裸机，向上为其他软件提供支持、为用户提供接口。 组成：<b>内核（Kernel）+ 配套软件</b>（GUI、常用应用程序、实用程序、开发运行构件）。内核提供<b>进程管理（任务管理）、存储管理、文件管理和设备管理</b>，对硬件抽象后向应用提供统一的<b>系统调用接口（API）</b>；内核常驻内存、以 CPU 最高优先级运行、可执行<b>特权指令</b>、可直接访问各种外设和全部主存空间。 三大作用：①管理运行程序、分配软硬件资源（处理器/存储/文件/I/O 设备管理）；②提供友善<b>人机界面</b>（GUI）；③为应用开发运行提供高效平台（呈现一台「<b>虚拟计算机</b>」，屏蔽物理设备细节）。 四个特征 ⭐【高频考点】：</p><table class="tbl"><thead><tr><th>特征</th><th>含义</th><th>关键点</th></tr></thead><tbody><tr><td>并发性</td><td>宏观上多个程序同时运行</td><td>单 CPU 下微观上<b>交替轮流执行</b>；多 CPU 才可<b>并行</b></td></tr><tr><td>共享性</td><td>资源被多个并发进程共同使用而非独占</td><td>共享方式分<b>同时共享和互斥共享</b></td></tr><tr><td>虚拟性</td><td>把一个物理实体变为多个逻辑对应物，或把多个物理实体变为一个逻辑对应物</td><td>提供易用高效的操作环境（如虚拟内存）</td></tr><tr><td>不确定性</td><td>进程「走走停停」，执行时机、速度、完成时间不可预知</td><td>可能导致<b>执行结果不唯一</b></td></tr></tbody></table><p>操作系统分类 ⭐：</p><table class="tbl"><thead><tr><th>类型</th><th>核心思想</th><th>记忆要点</th></tr></thead><tbody><tr><td>批处理操作系统</td><td>单道：一次只有一个作业装入内存；多道：多个作业装入内存，I/O 时把 CPU 交给其他作业</td><td>多道三特点：<b>多道、宏观并行、微观串行</b>；作业由用户程序、数据和作业说明书组成</td></tr><tr><td>分时操作系统</td><td>CPU 时间划分为很短<b>时间片</b>，轮流为各终端用户服务</td><td>四特点：<b>多路性、独立性、交互性、及时性</b>；用户感觉独占系统</td></tr><tr><td>实时操作系统</td><td>以足够快的速度处理外来信息，在被控对象允许的时间范围内快速反应</td><td>对交互要求不高、<b>要求可靠性</b>；分实时控制系统（火炮、自动驾驶）和实时信息处理系统（订票、检索）</td></tr><tr><td>网络操作系统</td><td>使联网计算机方便有效地共享网络资源、为网络用户服务</td><td>特征：硬件独立性、多用户支持、目录服务等</td></tr><tr><td>分布式操作系统</td><td>为分散计算机组成的系统配置，统一界面、协同完成任务</td><td>是网络操作系统的<b>更高级形式</b>，增加<b>透明性</b>、可靠性和高性能</td></tr><tr><td>微型计算机操作系统</td><td>常用的微机 OS</td><td>Windows、Mac OS、Linux</td></tr><tr><td>嵌入式操作系统</td><td>运行在嵌入式智能设备中，统一协调软硬件资源</td><td>五特点：<b>微型化、可定制、实时性、可靠性、易移植性（HAL+BSP）</b>；常见 VxWorks、μClinux、μC/OS、eCos 等</td></tr></tbody></table><h4>3. 数据库 ⭐【重点】</h4><p><b>数据库（DB）是指长期存储在计算机内、有组织的、统一管理的相关数据的集合</b>，不仅描述数据本身，还包括事物之间的联系，具有<b>较小的冗余度、较高的数据独立性和易扩展性</b>，可为多个用户共享。早期有层次式、网络式、关系型三种；目前最常见的是关系型和非关系型。按存储体系可分为 5 类：</p><table class="tbl"><thead><tr><th>类型</th><th>存储特点</th><th>通俗理解</th></tr></thead><tbody><tr><td>关系型数据库</td><td>把复杂数据结构归结为简单的<b>二元关系（二维表）</b>，操作建立在关系表格上</td><td>多张 Excel 表互相关联</td></tr><tr><td>键值（Key-Value）数据库</td><td>数据存为<b>键值对</b>集合，键是唯一标识符</td><td>大字典，按 key 取 value</td></tr><tr><td>列存储数据库</td><td>相对行式存储，按<b>列</b>组织表中数据</td><td>按列整列地读，利于分析统计</td></tr><tr><td>文档数据库</td><td>存放 XML/JSON/BSON 等<b>自描述、分层树状</b>文档，文档相似但不必相同</td><td>可视为<b>其值可查的键值数据库</b></td></tr><tr><td>搜索引擎数据库</td><td>面向搜索引擎爬取数据的特定格式存储</td><td>为检索性能优化</td></tr></tbody></table><p><b>关系数据库</b>：数据模型是数据库系统的核心与基础，具有<b>数据结构、数据操作和完整性约束条件</b>三要素 ⭐。关系可理解为二维表，用若干关系表示实体及其联系；<b>主码能唯一确定某个实体</b>（如学号唯一确定学生）。例如：学生（学号，姓名，年龄，系别）、课程（课程号，课程名，学分）、选课（学号，课程号，分数）。 数据库设计特点：以数据模型为核心展开、静态结构设计与动态行为设计分离、试探性、反复性和多步性；设计方法分直观设计法、规范设计法、计算机辅助设计法和自动化设计法 4 类（常用 3NF 方法、E-R 方法等）。设计分 6 个阶段 ⭐【高频考点】：</p><table class="tbl"><thead><tr><th>阶段</th><th>主要任务</th><th>关键产物/方法</th></tr></thead><tbody><tr><td>需求分析</td><td>调查现行系统，明确<b>数据需求和业务处理需求</b></td><td>需求说明书</td></tr><tr><td>概念结构设计</td><td>建立信息模型（数据建模），与具体 DBMS 无关</td><td><b>E-R 方法</b>：局部 E-R → 全局 E-R → 全局优化</td></tr><tr><td>逻辑结构设计</td><td>确定数据模型，<b>E-R 图转换为指定数据模型</b>，确定完整性约束和用户视图</td><td>视图、概念模式及应用处理说明书</td></tr><tr><td>物理结构设计</td><td>确定存储结构与存取方法、存放位置与存储分配</td><td>高效可实现的物理结构</td></tr><tr><td>应用程序设计</td><td>DBMS 二次开发：选方法、订计划、选架构、定安全策略</td><td>结构化或面向对象设计方法</td></tr><tr><td>运行维护</td><td>转储和恢复、安全完整性控制、性能监督分析与改造、重组重构</td><td>保证正常运行与优化</td></tr></tbody></table><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <!-- 六阶段流程 -->
+  <g>
+    <rect x="15" y="60" width="100" height="86" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+    <text x="65" y="92" font-size="13" font-weight="bold" fill="#1f4e79" text-anchor="middle">需求分析</text>
+    <text x="65" y="118" font-size="10" fill="#22303f" text-anchor="middle">数据需求</text>
+    <text x="65" y="134" font-size="10" fill="#22303f" text-anchor="middle">业务处理需求</text>
+    <rect x="130" y="60" width="100" height="86" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+    <text x="180" y="88" font-size="13" font-weight="bold" fill="#1f4e79" text-anchor="middle">概念结构</text>
+    <text x="180" y="106" font-size="13" font-weight="bold" fill="#1f4e79" text-anchor="middle">设计</text>
+    <text x="180" y="130" font-size="10" fill="#22303f" text-anchor="middle">E-R 方法建模</text>
+    <rect x="245" y="60" width="100" height="86" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+    <text x="295" y="88" font-size="13" font-weight="bold" fill="#1f4e79" text-anchor="middle">逻辑结构</text>
+    <text x="295" y="106" font-size="13" font-weight="bold" fill="#1f4e79" text-anchor="middle">设计</text>
+    <text x="295" y="130" font-size="10" fill="#22303f" text-anchor="middle">E-R→数据模型</text>
+    <rect x="360" y="60" width="100" height="86" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+    <text x="410" y="88" font-size="13" font-weight="bold" fill="#1f4e79" text-anchor="middle">物理结构</text>
+    <text x="410" y="106" font-size="13" font-weight="bold" fill="#1f4e79" text-anchor="middle">设计</text>
+    <text x="410" y="130" font-size="10" fill="#22303f" text-anchor="middle">存储与存取</text>
+    <rect x="475" y="60" width="100" height="86" rx="6" fill="#fdf0e6" stroke="#c05621" stroke-width="1.2"/>
+    <text x="525" y="88" font-size="13" font-weight="bold" fill="#c05621" text-anchor="middle">应用程序</text>
+    <text x="525" y="106" font-size="13" font-weight="bold" fill="#c05621" text-anchor="middle">设计</text>
+    <text x="525" y="130" font-size="10" fill="#22303f" text-anchor="middle">DBMS 二次开发</text>
+    <rect x="590" y="60" width="100" height="86" rx="6" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.2"/>
+    <text x="640" y="92" font-size="13" font-weight="bold" fill="#4a6130" text-anchor="middle">运行维护</text>
+    <text x="640" y="118" font-size="10" fill="#22303f" text-anchor="middle">优化、重组</text>
+    <text x="640" y="134" font-size="10" fill="#22303f" text-anchor="middle">与重构</text>
+  </g>
+  <!-- 相邻箭头 -->
+  <g stroke="#1f4e79" stroke-width="1.5" fill="none">
+    <line x1="118" y1="103" x2="122" y2="103"/>
+    <polygon points="127,103 119,98.5 119,107.5" fill="#1f4e79"/>
+    <line x1="233" y1="103" x2="237" y2="103"/>
+    <polygon points="242,103 234,98.5 234,107.5" fill="#1f4e79"/>
+    <line x1="348" y1="103" x2="352" y2="103"/>
+    <polygon points="357,103 349,98.5 349,107.5" fill="#1f4e79"/>
+    <line x1="463" y1="103" x2="467" y2="103"/>
+    <polygon points="472,103 464,98.5 464,107.5" fill="#1f4e79"/>
+    <line x1="578" y1="103" x2="582" y2="103"/>
+    <polygon points="587,103 579,98.5 579,107.5" fill="#1f4e79"/>
+  </g>
+  <text x="360" y="186" font-size="12" fill="#22303f" text-anchor="middle">概念模型与具体 DBMS 无关；逻辑结构确定数据模型与完整性约束；物理结构面向存储效率</text>
+  <text x="360" y="212" font-size="11" fill="#6b7a8a" text-anchor="middle">设计方法：直观设计法 / 规范设计法（3NF、E-R）/ 计算机辅助设计法 / 自动化设计法</text>
+  <text x="360" y="240" font-size="11" fill="#6b7a8a" text-anchor="middle">（据教材图 2-5 重绘）</text>
+</svg>
+<figcaption>数据库的设计步骤（据教材图 2-5 重绘）</figcaption></figure><p><b>分布式数据库系统（DDBS）</b>：针对<b>地理上分散、管理上又需要不同程度集中</b>的需求提出。满足<b>分布性、逻辑相关性、场地透明性和场地自治性</b>的称为完全分布式数据库系统；特点是数据的集中控制性、数据独立性、数据冗余可控性、场地自治性和存取的有效性。我国提出的 <b>4 层结构模式</b> ⭐：</p><table class="tbl"><thead><tr><th>层次</th><th>内容</th><th>通俗理解</th></tr></thead><tbody><tr><td>全局外层</td><td>多个<b>全局视图</b></td><td>各类用户看到的全局数据外观</td></tr><tr><td>全局概念层</td><td>全局概念模式、<b>分片模式、分配模式</b></td><td>全局逻辑结构 + 数据怎么切分、放到哪些场地</td></tr><tr><td>局部概念层</td><td>各场地的局部概念模式</td><td>每个场地自己的逻辑结构</td></tr><tr><td>局部内层</td><td>各场地的局部内模式与<b>局部数据库</b></td><td>每个场地实际的物理存储</td></tr></tbody></table><p>4 层模式适用于<b>同构型和异构型</b>分布式数据库。应用领域有分布式计算、Internet 应用、数据仓库、数据复制和全球联网查询等（Sybase Replication Server 为典型产品）。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <!-- 全局外层 -->
+  <rect x="60" y="24" width="600" height="72" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="360" y="46" font-size="14" font-weight="bold" fill="#1f4e79" text-anchor="middle">全局外层</text>
+  <g font-size="11" fill="#22303f">
+    <rect x="110" y="56" width="140" height="28" rx="4" fill="#ffffff" stroke="#1f4e79"/>
+    <text x="180" y="75" text-anchor="middle">全局视图</text>
+    <rect x="290" y="56" width="140" height="28" rx="4" fill="#ffffff" stroke="#1f4e79"/>
+    <text x="360" y="75" text-anchor="middle">全局视图</text>
+    <rect x="470" y="56" width="140" height="28" rx="4" fill="#ffffff" stroke="#1f4e79"/>
+    <text x="540" y="75" text-anchor="middle">全局视图</text>
+  </g>
+  <!-- 全局概念层 -->
+  <rect x="60" y="122" width="600" height="72" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="360" y="144" font-size="14" font-weight="bold" fill="#1f4e79" text-anchor="middle">全局概念层</text>
+  <g font-size="11" fill="#22303f">
+    <rect x="110" y="154" width="140" height="28" rx="4" fill="#ffffff" stroke="#1f4e79"/>
+    <text x="180" y="173" text-anchor="middle">全局概念模式</text>
+    <rect x="290" y="154" width="140" height="28" rx="4" fill="#fdf0e6" stroke="#c05621"/>
+    <text x="360" y="173" text-anchor="middle">分片模式</text>
+    <rect x="470" y="154" width="140" height="28" rx="4" fill="#fdf0e6" stroke="#c05621"/>
+    <text x="540" y="173" text-anchor="middle">分配模式</text>
+  </g>
+  <!-- 局部概念层 -->
+  <rect x="60" y="220" width="600" height="72" rx="6" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.2"/>
+  <text x="360" y="242" font-size="14" font-weight="bold" fill="#4a6130" text-anchor="middle">局部概念层</text>
+  <g font-size="11" fill="#22303f">
+    <rect x="110" y="252" width="140" height="28" rx="4" fill="#ffffff" stroke="#8aa15c"/>
+    <text x="180" y="271" text-anchor="middle">局部概念模式</text>
+    <rect x="290" y="252" width="140" height="28" rx="4" fill="#ffffff" stroke="#8aa15c"/>
+    <text x="360" y="271" text-anchor="middle">局部概念模式</text>
+    <rect x="470" y="252" width="140" height="28" rx="4" fill="#ffffff" stroke="#8aa15c"/>
+    <text x="540" y="271" text-anchor="middle">局部概念模式</text>
+  </g>
+  <!-- 局部内层 -->
+  <rect x="60" y="318" width="600" height="72" rx="6" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.2"/>
+  <text x="360" y="340" font-size="14" font-weight="bold" fill="#4a6130" text-anchor="middle">局部内层</text>
+  <g font-size="11" fill="#22303f">
+    <rect x="110" y="350" width="140" height="28" rx="4" fill="#ffffff" stroke="#8aa15c"/>
+    <text x="180" y="369" text-anchor="middle">局部内模式/局部库</text>
+    <rect x="290" y="350" width="140" height="28" rx="4" fill="#ffffff" stroke="#8aa15c"/>
+    <text x="360" y="369" text-anchor="middle">局部内模式/局部库</text>
+    <rect x="470" y="350" width="140" height="28" rx="4" fill="#ffffff" stroke="#8aa15c"/>
+    <text x="540" y="369" text-anchor="middle">局部内模式/局部库</text>
+  </g>
+  <!-- 层间映射箭头（每层间两条独立竖线） -->
+  <g stroke="#6b7a8a" stroke-width="1.4" fill="none">
+    <line x1="200" y1="99" x2="200" y2="114"/>
+    <polygon points="200,119 195.5,111 204.5,111" fill="#6b7a8a"/>
+    <line x1="520" y1="99" x2="520" y2="114"/>
+    <polygon points="520,119 515.5,111 524.5,111" fill="#6b7a8a"/>
+    <line x1="200" y1="197" x2="200" y2="212"/>
+    <polygon points="200,217 195.5,209 204.5,209" fill="#6b7a8a"/>
+    <line x1="520" y1="197" x2="520" y2="212"/>
+    <polygon points="520,217 515.5,209 524.5,209" fill="#6b7a8a"/>
+    <line x1="200" y1="295" x2="200" y2="310"/>
+    <polygon points="200,315 195.5,307 204.5,307" fill="#6b7a8a"/>
+    <line x1="520" y1="295" x2="520" y2="310"/>
+    <polygon points="520,315 515.5,307 524.5,307" fill="#6b7a8a"/>
+  </g>
+  <text x="360" y="110" font-size="10" fill="#6b7a8a" text-anchor="middle">映射</text>
+  <text x="360" y="208" font-size="10" fill="#6b7a8a" text-anchor="middle">映射</text>
+  <text x="360" y="306" font-size="10" fill="#6b7a8a" text-anchor="middle">映射</text>
+  <text x="360" y="416" font-size="11" fill="#6b7a8a" text-anchor="middle">同构 / 异构分布式数据库均适用；完全分布式：分布性、逻辑相关性、场地透明性、场地自治性</text>
+</svg>
+<figcaption>分布式数据库的四层结构模式（据教材图 2-6 重绘）</figcaption></figure><p><b>常用 DBMS</b>：小型代表有 MySQL（2009 年被 Oracle 收购）、Access；大型代表有 <b>Oracle、SQL Server、IBM DB2</b>。Oracle 使用 <b>PL/SQL</b>，产品含数据库服务器、开发工具和连接产品三类；DB2 是 IBM 分布式数据库解决方案，支持同一条 SQL 查询不同 Database 甚至不同 DBMS 的数据；<b>Sybase 是世界上第一个真正基于 C/S 结构的 RDBMS 产品</b>，由 SQLServer、SQLToolset、OpenClient/OpenServer 三部分组成；SQL Server 使用 <b>Transact-SQL</b>。大型 DBMS 的共同特点：基于网络环境（C/S、B/S 均可）、支持大规模应用（数千并发用户）、自动锁、高安全性、备份恢复与设备镜像、维护数据完整性、分布式处理功能。</p><h4>4. 文件系统 ⭐【重点】</h4><p><b>文件（File）是具有符号名的、在逻辑上具有完整意义的一组相关信息项的集合</b>，包括<b>文件体</b>（真实内容）和<b>文件说明</b>（文件名、类型、存储地址、长度、访问权限、时间等管理信息）。<b>文件系统是操作系统中实现文件统一管理的一组软件和相关数据的集合</b>，功能：<b>按名存取</b>（而非按地址存取）、统一用户接口、并发访问和控制、安全性控制、优化性能、差错恢复。常用文件系统类型有 FAT、VFAT、NTFS、Ext2、HPFS 等。 文件分类：按性质用途分系统文件、库文件、用户文件；按保存期限分临时、档案、永久文件；按保护方式分只读、读/写、可执行、不保护文件；<b>UNIX 分为普通文件、目录文件和设备文件（特殊文件）</b>。 <b>逻辑结构</b>（用户角度）分两类：<b>有结构的记录式文件</b>（由一个以上记录构成，记录可定长或不定长）和<b>无结构的流式文件</b>（一串顺序字符流/字节流，用读/写指针指出下一个要访问的字符，可看作记录式文件的特例）。 <b>物理结构</b>（存储设备上的存放方法）⭐【易错】：</p><table class="tbl"><thead><tr><th>物理结构</th><th>存放方式</th><th>存取特点</th></tr></thead><tbody><tr><td>连续结构（顺序结构）</td><td>逻辑上连续的信息依次放在<b>连续编号</b>的物理块上</td><td>知道起始块号 + 长度即可方便存取</td></tr><tr><td>链接结构（串联结构）</td><td>放在<b>不连续</b>物理块，每块设指针指向下一块</td><td>知道第 1 个块号即可按链指针查找整个文件</td></tr><tr><td>索引结构</td><td>放在不连续物理块，系统为每个文件建<b>索引表</b>（逻辑块号→物理块号），索引表起始地址放在文件目录项中</td><td>通过索引表直接定位，索引表一般占一个或几个物理块（多物理块时可链接文件或多重索引）</td></tr></tbody></table><p><b>存取方法</b>：顺序存取（按顺序依次读/写）和随机存取（按任意次序读/写）。 <b>空闲空间管理</b>：数据结构称磁盘分配表，常用方法 ⭐：</p><table class="tbl"><thead><tr><th>方法</th><th>原理</th><th>要点</th></tr></thead><tbody><tr><td>空闲区表</td><td>为所有连续未分配「空闲区」建表（序号、第 1 块号、块数、状态）</td><td><b>适用于连续文件结构</b></td></tr><tr><td>位示图（Bitmap）</td><td>每一位对应一个物理块，<b>0 表示空闲、1 表示占用</b>；字长 32 位时第 0 个字对应 0～31 号块</td><td>大小由磁盘物理块总数决定，<b>适合各种物理结构</b></td></tr><tr><td>空闲块链</td><td>每个空闲块存指向下一个空闲块的指针，构成链表，头指针放在特定位置</td><td>不需磁盘分配表，<b>节省空间</b></td></tr><tr><td>成组链接法</td><td><b>UNIX 采用</b>：空闲块分组（如每 100 块一组），每组第 1 块登记下一组块号和总数；第 1 块号为 0 表示最后一组</td><td>兼顾链表与成组管理</td></tr></tbody></table><p><b>文件共享与保护</b> ⭐【易错】：</p><table class="tbl"><thead><tr><th>共享方式</th><th>原理</th><th>特点</th></tr></thead><tbody><tr><td>硬链接</td><td>两个文件目录表目指向<b>同一个索引结点</b>（不同文件名链接同一文件实体）</td><td>文件主删除共享文件须先删除所有硬链接，否则其他用户目录指针悬空</td></tr><tr><td>符号链接</td><td>建立新的文件或目录，与原文件<b>路径名映射</b>，访问时经映射找到原文件</td><td><b>可跨越文件系统</b>，甚至跨网络连接其他机器的文件</td></tr></tbody></table><p>文件保护采用<b>存取控制</b>：存取控制矩阵（用户 × 文件二维矩阵，权限 R/W/X 组合，因太大往往无法实现）；存取控制表（按用户类别简化，<b>UNIX 把用户分为文件主、同组用户和其他用户三类</b>）；用户权限表（以用户为单位集中记录可存取文件，相当于矩阵一行的简化）；密码（创建时提供密码，存盘加密、读取解密）。</p><h4>5. 网络协议与中间件 ⭐【重点】</h4><p><b>协议是网络中的计算机进行通信时，为实现数据正常发送与接收必须遵循的事先约定好的规则</b>，规定通信的数据格式、传送时序以及控制信息和应答信号等。常用网络协议包括<b>局域网协议（LAN）、广域网协议（WAN）、无线网协议和移动网协议</b>；互联网使用 <b>TCP/IP 协议簇</b>。 <b>中间件（Middleware）是应用软件与各种操作系统之间使用的标准化编程接口和协议</b>，处在<b>操作系统、网络和数据库之上、应用软件的下层</b>，起承上启下作用，使应用开发独立于硬件和操作系统并能在不同系统上运行，属于<b>可复用基础软件</b>。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <!-- 应用软件层 -->
+  <rect x="60" y="30" width="600" height="60" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="360" y="66" font-size="15" font-weight="bold" fill="#1f4e79" text-anchor="middle">应用软件（多种应用）</text>
+  <!-- 中间件层 -->
+  <rect x="60" y="126" width="600" height="60" rx="6" fill="#fdf0e6" stroke="#c05621" stroke-width="1.4"/>
+  <text x="360" y="152" font-size="15" font-weight="bold" fill="#c05621" text-anchor="middle">中间件（分布式系统服务）</text>
+  <text x="360" y="172" font-size="11" fill="#22303f" text-anchor="middle">标准化编程接口与协议，属于可复用基础软件</text>
+  <!-- 操作系统/网络/数据库层 -->
+  <rect x="60" y="222" width="600" height="60" rx="6" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.2"/>
+  <text x="360" y="258" font-size="15" font-weight="bold" fill="#4a6130" text-anchor="middle">操作系统 ｜ 网络、数据库</text>
+  <!-- 承上启下箭头（两条独立竖线，双向语义） -->
+  <g stroke="#1f4e79" stroke-width="1.5" fill="none">
+    <line x1="240" y1="93" x2="240" y2="118"/>
+    <polygon points="240,123 235.5,115 244.5,115" fill="#1f4e79"/>
+    <line x1="480" y1="93" x2="480" y2="118"/>
+    <polygon points="480,123 475.5,115 484.5,115" fill="#1f4e79"/>
+    <line x1="240" y1="189" x2="240" y2="214"/>
+    <polygon points="240,219 235.5,211 244.5,211" fill="#1f4e79"/>
+    <line x1="480" y1="189" x2="480" y2="214"/>
+    <polygon points="480,219 475.5,211 484.5,211" fill="#1f4e79"/>
+  </g>
+  <text x="360" y="314" font-size="12" fill="#6b7a8a" text-anchor="middle">承上启下：使应用开发独立于计算机硬件和操作系统，并能在不同系统上运行相同应用功能</text>
+</svg>
+<figcaption>中间件的位置（据教材图 2-8 重绘）</figcaption></figure><p>中间件按在分布式系统中承担的职责分为 8 类：</p><table class="tbl"><thead><tr><th>类型</th><th>职责</th><th>代表产品/要点</th></tr></thead><tbody><tr><td>通信处理（消息）中间件</td><td>实现可靠、高效、实时的跨平台数据传输</td><td><b>市面上销售额最大</b>；BEA eLink、<b>IBM MQSeries</b>、TongLINK</td></tr><tr><td>事务处理（交易）中间件</td><td>大量事务在多服务器上实时并发、负载平衡调度、故障恢复与自动切换</td><td><b>BEA Tuxedo</b> 由此闻名</td></tr><tr><td>数据存取管理中间件</td><td>网络上虚拟缓冲存取、格式转换、解压等</td><td>面向集中存放的各类数据</td></tr><tr><td>Web 服务器中间件</td><td>弥补浏览器会话能力差、不擅长数据写入、受 HTTP 限制等不足</td><td>如 SilverStream 产品</td></tr><tr><td>安全中间件</td><td>解决安全保密问题，适应灵活多变的安全要求</td><td>军政商部门须用国产产品</td></tr><tr><td>跨平台和架构的中间件</td><td>集成不同系统平台上的构件或新老版本构件</td><td><b>CORBA 功能最强但庞大</b>；JavaBeans 灵活简单适合浏览器；COM+ 适合 Windows</td></tr><tr><td>专用平台中间件</td><td>为特定应用领域建立参考模式、架构与构件库</td><td>如电子商务、网站领域</td></tr><tr><td>网络中间件</td><td>网管、接入、网络测试、虚拟社区和虚拟缓冲等</td><td>当前热门研发方向</td></tr></tbody></table><p>两个典型产品 ⭐【易错：产品与类型对应】：<b>IBM MQSeries 是消息处理中间件</b>，由信息传输系统和应用程序接口组成，资源是<b>消息和队列</b>，关键是<b>异步消息处理保证可靠传输</b>（网络不可靠或应用忙/故障时信息不丢失、不阻塞）；<b>BEA Tuxedo 是交易中间件</b>，支持多数据库协调更新并确保数据完整性，能持续监视并排除故障构件保证<b>不间断访问</b>，可按负载自动启停应用服务实现负载均衡，借助 <b>DDR（数据依赖路由）</b>选择消息路由。</p><h4>6. 软件构件</h4><p><b>构件（组件）是一个自包容、可复用的程序集</b>，整体向外提供统一访问接口，外部只能通过接口访问而不能直接操作内部。<b>两个最重要特性：自包容与可重用</b> ⭐。 <b>构件组装模型</b>：需求分析定义功能后，设计构件组装结构（系统划分为构件集合、明确关系），再独立开发/重用/购买构件，最后组装、测试发布。开发过程：<b>设计构件组装 → 建立构件库 → 构建应用软件 → 测试与发布</b>。优点：自包容使扩展容易、重用降低成本、粒度小便于团队并行独立开发；缺点：依赖经验丰富的架构设计师、为重用可能牺牲性能、学习成本高、<b>第三方构件库质量难以控制</b>。 主流商用构件标准规范 ⭐：</p><table class="tbl"><thead><tr><th>标准</th><th>提出方</th><th>核心内容</th></tr></thead><tbody><tr><td>CORBA</td><td>OMG</td><td>三层：<b>对象请求代理 ORB</b>（分布对象的「软总线」，实现对象间通信互操作）、公共对象服务（并发、名字、事务、安全等）、公共设施（构件框架与业务协作规则）；CCM 构件模型含抽象构件模型、构件容器结构、构件配置和打包规范</td></tr><tr><td>J2EE</td><td>Sun</td><td>支持 <b>RMI 和 IIOP</b>；服务器端形式有 Servlet、JSP、<b>EJB</b>；<b>EJB 是业务逻辑层的中间件技术</b>，给出服务器端分布构件规范（构件、容器接口、打包配置），Bean 分会话 Bean（维护会话）和实体 Bean（处理事务），通常由 Servlet 负责客户端通信、访问 EJB、经 JSP 生成页面返回</td></tr><tr><td>DNA 2000</td><td>Microsoft</td><td>基于 Windows 2000 的分布计算架构，融合事务处理、可伸缩性、异步消息队列和集群；<b>DCOM/COM/COM+</b> 将 COM、DCOM、MTS 功能统一，提供负载均衡、内存数据库、对象池、构件管理配置等服务</td></tr></tbody></table><h4>7. 应用软件</h4><p>应用软件按开发方式和适用范围分为<b>通用应用软件</b>（文字处理、电子表格、图形图像、媒体播放、网络通信、演示、信息检索、个人信息管理、游戏等，如 Word、Excel、Photoshop、PowerPoint）和<b>专用（定制）应用软件</b>（按特定领域要求专门开发，如超市销售管理、集成制造、教务管理、医院信息系统，专用性强、成本高、价格贵）。广泛使用的应用软件共同特点：<b>替代现实世界已有工具且更方便有效；能完成已有工具很难甚至不可能完成的任务</b>。</p></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>6</td><td>文件物理结构与空闲管理</td><td>连续（连续块）、链接（指针串联）、索引（索引表）；空闲区表适用连续结构、位示图适合各种结构、成组链接为 UNIX 采用</td><td>位示图 <b>0 空闲 1 占用</b>；硬链接指向同一索引结点，符号链接按路径映射可跨文件系统</td></tr><tr><td>5</td><td>数据库设计 6 阶段与分布式 4 层</td><td>需求 → 概念（E-R）→ 逻辑（转数据模型）→ 物理 → 应用程序设计 → 运行维护；分布式 4 层：全局外层/全局概念层/局部概念层/局部内层</td><td>全局概念层含<b>分片模式与分配模式</b>；概念结构设计与 DBMS 无关</td></tr><tr><td>4</td><td>操作系统特征与分类</td><td>四特征：并发、共享、虚拟、不确定；分时四特点：多路、独立、交互、及时</td><td>嵌入式 OS 五特点：微型化、可定制、实时、可靠、<b>易移植（HAL+BSP）</b></td></tr><tr><td>8</td><td>构件与标准</td><td>构件两特性：自包容、可重用；CORBA 三层含 ORB「软总线」；EJB 属<b>业务逻辑层</b>中间件</td><td>会话 Bean 维护会话、实体 Bean 处理事务；构件化有第三方质量不可控风险</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>4.</b> 在数据库设计过程中，将 E-R 图转换为指定数据模型、确定完整性约束和用户视图的工作属于（ ）。</p></div><div class="quiz"><p class="q"><b>5.</b> 关于文件的物理结构与空闲空间管理，下列说法错误的是（ ）。</p></div><div class="quiz"><p class="q"><b>7.</b> 嵌入式系统软件通常采用层次化结构，其中硬件抽象（HAL）和板级支持包（BSP）位于（ ）。</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>4.</b> <b>C</b>。逻辑结构设计阶段确定数据模型，将 E-R 图转换为指定数据模型，确定完整性约束和用户视图。</p><p><b>5.</b> <b>D</b>。位示图中 0 表示空闲、1 表示占用，D 项正好说反。</p><p><b>7.</b> <b>B</b>。抽象层由硬件抽象（HAL）和板级支持包（BSP）组成，为上层提供虚拟硬件资源与驱动支持。</p></div></details></section>
+  <footer>第 02 章 · 2.3 计算机软件 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="2.2计算机硬件精讲.html">2.2计算机硬件</a>　下一讲：<a href="2.4嵌入式系统及软件精讲.html">2.4嵌入式系统及软件</a></footer>
+</div>
+</body>
+</html>

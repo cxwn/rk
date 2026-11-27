@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>13.4 数据访问层设计 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#78350f;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#422006 0%,#78350f 55%,#a16207 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 13 章 · 第 4 讲</div>
+    <h1>13.4 数据访问层设计</h1>
+    <p class="sub">访问模式；ORM/Hibernate/CMP2.0；XML Schema；事务；连接管理 13.4.1～13.4.6 五种模式；DAO与DTO；ACID；工厂与连接池</p>
+    <div class="tags"><span class="tag">考点精讲</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">13.4</span>数据访问层设计</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><h4>13.4.1 五种数据访问模式</h4><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 560" width="720" height="560">
+  <rect width="720" height="560" fill="#ffffff"/>
+  <text x="360" y="34" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="22" font-weight="bold" fill="#22303f">五种数据访问模式的边界与职责（重绘图13-11～13-13并归纳）</text>
+  <rect x="40" y="66" width="200" height="108" rx="9" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="140" y="96" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="18" font-weight="bold" fill="#1f4e79">1 在线访问</text>
+  <text x="140" y="124" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="14" fill="#22303f">占用数据库连接</text>
+  <text x="140" y="149" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="14" fill="#22303f">操作持续访问数据源</text>
+  <rect x="260" y="66" width="200" height="108" rx="9" fill="#fdf0e6" stroke="#c05621" stroke-width="1.5"/>
+  <text x="360" y="96" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="18" font-weight="bold" fill="#c05621">2 DAO</text>
+  <text x="360" y="124" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="14" fill="#22303f">封装数据源访问逻辑</text>
+  <text x="360" y="149" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="14" fill="#22303f">分离业务与持久化</text>
+  <rect x="480" y="66" width="200" height="108" rx="9" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.5"/>
+  <text x="580" y="96" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="18" font-weight="bold" fill="#4a6130">3 DTO</text>
+  <text x="580" y="124" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="14" fill="#22303f">跨进程 / 网络搬数据</text>
+  <text x="580" y="149" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="14" fill="#22303f">不包含具体业务逻辑</text>
+  <rect x="150" y="230" width="200" height="108" rx="9" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.5"/>
+  <text x="250" y="260" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="18" font-weight="bold" fill="#4a6130">4 离线数据模式</text>
+  <text x="250" y="288" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="14" fill="#22303f">按预定义结构保存</text>
+  <text x="250" y="313" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="14" fill="#22303f">操作独立于后台连接</text>
+  <rect x="370" y="230" width="200" height="108" rx="9" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="470" y="260" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="18" font-weight="bold" fill="#1f4e79">5 O/R Mapping</text>
+  <text x="470" y="288" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="14" fill="#22303f">对象与关系记录互转</text>
+  <text x="470" y="313" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="14" fill="#22303f">减少重复CRUD代码</text>
+  <rect x="52" y="390" width="616" height="132" rx="10" fill="#eaf1f8" stroke="#6b7a8a" stroke-width="1.2"/>
+  <text x="76" y="420" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="16" font-weight="bold" fill="#1f4e79">DAO典型四组件</text>
+  <rect x="78" y="442" width="126" height="46" rx="6" fill="#ffffff" stroke="#1f4e79"/>
+  <text x="141" y="471" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="14" fill="#22303f">DAO工厂类</text>
+  <rect x="226" y="442" width="126" height="46" rx="6" fill="#ffffff" stroke="#1f4e79"/>
+  <text x="289" y="471" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="14" fill="#22303f">DAO接口</text>
+  <rect x="374" y="442" width="126" height="46" rx="6" fill="#ffffff" stroke="#1f4e79"/>
+  <text x="437" y="471" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="14" fill="#22303f">具体实现类</text>
+  <rect x="522" y="442" width="126" height="46" rx="6" fill="#ffffff" stroke="#1f4e79"/>
+  <text x="585" y="471" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="14" fill="#22303f">数据传输对象</text>
+  <text x="360" y="546" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="14" fill="#c05621">易错：DAO负责“怎么存取”，DTO负责“怎么搬运”，二者不能混为一谈</text>
+</svg>
+<figcaption>五种数据访问模式</figcaption></figure><table class="tbl"><thead><tr><th>模式</th><th>核心问题</th><th>必记结论</th></tr></thead><tbody><tr><td>在线访问</td><td>如何持续操作后台数据源</td><td>占用连接，每次操作经连接交互</td></tr><tr><td>DAO</td><td>如何封装持久化细节</td><td>工厂、接口、具体实现、DTO四组件</td></tr><tr><td>DTO</td><td>如何减少跨边界多次细粒度读取</td><td>跨进程/网络的数据容器，不含具体业务逻辑</td></tr><tr><td>离线数据模式</td><td>无持续连接时怎样操作</td><td>数据按预定义结构保存，独立于后台连接与数据源</td></tr><tr><td>O/R Mapping</td><td>对象模型与关系模型怎样转换</td><td>对象↔记录，减少重复CRUD与SQL处理</td></tr></tbody></table><p>DTO可用内置集合或自定义强类型类：前者通用、代码少但类型检查弱；后者编译期安全但编码量大。代码生成和带类型信息的集合试图兼顾两者。</p><h4>13.4.2 工厂模式与ORM/Hibernate</h4><p>工厂模式定义创建对象的接口，让子类/工厂决定实例化哪种实现。数据访问中先抽象DataAccess，再由DataAccessFactory按数据库类型返回SQL Server、Oracle或OleDb实现，客户端只依赖统一接口。 ⭐【易错】换数据库只改配置的前提是未使用特定数据库专有函数；在业务代码中写数据库方言会破坏可移植性。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" width="720" height="480">
+  <rect width="720" height="480" fill="#ffffff"/>
+  <text x="360" y="34" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="22" font-weight="bold" fill="#22303f">Hibernate对象关系映射架构（重绘图13-14）</text>
+  <rect x="252" y="62" width="216" height="58" rx="8" fill="#eaf1f8" stroke="#1f4e79" stroke-width="2"/>
+  <text x="360" y="99" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="19" font-weight="bold" fill="#1f4e79">应用程序</text>
+  <line x1="360" y1="120" x2="360" y2="143" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="360,151 355.5,143 364.5,143" fill="#1f4e79"/>
+  <rect x="252" y="154" width="216" height="58" rx="8" fill="#f3f6ee" stroke="#8aa15c" stroke-width="2"/>
+  <text x="360" y="191" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="19" font-weight="bold" fill="#4a6130">持久对象</text>
+  <line x1="360" y1="212" x2="360" y2="235" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="360,243 355.5,235 364.5,235" fill="#1f4e79"/>
+  <rect x="208" y="246" width="304" height="82" rx="10" fill="#fdf0e6" stroke="#c05621" stroke-width="2"/>
+  <text x="360" y="279" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="21" font-weight="bold" fill="#c05621">Hibernate</text>
+  <text x="360" y="307" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="14" fill="#22303f">轻量级封装JDBC · 查询与恢复 · 持久化服务</text>
+  <rect x="34" y="162" width="142" height="66" rx="8" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="105" y="190" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="16" font-weight="bold" fill="#1f4e79">Hibernate属性</text>
+  <text x="105" y="214" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="13" fill="#22303f">连接等配置</text>
+  <rect x="544" y="162" width="142" height="66" rx="8" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="615" y="190" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="16" font-weight="bold" fill="#1f4e79">XML映射</text>
+  <text x="615" y="214" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="13" fill="#22303f">Java类与数据表映射</text>
+  <line x1="176" y1="195" x2="196" y2="252" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="200,260 192,254 200,250" fill="#1f4e79"/>
+  <line x1="544" y1="195" x2="524" y2="252" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="520,260 520,250 528,254" fill="#1f4e79"/>
+  <line x1="360" y1="328" x2="360" y2="351" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="360,359 355.5,351 364.5,351" fill="#1f4e79"/>
+  <rect x="252" y="362" width="216" height="64" rx="8" fill="#f3f6ee" stroke="#8aa15c" stroke-width="2"/>
+  <text x="360" y="402" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="20" font-weight="bold" fill="#4a6130">关系数据库</text>
+  <text x="360" y="456" text-anchor="middle" font-family="Microsoft YaHei, 微软雅黑, sans-serif" font-size="14" fill="#6b7a8a">轻型体系：应用提供JDBC连接并管理事务；全面体系：Hibernate屏蔽JDBC/JTA细节</text>
+</svg>
+<figcaption>Hibernate对象关系映射架构</figcaption></figure><p>Hibernate是开源ORM框架，对JDBC做轻量级对象封装，提供Java类到数据表映射及查询恢复机制。轻型体系中应用提供JDBC连接并自管事务；全面体系中Hibernate屏蔽JDBC/JTA细节。ORM还可借助Cache调优，但不等于任何场景都性能更好。</p><h4>13.4.3 XML Schema</h4><p>XML Schema描述XML文档的合法结构、内容与限制，使用XML自身语法、命名空间和丰富数据类型，能力扩展自DTD。</p><table class="tbl"><thead><tr><th>规范部分</th><th>内容</th><th>记忆点</th></tr></thead><tbody><tr><td>Part 0：Primer</td><td>非标准化的入门说明</td><td>快速理解</td></tr><tr><td>Part 1：Structures</td><td>文档结构与内容限制</td><td>结构</td></tr><tr><td>Part 2：Datatypes</td><td>内嵌及自定义数据类型</td><td>类型</td></tr></tbody></table><p>特点：<b>数据类型丰富、支持继承与复用、紧密结合Namespace</b>。simpleType/complexType可定义新类型；DTD不具备同等丰富的类型与继承能力。</p><h4>13.4.4 事务处理设计</h4><p>事务是一组要么全部成功、要么全部不执行的操作；成功则commit，任一步失败则rollback。⭐【重点】【高频考点】ACID必须按标准含义掌握：</p><table class="tbl"><thead><tr><th>特性</th><th>必须记住的结论</th><th>例子</th></tr></thead><tbody><tr><td>原子性 Atomicity</td><td>全部完成或全部撤销，不能只执行一半</td><td>转账扣款与入账同成败</td></tr><tr><td>一致性 Consistency</td><td>事务把数据从一个有效状态带到另一个有效状态，约束不破坏</td><td>转账前后总额一致</td></tr><tr><td>隔离性 Isolation</td><td>并发执行互不干扰，中间状态受隔离级别约束</td><td>他人不能看到半笔转账</td></tr><tr><td>持久性 Durability</td><td>一旦提交，结果即使遇故障也应保存</td><td>重启后转账结果仍在</td></tr></tbody></table><div class="card mnemonic"><p><span class="tagline">助记</span>　A全做、C守规、I不扰、D久存。</p></div><p>J2EE常见JDBC、JTA、容器管理事务，不应在同一流程中随意混用或嵌套，事务应尽量短。JDBC组合多条SQL要先<code>setAutoCommit(false)</code>，成功<code>commit()</code>、异常<code>rollback()</code>。JTA三接口为UserTransaction、TransactionManager、Transaction，共有commit/rollback等操作；UserTransaction负责事务划分，TransactionManager偏上下文管理。</p><h4>13.4.5 连接对象管理设计</h4><p>数据库连接是昂贵共享资源，连接池在初始化时创建一批连接，请求时分配空闲连接，用毕归还而非真正关闭，减少频繁建立/释放的开销。分配时标记状态，释放时按使用策略回池。 举例：连接池像共享会议室，使用者退房交还钥匙，不是每次散会都拆房再重建。连接复用必须防止把未提交事务或脏状态带给下一个使用者。</p></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>16</td><td>工厂与移植</td><td>统一接口隔离数据库具体类</td><td>使用专有SQL仍会破坏数据库无关性</td></tr><tr><td>15</td><td>DAO与DTO</td><td>DAO封装存取，DTO跨边界搬运数据</td><td>DTO不应包含具体业务逻辑</td></tr><tr><td>18</td><td>ACID</td><td>全做、守规、不扰、久存</td><td>持久性针对已提交结果，不是失败事务仍正确</td></tr><tr><td>19</td><td>连接池</td><td>用毕归还不关闭，减少创建释放成本</td><td>归还前要清理事务与会话状态</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>1.</b> 在典型四层架构中，负责封装SQL、对象关系转换和数据库连接管理的是哪一层？</p></div><div class="quiz"><p class="q"><b>10.</b> 某对象只承载跨网络传输的数据，不含具体业务逻辑；另一对象封装特定数据库CRUD。二者分别是什么？</p></div><div class="quiz"><p class="q"><b>11.</b> 已提交事务在系统故障后仍应保留结果，体现ACID中的哪种特性？</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>1.</b> C。数据访问层封装持久化细节，数据层才是实际保存数据的数据库或文件。</p><p><b>10.</b> A。DTO是跨边界数据容器，DAO封装具体数据源访问逻辑。</p><p><b>11.</b> D。持久性保证提交后的结果在故障后仍能保存和恢复。</p></div></details></section>
+  <footer>第 13 章 · 13.4 数据访问层设计 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="13.3中间层架构设计精讲.html">13.3中间层架构设计</a>　下一讲：<a href="13.5数据架构规划与设计精讲.html">13.5数据架构规划与设计</a></footer>
+</div>
+</body>
+</html>

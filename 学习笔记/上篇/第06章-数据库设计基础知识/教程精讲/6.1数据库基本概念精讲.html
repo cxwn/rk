@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6.1 数据库基本概念 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#15803d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#166534 0%,#15803d 55%,#22c55e 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 06 章 · 第 1 讲</div>
+    <h1>6.1 数据库基本概念</h1>
+    <p class="sub">数据库定义、发展阶段；DB、DBS、DBMS；分布式、并行、数据仓库与挖掘 6.1、6.1.1；分类见第五板块；层次、网状、关系及第三代数据库系统 6.1.2；DBMS 定义、范围、功能及特点 6.1、6.1.3；物理/逻辑/视图层；外/概念/内模式；体系结构 6.1.4，图 6-1</p>
+    <div class="tags"><span class="tag">考点精讲</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">6.1</span>数据库基本概念</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><p><b>1. 数据、数据库与数据库系统</b> ⭐【重点】 数据是描述事物的符号记录，信息是具有特定释义和意义的数据；简单说，<b>数据是载体，信息是数据表达的含义</b>。</p><div class="card quote"><p><span class="tagline">要点</span>　教材原文：数据库是统一管理的、长期储存在计算机内的，有组织的相关数据的集合。</p></div><table class="tbl"><thead><tr><th>概念</th><th>一句话区分</th><th>举例</th></tr></thead><tbody><tr><td>DB（数据库）</td><td>长期存储、统一管理的相关数据集合</td><td>图书管理系统中的读者、图书、借阅数据</td></tr><tr><td>DBMS（数据库管理系统）</td><td>组织、存储、管理和访问 DB 的核心系统软件</td><td>MySQL、Oracle 等软件</td></tr><tr><td>DBS（数据库系统）</td><td>采用数据库技术的完整计算机系统，范围最大</td><td>DB＋DBMS＋应用程序＋硬件＋人员等</td></tr></tbody></table><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="380" fill="#ffffff"/>
+  <text x="360" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f4e79">数据库系统组成与数据管理三阶段</text>
+  <rect x="40" y="50" width="640" height="145" rx="10" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="60" y="76" font-size="16" font-weight="bold" fill="#1f4e79">数据库系统 DBS（完整系统）</text>
+  <rect x="75" y="98" width="160" height="65" rx="7" fill="#ffffff" stroke="#1f4e79"/>
+  <text x="155" y="124" text-anchor="middle" font-size="16" font-weight="bold" fill="#22303f">DB</text>
+  <text x="155" y="148" text-anchor="middle" font-size="13" fill="#6b7a8a">有组织的相关数据</text>
+  <rect x="280" y="98" width="160" height="65" rx="7" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="360" y="124" text-anchor="middle" font-size="16" font-weight="bold" fill="#c05621">DBMS</text>
+  <text x="360" y="148" text-anchor="middle" font-size="13" fill="#22303f">核心系统软件</text>
+  <rect x="485" y="98" width="160" height="65" rx="7" fill="#ffffff" stroke="#6b7a8a"/>
+  <text x="565" y="122" text-anchor="middle" font-size="14" font-weight="bold" fill="#22303f">应用、硬件、人员</text>
+  <text x="565" y="148" text-anchor="middle" font-size="13" fill="#6b7a8a">共同组成运行环境</text>
+  <rect x="30" y="240" width="195" height="105" rx="8" fill="#f6f9fc" stroke="#6b7a8a"/>
+  <text x="127" y="270" text-anchor="middle" font-size="17" font-weight="bold" fill="#22303f">人工管理</text>
+  <text x="127" y="298" text-anchor="middle" font-size="13" fill="#6b7a8a">数据面向单个程序</text>
+  <text x="127" y="323" text-anchor="middle" font-size="13" fill="#6b7a8a">不长期保存、独立性差</text>
+  <line x1="225" y1="292" x2="254" y2="292" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="262,292 254,287.5 254,296.5" fill="#1f4e79"/>
+  <rect x="265" y="240" width="195" height="105" rx="8" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="362" y="270" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f4e79">文件系统</text>
+  <text x="362" y="298" text-anchor="middle" font-size="13" fill="#22303f">按文件名长期存取</text>
+  <text x="362" y="323" text-anchor="middle" font-size="13" fill="#6b7a8a">文件孤立、冗余、不一致</text>
+  <line x1="460" y1="292" x2="489" y2="292" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="497,292 489,287.5 489,296.5" fill="#1f4e79"/>
+  <rect x="500" y="240" width="190" height="105" rx="8" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="595" y="270" text-anchor="middle" font-size="17" font-weight="bold" fill="#4a6130">数据库系统</text>
+  <text x="595" y="298" text-anchor="middle" font-size="13" fill="#22303f">结构化、共享、独立</text>
+  <text x="595" y="323" text-anchor="middle" font-size="13" fill="#4a6130">DBMS 统一控制</text>
+</svg>
+<figcaption>数据库系统组成与数据管理三阶段</figcaption></figure><p>数据管理经历<b>人工管理 → 文件系统 → 数据库系统</b>。数据库系统相对文件系统的核心进步是：数据面向整个应用系统、充分共享、冗余减少、独立性提高，并由 DBMS 统一保证完整性、一致性和安全性。</p><table class="tbl"><thead><tr><th>阶段</th><th>数据保存与共享</th><th>主要短板</th></tr></thead><tbody><tr><td>人工管理</td><td>数据通常不长期保存，一组数据对应一个程序</td><td>程序与数据不独立，重复数据多</td></tr><tr><td>文件系统</td><td>可长期保存、按文件名访问，有一定共享</td><td>文件孤立、冗余大、易不一致，联系靠程序维护</td></tr><tr><td>数据库系统</td><td>数据结构化、共享、交叉访问，集中控制</td><td>需要 DBMS 与专业设计、运维支持</td></tr></tbody></table><p><b>2. 数据模型</b> ⭐【重点】【高频考点】</p><div class="card quote"><p><span class="tagline">要点</span>　教材原文：数据模型的三要素是数据结构、数据操作和数据的约束条件。</p></div><table class="tbl"><thead><tr><th>要素</th><th>描述什么</th><th>记忆抓手</th></tr></thead><tbody><tr><td>数据结构</td><td>对象类型及其联系，描述系统静态特性</td><td>数据“长什么样”</td></tr><tr><td>数据操作</td><td>检索、插入、删除、修改及规则，描述动态特性</td><td>能对数据“做什么”</td></tr><tr><td>约束条件</td><td>完整性规则，保证数据正确、有效、相容</td><td>数据“必须守什么规矩”</td></tr></tbody></table><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="430" fill="#ffffff"/>
+  <text x="360" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f4e79">数据模型三要素与典型数据模型</text>
+  <rect x="30" y="50" width="200" height="100" rx="8" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="130" y="83" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f4e79">数据结构</text>
+  <text x="130" y="110" text-anchor="middle" font-size="14" fill="#22303f">对象类型及联系</text>
+  <text x="130" y="133" text-anchor="middle" font-size="13" fill="#6b7a8a">静态特性</text>
+  <rect x="260" y="50" width="200" height="100" rx="8" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="360" y="83" text-anchor="middle" font-size="17" font-weight="bold" fill="#c05621">数据操作</text>
+  <text x="360" y="110" text-anchor="middle" font-size="14" fill="#22303f">增删改查及规则</text>
+  <text x="360" y="133" text-anchor="middle" font-size="13" fill="#6b7a8a">动态特性</text>
+  <rect x="490" y="50" width="200" height="100" rx="8" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="590" y="83" text-anchor="middle" font-size="17" font-weight="bold" fill="#4a6130">约束条件</text>
+  <text x="590" y="110" text-anchor="middle" font-size="14" fill="#22303f">完整性规则集合</text>
+  <text x="590" y="133" text-anchor="middle" font-size="13" fill="#6b7a8a">正确、有效、相容</text>
+  <rect x="30" y="185" width="200" height="215" rx="8" fill="#fbfdff" stroke="#1f4e79"/>
+  <text x="130" y="213" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f4e79">层次模型：树</text>
+  <rect x="85" y="232" width="90" height="34" rx="4" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="130" y="254" text-anchor="middle" font-size="13" fill="#22303f">根结点</text>
+  <line x1="130" y1="266" x2="130" y2="290" stroke="#6b7a8a" stroke-width="1.4"/>
+  <line x1="80" y1="290" x2="180" y2="290" stroke="#6b7a8a" stroke-width="1.4"/>
+  <line x1="80" y1="290" x2="80" y2="307" stroke="#6b7a8a" stroke-width="1.4"/>
+  <line x1="180" y1="290" x2="180" y2="307" stroke="#6b7a8a" stroke-width="1.4"/>
+  <rect x="45" y="307" width="70" height="34" rx="4" fill="#ffffff" stroke="#6b7a8a"/>
+  <rect x="145" y="307" width="70" height="34" rx="4" fill="#ffffff" stroke="#6b7a8a"/>
+  <text x="80" y="329" text-anchor="middle" font-size="12" fill="#22303f">子结点</text>
+  <text x="180" y="329" text-anchor="middle" font-size="12" fill="#22303f">子结点</text>
+  <text x="130" y="374" text-anchor="middle" font-size="13" fill="#6b7a8a">非根结点仅一个双亲</text>
+  <rect x="260" y="185" width="200" height="215" rx="8" fill="#fbfdff" stroke="#1f4e79"/>
+  <text x="360" y="213" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f4e79">网状模型：图</text>
+  <line x1="340" y1="266" x2="305" y2="307" stroke="#6b7a8a" stroke-width="1.4"/>
+  <line x1="380" y1="266" x2="415" y2="307" stroke="#6b7a8a" stroke-width="1.4"/>
+  <line x1="345" y1="324" x2="375" y2="324" stroke="#6b7a8a" stroke-width="1.4"/>
+  <rect x="320" y="232" width="80" height="34" rx="4" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="360" y="254" text-anchor="middle" font-size="13" fill="#22303f">结点 A</text>
+  <rect x="270" y="307" width="75" height="34" rx="4" fill="#ffffff" stroke="#6b7a8a"/>
+  <text x="307" y="329" text-anchor="middle" font-size="13" fill="#22303f">结点 B</text>
+  <rect x="375" y="307" width="75" height="34" rx="4" fill="#ffffff" stroke="#6b7a8a"/>
+  <text x="412" y="329" text-anchor="middle" font-size="13" fill="#22303f">结点 C</text>
+  <text x="360" y="374" text-anchor="middle" font-size="13" fill="#6b7a8a">允许多个双亲</text>
+  <rect x="490" y="185" width="200" height="215" rx="8" fill="#fbfdff" stroke="#1f4e79"/>
+  <text x="590" y="213" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f4e79">关系模型：二维表</text>
+  <rect x="515" y="235" width="150" height="105" fill="#ffffff" stroke="#1f4e79"/>
+  <rect x="515" y="235" width="150" height="35" fill="#1f4e79"/>
+  <line x1="590" y1="235" x2="590" y2="340" stroke="#1f4e79"/>
+  <line x1="515" y1="270" x2="665" y2="270" stroke="#1f4e79"/>
+  <line x1="515" y1="305" x2="665" y2="305" stroke="#1f4e79"/>
+  <text x="552" y="258" text-anchor="middle" font-size="12" fill="#ffffff">学号</text>
+  <text x="627" y="258" text-anchor="middle" font-size="12" fill="#ffffff">姓名</text>
+  <text x="552" y="293" text-anchor="middle" font-size="12" fill="#22303f">S1</text>
+  <text x="627" y="293" text-anchor="middle" font-size="12" fill="#22303f">小林</text>
+  <text x="552" y="328" text-anchor="middle" font-size="12" fill="#22303f">S2</text>
+  <text x="627" y="328" text-anchor="middle" font-size="12" fill="#22303f">小周</text>
+  <text x="590" y="374" text-anchor="middle" font-size="13" fill="#6b7a8a">实体与联系都用关系表示</text>
+</svg>
+<figcaption>数据模型三要素与层次、网状、关系模型</figcaption></figure><p>层次模型用树表示联系，除根结点外每个结点<b>有且仅有一个双亲</b>；网状模型允许多个无双亲结点、一个结点有多个双亲，是更一般的结构。二者都用存取路径表示联系，采用导航式数据操纵。网状模型表达多对多时也要引入联结记录。 <b>3. DBMS 的功能与数据控制</b> ⭐【重点】</p><table class="tbl"><thead><tr><th>功能</th><th>关键内容</th></tr></thead><tbody><tr><td>数据定义</td><td>用 DDL 定义外模式、模式、内模式、完整性与安全权限，定义存入数据字典</td></tr><tr><td>数据库操作</td><td>用 DML 完成检索、插入、修改、删除</td></tr><tr><td>运行管理</td><td>并发控制、安全与完整性检查、日志、事务管理、自动恢复</td></tr><tr><td>组织存储管理</td><td>管理数据字典、用户数据和存取路径，提高空间利用率与存取效率</td></tr><tr><td>建立与维护</td><td>初始建立、数据转换、转储恢复、重组重构、性能监测分析</td></tr></tbody></table><p>DBMS 的四项数据控制可记为：<b>安全性防非法使用，完整性防不合语义的数据，并发控制防相互干扰，故障恢复把数据库带回一致状态</b>。恢复的基础是建立冗余数据。</p><div class="card mnemonic"><p><span class="tagline">助记</span>　DBMS 控制“四件事”——安、完、并、恢；安全管权限，完整管正确，并发管协调，恢复管兜底。</p></div><p><b>4. 三级模式与两级映像</b> ⭐【重点】【高频考点】【易错】</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 535" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="535" fill="#ffffff"/>
+  <text x="360" y="28" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f4e79">数据库三级模式、两级映像（重绘图 6-1）</text>
+  <text x="26" y="132" font-size="14" font-weight="bold" fill="#6b7a8a">视图层</text>
+  <text x="26" y="300" font-size="14" font-weight="bold" fill="#6b7a8a">逻辑层</text>
+  <text x="26" y="425" font-size="14" font-weight="bold" fill="#6b7a8a">物理层</text>
+  <rect x="120" y="45" width="160" height="38" rx="6" fill="#f6f9fc" stroke="#6b7a8a"/>
+  <text x="200" y="70" text-anchor="middle" font-size="14" fill="#22303f">用户组 A</text>
+  <rect x="440" y="45" width="160" height="38" rx="6" fill="#f6f9fc" stroke="#6b7a8a"/>
+  <text x="520" y="70" text-anchor="middle" font-size="14" fill="#22303f">用户组 B</text>
+  <line x1="200" y1="83" x2="200" y2="89" stroke="#1f4e79" stroke-width="1.5"/>
+  <polygon points="200,97 195.5,89 204.5,89" fill="#1f4e79"/>
+  <line x1="520" y1="83" x2="520" y2="89" stroke="#1f4e79" stroke-width="1.5"/>
+  <polygon points="520,97 515.5,89 524.5,89" fill="#1f4e79"/>
+  <rect x="100" y="100" width="200" height="60" rx="7" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="200" y="126" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f4e79">外模式 A</text>
+  <text x="200" y="149" text-anchor="middle" font-size="13" fill="#6b7a8a">外部视图：用户的局部数据</text>
+  <rect x="420" y="100" width="200" height="60" rx="7" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="520" y="126" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f4e79">外模式 B</text>
+  <text x="520" y="149" text-anchor="middle" font-size="13" fill="#6b7a8a">外模式可以有多个</text>
+  <line x1="200" y1="160" x2="200" y2="225" stroke="#c05621" stroke-width="1.5"/>
+  <line x1="200" y1="225" x2="250" y2="225" stroke="#c05621" stroke-width="1.5"/>
+  <line x1="250" y1="225" x2="250" y2="249" stroke="#c05621" stroke-width="1.5"/>
+  <polygon points="250,257 245.5,249 254.5,249" fill="#c05621"/>
+  <text x="188" y="203" text-anchor="end" font-size="12" fill="#c05621">外/概映像 A</text>
+  <line x1="520" y1="160" x2="520" y2="225" stroke="#c05621" stroke-width="1.5"/>
+  <line x1="520" y1="225" x2="470" y2="225" stroke="#c05621" stroke-width="1.5"/>
+  <line x1="470" y1="225" x2="470" y2="249" stroke="#c05621" stroke-width="1.5"/>
+  <polygon points="470,257 465.5,249 474.5,249" fill="#c05621"/>
+  <text x="532" y="203" font-size="12" fill="#c05621">外/概映像 B</text>
+  <rect x="170" y="260" width="380" height="70" rx="7" fill="#fdf0e6" stroke="#c05621" stroke-width="1.7"/>
+  <text x="360" y="289" text-anchor="middle" font-size="18" font-weight="bold" fill="#c05621">概念模式（模式）</text>
+  <text x="360" y="315" text-anchor="middle" font-size="13" fill="#22303f">全部数据的逻辑结构、联系与约束</text>
+  <line x1="360" y1="330" x2="360" y2="379" stroke="#8aa15c" stroke-width="1.6"/>
+  <polygon points="360,387 355.5,379 364.5,379" fill="#8aa15c"/>
+  <text x="375" y="360" font-size="12" fill="#4a6130">概念/内模式映像 → 物理数据独立性</text>
+  <rect x="220" y="390" width="280" height="60" rx="7" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.7"/>
+  <text x="360" y="416" text-anchor="middle" font-size="17" font-weight="bold" fill="#4a6130">内模式（存储模式）</text>
+  <text x="360" y="439" text-anchor="middle" font-size="13" fill="#22303f">记录、索引与文件组织方式</text>
+  <line x1="360" y1="450" x2="360" y2="469" stroke="#1f4e79" stroke-width="1.5"/>
+  <polygon points="360,477 355.5,469 364.5,469" fill="#1f4e79"/>
+  <rect x="260" y="480" width="200" height="38" rx="6" fill="#1f4e79"/>
+  <text x="360" y="505" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">数据库（内部视图）</text>
+  <rect x="300" y="182" width="120" height="34" rx="5" fill="#fdf0e6"/>
+  <text x="360" y="204" text-anchor="middle" font-size="12" fill="#c05621">逻辑数据独立性</text>
+</svg>
+<figcaption>数据库三级模式、两级映像与数据独立性（重绘图6-1）</figcaption></figure><table class="tbl"><thead><tr><th>抽象层</th><th>对应模式</th><th>核心含义</th></tr></thead><tbody><tr><td>视图层</td><td>外模式（用户模式、子模式）</td><td>用户所见的数据库局部逻辑结构；可有多个</td></tr><tr><td>逻辑层</td><td>概念模式（模式）</td><td>全体数据的逻辑结构、联系及约束；通常一个，只描述“型”</td></tr><tr><td>物理层</td><td>内模式（存储模式）</td><td>记录、索引、文件组织等物理存储方式；通常一个</td></tr><tr><td>两级映像</td><td>保证的独立性</td><td>判断方法</td></tr><tr><td>外模式/概念模式映像</td><td>逻辑数据独立性</td><td>概念模式改变时，调整映像，外模式与应用程序可不变</td></tr><tr><td>概念模式/内模式映像</td><td>物理数据独立性</td><td>内模式或存储结构改变时，调整映像，概念模式可不变</td></tr></tbody></table><div class="card mnemonic"><p><span class="tagline">助记</span>　“外概保逻辑，概内保物理”——看谁变了仍不影响上层，就落到哪条映像上。</p></div></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>2</td><td>数据模型三要素</td><td>数据结构、数据操作、约束条件</td><td>数据模型不包括“数据字典”这一独立第四要素</td></tr><tr><td>3</td><td>三级模式数量</td><td>外模式可多个，概念模式和内模式通常各一个</td><td>视图层不等于只有一张视图</td></tr><tr><td>1</td><td>DB、DBMS、DBS</td><td>DBMS 是 DBS 的核心软件，DB 是数据集合，DBS 范围最大</td><td>不要把 DBMS 等同于整个 DBS</td></tr><tr><td>4</td><td>两级映像</td><td>外/概映像保逻辑独立，概/内映像保物理独立</td><td>改内模式对应物理独立，不是逻辑独立</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>1.</b> 某系统由数据库、数据库管理系统、应用程序、硬件及数据库管理员共同组成，该整体最准确的称谓是：</p></div><div class="quiz"><p class="q"><b>2.</b> 在不改变外模式和应用程序的情况下调整数据库的索引与文件组织，主要体现了：</p></div><div class="quiz"><p class="q"><b>7.</b> 将学生与课程之间的 M:N 选课联系转换为关系模式，通常应：</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>1.</b> C。DBS 是包含 DB、DBMS、应用、硬件和人员等的完整系统。</p><p><b>2.</b> A。内模式或存储结构改变而概念模式、外模式及应用可保持稳定，属于物理数据独立性。</p><p><b>7.</b> C。M:N 联系通常独立成关系，以双方码及联系属性描述，双方码共同构成主码。</p></div></details></section>
+  <footer>第 06 章 · 6.1 数据库基本概念 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a>下一讲：<a href="6.2关系数据库精讲.html">6.2关系数据库</a></footer>
+</div>
+</body>
+</html>

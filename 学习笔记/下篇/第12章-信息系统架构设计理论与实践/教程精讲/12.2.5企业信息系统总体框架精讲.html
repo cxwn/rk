@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>12.2.5 企业信息系统总体框架 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#0e7490;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#164e63 0%,#0e7490 55%,#06b6d4 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 12 章 · 第 6 讲</div>
+    <h1>12.2.5 企业信息系统总体框架</h1>
+    <p class="sub">本页内容出自《系统架构设计师教程（第 2 版）》第 12 章 12.2.5 小节，由主笔记整理。</p>
+    <div class="tags"><span class="tag">考点精讲</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">12.2.5</span>企业信息系统总体框架</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><p>⭐【重点】【高频考点】总体框架的四部分与管理金字塔对应；<b>业务系统和应用系统同在第二层</b>。</p><table class="tbl"><thead><tr><th>组成</th><th>管理层次</th><th>核心作用</th></tr></thead><tbody><tr><td>战略系统</td><td>第一层，战略管理</td><td>高层决策支持与企业战略规划；向业务系统提重组要求、向应用系统提集成要求</td></tr><tr><td>业务系统</td><td>第二层，战术管理</td><td>对业务过程/活动建模，以 BPR 优化流程，识别相对稳定数据</td></tr><tr><td>应用系统</td><td>第二层，战术管理</td><td>用 TPS、MIS、DSS、ES、OAS 等软件实现业务控制并提高运行效率</td></tr><tr><td>信息基础设施</td><td>第三层，运行管理</td><td>提供数据、技术和管理平台，支撑应用、战略及业务重组</td></tr></tbody></table><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 410" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="26" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f4e79">企业信息系统总体参考框架</text>
+  <rect x="190" y="52" width="340" height="66" rx="7" fill="#fdf0e6" stroke="#c05621" stroke-width="1.6"/>
+  <text x="360" y="80" text-anchor="middle" font-size="16" font-weight="bold" fill="#c05621">第一层：战略系统</text>
+  <text x="360" y="102" text-anchor="middle" font-size="11" fill="#22303f">战略规划 + 高层决策支持</text>
+  <text x="555" y="82" font-size="12" fill="#c05621">战略管理</text>
+  <rect x="65" y="160" width="270" height="82" rx="7" fill="#f3f6ee" stroke="#4a6130" stroke-width="1.6"/>
+  <text x="200" y="189" text-anchor="middle" font-size="16" font-weight="bold" fill="#4a6130">第二层：业务系统</text>
+  <text x="200" y="213" text-anchor="middle" font-size="11" fill="#22303f">业务建模 · BPR 流程优化</text>
+  <text x="200" y="232" text-anchor="middle" font-size="11" fill="#22303f">识别相对稳定数据</text>
+  <rect x="385" y="160" width="270" height="82" rx="7" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.6"/>
+  <text x="520" y="189" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f4e79">第二层：应用系统</text>
+  <text x="520" y="213" text-anchor="middle" font-size="11" fill="#22303f">TPS · MIS · DSS · ES · OAS</text>
+  <text x="520" y="232" text-anchor="middle" font-size="11" fill="#22303f">内部功能实现 + 外部界面</text>
+  <text x="360" y="148" text-anchor="middle" font-size="12" fill="#6b7a8a">战术管理：业务与应用同层</text>
+  <line x1="285" y1="118" x2="200" y2="149" stroke="#4a6130" stroke-width="1.5" fill="none"/>
+  <polygon points="197,157 196,147 205,151" fill="#4a6130"/>
+  <text x="215" y="134" text-anchor="middle" font-size="10" fill="#4a6130">重组要求</text>
+  <line x1="435" y1="118" x2="520" y2="149" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="523,157 515,151 524,147" fill="#1f4e79"/>
+  <text x="505" y="134" text-anchor="middle" font-size="10" fill="#1f4e79">集成要求</text>
+  <rect x="65" y="292" width="590" height="82" rx="7" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.6"/>
+  <text x="360" y="321" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f4e79">第三层：企业信息基础设施（EII）</text>
+  <text x="360" y="345" text-anchor="middle" font-size="12" fill="#22303f">技术基础设施 · 信息资源设施 · 管理基础设施</text>
+  <text x="360" y="364" text-anchor="middle" font-size="11" fill="#6b7a8a">数据、技术和管理平台支撑</text>
+  <text x="555" y="397" font-size="12" fill="#6b7a8a">运行管理</text>
+  <line x1="200" y1="292" x2="200" y2="253" stroke="#4a6130" stroke-width="1.5" fill="none"/>
+  <polygon points="200,245 195.5,253 204.5,253" fill="#4a6130"/>
+  <line x1="520" y1="292" x2="520" y2="253" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="520,245 515.5,253 524.5,253" fill="#1f4e79"/>
+  <text x="215" y="273" font-size="10" fill="#6b7a8a">灵活响应</text>
+  <text x="535" y="273" font-size="10" fill="#6b7a8a">数据支持</text>
+</svg>
+<figcaption>企业信息系统总体参考框架</figcaption></figure><p>企业信息基础设施（EII）分三类：<b>技术基础设施</b>（计算机、网络、系统/支持软件、交换协议）、<b>信息资源设施</b>（数据、交换标准、处理方法）、<b>管理基础设施</b>（组织、人员分工、制度）。一般而言信息资源较稳定，技术和管理变化较多，但每类内部都有稳定与易变部分，不能绝对化。</p></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>11</td><td>企业总体框架</td><td>战略第一层；业务与应用同第二层；基础设施第三层</td><td>业务系统和应用系统不是上下两层</td></tr><tr><td>20</td><td>HL7 与企业集成</td><td>适配器处理 SOAP/传输确认，业务逻辑处理 HL7 业务规则；ESB 事件解耦</td><td>HL7 标准化消息不等于直接给出完整应用实现</td></tr><tr><td>17</td><td>CSF/SST/BSP</td><td>CSF 抓关键重点；SST 战略集转化全面；BSP 上下结合、过程/数据矩阵</td><td>BSP 不是纯粹自底向上规划</td></tr><tr><td>12</td><td>TOGAF 组件</td><td>ADM 是核心，另有指南技术、内容、连续体工具、参考模型、能力框架</td><td>TRM 与 III-RM 属参考模型组件</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>11.</b> 自上而下识别企业过程和数据，经过程/数据类矩阵分析后再自下而上设计系统的方法的是（ ）。</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>11.</b> D。BSP 的典型特征是自上而下识别、过程/数据类矩阵分析和自下而上设计。</p></div></details></section>
+  <footer>第 12 章 · 12.2.5 企业信息系统总体框架 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="12.2.4四种常用架构模型精讲.html">12.2.4四种常用架构模型</a>　下一讲：<a href="12.3.1TOGAF 与 ADM 架构开发方法精讲.html">12.3.1TOGAF 与 ADM 架构开发方法</a></footer>
+</div>
+</body>
+</html>

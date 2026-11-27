@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>17.3 网络构建关键技术 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#334155;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#0f172a 0%,#334155 55%,#475569 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 17 章 · 第 3 讲</div>
+    <h1>17.3 网络构建关键技术</h1>
+    <p class="sub">网络高可用设计（定义、架构和协议配置） 17.3.1（A 公式、五种互连拓扑）；IPv4 与 IPv6 融合组网（双协议栈、隧道、地址翻译） 17.3.2；SDN 技术 17.3.3（控制/数据平面、一致性更新）</p>
+    <div class="tags"><span class="tag">考点精讲</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">17.3</span>网络构建关键技术</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><h4>17.3.1 网络高可用设计 ⭐【重点】【高频考点】</h4><ul class="list"><li>衡量高可用的两个指标：<b>故障次数少 + 故障恢复时间短</b>。可用性公式：</li></ul><div class="card quote"><p><span class="tagline">要点</span>　教材原文：A = MTBF / (MTBF + MTTR)。MTBF 为平均无故障时间，MTTR 为平均故障修复时间。</p></div><ul class="list"><li>MTBF 取决于设备软硬件质量，提升总有限度，不能一味靠提高 MTBF；<b>减少 MTTR 也是有效途径</b>：一是快速发现故障，二是快速从故障恢复。</li><li>高可用是系统级概念，从三方面入手：</li></ul><ol class="list"><li><b>网络部件</b>：硬件高可用（主控 1+1 主备冗余、业务结点热插拔、电源风扇冗余）；软件高可用（热补丁、异常保护、数据冗余备份）。</li><li><b>网络连接模型</b>：五种互连拓扑可用性（设 NE1、NE2 在线率分别为 R1、R2）。</li><li><b>网络协议及配置</b>：基本路由 OSPF/BGP + 链路检测 <b>BFD/NQA</b> 缩短故障发现时间；另有 802.3ad（链路聚合）、VRRP、路由多下一跳等。</li></ol><p>五种互连拓扑可用性公式⭐【高频考点】【易错】：</p><table class="tbl"><thead><tr><th>拓扑</th><th>别名</th><th>可用性公式</th><th>理解</th></tr></thead><tbody><tr><td>一对一</td><td>单点单归</td><td>A1 = R1×R2</td><td>串联：两者都正常才行</td></tr><tr><td>一对二</td><td>单点双归</td><td>A2 = R2×[1-(1-R1)²]</td><td>单个 NE2 直接乘，两个 NE1 并联</td></tr><tr><td>二对一</td><td>双点单归</td><td>A3 = R1×[1-(1-R2)²]</td><td>单个 NE1 直接乘，两个 NE2 并联</td></tr><tr><td>双一对一</td><td>双点双归</td><td>A4 = 1-(1-R1×R2)²</td><td>两条「R1×R2 链路」并联</td></tr><tr><td>双一对二</td><td>双归属</td><td>A5 = [1-(1-R1)²]×[1-(1-R2)²]</td><td>两侧各自冗余后串联</td></tr></tbody></table><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="24" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f4e79">两类设备五种互连拓扑与可用性（教材图 17-18 重绘）</text>
+  <text x="80" y="46" text-anchor="middle" font-size="10" fill="#6b7a8a">①一对一·单点单归</text>
+  <text x="220" y="46" text-anchor="middle" font-size="10" fill="#6b7a8a">②一对二·单点双归</text>
+  <text x="360" y="46" text-anchor="middle" font-size="10" fill="#6b7a8a">③二对一·双点单归</text>
+  <text x="500" y="46" text-anchor="middle" font-size="10" fill="#6b7a8a">④双一对一·双点双归</text>
+  <text x="640" y="46" text-anchor="middle" font-size="10" fill="#6b7a8a">⑤双一对二·双归属</text>
+  <!-- (a) -->
+  <line x1="80" y1="80" x2="80" y2="120" stroke="#6b7a8a" stroke-width="1.5" fill="none"/>
+  <rect x="63" y="60" width="34" height="20" rx="3" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1"/>
+  <text x="80" y="74" text-anchor="middle" font-size="9" fill="#1f4e79">NE1</text>
+  <rect x="63" y="120" width="34" height="20" rx="3" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1"/>
+  <text x="80" y="134" text-anchor="middle" font-size="9" fill="#4a6130">NE2</text>
+  <text x="80" y="168" text-anchor="middle" font-size="10" fill="#22303f">A1=R1×R2</text>
+  <!-- (b) 2 NE1 + 1 NE2 -->
+  <line x1="197" y1="80" x2="197" y2="100" stroke="#6b7a8a" stroke-width="1.5" fill="none"/>
+  <line x1="243" y1="80" x2="243" y2="100" stroke="#6b7a8a" stroke-width="1.5" fill="none"/>
+  <line x1="197" y1="100" x2="243" y2="100" stroke="#6b7a8a" stroke-width="1.5" fill="none"/>
+  <line x1="220" y1="100" x2="220" y2="120" stroke="#6b7a8a" stroke-width="1.5" fill="none"/>
+  <rect x="180" y="60" width="34" height="20" rx="3" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1"/>
+  <text x="197" y="74" text-anchor="middle" font-size="9" fill="#1f4e79">NE1</text>
+  <rect x="226" y="60" width="34" height="20" rx="3" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1"/>
+  <text x="243" y="74" text-anchor="middle" font-size="9" fill="#1f4e79">NE1</text>
+  <rect x="203" y="120" width="34" height="20" rx="3" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1"/>
+  <text x="220" y="134" text-anchor="middle" font-size="9" fill="#4a6130">NE2</text>
+  <text x="220" y="168" text-anchor="middle" font-size="10" fill="#22303f">A2=R2×[1-(1-R1)²]</text>
+  <!-- (c) 1 NE1 + 2 NE2 -->
+  <line x1="360" y1="80" x2="360" y2="100" stroke="#6b7a8a" stroke-width="1.5" fill="none"/>
+  <line x1="337" y1="100" x2="383" y2="100" stroke="#6b7a8a" stroke-width="1.5" fill="none"/>
+  <line x1="337" y1="100" x2="337" y2="120" stroke="#6b7a8a" stroke-width="1.5" fill="none"/>
+  <line x1="383" y1="100" x2="383" y2="120" stroke="#6b7a8a" stroke-width="1.5" fill="none"/>
+  <rect x="343" y="60" width="34" height="20" rx="3" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1"/>
+  <text x="360" y="74" text-anchor="middle" font-size="9" fill="#1f4e79">NE1</text>
+  <rect x="320" y="120" width="34" height="20" rx="3" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1"/>
+  <text x="337" y="134" text-anchor="middle" font-size="9" fill="#4a6130">NE2</text>
+  <rect x="366" y="120" width="34" height="20" rx="3" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1"/>
+  <text x="383" y="134" text-anchor="middle" font-size="9" fill="#4a6130">NE2</text>
+  <text x="360" y="168" text-anchor="middle" font-size="10" fill="#22303f">A3=R1×[1-(1-R2)²]</text>
+  <!-- (d) -->
+  <line x1="477" y1="80" x2="477" y2="120" stroke="#6b7a8a" stroke-width="1.5" fill="none"/>
+  <line x1="523" y1="80" x2="523" y2="120" stroke="#6b7a8a" stroke-width="1.5" fill="none"/>
+  <rect x="460" y="60" width="34" height="20" rx="3" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1"/>
+  <text x="477" y="74" text-anchor="middle" font-size="9" fill="#1f4e79">NE1</text>
+  <rect x="506" y="60" width="34" height="20" rx="3" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1"/>
+  <text x="523" y="74" text-anchor="middle" font-size="9" fill="#1f4e79">NE1</text>
+  <rect x="460" y="120" width="34" height="20" rx="3" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1"/>
+  <text x="477" y="134" text-anchor="middle" font-size="9" fill="#4a6130">NE2</text>
+  <rect x="506" y="120" width="34" height="20" rx="3" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1"/>
+  <text x="523" y="134" text-anchor="middle" font-size="9" fill="#4a6130">NE2</text>
+  <text x="500" y="168" text-anchor="middle" font-size="10" fill="#22303f">A4=1-(1-R1×R2)²</text>
+  <!-- (e) 全连接 -->
+  <line x1="617" y1="80" x2="617" y2="120" stroke="#6b7a8a" stroke-width="1.5" fill="none"/>
+  <line x1="663" y1="80" x2="663" y2="120" stroke="#6b7a8a" stroke-width="1.5" fill="none"/>
+  <line x1="617" y1="80" x2="663" y2="120" stroke="#6b7a8a" stroke-width="1.5" fill="none"/>
+  <line x1="663" y1="80" x2="617" y2="120" stroke="#6b7a8a" stroke-width="1.5" fill="none"/>
+  <rect x="600" y="60" width="34" height="20" rx="3" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1"/>
+  <text x="617" y="74" text-anchor="middle" font-size="9" fill="#1f4e79">NE1</text>
+  <rect x="646" y="60" width="34" height="20" rx="3" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1"/>
+  <text x="663" y="74" text-anchor="middle" font-size="9" fill="#1f4e79">NE1</text>
+  <rect x="600" y="120" width="34" height="20" rx="3" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1"/>
+  <text x="617" y="134" text-anchor="middle" font-size="9" fill="#4a6130">NE2</text>
+  <rect x="646" y="120" width="34" height="20" rx="3" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1"/>
+  <text x="663" y="134" text-anchor="middle" font-size="9" fill="#4a6130">NE2</text>
+  <text x="640" y="168" text-anchor="middle" font-size="10" fill="#22303f">A5=[1-(1-R1)²]×[1-(1-R2)²]</text>
+  <!-- 可用性公式与途径 -->
+  <text x="360" y="214" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f4e79">可用性 A = MTBF / (MTBF + MTTR)</text>
+  <text x="360" y="238" text-anchor="middle" font-size="11" fill="#22303f">MTBF：平均无故障时间（可靠性）；MTTR：平均故障修复时间（可维护性）</text>
+  <text x="360" y="262" text-anchor="middle" font-size="11" fill="#22303f">途径① 提高 MTBF：少出故障，软件 Bug 是可靠性主因，提升软件质量更具成本优势</text>
+  <text x="360" y="284" text-anchor="middle" font-size="11" fill="#22303f">途径② 缩短 MTTR：快速发现（BFD/NQA 链路检测）+ 快速恢复（VRRP/802.3ad 等）</text>
+  <text x="360" y="312" text-anchor="middle" font-size="11" fill="#4a6130">助记：串联相乘求「同时正常」；并联用 1-(1-R)ⁿ 求「至少一个正常」；双点双归先算单链再并联</text>
+</svg>
+<figcaption>两类设备五种互连拓扑与可用性</figcaption></figure><div class="card mnemonic"><p><span class="tagline">助记</span>　「串联相乘、并联 1 减（1-R）ⁿ；哪类设备只有一个，就把它的 R 单独乘」。</p></div><h4>17.3.2 IPv4 与 IPv6 融合组网技术 ⭐【重点】【高频考点】</h4><ul class="list"><li>背景：IANA 于 2016 年建议新标准只支持 IPv6；我国 2017 年印发《推进 IPv6 规模部署行动计划》。IPv4 投资巨大、应用众多，存在较长<b>过渡期/共存期</b>，形成三种过渡技术：<b>双协议栈、隧道技术、地址翻译机制</b>。</li></ul><table class="tbl"><thead><tr><th>技术</th><th>原理一句话</th><th>关键点/适用</th></tr></thead><tbody><tr><td>双协议栈</td><td>节点同时具有 IPv4 和 IPv6 两个协议栈，同一物理平台、共承 TCP/UDP</td><td>既能与 v4 节点也能与 v6 节点通信；园区网双栈改造主流</td></tr><tr><td>ISATAP 隧道</td><td>IPv6 报文封装在 IPv4 中传送，把 IPv4 网当作 NBMA 数据链路层</td><td><b>主机间</b>自动隧道：IPv4 地址嵌入 IPv6 地址，通信时自动抽取建隧；无需特殊网络设备，IPv4 可达即可</td></tr><tr><td>6to4 隧道</td><td><b>站点间</b> IPv6 通信，站点出口部署 6to4 路由器</td><td>地址前缀 <b>2002:</b>，路由器 IPv4 地址嵌入 IPv6 前缀；需<b>全局合法 IPv4 地址</b>，不能缓解 v4 地址短缺，但无需申请 v6 地址即可快速升级</td></tr><tr><td>6over4 隧道</td><td>双栈节点在<b>组播使能的 IPv4 网络</b>中传 IPv6 分组</td><td>在承载网建立虚拟数据链路层（虚拟以太网）</td></tr><tr><td>4over6 隧道</td><td>通信节点用 IPv4 业务交互，实际<b>承载在 IPv6 网络</b>上</td><td>面向纯 IPv6 主干过渡，最大程度继承 v4 应用</td></tr><tr><td>地址翻译 NAT</td><td>维护 IPv4 与 IPv6 地址映射表，内/外部地址互相转换</td><td>涉及 <b>NAT-PT（RFC2766）、SIIT（RFC2765）</b></td></tr></tbody></table><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 345" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="26" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f4e79">IPv4 与 IPv6 融合组网三大过渡技术</text>
+  <!-- 左 双栈协议栈 -->
+  <text x="160" y="54" text-anchor="middle" font-size="12" font-weight="bold" fill="#22303f">双栈 IP 协议栈（图 17-19）</text>
+  <rect x="60" y="70" width="200" height="32" rx="4" fill="#f4f6f8" stroke="#6b7a8a" stroke-width="1"/>
+  <text x="160" y="90" text-anchor="middle" font-size="11" fill="#22303f">应用层协议</text>
+  <rect x="60" y="110" width="200" height="32" rx="4" fill="#f4f6f8" stroke="#6b7a8a" stroke-width="1"/>
+  <text x="160" y="130" text-anchor="middle" font-size="11" fill="#22303f">TCP / UDP</text>
+  <rect x="60" y="150" width="95" height="32" rx="4" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="107" y="170" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f4e79">IPv4</text>
+  <rect x="165" y="150" width="95" height="32" rx="4" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="212" y="170" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f4e79">IPv6</text>
+  <rect x="60" y="190" width="200" height="32" rx="4" fill="#f4f6f8" stroke="#6b7a8a" stroke-width="1"/>
+  <text x="160" y="210" text-anchor="middle" font-size="11" fill="#22303f">链路层及物理层</text>
+  <text x="160" y="246" text-anchor="middle" font-size="10" fill="#6b7a8a">同一物理平台，双栈并存</text>
+  <text x="160" y="264" text-anchor="middle" font-size="10" fill="#6b7a8a">既能通 v4 节点也能通 v6 节点</text>
+  <!-- 右 三卡片 -->
+  <rect x="300" y="50" width="390" height="52" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="315" y="72" font-size="12" font-weight="bold" fill="#1f4e79">① 双协议栈</text>
+  <text x="315" y="92" font-size="10" fill="#22303f">节点同时运行 IPv4 + IPv6 两个协议栈，各自独立通信</text>
+  <rect x="300" y="112" width="390" height="128" rx="6" fill="#fdf0e6" stroke="#c05621" stroke-width="1.2"/>
+  <text x="315" y="134" font-size="12" font-weight="bold" fill="#c05621">② 隧道技术：封装穿越</text>
+  <text x="315" y="154" font-size="10" fill="#22303f">ISATAP：主机间自动隧道，从 IPv6 地址中抽出 IPv4 建隧</text>
+  <text x="315" y="174" font-size="10" fill="#22303f">6to4：站点间，前缀 2002::/16，需全局合法 IPv4 地址</text>
+  <text x="315" y="194" font-size="10" fill="#22303f">6over4：组播使能的 IPv4 网络上传 IPv6（虚拟以太网）</text>
+  <text x="315" y="214" font-size="10" fill="#22303f">4over6：IPv4 业务承载在 IPv6 网上（向纯 v6 主干过渡）</text>
+  <rect x="300" y="250" width="390" height="52" rx="6" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.2"/>
+  <text x="315" y="272" font-size="12" font-weight="bold" fill="#4a6130">③ 网络地址翻译 NAT</text>
+  <text x="315" y="292" font-size="10" fill="#22303f">NAT-PT / SIIT：维护 IPv4 与 IPv6 地址映射表，实现互访</text>
+  <text x="360" y="330" text-anchor="middle" font-size="11" fill="#4a6130">助记：双栈「共存」、隧道「封装」、翻译「转换」；6to4 记前缀 2002，4over6＝v4 跑在 v6 上</text>
+</svg>
+<figcaption>IPv4与IPv6融合组网三大过渡技术</figcaption></figure><div class="card mnemonic"><p><span class="tagline">助记</span>　「I 主机、6to4 站点、6over4 靠组播、4over6 反着跑」——ISATAP 用于主机间；6to4 用于站点间且记前缀 2002；6over4 依赖 IPv4 组播；4over6 是 v4 业务跑在 v6 上。</p></div><h4>17.3.3 SDN 技术</h4><ul class="list"><li><b>控制平面技术</b>：单一控制器性能扩展——NOX-MT（多线程）、Maestro（并行处理架构，发挥多核能力）；多控制器扩展两种模型——<b>扁平控制模型、层次控制模型</b>。</li><li><b>数据平面技术</b>：①硬件处理速度快但灵活性差，灵活化技术有 <b>RMT（可重配置匹配表，支持任意宽度深度流表）</b>、FlowAdapter（交换机分层实现多表流水线）；②软件处理慢但灵活，用交换机 CPU 或 NP 处理规则，<b>NP（网络处理器）专门处理网络任务，性能优于 CPU</b>。</li><li><b>转发规则一致性更新</b>：不同设备规则更新可能不一致，一般采用「<b>两段提交</b>」——先询问各交换机旧规则的流是否处理完，确认后统一更新，全部完成才算成功，否则撤销；缺点是需等旧流处理完、规则空间被占用。<b>增量式一致性更新算法</b>把更新分多轮、每轮对子集做两段提交，折中节省规则空间与更新时间。</li></ul></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>11</td><td>四种隧道</td><td>ISATAP 主机间自动抽取；6to4 站点间前缀 2002；6over4 需组播；4over6 v4 承载于 v6</td><td>6to4 需全局合法 IPv4，<b>不能缓解 v4 地址短缺</b></td></tr><tr><td>10</td><td>五拓扑可用性</td><td>串联相乘、并联 1-(1-R)ⁿ；双点双归 A4=1-(1-R1R2)²</td><td>A2/A3 易混：<b>只有一台的那类设备，其 R 单独相乘</b></td></tr><tr><td>8</td><td>SDN 三接口</td><td>南向 SBI 下发规则（OpenFlow 最主流）；北向 NBI 对应用开放；东西向多控制器互联</td><td>「南北以控制器为参照」：下南上北；流表由控制器建立维护下发</td></tr><tr><td>9</td><td>可用性公式</td><td>A=MTBF/(MTBF+MTTR)；提高 MTBF、缩短 MTTR 两途径</td><td><b>软件 Bug 是可靠性最主要因素</b>；高可靠≠高可用（10 年修 1 年仅 90%）</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>2.</b> 某广域网由多台核心路由设备网状互连，任意核心路由设备至少存在两条以上连接至其他路由设备的链路，该架构属于（ ）。</p></div><div class="quiz"><p class="q"><b>6.</b> 在 SDN 架构中，负责将控制器转发规则下发至转发设备的接口及其最主流协议是（ ）。</p></div><div class="quiz"><p class="q"><b>8.</b> 网络设备 NE1、NE2 在线率分别为 R1、R2，采用双一对一（双点双归）连接时，网络可用性为（ ）。</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>2.</b> C。半冗余定义即「任意核心至少两条以上链路」；任意两核心均互连则为其特例全冗余。</p><p><b>6.</b> B。南向接口 SBI 负责向数据平面下发转发规则，<b>OpenFlow 是最主流南向协议</b>，基于流表匹配转发。</p><p><b>8.</b> C。双点双归把每条「NE1×NE2」链路看作整体 R1×R2，两条链路并联：A4=1-(1-R1×R2)²。</p></div></details></section>
+  <footer>第 17 章 · 17.3 网络构建关键技术 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="17.2通信系统网络架构精讲.html">17.2通信系统网络架构</a>　下一讲：<a href="17.4网络构建和设计方法精讲.html">17.4网络构建和设计方法</a></footer>
+</div>
+</body>
+</html>

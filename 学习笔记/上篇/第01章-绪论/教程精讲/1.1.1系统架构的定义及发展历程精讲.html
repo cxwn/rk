@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1.1.1 系统架构的定义及发展历程 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;
+  }
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .hero{
+    background:linear-gradient(135deg,#7c2d12 0%,#b45309 55%,#d97706 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(124,45,18,.28);
+  }
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:32px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{
+    background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;
+  }
+  nav.toc{
+    position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);
+  }
+  nav.toc a{
+    font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;
+  }
+  nav.toc a:hover{background:#ffedd5; border-color:#fdba74; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{
+    background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);
+  }
+  h2.sec-title{
+    display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #fbf0e3;
+  }
+  h2.sec-title .no{
+    background:var(--orange); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;
+  }
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h3{font-size:17px; margin:26px 0 10px; color:#7c2d12;
+     border-left:4px solid var(--orange); padding-left:10px}
+  h4{font-size:15.5px; margin:18px 0 8px; color:#334155}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{
+    background:#9a3412; color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #e7c8b5; font-size:13.5px;
+  }
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  table.tbl td.c{text-align:center}
+  table.tbl tr.hot td{background:#fffbeb}
+  figure.fig{
+    background:#fffdf8; border:1px solid #f3e3cc; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;
+  }
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ol.pit{padding-left:22px; margin:10px 0}
+  ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px; padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0}
+  .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:#b45309; font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  @media (max-width:640px){
+    .wrap{padding:14px 10px 50px}
+    section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:25px}
+    nav.toc{justify-content:center}
+  }
+  @media print{
+    body{background:#fff}
+    nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid}
+    .card{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 1 章 绪论 · 第一讲</div>
+    <h1>1.1.1 系统架构的定义及发展历程</h1>
+    <p class="sub">教材 1.1.1：IEEE 1471-2000 定义、配套术语、两次软件危机、发展四阶段、模块化六规则与组件化。</p>
+    <div class="tags">
+      <span class="tag">⭐ 重点章节</span>
+      <span class="tag">高频：架构定义四关键词</span>
+      <span class="tag">高频：发展四阶段</span>
+      <span class="tag">易错：模块化 vs 组件化</span>
+      <span class="tag">衔接：第 2 章冯·诺伊曼结构</span>
+    </div>
+  </header>
+
+  <nav class="toc">
+    <a href="#c1">教材原文</a>
+    <a href="#c2">精讲：定义四关键词</a>
+    <a href="#c3">精讲：发展历程</a>
+    <a href="#c4">精讲：模块化与组件化</a>
+    <a href="#pitfalls" class="hot">易错清单</a>
+    <a href="#quiz" class="hot">自测与答案</a>
+  </nav>
+
+  <!-- 第一步：教材原文 -->
+  <section class="sec" id="c1">
+    <h2 class="sec-title"><span class="no">第一步</span>教材原文（摘录）</h2>
+
+    <h3>1. 架构的定义（IEEE 1471-2000）</h3>
+    <div class="quote card">
+      <p><b>架构是体现在组件中的一个系统的基本组织、它们彼此的关系与环境的关系及指导它的设计和发展的原则。</b>（IEEE 1471-2000《软件密集系统架构描述推荐实践》，2000 年发布，第一次定义了软件架构的形式化标准）</p>
+      <p>与定义配套的三个术语：<b>系统</b>——组织起来完成某一特定功能或一组功能的组件集；<b>环境（上下文）</b>——决定对系统开发、运作、政策等造成影响的环境和设置；<b>任务</b>——一个或多个利益相关者通过系统达到某些目标的用途或操作。</p>
+    </div>
+
+    <h3>2. 两次软件危机与架构的诞生</h3>
+    <div class="quote card">
+      <p>20 世纪 60 年代中期发生<b>第一次软件危机</b>：软件生产效率低、质量差，手工作坊式开发难以为继。1968、1969 年两次 <b>NATO 会议</b>提出「<b>软件工程</b>」概念。</p>
+      <p>1995 年 Standish Group 调查 8000 个软件项目：<b>84% 无法按时按需完成，超 30% 的项目夭折</b>，耗费超预算 <b>189%</b>。<b>软件重用与组件化</b>成为解困方案，软件架构应运而生。</p>
+      <p>1996 年 Mary Shaw 与 David Garlan 在《Software Architecture: Perspectives on an Emerging Discipline》中提出架构是「<b>组件、连接件和风格的集合</b>」。</p>
+    </div>
+
+    <h3>3. 发展四阶段</h3>
+    <div class="quote card">
+      <p>① <b>基础研究阶段（1968—1994 年）</b>：1968 年 NATO 会议首提「软件架构」术语，模块化开发方法逐步采用，形成架构雏形。20 世纪 90 年代末期，将企业业务与数据处理相分离的<b>分层思想</b>出现，是软件架构的<b>初步雏形</b>（教材图 1-1 传统 MIS 系统架构）。</p>
+      <p>② <b>概念体系和核心技术形成阶段（1999—2000 年）</b>：1991 年 Royce 父子首次定义软件架构；1992 年 Perry 与 Wolf 提出 {elements, forms, rationale} 三要素；1996 年 Shaw 与 Garlan 系统阐述概念内涵外延。2000 年 <b>IEEE 1471-2000 发布</b>，标志理论体系基本建立。最重要成果之一是<b>软件组件化技术</b>。</p>
+      <p>③ <b>理论体系完善与发展阶段（1996 年至今）</b>：架构描述与表示（C2SADL、Wright、ACME、UniCon、Rapide 等 ADL）、架构分析设计与测试（SAAM、ATAM、CBAM 等方法）、架构发现演化与重用、基于架构的开发方法、架构风格、动态架构成为研究重点。</p>
+      <p>④ <b>普及应用阶段（2000 年至今）</b>：1999 年第一届 <b>IFIP 软件架构会议</b>召开；Open Group 提出基于 XML 的 <b>ADML</b>；<b>软件产品线</b>成为软件架构的重要分支。</p>
+    </div>
+
+    <h3>4. 模块化分解六规则</h3>
+    <div class="quote card">
+      <p>将系统分解成模块时应遵循：(1) <b>最高模块内聚</b>——只实现一种功能的模块是高内聚，具有三种以上功能的模块是低内聚；(2) <b>最低耦合</b>——不同模块之间关系尽可能弱，以利于软件的升级和扩展；(3) <b>模块大小适度</b>——颗粒过大造成内部维护困难，过小导致模块间耦合增加；(4) 模块<b>调用链的深度（嵌套层次）不可过多</b>；(5) <b>接口简单、精炼</b>（扇入扇出数不宜太大），具有<b>信息隐蔽</b>能力；(6) 尽可能地<b>复用已有模块</b>。</p>
+    </div>
+
+    <h3>5. 组件化 ≠ 模块化 ≠ 应用集成</h3>
+    <div class="quote card">
+      <p>通常组件具有<b>可组装性和可插拔性</b>，每个组件的运行仅依赖于<b>平台或容器</b>，组件与组件之间<b>不存在直接的耦合关系</b>；但组件经过组装后可以与其他组件进行业务上的交互。<b>组件化开发并不等同于模块化开发</b>——模块化只是在逻辑上做了切分，物理上（代码）通常没有真正意义上的隔离。组件化也不等同于应用集成——应用集成是将不同平台或方案的应用软件有机集成到一个<b>无缝、并列、易于访问的单一系统</b>。<b>组件化比模块化更独立，但比应用集成结合得更加紧密。</b></p>
+    </div>
+
+    <h3>6. 架构影响生命周期各阶段</h3>
+    <div class="quote card">
+      <p><b>需求阶段</b>：引入架构概念有助于保证需求规约和系统设计之间的<b>可追踪性和一致性</b>。<b>设计阶段</b>：研究关注最早、最多，包括架构描述、架构模型的设计与分析、设计经验的总结与复用。<b>实现阶段</b>：用程序设计语言表示设计的算法及数据类型，满足设计、架构和需求分析的要求。<b>维护阶段</b>：对<b>可扩展性、可替换性</b>等维护性属性进行规定，反映软件的维护性。</p>
+    </div>
+  </section>
+
+  <!-- 第二步：定义精讲 -->
+  <section class="sec" id="c2">
+    <h2 class="sec-title"><span class="no">第二步</span>精讲：架构定义四关键词 ⭐【高频考点】</h2>
+    <p class="sec-sub">一句话背定义，四个关键词防丢分</p>
+
+    <figure class="fig">
+      <svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="架构定义四关键词">
+        <rect x="70" y="85" width="220" height="130" rx="14" fill="#1e40af" stroke="#1e3a8a" stroke-width="2"/>
+        <text x="180" y="140" text-anchor="middle" font-size="22" font-weight="bold" fill="#ffffff">架 构</text>
+        <text x="180" y="168" text-anchor="middle" font-size="12.5" fill="#bfdbfe">系统的骨架和根基</text>
+        <text x="180" y="190" text-anchor="middle" font-size="12.5" fill="#bfdbfe">决定健壮性和生命周期长短</text>
+        <line x1="292" y1="115" x2="352" y2="72" stroke="#94a3b8" stroke-width="2"/>
+        <line x1="292" y1="150" x2="352" y2="150" stroke="#94a3b8" stroke-width="2"/>
+        <line x1="292" y1="185" x2="352" y2="228" stroke="#94a3b8" stroke-width="2"/>
+        <rect x="358" y="32" width="250" height="80" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+        <text x="483" y="62" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e3a8a">① 组件</text>
+        <text x="483" y="90" text-anchor="middle" font-size="12.5" fill="#1e40af">系统由哪些部分构成</text>
+        <rect x="358" y="128" width="250" height="44" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.6"/>
+        <text x="483" y="156" text-anchor="middle" font-size="15" font-weight="bold" fill="#92400e">② 组件之间的关系</text>
+        <rect x="358" y="186" width="250" height="44" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+        <text x="483" y="214" text-anchor="middle" font-size="15" font-weight="bold" fill="#14532d">③ 组件与环境的关系</text>
+        <rect x="358" y="244" width="250" height="44" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+        <text x="483" y="272" text-anchor="middle" font-size="15" font-weight="bold" fill="#7f1d1d">④ 指导设计和发展的原则</text>
+        <text x="700" y="60" font-size="12.5" fill="#64748b">系统不是零件堆，</text>
+        <text x="700" y="80" font-size="12.5" fill="#64748b">还要说清「怎么连」</text>
+        <text x="700" y="152" font-size="12.5" fill="#64748b">系统不是孤岛，</text>
+        <text x="700" y="172" font-size="12.5" fill="#64748b">要交代与外部世界的边界</text>
+        <text x="700" y="246" font-size="12.5" fill="#64748b">架构不只管现在，</text>
+        <text x="700" y="266" font-size="12.5" fill="#64748b">还管未来的演化</text>
+      </svg>
+      <figcaption>IEEE 1471-2000 架构定义的四个关键词（答题时一个都不能丢）</figcaption>
+    </figure>
+
+    <div class="mnemonic card">
+      <p><span class="tagline">助记</span>　定义四关键词口诀——「<b>组件、关系、环境、原则</b>」：先数清有哪些零件（组件），再说清零件怎么搭（彼此关系），接着交代房子建在什么地段（与环境的关系），最后立好家规管以后怎么改（指导设计和发展的原则）。</p>
+    </div>
+    <div class="example card">
+      <p><span class="tagline">举例</span>　盖楼时，架构设计相当于<b>主体结构设计</b>——决定楼能盖多高、抗几级地震、以后能不能加层；具体编码相当于装修。装修再精美，主体结构错了整栋楼也不合格。这就是「<b>架构决定系统的健壮性和生命周期</b>」的含义。</p>
+    </div>
+
+    <h4>架构设计的五大作用 ⭐</h4>
+    <table class="tbl">
+      <thead><tr><th style="width:10%">序号</th><th>作用</th></tr></thead>
+      <tbody>
+        <tr><td class="c">1</td><td>解决相对复杂的<b>需求分析</b>问题</td></tr>
+        <tr><td class="c">2</td><td>解决<b>非功能属性</b>在系统占据重要位置的设计问题</td></tr>
+        <tr><td class="c">3</td><td>解决<b>生命周期长、扩展性需求高</b>的系统整体结构问题</td></tr>
+        <tr><td class="c">4</td><td>解决系统<b>基于组件需要的集成</b>问题</td></tr>
+        <tr><td class="c">5</td><td>解决<b>业务流程再造难</b>的问题</td></tr>
+      </tbody>
+    </table>
+    <div class="mnemonic card">
+      <p><span class="tagline">助记</span>　五大作用——「<b>复杂需求、非功能、长命扩展、组件集成、流程再造</b>」。架构设计位于<b>需求分析之后、系统设计之前</b>，是连接用户需求和系统实现的<b>桥梁</b>，也是系统<b>早期质量保证</b>的关键。</p>
+    </div>
+  </section>
+
+  <!-- 第三步：发展历程 -->
+  <section class="sec" id="c3">
+    <h2 class="sec-title"><span class="no">第三步</span>精讲：发展历程 ⭐【高频考点】</h2>
+    <p class="sec-sub">一条主线：危机催生工程 → 重用催生架构 → 标准催生普及</p>
+
+    <figure class="fig">
+      <svg viewBox="0 0 920 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="软件架构发展时间线">
+        <line x1="40" y1="165" x2="880" y2="165" stroke="#94a3b8" stroke-width="2.5"/>
+        <polygon points="892,165 877,159 877,171" fill="#64748b"/>
+        <!-- 阶段1 -->
+        <rect x="45" y="40" width="200" height="66" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+        <text x="145" y="66" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a">① 基础研究阶段</text>
+        <text x="145" y="88" text-anchor="middle" font-size="12" fill="#64748b">1968—1994 年</text>
+        <line x1="145" y1="106" x2="145" y2="154" stroke="#93c5fd" stroke-width="2"/>
+        <circle cx="145" cy="165" r="9" fill="#2563eb"/>
+        <text x="145" y="196" text-anchor="middle" font-size="12" fill="#1d4ed8">1968 NATO 会议首提术语</text>
+        <text x="145" y="216" text-anchor="middle" font-size="12" fill="#1d4ed8">模块化开发 · 架构雏形</text>
+        <!-- 阶段2 -->
+        <rect x="275" y="40" width="200" height="66" rx="10" fill="#fff7ed" stroke="#fdba74"/>
+        <text x="375" y="66" text-anchor="middle" font-size="14" font-weight="bold" fill="#b45309">② 概念体系与核心技术形成</text>
+        <text x="375" y="88" text-anchor="middle" font-size="12" fill="#92600a">1999—2000 年</text>
+        <line x1="375" y1="106" x2="375" y2="154" stroke="#fdba74" stroke-width="2"/>
+        <circle cx="375" cy="165" r="9" fill="#f59e0b"/>
+        <text x="375" y="196" text-anchor="middle" font-size="12" fill="#b45309">2000 年 IEEE 1471-2000 发布</text>
+        <text x="375" y="216" text-anchor="middle" font-size="12" fill="#b45309">成果：软件组件化技术</text>
+        <!-- 阶段3 -->
+        <rect x="505" y="40" width="200" height="66" rx="10" fill="#f0fdf4" stroke="#86efac"/>
+        <text x="605" y="66" text-anchor="middle" font-size="14" font-weight="bold" fill="#14532d">③ 理论体系完善与发展</text>
+        <text x="605" y="88" text-anchor="middle" font-size="12" fill="#166534">1996 年至今</text>
+        <line x1="605" y1="106" x2="605" y2="154" stroke="#86efac" stroke-width="2"/>
+        <circle cx="605" cy="165" r="9" fill="#16a34a"/>
+        <text x="605" y="196" text-anchor="middle" font-size="12" fill="#166534">ADL 描述语言 · SAAM/ATAM 分析</text>
+        <text x="605" y="216" text-anchor="middle" font-size="12" fill="#166534">架构风格 · 动态架构 · 发现演化重用</text>
+        <!-- 阶段4 -->
+        <rect x="735" y="40" width="170" height="66" rx="10" fill="#fef2f2" stroke="#fca5a5"/>
+        <text x="820" y="66" text-anchor="middle" font-size="14" font-weight="bold" fill="#7f1d1d">④ 普及应用阶段</text>
+        <text x="820" y="88" text-anchor="middle" font-size="12" fill="#991b1b">2000 年至今</text>
+        <line x1="820" y1="106" x2="820" y2="154" stroke="#fca5a5" stroke-width="2"/>
+        <circle cx="820" cy="165" r="9" fill="#dc2626"/>
+        <text x="820" y="196" text-anchor="middle" font-size="12" fill="#991b1b">1999 第一届 IFIP 架构会议</text>
+        <text x="820" y="216" text-anchor="middle" font-size="12" fill="#991b1b">ADML · 软件产品线</text>
+        <text x="460" y="262" text-anchor="middle" font-size="13" fill="#64748b">概念演进标志：1991 Royce 父子首定义 → 1992 Perry/Wolf 三要素 → 1996 Shaw/Garlan 专著 → 2000 IEEE 1471-2000 标准化</text>
+        <text x="460" y="288" text-anchor="middle" font-size="13" fill="#64748b">两次软件危机：1968 NATO 会议提「软件工程」→ 1995 Standish 调查（84% 延期、30% 夭折、超预算 189%）催生架构</text>
+      </svg>
+      <figcaption>软件架构发展四阶段与关键事件（据教材 1.1.1 绘制）</figcaption>
+    </figure>
+
+    <div class="warn card">
+      <p><span class="tagline">易错</span>　四个阶段的年份在教材中本就<b>相互交叉重叠</b>（②为 1999—2000、③从 1996 年起、④从 2000 年起），考试应记「<b>阶段名称 + 标志事件</b>」的配对，不要死抠年份边界。</p>
+    </div>
+
+    <div class="example card">
+      <p><span class="tagline">举例</span>　把架构史想成一个人：①基础研究是「上小学」学基本概念（模块化）；②概念体系形成是「高考定型的两年」（IEEE 1471-2000 是毕业证）；③理论体系完善是「读研读博」不断深入（ADL、ATAM、风格）；④普及应用是「工作建功」（IFIP 会议、产品线落地）。</p>
+    </div>
+
+    <h4>发展历程中的重要「人名—贡献」配对</h4>
+    <table class="tbl">
+      <thead><tr><th style="width:26%">人物/组织</th><th style="width:20%">时间</th><th>贡献 ⭐</th></tr></thead>
+      <tbody>
+        <tr><td>Royce 父子</td><td class="c">1991 年</td><td><b>首次定义</b>软件架构</td></tr>
+        <tr><td>Perry 与 Wolf</td><td class="c">1992 年</td><td>提出 <b>{elements, forms, rationale}</b> 三要素</td></tr>
+        <tr class="hot"><td>Mary Shaw 与 David Garlan</td><td class="c">1996 年</td><td>专著系统阐述概念内涵外延；架构是「<b>组件、连接件和风格的集合</b>」</td></tr>
+        <tr class="hot"><td>IEEE</td><td class="c">2000 年</td><td><b>IEEE 1471-2000</b> 发布，第一次定义软件架构的<b>形式化标准</b></td></tr>
+        <tr><td>Philippe Kruchten</td><td class="c">1995 年</td><td>提出「4+1」视角模型（详见 1.1.2 建模方法）</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 第四步：模块化与组件化 -->
+  <section class="sec" id="c4">
+    <h2 class="sec-title"><span class="no">第四步</span>精讲：模块化与组件化 ⭐【易错】</h2>
+    <p class="sec-sub">模块化「切得开」，组件化「拔得下、插得上、组得起」，应用集成「连得拢」</p>
+
+    <figure class="fig">
+      <svg viewBox="0 0 900 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="模块化、组件化与应用集成对比">
+        <rect x="55" y="30" width="230" height="175" rx="12" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.6"/>
+        <text x="170" y="58" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#1e3a8a">模块化</text>
+        <rect x="80" y="75" width="80" height="50" fill="#dbeafe" stroke="#2563eb"/>
+        <text x="120" y="104" text-anchor="middle" font-size="12.5" fill="#1e40af">模块 A</text>
+        <rect x="180" y="75" width="80" height="50" fill="#dbeafe" stroke="#2563eb"/>
+        <text x="220" y="104" text-anchor="middle" font-size="12.5" fill="#1e40af">模块 B</text>
+        <rect x="80" y="135" width="80" height="50" fill="#dbeafe" stroke="#2563eb"/>
+        <text x="120" y="164" text-anchor="middle" font-size="12.5" fill="#1e40af">模块 C</text>
+        <rect x="180" y="135" width="80" height="50" fill="#dbeafe" stroke="#2563eb"/>
+        <text x="220" y="164" text-anchor="middle" font-size="12.5" fill="#1e40af">模块 D</text>
+        <text x="170" y="238" text-anchor="middle" font-size="12.5" fill="#475569">逻辑上切分</text>
+        <text x="170" y="258" text-anchor="middle" font-size="12.5" fill="#64748b">物理上通常没有真正隔离</text>
+        <rect x="335" y="30" width="230" height="175" rx="12" fill="#fff7ed" stroke="#fdba74" stroke-width="1.6"/>
+        <text x="450" y="58" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#b45309">组件化</text>
+        <rect x="360" y="75" width="80" height="50" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.6"/>
+        <text x="400" y="104" text-anchor="middle" font-size="12.5" fill="#92400e">组件 A</text>
+        <rect x="460" y="75" width="80" height="50" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.6"/>
+        <text x="500" y="104" text-anchor="middle" font-size="12.5" fill="#92400e">组件 B</text>
+        <rect x="360" y="135" width="80" height="50" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.6"/>
+        <text x="400" y="164" text-anchor="middle" font-size="12.5" fill="#92400e">组件 C</text>
+        <rect x="460" y="135" width="80" height="50" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.6"/>
+        <text x="500" y="164" text-anchor="middle" font-size="12.5" fill="#92400e">组件 D</text>
+        <text x="450" y="238" text-anchor="middle" font-size="12.5" fill="#475569">可组装、可插拔</text>
+        <text x="450" y="258" text-anchor="middle" font-size="12.5" fill="#64748b">仅依赖平台/容器，无直接耦合</text>
+        <rect x="615" y="30" width="230" height="175" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="1.6"/>
+        <text x="730" y="58" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#14532d">应用集成</text>
+        <rect x="640" y="75" width="90" height="50" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+        <text x="685" y="104" text-anchor="middle" font-size="12.5" fill="#14532d">应用 1</text>
+        <rect x="745" y="75" width="90" height="50" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+        <text x="790" y="104" text-anchor="middle" font-size="12.5" fill="#14532d">应用 2</text>
+        <rect x="640" y="135" width="90" height="50" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+        <text x="685" y="164" text-anchor="middle" font-size="12.5" fill="#14532d">应用 3</text>
+        <rect x="745" y="135" width="90" height="50" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+        <text x="790" y="164" text-anchor="middle" font-size="12.5" fill="#14532d">应用 4</text>
+        <text x="730" y="238" text-anchor="middle" font-size="12.5" fill="#475569">不同平台的应用连成</text>
+        <text x="730" y="258" text-anchor="middle" font-size="12.5" fill="#64748b">无缝、并列、易访问的单一系统</text>
+      </svg>
+      <figcaption>三者递进关系：模块化 → 组件化 → 应用集成（据教材 1.1.1 绘制）</figcaption>
+    </figure>
+
+    <table class="tbl">
+      <thead><tr><th style="width:12%">对比项</th><th style="width:26%">模块化</th><th style="width:31%">组件化</th><th>应用集成</th></tr></thead>
+      <tbody>
+        <tr><td class="c">实质</td><td>逻辑上切分，物理（代码）上通常<b>没有真正隔离</b></td><td>组件<b>可组装、可插拔</b>，运行仅依赖<b>平台或容器</b></td><td>把不同平台/方案的应用集成为<b>无缝、并列、易访问</b>的单一系统</td></tr>
+        <tr><td class="c">相互关系</td><td>模块间可存在较强耦合</td><td>组件间<b>不存在直接耦合</b>，但组装后可进行业务交互</td><td>各应用仍相对独立，强调整合访问</td></tr>
+        <tr class="hot"><td class="c">一句话</td><td><b>切得开</b></td><td><b>拔得下、插得上、组得起</b></td><td><b>连得拢</b></td></tr>
+      </tbody>
+    </table>
+    <div class="quote card">
+      <p><b>教材结论</b>：组件化比模块化<b>更独立</b>，但比应用集成<b>结合得更加紧密</b>。</p>
+    </div>
+
+    <h4>模块分解六规则速记</h4>
+    <div class="mnemonic card">
+      <p><span class="tagline">助记</span>　六规则——「<b>高内聚、低耦合、大小适度、调用别太深、接口精简能隐蔽、旧模块多复用</b>」。</p>
+    </div>
+    <div class="example card">
+      <p><span class="tagline">举例</span>　高内聚低耦合就像<b>乐高积木</b>：每块积木只负责一种形状（高内聚），块与块只通过标准凸点连接（低耦合）——想换掉一块不用惊动其他块；如果每块积木上还焊死一根铁丝连着别的块（强耦合），换一块就得剪断一堆铁丝。</p>
+    </div>
+  </section>
+
+  <!-- 易错清单 -->
+  <section class="sec" id="pitfalls">
+    <h2 class="sec-title"><span class="no">汇总</span>易错清单（考前必读）</h2>
+    <ol class="pit">
+      <li><b>定义四关键词一个不能丢</b>：组件、组件之间的关系、组件与环境的关系、指导设计和发展的原则——选择题常把「与环境的关系」或「原则」藏起来。</li>
+      <li><b>IEEE 1471-2000 的定位</b>：第一次定义软件架构的<b>形式化标准</b>，标志理论体系基本建立——不是「第一次提出架构概念」（首提术语是 1968 年 NATO 会议）。</li>
+      <li><b>Shaw 与 Garlan 的表述</b>：架构是「组件、连接件和<b>风格</b>的集合」——别写成「组件、关系、环境」。</li>
+      <li><b>四阶段记配对不记年份</b>：①基础研究（NATO/模块化）②概念体系（IEEE 1471/组件化）③理论完善（ADL/风格/动态架构）④普及应用（IFIP/ADML/产品线）。</li>
+      <li><b>高内聚的判断标准</b>：只实现<b>一种</b>功能是高内聚；具有<b>三种以上</b>功能是低内聚。</li>
+      <li><b>组件化 vs 模块化</b>：模块化只是逻辑切分、代码通常没有物理隔离；组件可插拔、仅依赖平台或容器、组件间无直接耦合。</li>
+      <li><b>组件化 vs 应用集成</b>：组件化比应用集成<b>结合得更紧密</b>——集成后各应用仍相对独立。</li>
+      <li><b>架构影响四阶段</b>：需求阶段保<b>可追踪性和一致性</b>；设计阶段研究<b>最早最多</b>；维护阶段规定<b>可扩展性、可替换性</b>。</li>
+    </ol>
+  </section>
+
+  <!-- 自测 -->
+  <section class="sec" id="quiz">
+    <h2 class="sec-title"><span class="no">自测</span>练习与答案（先做后看）</h2>
+    <div class="quiz">
+      <p class="q"><b>1.</b> IEEE 1471-2000 将软件架构定义为「体现在组件中的系统的基本组织」，定义中不包括（ ）。</p>
+      <p class="opts">A. 组件彼此的关系　B. 组件与环境的关系　C. 指导设计和发展的原则　D. 组件的实现代码细节</p>
+    </div>
+    <div class="quiz">
+      <p class="q"><b>2.</b> 第一次定义软件架构形式化标准的标志性事件是（ ）。</p>
+      <p class="opts">A. 1968 年 NATO 会议提出软件架构术语　B. 1996 年 Shaw 与 Garlan 出版专著　C. 2000 年 IEEE 1471-2000 标准发布　D. 1999 年第一届 IFIP 软件架构会议召开</p>
+    </div>
+    <div class="quiz">
+      <p class="q"><b>3.</b> 关于模块化与组件化，下列说法正确的是（ ）。</p>
+      <p class="opts">A. 模块化在物理上实现了代码的真正隔离　B. 组件之间不存在直接耦合，但组装后可进行业务交互　C. 组件的运行依赖其他组件　D. 组件化比应用集成结合得更加松散</p>
+    </div>
+    <div class="quiz">
+      <p class="q"><b>4.</b> 快速自查（口头作答）：</p>
+      <p class="opts">① 软件架构发展四阶段的名称与标志事件分别是什么？<br>② 模块分解六规则是哪六条？<br>③ 架构设计的五大作用是什么？</p>
+    </div>
+    <details>
+      <summary>点开核对参考答案</summary>
+      <div class="ans">
+        <p><b>1. D</b>　定义四关键词为组件、彼此的关系、与环境的关系、指导设计和发展的原则；「实现代码细节」不在架构定义中。</p>
+        <p><b>2. C</b>　2000 年 IEEE 1471-2000 第一次定义软件架构的形式化标准；A 是首提术语（1968），B 是概念内涵外延的系统阐述（1996），D 是普及应用的标志（1999）。</p>
+        <p><b>3. B</b>　组件运行仅依赖平台或容器，组件间不存在直接耦合，但组装后可进行业务交互。A 错：模块化物理上通常没有真正隔离；C 错：依赖的是平台/容器而非其他组件；D 错：组件化比应用集成结合得<b>更紧密</b>。</p>
+        <p><b>4.</b>　① 基础研究（1968 NATO、模块化雏形）→ 概念体系与核心技术形成（IEEE 1471-2000、组件化）→ 理论体系完善与发展（ADL、分析方法、架构风格、动态架构）→ 普及应用（IFIP 会议、ADML、软件产品线）。② 高内聚、低耦合、大小适度、调用链不可过深、接口简单精炼可信息隐蔽、复用已有模块。③ 解决复杂需求分析、非功能属性设计、生命周期长扩展性高的整体结构、基于组件的集成、业务流程再造难五类问题。</p>
+      </div>
+    </details>
+  </section>
+
+  <footer>第 1 章 绪论 · 1.1.1 系统架构的定义及发展历程 精讲页 · 依据《系统架构设计师教程（第 2 版）》1.1.1 节与考试大纲整理 · 上一讲：<a href="1.1.2典型架构模型与建模方法精讲.html">1.1.2 典型架构模型与建模方法</a></footer>
+</div>
+</body>
+</html>

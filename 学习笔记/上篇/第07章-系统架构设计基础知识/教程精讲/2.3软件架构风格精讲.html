@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2.3 软件架构风格 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#be185d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#831843 0%,#be185d 55%,#ec4899 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 07 章 · 第 3 讲</div>
+    <h1>2.3 软件架构风格</h1>
+    <p class="sub">⭐传统开发与 ABSD 的差别；ABSD 六阶段（需求、设计、文档化、复审、实现、演化） 7.2.3</p>
+    <div class="tags"><span class="tag">⭐ 重点</span><span class="tag">高频考点</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">2.3</span>软件架构风格</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><h4>1. 风格概述（7.3.1）</h4><div class="card quote"><p><span class="tagline">要点</span>　教材原文：<b>软件体系结构风格是描述某一特定应用领域中系统组织方式的惯用模式。</b>体系结构风格定义一个系统家族，即<b>一个体系结构定义一个词汇表和一组约束</b>。</p></div><p>通俗地说，风格就是「某一类系统公认的搭法」：<b>词汇表</b>规定能用哪些构件和连接件类型，<b>约束</b>规定这些构件连接件怎么组合。听到「客户/服务器」就知道系统怎么组织，这就是风格的价值——<b>促进设计重用</b>。 核心目标是<b>体系结构级的软件重用</b>。教材将经典风格分为<b>五大类</b>：</p><table class="tbl"><thead><tr><th>大类</th><th>包含的子风格</th><th>一句话特征</th></tr></thead><tbody><tr><td>数据流</td><td>批处理、管道-过滤器</td><td>数据依次流经各处理步骤</td></tr><tr><td>调用/返回</td><td>主程序/子程序、面向对象、层次型、客户端/服务器</td><td>分而治之，调用后控制返回</td></tr><tr><td>以数据为中心</td><td>仓库、黑板</td><td>围绕中央数据结构组织</td></tr><tr><td>虚拟机</td><td>解释器、规则系统</td><td>人为构建运行环境解析自定义语言</td></tr><tr><td>独立构件</td><td>进程通信、事件系统</td><td>构件独立、不直接通信，降低耦合</td></tr></tbody></table><div class="card mnemonic"><p><span class="tagline">助记</span>　五大类——「数据流、调用返、数据中心、虚拟机、独立件」。</p></div><h4>2. 数据流风格（7.3.2）⭐</h4><p>数据流体系结构没有概念上的程序计数器，指令可执行性仅由<b>输入参数的可用性</b>决定，执行顺序不可预测；两种子风格对比如下。</p><table class="tbl"><thead><tr><th>对比项</th><th>批处理</th><th>管道-过滤器</th></tr></thead><tbody><tr><td>基本构件</td><td>独立的应用程序（每个处理步骤）</td><td><b>过滤器</b>（Filter）</td></tr><tr><td>连接件</td><td>某种类型的媒介（如磁带），定义数据流图</td><td><b>管道</b>（Pipe），传输数据流</td></tr><tr><td>数据传递</td><td>数据<b>完整、整体</b>传递，前一步结束后下一步才开始</td><td>数据<b>流式</b>传递，过滤器读输入流→处理→写输出流</td></tr><tr><td>通俗例子</td><td>老式工资处理：全部考勤录完才能统一算工资</td><td>编译器：词法分析→语法分析→代码生成流水作业</td></tr></tbody></table><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 310" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect x="0" y="0" width="720" height="310" fill="#ffffff"/>
+  <text x="360" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#22303f">批处理：数据完整、整体传递，前一步结束后下一步才开始</text>
+  <g font-size="13" font-weight="bold" fill="#1f4e79">
+    <rect x="20" y="50" width="104" height="44" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+    <text x="72" y="77" text-anchor="middle">数据转换</text>
+    <rect x="158" y="50" width="104" height="44" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+    <text x="210" y="77" text-anchor="middle">验证</text>
+    <rect x="296" y="50" width="104" height="44" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+    <text x="348" y="77" text-anchor="middle">排序</text>
+    <rect x="434" y="50" width="104" height="44" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+    <text x="486" y="77" text-anchor="middle">更新</text>
+    <rect x="572" y="50" width="104" height="44" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+    <text x="624" y="77" text-anchor="middle">打印</text>
+  </g>
+  <g stroke="#1f4e79" stroke-width="1.5">
+    <line x1="124" y1="72" x2="147" y2="72"/>
+    <line x1="262" y1="72" x2="285" y2="72"/>
+    <line x1="400" y1="72" x2="423" y2="72"/>
+    <line x1="538" y1="72" x2="561" y2="72"/>
+  </g>
+  <g fill="#1f4e79">
+    <polygon points="155,72 147,67.5 147,76.5"/>
+    <polygon points="293,72 285,67.5 285,76.5"/>
+    <polygon points="431,72 423,67.5 423,76.5"/>
+    <polygon points="569,72 561,67.5 561,76.5"/>
+  </g>
+  <g font-size="10" fill="#6b7a8a" text-anchor="middle">
+    <text x="141" y="112">磁带</text>
+    <text x="279" y="112">磁带</text>
+    <text x="417" y="112">磁带</text>
+    <text x="555" y="112">磁带</text>
+  </g>
+  <line x1="40" y1="140" x2="680" y2="140" stroke="#6b7a8a" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="360" y="170" text-anchor="middle" font-size="14" font-weight="bold" fill="#22303f">管道-过滤器：数据流式传递，边产生边处理</text>
+  <ellipse cx="60" cy="236" rx="45" ry="22" fill="#f3f6ee" stroke="#4a6130" stroke-width="1.2"/>
+  <text x="60" y="241" text-anchor="middle" font-size="12" fill="#4a6130">输入流</text>
+  <g font-size="13" font-weight="bold" fill="#1f4e79">
+    <rect x="130" y="214" width="120" height="44" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+    <text x="190" y="241" text-anchor="middle">过滤器 1</text>
+    <rect x="300" y="214" width="120" height="44" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+    <text x="360" y="241" text-anchor="middle">过滤器 2</text>
+    <rect x="470" y="214" width="120" height="44" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+    <text x="530" y="241" text-anchor="middle">过滤器 3</text>
+  </g>
+  <ellipse cx="655" cy="236" rx="45" ry="22" fill="#f3f6ee" stroke="#4a6130" stroke-width="1.2"/>
+  <text x="655" y="241" text-anchor="middle" font-size="12" fill="#4a6130">输出流</text>
+  <g stroke="#1f4e79" stroke-width="1.5">
+    <line x1="105" y1="236" x2="119" y2="236"/>
+    <line x1="250" y1="236" x2="289" y2="236"/>
+    <line x1="420" y1="236" x2="459" y2="236"/>
+    <line x1="590" y1="236" x2="599" y2="236"/>
+  </g>
+  <g fill="#1f4e79">
+    <polygon points="127,236 119,231.5 119,240.5"/>
+    <polygon points="297,236 289,231.5 289,240.5"/>
+    <polygon points="467,236 459,231.5 459,240.5"/>
+    <polygon points="607,236 599,231.5 599,240.5"/>
+  </g>
+  <g font-size="10" fill="#6b7a8a" text-anchor="middle">
+    <text x="275" y="222">管道</text>
+    <text x="445" y="222">管道</text>
+  </g>
+  <text x="360" y="292" text-anchor="middle" font-size="12" fill="#22303f">构件 = 过滤器，连接件 = 管道；一个过滤器的输出是下一个过滤器的输入</text>
+</svg>
+<figcaption>批处理与管道-过滤器风格对比（据教材图 7-7、7-8 重绘）</figcaption></figure><h4>3. 调用/返回风格（7.3.3）⭐</h4><p>利用调用与返回机制，<b>分而治之</b>降低复杂度、增加可修改性。四个子风格：</p><table class="tbl"><thead><tr><th>子风格</th><th>构件</th><th>连接件/交互</th><th>特点与记忆点</th></tr></thead><tbody><tr><td>主程序/子程序</td><td>主程序、子程序（可合成为模块）</td><td><b>过程调用</b></td><td>单线程控制，调用有层次性；子程序正确性取决于它调用的子程序</td></tr><tr><td>面向对象</td><td><b>对象</b>（抽象数据类型的实例）</td><td>对象间消息/过程调用</td><td>数据表示与操作<b>封装</b>在对象中，建立在数据抽象上</td></tr><tr><td>层次型</td><td>各层（实现虚拟机）</td><td>层间交互<b>协议</b></td><td>每层为上层服务、作下层客户；接口只对相邻层可见；每层最多影响两层</td></tr><tr><td>客户端/服务器（C/S）</td><td>客户机、服务器</td><td>网络</td><td>基于<b>资源不对等</b>且为实现共享；两层「胖客户机瘦服务器」，三层「瘦客户机」</td></tr></tbody></table><p><b>两层与三层 C/S 对比</b> ⭐【高频考点】：两层 C/S 三部分——数据库服务器、客户应用程序、网络；服务器管数据，客户机完成用户交互。三层 C/S 增加<b>应用服务器</b>，应用功能分为<b>表示层</b>（用户接口，图形界面）、<b>功能层</b>（业务处理逻辑，驻留应用服务器）、<b>数据层</b>（数据库管理系统），三层逻辑上独立。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect x="0" y="0" width="720" height="300" fill="#ffffff"/>
+  <text x="170" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#22303f">主程序/子程序</text>
+  <rect x="90" y="40" width="140" height="40" rx="6" fill="#1f4e79"/>
+  <text x="160" y="65" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">主程序</text>
+  <polyline points="130,80 130,96 90,96 90,119" fill="none" stroke="#1f4e79" stroke-width="1.5"/>
+  <polygon points="90,127 85.5,119 94.5,119" fill="#1f4e79"/>
+  <polyline points="190,80 190,96 250,96 250,119" fill="none" stroke="#1f4e79" stroke-width="1.5"/>
+  <polygon points="250,127 245.5,119 254.5,119" fill="#1f4e79"/>
+  <rect x="30" y="130" width="120" height="38" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="90" y="154" text-anchor="middle" font-size="13" fill="#1f4e79">子程序 A</text>
+  <rect x="190" y="130" width="120" height="38" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="250" y="154" text-anchor="middle" font-size="13" fill="#1f4e79">子程序 B</text>
+  <polyline points="90,168 90,186 170,186 170,209" fill="none" stroke="#1f4e79" stroke-width="1.5"/>
+  <polygon points="170,217 165.5,209 174.5,209" fill="#1f4e79"/>
+  <rect x="110" y="220" width="120" height="38" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="170" y="244" text-anchor="middle" font-size="13" fill="#1f4e79">子程序 C</text>
+  <text x="170" y="286" text-anchor="middle" font-size="11" fill="#22303f">单线程控制；过程调用为连接件</text>
+  <line x1="350" y1="14" x2="350" y2="290" stroke="#6b7a8a" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="540" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#22303f">层次型</text>
+  <g font-size="13" font-weight="bold" fill="#4a6130">
+    <rect x="400" y="30" width="280" height="40" rx="6" fill="#f3f6ee" stroke="#4a6130" stroke-width="1.2"/>
+    <text x="540" y="55" text-anchor="middle">用户系统</text>
+    <rect x="400" y="94" width="280" height="40" rx="6" fill="#f3f6ee" stroke="#4a6130" stroke-width="1.2"/>
+    <text x="540" y="119" text-anchor="middle">各种构件</text>
+    <rect x="400" y="158" width="280" height="40" rx="6" fill="#f3f6ee" stroke="#4a6130" stroke-width="1.2"/>
+    <text x="540" y="183" text-anchor="middle">核心层</text>
+    <rect x="400" y="222" width="280" height="40" rx="6" fill="#f3f6ee" stroke="#4a6130" stroke-width="1.2"/>
+    <text x="540" y="247" text-anchor="middle">基本工具</text>
+  </g>
+  <g stroke="#1f4e79" stroke-width="1.4">
+    <line x1="520" y1="70" x2="520" y2="83"/>
+    <line x1="520" y1="134" x2="520" y2="147"/>
+    <line x1="520" y1="198" x2="520" y2="211"/>
+    <line x1="580" y1="94" x2="580" y2="81"/>
+    <line x1="580" y1="158" x2="580" y2="145"/>
+    <line x1="580" y1="222" x2="580" y2="209"/>
+  </g>
+  <g fill="#1f4e79">
+    <polygon points="520,91 515.5,83 524.5,83"/>
+    <polygon points="520,155 515.5,147 524.5,147"/>
+    <polygon points="520,219 515.5,211 524.5,211"/>
+    <polygon points="580,73 575.5,81 584.5,81"/>
+    <polygon points="580,137 575.5,145 584.5,145"/>
+    <polygon points="580,201 575.5,209 584.5,209"/>
+  </g>
+  <text x="505" y="86" text-anchor="end" font-size="10" fill="#6b7a8a">提供服务</text>
+  <text x="595" y="86" font-size="10" fill="#6b7a8a">作为客户</text>
+  <text x="540" y="286" text-anchor="middle" font-size="11" fill="#22303f">每层为上层服务，并作为下层的客户</text>
+</svg>
+<figcaption>主程序/子程序与层次型风格（据教材图 7-10 重绘）</figcaption></figure><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 305" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect x="0" y="0" width="720" height="305" fill="#ffffff"/>
+  <text x="175" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#22303f">两层 C/S：胖客户机，瘦服务器</text>
+  <rect x="40" y="60" width="180" height="50" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="130" y="82" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f4e79">客户应用程序</text>
+  <text x="130" y="100" text-anchor="middle" font-size="11" fill="#22303f">完成与用户的交互</text>
+  <rect x="40" y="190" width="180" height="50" rx="6" fill="#1f4e79"/>
+  <text x="130" y="212" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">数据库服务器</text>
+  <text x="130" y="230" text-anchor="middle" font-size="11" fill="#ffffff">负责数据管理</text>
+  <line x1="110" y1="110" x2="110" y2="179" stroke="#1f4e79" stroke-width="1.5"/>
+  <polygon points="110,187 105.5,179 114.5,179" fill="#1f4e79"/>
+  <line x1="150" y1="190" x2="150" y2="121" stroke="#1f4e79" stroke-width="1.5"/>
+  <polygon points="150,113 145.5,121 154.5,121" fill="#1f4e79"/>
+  <text x="185" y="155" font-size="11" fill="#6b7a8a">网络</text>
+  <text x="175" y="272" text-anchor="middle" font-size="11" fill="#22303f">组成：数据库服务器、客户应用程序、网络</text>
+  <line x1="345" y1="14" x2="345" y2="292" stroke="#6b7a8a" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="535" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#22303f">三层 C/S：瘦客户机</text>
+  <rect x="420" y="44" width="240" height="44" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="540" y="63" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f4e79">表示层（客户机）</text>
+  <text x="540" y="80" text-anchor="middle" font-size="11" fill="#22303f">用户接口，图形用户界面</text>
+  <rect x="420" y="134" width="240" height="44" rx="6" fill="#fdf0e6" stroke="#c05621" stroke-width="1.2"/>
+  <text x="540" y="153" text-anchor="middle" font-size="13" font-weight="bold" fill="#c05621">功能层（应用服务器）</text>
+  <text x="540" y="170" text-anchor="middle" font-size="11" fill="#22303f">应用主体，实现业务处理逻辑</text>
+  <rect x="420" y="224" width="240" height="44" rx="6" fill="#1f4e79"/>
+  <text x="540" y="243" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">数据层</text>
+  <text x="540" y="260" text-anchor="middle" font-size="11" fill="#ffffff">数据库管理系统</text>
+  <g stroke="#1f4e79" stroke-width="1.4">
+    <line x1="510" y1="88" x2="510" y2="123"/>
+    <line x1="510" y1="178" x2="510" y2="213"/>
+    <line x1="570" y1="134" x2="570" y2="99"/>
+    <line x1="570" y1="224" x2="570" y2="189"/>
+  </g>
+  <g fill="#1f4e79">
+    <polygon points="510,131 505.5,123 514.5,123"/>
+    <polygon points="510,221 505.5,213 514.5,213"/>
+    <polygon points="570,91 565.5,99 574.5,99"/>
+    <polygon points="570,181 565.5,189 574.5,189"/>
+  </g>
+  <text x="535" y="292" text-anchor="middle" font-size="11" fill="#22303f">应用逻辑驻留应用服务器，三层逻辑上独立</text>
+</svg>
+<figcaption>两层 C/S 与三层 C/S 体系结构（据教材图 7-11、7-12 重绘）</figcaption></figure><h4>4. 以数据为中心的风格（7.3.4）⭐【易错】</h4><table class="tbl"><thead><tr><th>对比项</th><th>仓库</th><th>黑板</th></tr></thead><tbody><tr><td>中央结构</td><td><b>中央数据结构</b>说明当前数据状态</td><td><b>黑板</b>（共享数据），解空间组织成分级结构</td></tr><tr><td>其他构件</td><td>一组对中央数据操作的<b>独立构件</b></td><td>若干<b>知识源</b>（独立知识模块），直接存取黑板</td></tr><tr><td>触发方式</td><td>独立构件围绕仓库交互</td><td>知识源根据黑板状态逐步改写部分解</td></tr><tr><td>适用</td><td>数据集中存储维护、多构件共享</td><td><b>复杂非结构化问题</b>，综合多种知识源求解</td></tr><tr><td>典型应用</td><td>数据库系统、开发环境</td><td><b>信号处理：语音识别、模式识别</b>；松耦合代理数据共享</td></tr></tbody></table><p>举例：黑板像医院专家会诊——病历（黑板）贴在中间，各科医生（知识源）轮流查看并写下自己的诊断意见，直到拼出完整结论；没有哪位医生指挥全局。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 295" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect x="0" y="0" width="720" height="295" fill="#ffffff"/>
+  <text x="170" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#22303f">仓库风格</text>
+  <rect x="30" y="40" width="110" height="36" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="85" y="63" text-anchor="middle" font-size="12" fill="#1f4e79">独立构件</text>
+  <rect x="200" y="40" width="110" height="36" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="255" y="63" text-anchor="middle" font-size="12" fill="#1f4e79">独立构件</text>
+  <rect x="90" y="110" width="160" height="56" rx="6" fill="#fdf0e6" stroke="#c05621" stroke-width="1.2"/>
+  <text x="170" y="134" text-anchor="middle" font-size="14" font-weight="bold" fill="#c05621">仓库</text>
+  <text x="170" y="153" text-anchor="middle" font-size="11" fill="#22303f">中央数据结构</text>
+  <polyline points="85,76 85,92 130,92 130,99" fill="none" stroke="#1f4e79" stroke-width="1.4"/>
+  <polygon points="130,107 125.5,99 134.5,99" fill="#1f4e79"/>
+  <polyline points="255,76 255,92 190,92 190,99" fill="none" stroke="#1f4e79" stroke-width="1.4"/>
+  <polygon points="190,107 185.5,99 194.5,99" fill="#1f4e79"/>
+  <rect x="115" y="220" width="110" height="36" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="170" y="243" text-anchor="middle" font-size="12" fill="#1f4e79">独立构件</text>
+  <line x1="150" y1="166" x2="150" y2="209" stroke="#1f4e79" stroke-width="1.4"/>
+  <polygon points="150,217 145.5,209 154.5,209" fill="#1f4e79"/>
+  <line x1="190" y1="220" x2="190" y2="177" stroke="#1f4e79" stroke-width="1.4"/>
+  <polygon points="190,169 185.5,177 194.5,177" fill="#1f4e79"/>
+  <text x="240" y="197" font-size="10" fill="#6b7a8a">交互</text>
+  <text x="170" y="282" text-anchor="middle" font-size="11" fill="#22303f">中央数据 + 一组独立构件</text>
+  <line x1="355" y1="14" x2="355" y2="288" stroke="#6b7a8a" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="530" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#22303f">黑板风格</text>
+  <rect x="400" y="40" width="100" height="36" rx="6" fill="#f3f6ee" stroke="#4a6130" stroke-width="1.2"/>
+  <text x="450" y="63" text-anchor="middle" font-size="12" fill="#4a6130">知识源 1</text>
+  <rect x="570" y="40" width="100" height="36" rx="6" fill="#f3f6ee" stroke="#4a6130" stroke-width="1.2"/>
+  <text x="620" y="63" text-anchor="middle" font-size="12" fill="#4a6130">知识源 2</text>
+  <rect x="450" y="110" width="180" height="56" rx="6" fill="#fdf0e6" stroke="#c05621" stroke-width="1.2"/>
+  <text x="540" y="134" text-anchor="middle" font-size="14" font-weight="bold" fill="#c05621">黑板</text>
+  <text x="540" y="153" text-anchor="middle" font-size="11" fill="#22303f">共享数据（部分解）</text>
+  <polyline points="450,76 450,92 490,92 490,99" fill="none" stroke="#4a6130" stroke-width="1.4"/>
+  <polygon points="490,107 485.5,99 494.5,99" fill="#4a6130"/>
+  <polyline points="620,76 620,92 570,92 570,99" fill="none" stroke="#4a6130" stroke-width="1.4"/>
+  <polygon points="570,107 565.5,99 574.5,99" fill="#4a6130"/>
+  <rect x="400" y="220" width="100" height="36" rx="6" fill="#f3f6ee" stroke="#4a6130" stroke-width="1.2"/>
+  <text x="450" y="243" text-anchor="middle" font-size="12" fill="#4a6130">知识源 3</text>
+  <rect x="570" y="220" width="100" height="36" rx="6" fill="#f3f6ee" stroke="#4a6130" stroke-width="1.2"/>
+  <text x="620" y="243" text-anchor="middle" font-size="12" fill="#4a6130">知识源 4</text>
+  <polyline points="450,220 450,196 490,196 490,177" fill="none" stroke="#4a6130" stroke-width="1.4"/>
+  <polygon points="490,169 485.5,177 494.5,177" fill="#4a6130"/>
+  <polyline points="620,220 620,196 570,196 570,177" fill="none" stroke="#4a6130" stroke-width="1.4"/>
+  <polygon points="570,169 565.5,177 574.5,177" fill="#4a6130"/>
+  <text x="530" y="282" text-anchor="middle" font-size="11" fill="#22303f">知识源直接存取黑板，逐步逼近完整解</text>
+</svg>
+<figcaption>仓库与黑板体系结构风格（据教材图 7-13、7-14 重绘）</figcaption></figure><h4>5. 虚拟机风格（7.3.5）⭐</h4><p>基本思想：<b>人为构建一个运行环境</b>，在其上解析运行自定义语言，增加架构灵活性。</p><table class="tbl"><thead><tr><th>子风格</th><th>组成</th><th>特点</th></tr></thead><tbody><tr><td>解释器</td><td><b>解释引擎</b> + 被解释代码的<b>存储区</b> + 记录引擎<b>当前工作状态</b>的数据结构 + 记录源代码<b>执行进度</b>的数据结构</td><td>仿真硬件执行过程，弥合程序语义与硬件语义差异；<b>缺点：执行效率较低</b>；典型例子：专家系统</td></tr><tr><td>规则系统</td><td><b>规则集、规则解释器、规则/数据选择器、工作内存</b>（知识库含规则集与事实集）</td><td>基于规则推理，输入触发数据，经规则/数据选择后由解释器执行并更新工作内存</td></tr></tbody></table><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect x="0" y="0" width="720" height="330" fill="#ffffff"/>
+  <text x="185" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#22303f">解释器：四部分组成</text>
+  <rect x="30" y="50" width="150" height="50" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="105" y="72" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f4e79">被解释的程序</text>
+  <text x="105" y="90" text-anchor="middle" font-size="10" fill="#22303f">代码存储区</text>
+  <rect x="220" y="50" width="130" height="50" rx="6" fill="#fdf0e6" stroke="#c05621" stroke-width="1.2"/>
+  <text x="285" y="80" text-anchor="middle" font-size="13" font-weight="bold" fill="#c05621">解释引擎</text>
+  <rect x="30" y="170" width="150" height="50" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="105" y="192" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f4e79">程序执行的当前状态</text>
+  <text x="105" y="210" text-anchor="middle" font-size="10" fill="#22303f">记录源代码执行进度</text>
+  <rect x="220" y="170" width="130" height="50" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="285" y="192" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f4e79">解释引擎的</text>
+  <text x="285" y="210" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f4e79">内部状态</text>
+  <line x1="180" y1="75" x2="209" y2="75" stroke="#1f4e79" stroke-width="1.4"/>
+  <polygon points="217,75 209,70.5 209,79.5" fill="#1f4e79"/>
+  <line x1="285" y1="100" x2="285" y2="159" stroke="#1f4e79" stroke-width="1.4"/>
+  <polygon points="285,167 280.5,159 289.5,159" fill="#1f4e79"/>
+  <line x1="180" y1="195" x2="209" y2="195" stroke="#1f4e79" stroke-width="1.4"/>
+  <polygon points="217,195 209,190.5 209,199.5" fill="#1f4e79"/>
+  <line x1="85" y1="100" x2="85" y2="159" stroke="#1f4e79" stroke-width="1.4"/>
+  <polygon points="85,167 80.5,159 89.5,159" fill="#1f4e79"/>
+  <line x1="125" y1="170" x2="125" y2="111" stroke="#1f4e79" stroke-width="1.4"/>
+  <polygon points="125,103 120.5,111 129.5,111" fill="#1f4e79"/>
+  <text x="185" y="250" text-anchor="middle" font-size="11" fill="#22303f">引擎读取代码与状态，逐条解释执行</text>
+  <text x="185" y="270" text-anchor="middle" font-size="11" fill="#22303f">缺点：效率较低；典型例子：专家系统</text>
+  <line x1="375" y1="14" x2="375" y2="318" stroke="#6b7a8a" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="545" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#22303f">规则系统：四部分组成</text>
+  <rect x="420" y="44" width="250" height="44" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="545" y="71" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f4e79">知识库（规则集 + 事实集）</text>
+  <rect x="420" y="124" width="250" height="40" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="545" y="149" text-anchor="middle" font-size="13" fill="#1f4e79">规则/数据选择器</text>
+  <rect x="420" y="200" width="250" height="40" rx="6" fill="#fdf0e6" stroke="#c05621" stroke-width="1.2"/>
+  <text x="545" y="225" text-anchor="middle" font-size="13" font-weight="bold" fill="#c05621">规则解释器</text>
+  <rect x="420" y="272" width="250" height="40" rx="6" fill="#f3f6ee" stroke="#4a6130" stroke-width="1.2"/>
+  <text x="545" y="297" text-anchor="middle" font-size="13" fill="#4a6130">工作内存</text>
+  <line x1="545" y1="88" x2="545" y2="113" stroke="#1f4e79" stroke-width="1.4"/>
+  <polygon points="545,121 540.5,113 549.5,113" fill="#1f4e79"/>
+  <line x1="545" y1="164" x2="545" y2="189" stroke="#1f4e79" stroke-width="1.4"/>
+  <polygon points="545,197 540.5,189 549.5,189" fill="#1f4e79"/>
+  <line x1="545" y1="240" x2="545" y2="261" stroke="#1f4e79" stroke-width="1.4"/>
+  <polygon points="545,269 540.5,261 549.5,261" fill="#1f4e79"/>
+  <text x="555" y="110" font-size="10" fill="#6b7a8a">规则/事实</text>
+  <text x="555" y="186" font-size="10" fill="#6b7a8a">被选择的规则/数据</text>
+  <text x="555" y="258" font-size="10" fill="#6b7a8a">更新</text>
+  <polyline points="670,292 700,292 700,144 681,144" fill="none" stroke="#6b7a8a" stroke-width="1.2" stroke-dasharray="5 3"/>
+  <polygon points="673,144 681,139.5 681,148.5" fill="#6b7a8a"/>
+  <text x="688" y="132" text-anchor="middle" font-size="10" fill="#6b7a8a">触发数据</text>
+</svg>
+<figcaption>解释器与规则系统的组成（据教材图 7-15、7-16 简化重绘）</figcaption></figure><h4>6. 独立构件风格（7.3.6）⭐【高频考点】</h4><p>每个构件相对独立、<b>不直接通信</b>，降低耦合度、提升灵活性。</p><ul class="list"><li><b>进程通信</b>：构件是<b>独立的过程（命名过程）</b>，连接件是<b>消息传递</b>；方式可点到点、异步或同步、远程过程调用。</li><li><b>事件系统（隐式调用）</b> ⭐：构件<b>不直接调用过程</b>，而是<b>触发或广播事件</b>；其他构件的过程在事件中<b>注册</b>，事件触发时系统<b>自动调用</b>所有注册过程。</li></ul><p>【易错】隐式调用的关键特征：<b>事件的触发者不知道哪些构件会被影响</b>，不能假定处理顺序，甚至不知道哪些过程会被调用；因此许多隐式调用系统也包含<b>显式调用</b>作为补充。 举例：调试器 Debugger 在断点停下时只「声明事件」，编辑器自动卷屏到断点、变量监视器自动刷新数值——Debugger 并不知道、也不关心谁会响应。这就像小区广播「停水通知」，广播员不用知道哪些住户会因此储水。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect x="0" y="0" width="720" height="260" fill="#ffffff"/>
+  <text x="360" y="24" text-anchor="middle" font-size="15" font-weight="bold" fill="#22303f">事件系统：基于事件的隐式调用</text>
+  <rect x="40" y="90" width="130" height="50" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="105" y="112" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f4e79">事件源</text>
+  <text x="105" y="130" text-anchor="middle" font-size="10" fill="#22303f">Event Source</text>
+  <rect x="300" y="90" width="150" height="50" rx="6" fill="#1f4e79"/>
+  <text x="375" y="112" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">事件管理器</text>
+  <text x="375" y="130" text-anchor="middle" font-size="10" fill="#ffffff">Event Manager</text>
+  <rect x="560" y="30" width="130" height="40" rx="6" fill="#f3f6ee" stroke="#4a6130" stroke-width="1.2"/>
+  <text x="625" y="55" text-anchor="middle" font-size="12" fill="#4a6130">事件处理器 1</text>
+  <rect x="560" y="95" width="130" height="40" rx="6" fill="#f3f6ee" stroke="#4a6130" stroke-width="1.2"/>
+  <text x="625" y="120" text-anchor="middle" font-size="12" fill="#4a6130">事件处理器 2</text>
+  <rect x="560" y="160" width="130" height="40" rx="6" fill="#f3f6ee" stroke="#4a6130" stroke-width="1.2"/>
+  <text x="625" y="185" text-anchor="middle" font-size="12" fill="#4a6130">事件处理器 3</text>
+  <line x1="170" y1="115" x2="289" y2="115" stroke="#1f4e79" stroke-width="1.5"/>
+  <polygon points="297,115 289,110.5 289,119.5" fill="#1f4e79"/>
+  <text x="234" y="102" text-anchor="middle" font-size="10" fill="#6b7a8a">发布事件</text>
+  <polyline points="450,100 505,100 505,50 549,50" fill="none" stroke="#4a6130" stroke-width="1.5"/>
+  <polygon points="557,50 549,45.5 549,54.5" fill="#4a6130"/>
+  <line x1="450" y1="115" x2="549" y2="115" stroke="#4a6130" stroke-width="1.5"/>
+  <polygon points="557,115 549,110.5 549,119.5" fill="#4a6130"/>
+  <polyline points="450,130 505,130 505,180 549,180" fill="none" stroke="#4a6130" stroke-width="1.5"/>
+  <polygon points="557,180 549,175.5 549,184.5" fill="#4a6130"/>
+  <text x="452" y="155" font-size="10" fill="#6b7a8a">分发/通知</text>
+  <text x="360" y="232" text-anchor="middle" font-size="12" fill="#22303f">过程在事件中注册，事件触发时自动调用所有注册过程</text>
+  <text x="360" y="252" text-anchor="middle" font-size="12" fill="#c05621">触发者不知道哪些构件被影响，也不能假定处理顺序</text>
+</svg>
+<figcaption>事件系统的隐式调用（据教材图 7-17 重绘）</figcaption></figure></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>15</td><td>事件系统隐式调用</td><td>触发者不知道谁被影响、不假定处理顺序</td><td>可包含显式调用作补充；进程通信构件是命名过程</td></tr><tr><td>12</td><td>五大类风格</td><td>数据流、调用/返回、以数据为中心、虚拟机、独立构件</td><td>黑板属「以数据为中心」，解释器属「虚拟机」</td></tr><tr><td>14</td><td>两层/三层 C/S</td><td>三层增加应用服务器；表示层/功能层/数据层</td><td>两层胖客户机，三层瘦客户机</td></tr><tr><td>13</td><td>批处理 vs 管道-过滤器</td><td>批处理整体传递、逐步串行；管道-过滤器流式传递</td><td>管道-过滤器构件是过滤器、连接件是管道</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>4.</b> ABSD 方法的三个基础是功能分解、选择体系结构风格实现质量和商业需求，以及？</p></div><div class="quiz"><p class="q"><b>9.</b> 某系统由词法分析、语法分析、语义分析、代码生成等步骤组成，前一步的输出作为后一步的输入，数据以流的方式传递。该系统采用的架构风格是？</p></div><div class="quiz"><p class="q"><b>10.</b> 语音识别系统通常综合多种知识源，围绕共享数据结构逐步求解复杂的非结构化问题，最适合采用的架构风格是？</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>4.</b> A。ABSD 三基础：功能分解、通过选择架构风格实现质量和商业需求、软件模板的使用。</p><p><b>9.</b> B。步骤间以数据流连接、流式传递是管道-过滤器；批处理要求数据完整整体传递。</p><p><b>10.</b> B。黑板适用于复杂非结构化问题，综合多种知识源，传统应用即语音识别、模式识别。</p></div></details></section>
+  <footer>第 07 章 · 2.3 软件架构风格 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="2.2基于架构的软件开发方法 ABSD精讲.html">2.2基于架构的软件开发方法 ABSD</a>　下一讲：<a href="2.4软件架构复用精讲.html">2.4软件架构复用</a></footer>
+</div>
+</body>
+</html>

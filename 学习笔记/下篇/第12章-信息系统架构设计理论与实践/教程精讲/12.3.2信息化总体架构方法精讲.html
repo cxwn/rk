@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>12.3.2 信息化总体架构方法 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#0e7490;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#164e63 0%,#0e7490 55%,#06b6d4 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 12 章 · 第 8 讲</div>
+    <h1>12.3.2 信息化总体架构方法</h1>
+    <p class="sub">信息化概念、生产力、建设与特征；工程建设方法 12.3.2 数据导向与流程导向；五阶段生命周期；CSF/SST/BSP；资源管理与标准法规意识</p>
+    <div class="tags"><span class="tag">考点精讲</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">12.3.2</span>信息化总体架构方法</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><p>信息化是培育、发展以智能化工具为代表的新生产力并造福社会的历史过程。国家信息化体系六要素：<b>信息资源、信息网络、信息技术应用、信息技术和产业、信息化人才、信息化政策</b>。 信息化完整内涵包括信息网络体系、信息产业基础、社会运行环境、效用积累过程；常见平台包括知识管理、日常办公、信息集成、信息发布、协同工作、公文流转、企业通信七类。教材归纳的信息化特征为：<b>易用性、健壮性、平台化/灵活性/拓展性、安全性、门户化/整合性、移动性</b>。 ⭐【重点】数据导向与流程导向不是互斥选型，而是互补视角。</p><table class="tbl"><thead><tr><th>对比项</th><th>数据导向架构</th><th>流程导向架构</th></tr></thead><tbody><tr><td>关注中心</td><td>数据对象及关系、数据模型和质量</td><td>端到端流程整合及流程变化适应度</td></tr><tr><td>切入路径</td><td>主题域 → 业务对象 → 对象关系 → 概念/逻辑/物理模型</td><td>价值链 → 流程分解 → 业务组件 → 服务识别与流程编排</td></tr><tr><td>典型支撑</td><td>数据中心、BI、主数据管理 MDM</td><td>SOA、服务组合、流程服务</td></tr><tr><td>单独使用的风险</td><td>后续仍需管理数据产生、变更、废弃流程</td><td>可能只有接口元数据，缺完整数据模型，质量治理难落地</td></tr></tbody></table><p>SOA 可帮助 MDM 做数据收集、分发和路由；MDM 的统一数据视图和数据质量能力又支撑 SOA 组合服务。</p><table class="tbl"><thead><tr><th>生命周期阶段</th><th>回答的问题与主要成果</th></tr></thead><tbody><tr><td>系统规划</td><td>是否建设、建什么；初步调查、可行性研究，形成可行性报告和系统设计任务书</td></tr><tr><td>系统分析</td><td><b>做什么</b>；详细调查现行流程，建立新系统逻辑模型，形成系统说明书</td></tr><tr><td>系统设计</td><td><b>怎么做</b>；把逻辑模型转为物理方案，分总体/详细设计，形成系统设计说明书</td></tr><tr><td>系统实施</td><td>把设计落地；购置安装、编程调试、培训、数据转换、系统转换和测试</td></tr><tr><td>系统运行和维护</td><td>运行记录、评价、修改和效益评估，直至由新系统替代</td></tr></tbody></table><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="26" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f4e79">信息化建设五阶段生命周期</text>
+  <rect x="20" y="76" width="112" height="82" rx="7" fill="#fdf0e6" stroke="#c05621" stroke-width="1.4"/>
+  <text x="76" y="105" text-anchor="middle" font-size="14" font-weight="bold" fill="#c05621">系统规划</text>
+  <text x="76" y="128" text-anchor="middle" font-size="10" fill="#22303f">初步调查 · 可行性</text>
+  <text x="76" y="146" text-anchor="middle" font-size="10" fill="#22303f">设计任务书</text>
+  <rect x="162" y="76" width="112" height="82" rx="7" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.4"/>
+  <text x="218" y="105" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f4e79">系统分析</text>
+  <text x="218" y="128" text-anchor="middle" font-size="10" fill="#22303f">做什么 · 逻辑模型</text>
+  <text x="218" y="146" text-anchor="middle" font-size="10" fill="#22303f">系统说明书</text>
+  <rect x="304" y="76" width="112" height="82" rx="7" fill="#f3f6ee" stroke="#4a6130" stroke-width="1.4"/>
+  <text x="360" y="105" text-anchor="middle" font-size="14" font-weight="bold" fill="#4a6130">系统设计</text>
+  <text x="360" y="128" text-anchor="middle" font-size="10" fill="#22303f">怎么做 · 物理模型</text>
+  <text x="360" y="146" text-anchor="middle" font-size="10" fill="#22303f">总体 + 详细设计</text>
+  <rect x="446" y="76" width="112" height="82" rx="7" fill="#fdf0e6" stroke="#c05621" stroke-width="1.4"/>
+  <text x="502" y="105" text-anchor="middle" font-size="14" font-weight="bold" fill="#c05621">系统实施</text>
+  <text x="502" y="128" text-anchor="middle" font-size="10" fill="#22303f">编程调试 · 培训</text>
+  <text x="502" y="146" text-anchor="middle" font-size="10" fill="#22303f">数据与系统转换</text>
+  <rect x="588" y="76" width="112" height="82" rx="7" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.4"/>
+  <text x="644" y="101" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f4e79">运行和维护</text>
+  <text x="644" y="126" text-anchor="middle" font-size="10" fill="#22303f">运行记录 · 评价</text>
+  <text x="644" y="146" text-anchor="middle" font-size="10" fill="#22303f">修改 · 效益评估</text>
+  <line x1="132" y1="117" x2="151" y2="117" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="159,117 151,112.5 151,121.5" fill="#1f4e79"/>
+  <line x1="274" y1="117" x2="293" y2="117" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="301,117 293,112.5 293,121.5" fill="#1f4e79"/>
+  <line x1="416" y1="117" x2="435" y2="117" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="443,117 435,112.5 435,121.5" fill="#1f4e79"/>
+  <line x1="558" y1="117" x2="577" y2="117" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="585,117 577,112.5 577,121.5" fill="#1f4e79"/>
+  <text x="360" y="191" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f4e79">分析形成逻辑模型，设计形成物理模型，实施把设计落地</text>
+  <line x1="644" y1="158" x2="644" y2="249" stroke="#c05621" stroke-width="1.4" fill="none"/>
+  <line x1="644" y1="249" x2="76" y2="249" stroke="#c05621" stroke-width="1.4" fill="none"/>
+  <line x1="76" y1="249" x2="76" y2="169" stroke="#c05621" stroke-width="1.4" fill="none"/>
+  <polygon points="76,161 71.5,169 80.5,169" fill="#c05621"/>
+  <rect x="245" y="224" width="230" height="30" rx="5" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="360" y="244" text-anchor="middle" font-size="11" fill="#c05621">环境变化 · 维护评价 · 新需求反馈</text>
+  <text x="360" y="289" text-anchor="middle" font-size="11" fill="#6b7a8a">系统不再适应时，由新系统替代，形成周期循环</text>
+</svg>
+<figcaption>信息化建设五阶段生命周期</figcaption></figure><p>⭐【高频考点】三种总体规划方法的区分：</p><table class="tbl"><thead><tr><th>方法</th><th>核心路径</th><th>优势与局限</th></tr></thead><tbody><tr><td>关键成功因素法 CSF</td><td>组织目标 → 识别关键成功因素 → 性能指标 → 关键信息集合/数据字典 → 开发优先次序</td><td>抓主要矛盾、重点突出，最利于确定管理目标；关键因素随组织和时期变化</td></tr><tr><td>战略目标集转化法 SST</td><td>使命、目标、战略等战略集合 → 转化为 MIS 战略目标</td><td>反映多方要求、较全面少疏漏；突出重点不如 CSF</td></tr><tr><td>企业系统规划法 BSP</td><td>自上而下识别目标、企业过程和数据 → 过程/数据类矩阵分析 → 自下而上设计系统</td><td>强调企业过程和一致性信息，对组织变动有适应性；没有明显目标导引过程</td></tr></tbody></table><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="26" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f4e79">CSF、SST、BSP 三种总体规划方法</text>
+  <rect x="25" y="50" width="210" height="292" rx="8" fill="#fbfdff" stroke="#c05621" stroke-width="1.5"/>
+  <text x="130" y="80" text-anchor="middle" font-size="16" font-weight="bold" fill="#c05621">CSF 关键成功因素法</text>
+  <rect x="48" y="102" width="164" height="48" rx="5" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="130" y="131" text-anchor="middle" font-size="12" fill="#22303f">组织目标</text>
+  <line x1="130" y1="150" x2="130" y2="177" stroke="#c05621" stroke-width="1.4" fill="none"/>
+  <polygon points="130,185 125.5,177 134.5,177" fill="#c05621"/>
+  <rect x="48" y="188" width="164" height="56" rx="5" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="130" y="211" text-anchor="middle" font-size="12" fill="#22303f">识别关键因素</text>
+  <text x="130" y="230" text-anchor="middle" font-size="10" fill="#22303f">与性能指标</text>
+  <line x1="130" y1="244" x2="130" y2="271" stroke="#c05621" stroke-width="1.4" fill="none"/>
+  <polygon points="130,279 125.5,271 134.5,271" fill="#c05621"/>
+  <rect x="48" y="282" width="164" height="42" rx="5" fill="#c05621" stroke="#c05621"/>
+  <text x="130" y="307" text-anchor="middle" font-size="11" fill="#ffffff">关键信息 · 开发优先级</text>
+  <rect x="255" y="50" width="210" height="292" rx="8" fill="#fbfdff" stroke="#4a6130" stroke-width="1.5"/>
+  <text x="360" y="80" text-anchor="middle" font-size="16" font-weight="bold" fill="#4a6130">SST 战略目标集转化法</text>
+  <rect x="278" y="102" width="164" height="48" rx="5" fill="#f3f6ee" stroke="#4a6130"/>
+  <text x="360" y="123" text-anchor="middle" font-size="12" fill="#22303f">使命 · 目标 · 战略</text>
+  <text x="360" y="141" text-anchor="middle" font-size="10" fill="#22303f">战略信息集合</text>
+  <line x1="360" y1="150" x2="360" y2="177" stroke="#4a6130" stroke-width="1.4" fill="none"/>
+  <polygon points="360,185 355.5,177 364.5,177" fill="#4a6130"/>
+  <rect x="278" y="188" width="164" height="56" rx="5" fill="#f3f6ee" stroke="#4a6130"/>
+  <text x="360" y="211" text-anchor="middle" font-size="12" fill="#22303f">结构化转化</text>
+  <text x="360" y="230" text-anchor="middle" font-size="10" fill="#22303f">反映多方要求与分层</text>
+  <line x1="360" y1="244" x2="360" y2="271" stroke="#4a6130" stroke-width="1.4" fill="none"/>
+  <polygon points="360,279 355.5,271 364.5,271" fill="#4a6130"/>
+  <rect x="278" y="282" width="164" height="42" rx="5" fill="#4a6130" stroke="#4a6130"/>
+  <text x="360" y="307" text-anchor="middle" font-size="11" fill="#ffffff">MIS 战略目标</text>
+  <rect x="485" y="50" width="210" height="292" rx="8" fill="#fbfdff" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="590" y="80" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f4e79">BSP 企业系统规划法</text>
+  <rect x="508" y="102" width="164" height="48" rx="5" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="590" y="123" text-anchor="middle" font-size="12" fill="#22303f">自上而下识别</text>
+  <text x="590" y="141" text-anchor="middle" font-size="10" fill="#22303f">目标 · 企业过程 · 数据</text>
+  <line x1="590" y1="150" x2="590" y2="177" stroke="#1f4e79" stroke-width="1.4" fill="none"/>
+  <polygon points="590,185 585.5,177 594.5,177" fill="#1f4e79"/>
+  <rect x="508" y="188" width="164" height="56" rx="5" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="590" y="211" text-anchor="middle" font-size="12" fill="#22303f">过程 / 数据类矩阵</text>
+  <text x="590" y="230" text-anchor="middle" font-size="10" fill="#22303f">分析并引出系统目标</text>
+  <line x1="590" y1="244" x2="590" y2="271" stroke="#1f4e79" stroke-width="1.4" fill="none"/>
+  <polygon points="590,279 585.5,271 594.5,271" fill="#1f4e79"/>
+  <rect x="508" y="282" width="164" height="42" rx="5" fill="#1f4e79" stroke="#1f4e79"/>
+  <text x="590" y="307" text-anchor="middle" font-size="11" fill="#ffffff">自下而上设计系统</text>
+  <text x="360" y="369" text-anchor="middle" font-size="11" fill="#6b7a8a">CSF 重点突出；SST 全面但重点较弱；BSP 以企业过程和一致性信息适应组织变动</text>
+</svg>
+<figcaption>CSF、SST、BSP 三种规划方法路径对比</figcaption></figure></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>16</td><td>生命周期</td><td>分析回答做什么、形成逻辑模型；设计回答怎么做、形成物理模型</td><td>系统说明书属分析，系统设计说明书属设计</td></tr><tr><td>18</td><td>数据与流程导向</td><td>数据导向重模型质量，流程导向重端到端整合；MDM 与 SOA 互补</td><td>不是二选一，流程中传递的仍是数据</td></tr><tr><td>17</td><td>CSF/SST/BSP</td><td>CSF 抓关键重点；SST 战略集转化全面；BSP 上下结合、过程/数据矩阵</td><td>BSP 不是纯粹自底向上规划</td></tr><tr><td>11</td><td>企业总体框架</td><td>战略第一层；业务与应用同第二层；基础设施第三层</td><td>业务系统和应用系统不是上下两层</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>7.</b> 区分 SOA 多服务结构与多层单点应用的关键是（ ）。</p></div><div class="quiz"><p class="q"><b>10.</b> 关于信息化建设生命周期，下列对应正确的是（ ）。</p></div><div class="quiz"><p class="q"><b>11.</b> 自上而下识别企业过程和数据，经过程/数据类矩阵分析后再自下而上设计系统的方法的是（ ）。</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>7.</b> C。SOA 中每个服务可看作独立完整应用，服务之间通过消息或 RPC 协作。</p><p><b>10.</b> A。系统分析形成逻辑模型，系统设计再回答「怎么做」并形成物理模型。</p><p><b>11.</b> D。BSP 的典型特征是自上而下识别、过程/数据类矩阵分析和自下而上设计。</p></div></details></section>
+  <footer>第 12 章 · 12.3.2 信息化总体架构方法 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="12.3.1TOGAF 与 ADM 架构开发方法精讲.html">12.3.1TOGAF 与 ADM 架构开发方法</a>　下一讲：<a href="12.4.1价值驱动的体系结构精讲.html">12.4.1价值驱动的体系结构</a></footer>
+</div>
+</body>
+</html>

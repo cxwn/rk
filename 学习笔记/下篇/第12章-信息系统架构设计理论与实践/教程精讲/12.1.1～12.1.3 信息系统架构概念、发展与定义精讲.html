@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>12.1.1 ～12.1.3 信息系统架构概念、发展与定义 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#0e7490;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#164e63 0%,#0e7490 55%,#06b6d4 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 12 章 · 第 1 讲</div>
+    <h1>12.1.1 ～12.1.3 信息系统架构概念、发展与定义</h1>
+    <p class="sub">本页内容出自《系统架构设计师教程（第 2 版）》第 12 章 12.1.1 小节，由主笔记整理。</p>
+    <div class="tags"><span class="tag">考点精讲</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">12.1.1</span>～12.1.3 信息系统架构概念、发展与定义</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><p>信息系统架构（Information System Architecture，ISA）关注系统组成部分之间、系统与业务之间、系统与技术之间的关系。现代信息系统架构有两个层次：<b>概念层次</b>包含艺术、科学、方法和建设风格；<b>物理层次</b>是架构工作形成的物理结构及相互作用结果。</p><div class="card quote"><p><span class="tagline">要点</span>　教材原文：软件或计算机系统的信息系统架构是该系统的一个（或多个）结构，而结构由软件元素、元素的外部可见属性及它们之间的关系组成。</p></div><p>⭐【重点】【高频考点】定义抓住三个词：<b>元素、外部可见属性、关系</b>。外部可见属性是其他元素可以依赖的假设，如提供的服务、性能特征；类的私有字段、函数内部算法等纯内部实现细节不属于架构。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="26" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f4e79">信息系统架构：三要素与抽象边界</text>
+  <rect x="25" y="55" width="210" height="78" rx="7" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="130" y="85" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f4e79">软件元素</text>
+  <text x="130" y="111" text-anchor="middle" font-size="12" fill="#22303f">模块、构件、对象等抽象单元</text>
+  <rect x="255" y="55" width="210" height="78" rx="7" fill="#fdf0e6" stroke="#c05621" stroke-width="1.5"/>
+  <text x="360" y="85" text-anchor="middle" font-size="16" font-weight="bold" fill="#c05621">外部可见属性</text>
+  <text x="360" y="111" text-anchor="middle" font-size="12" fill="#22303f">服务、性能、接口等外部假设</text>
+  <rect x="485" y="55" width="210" height="78" rx="7" fill="#f3f6ee" stroke="#4a6130" stroke-width="1.5"/>
+  <text x="590" y="85" text-anchor="middle" font-size="16" font-weight="bold" fill="#4a6130">元素之间的关系</text>
+  <text x="590" y="111" text-anchor="middle" font-size="12" fill="#22303f">连接、调用、数据与协作关系</text>
+  <line x1="130" y1="133" x2="130" y2="179" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="130,187 125.5,179 134.5,179" fill="#1f4e79"/>
+  <line x1="360" y1="133" x2="360" y2="179" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <polygon points="360,187 355.5,179 364.5,179" fill="#c05621"/>
+  <line x1="590" y1="133" x2="590" y2="179" stroke="#4a6130" stroke-width="1.5" fill="none"/>
+  <polygon points="590,187 585.5,179 594.5,179" fill="#4a6130"/>
+  <rect x="25" y="190" width="670" height="72" rx="7" fill="#fbfdff" stroke="#1f4e79" stroke-width="1.8"/>
+  <text x="360" y="218" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f4e79">信息系统架构：系统的一个或多个结构</text>
+  <text x="360" y="244" text-anchor="middle" font-size="12" fill="#22303f">静态看大粒度结构，动态看关键行为；架构决策影响深远、变更代价高</text>
+  <text x="360" y="286" text-anchor="middle" font-size="11" fill="#6b7a8a">抽象边界：关注外部可见，不描述纯内部实现；任何软件都有架构，但未必有真实有效的架构文档</text>
+</svg>
+<figcaption>信息系统架构的三要素与抽象边界</figcaption></figure><table class="tbl"><thead><tr><th>理解要点</th><th>必须掌握的含义</th><th>易混点</th></tr></thead><tbody><tr><td>多结构</td><td>不同结构分别传达模块、运行、部署等方面信息，单个结构不能代表完整大型架构</td><td>架构不是一张部署图</td></tr><tr><td>架构与文档</td><td>任何软件都有架构，但不一定有架构文档；文档可能过时</td><td>有文档不等于文档反映了真实架构</td></tr><tr><td>静态与动态</td><td>静态关注大粒度总体结构；动态关注关键行为的共同特征</td><td>不只是「有哪些模块」</td></tr><tr><td>基础性与决策</td><td>解决关键重复问题，包含影响深远、修改代价高的决策</td><td>架构师水平也是约束，重大决策应评审</td></tr></tbody></table><p>举例：订单服务对外承诺「提交订单后 2 秒内返回订单号」属于外部可见属性；它内部用哪种排序算法整理临时数据，通常不是架构关注点。</p><table class="tbl"><thead><tr><th>发展节点</th><th>核心贡献</th></tr></thead><tbody><tr><td>20 世纪 80 年代中期，John Zachman</td><td>引入信息系统架构框架，从信息、流程、网络、人员、时间、基本原理六个视角分析企业</td></tr><tr><td>1999 年，美国联邦 CIO 委员会</td><td>公布联邦企业架构框架，协调公共业务流程、技术引入、信息流和系统投资</td></tr><tr><td>1995 年，TOGAF 发布</td><td>以美国国防部 TAFIM 为基础，形成开放、迭代、可复用架构资产的企业框架</td></tr></tbody></table><p>架构受干系人、开发组织、架构师经验和技术环境影响，也会反作用于组织分工、目标和后续需求，形成<b>架构商业周期</b>。</p></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>1</td><td>ISA 定义</td><td>元素 + 外部可见属性 + 关系；架构可包含多个结构</td><td>纯内部实现细节不属于架构，文档不等于架构本身</td></tr><tr><td>11</td><td>企业总体框架</td><td>战略第一层；业务与应用同第二层；基础设施第三层</td><td>业务系统和应用系统不是上下两层</td></tr><tr><td>20</td><td>HL7 与企业集成</td><td>适配器处理 SOAP/传输确认，业务逻辑处理 HL7 业务规则；ESB 事件解耦</td><td>HL7 标准化消息不等于直接给出完整应用实现</td></tr><tr><td>8</td><td>MVC</td><td>视图展示、控制器协调、模型承载数据或业务逻辑</td><td>MVC 目标是视图与模型分离，不是三者完全无交互</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>1.</b> 下列内容中，通常不属于信息系统架构关注的是（ ）。</p></div><div class="quiz"><p class="q"><b>11.</b> 自上而下识别企业过程和数据，经过程/数据类矩阵分析后再自下而上设计系统的方法的是（ ）。</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>1.</b> D。架构强调元素、外部可见属性和关系，纯内部算法实现通常被抽象掉。</p><p><b>11.</b> D。BSP 的典型特征是自上而下识别、过程/数据类矩阵分析和自下而上设计。</p></div></details></section>
+  <footer>第 12 章 · 12.1.1 ～12.1.3 信息系统架构概念、发展与定义 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a>下一讲：<a href="12.2.1架构风格精讲.html">12.2.1架构风格</a></footer>
+</div>
+</body>
+</html>

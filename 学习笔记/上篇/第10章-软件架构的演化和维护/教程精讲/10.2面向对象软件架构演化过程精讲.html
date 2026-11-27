@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10.2 面向对象软件架构演化过程 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#b91c1c;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#7f1d1d 0%,#b91c1c 55%,#ef4444 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 10 章 · 第 2 讲</div>
+    <h1>10.2 面向对象软件架构演化过程</h1>
+    <p class="sub">对象、消息、复合片段、约束演化及其核心操作 10.2.1～10.2.4</p>
+    <div class="tags"><span class="tag">考点精讲</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">10.2</span>面向对象软件架构演化过程</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><h4>1. 对象演化与消息演化</h4><p>对象自身的接口、类型、语义等属性变化不改变对象间交互过程；真正影响顺序图动态行为的对象操作只有 <b>AO（AddObject）</b> 和 <b>DO（DeleteObject）</b>。对象演化通常必须伴随消息演化，否则新增对象没有交互、删除对象留下无效关系。 ⭐【高频考点】消息是顺序图的核心，五类消息演化如下。</p><table class="tbl"><thead><tr><th>操作</th><th>全称</th><th>改变内容</th><th>记忆抓手</th></tr></thead><tbody><tr><td>AM</td><td>AddMessage</td><td>新增一条交互消息</td><td>加交互</td></tr><tr><td>DM</td><td>DeleteMessage</td><td>删除一条交互消息，是 AM 的逆向操作</td><td>删交互</td></tr><tr><td>SMO</td><td>SwapMessageOrder</td><td>交换两条消息的时间顺序</td><td>换先后</td></tr><tr><td>OM</td><td>OverturnMessage</td><td>反转发送对象与接收对象</td><td>换方向</td></tr><tr><td>CMM</td><td>ChangeMessageModule</td><td>改变消息的发送或接收对象</td><td>换端点</td></tr></tbody></table><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f4e79">对象演化与五类消息演化</text>
+  <rect x="30" y="55" width="660" height="125" rx="8" fill="#f8fbfd" stroke="#b8c7d6"/>
+  <text x="360" y="80" text-anchor="middle" font-size="15" font-weight="bold" fill="#6b7a8a">对象动态行为演化</text>
+  <rect x="60" y="95" width="270" height="60" rx="7" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="195" y="121" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f4e79">AO：添加对象</text>
+  <text x="195" y="143" text-anchor="middle" font-size="13" fill="#22303f">新功能或职责独立</text>
+  <rect x="390" y="95" width="270" height="60" rx="7" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="525" y="121" text-anchor="middle" font-size="17" font-weight="bold" fill="#c05621">DO：删除对象</text>
+  <text x="525" y="143" text-anchor="middle" font-size="13" fill="#22303f">移除功能或合并职责</text>
+  <line x1="195" y1="155" x2="195" y2="194" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="195,202 190.5,194 199.5,194" fill="#1f4e79"/>
+  <line x1="525" y1="155" x2="525" y2="194" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <polygon points="525,202 520.5,194 529.5,194" fill="#c05621"/>
+  <rect x="30" y="205" width="660" height="185" rx="8" fill="#f8fbfd" stroke="#b8c7d6"/>
+  <text x="360" y="230" text-anchor="middle" font-size="15" font-weight="bold" fill="#6b7a8a">消息演化是顺序图演化的核心，对象演化通常伴随消息演化</text>
+  <rect x="45" y="250" width="116" height="105" rx="6" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="103" y="280" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f4e79">AM</text>
+  <text x="103" y="307" text-anchor="middle" font-size="14" fill="#22303f">添加消息</text>
+  <text x="103" y="333" text-anchor="middle" font-size="13" fill="#6b7a8a">加交互</text>
+  <rect x="174" y="250" width="116" height="105" rx="6" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="232" y="280" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f4e79">DM</text>
+  <text x="232" y="307" text-anchor="middle" font-size="14" fill="#22303f">删除消息</text>
+  <text x="232" y="333" text-anchor="middle" font-size="13" fill="#6b7a8a">删交互</text>
+  <rect x="303" y="250" width="116" height="105" rx="6" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="361" y="280" text-anchor="middle" font-size="18" font-weight="bold" fill="#c05621">SMO</text>
+  <text x="361" y="307" text-anchor="middle" font-size="14" fill="#22303f">交换时序</text>
+  <text x="361" y="333" text-anchor="middle" font-size="13" fill="#6b7a8a">换先后</text>
+  <rect x="432" y="250" width="116" height="105" rx="6" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="490" y="280" text-anchor="middle" font-size="18" font-weight="bold" fill="#c05621">OM</text>
+  <text x="490" y="307" text-anchor="middle" font-size="14" fill="#22303f">反转方向</text>
+  <text x="490" y="333" text-anchor="middle" font-size="13" fill="#6b7a8a">换收发</text>
+  <rect x="561" y="250" width="116" height="105" rx="6" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="619" y="280" text-anchor="middle" font-size="18" font-weight="bold" fill="#4a6130">CMM</text>
+  <text x="619" y="307" text-anchor="middle" font-size="14" fill="#22303f">改变端点</text>
+  <text x="619" y="333" text-anchor="middle" font-size="13" fill="#6b7a8a">换对象</text>
+  <text x="360" y="414" text-anchor="middle" font-size="13" fill="#6b7a8a">消息变化不必然违背约束：无关 / 相关不违背 / 相关且违背</text>
+</svg>
+<figcaption>图10-2 对象演化与五类消息演化</figcaption></figure><p>消息演化与约束有三种关系：<b>无关</b>、<b>相关但不违背约束</b>、<b>相关且违背约束</b>。前两类可保持架构正确性，第三类是不正确演化；因此“消息发生变化”不等于“必然破坏约束”。</p><h4>2. 复合片段演化与约束演化</h4><p>复合片段描述对象交互的控制流，与消息同属连接件范畴。重点关注会产生分支的 <code>ref、loop、break、alt、opt、par</code>；其内部执行序列的演化等价于消息序列演化。</p><table class="tbl"><thead><tr><th>操作</th><th>含义</th><th>关键提醒</th></tr></thead><tbody><tr><td>AF / DF</td><td>添加 / 删除复合片段</td><td>二者互为逆向演化；<code>ref</code> 关联另一顺序图，<code>par</code> 产生并行消息</td></tr><tr><td>FTC</td><td>改变复合片段类型</td><td>改变控制流，可看作“删除旧片段＋添加新片段”</td></tr><tr><td>FCC</td><td>改变片段成立条件</td><td>同时修改条件成立与不成立两条转移的触发事件</td></tr></tbody></table><p>约束演化只有 <b>AC（添加约束）</b> 与 <b>DC（删除约束）</b>；修改约束视为“删除旧约束＋添加新约束”。AC 后必须检查当前设计是否满足新约束，DC 后一般仍满足剩余约束。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f4e79">复合片段与约束演化</text>
+  <text x="360" y="65" text-anchor="middle" font-size="15" font-weight="bold" fill="#6b7a8a">复合片段：交互控制流（ref / loop / break / alt / opt / par）</text>
+  <rect x="30" y="85" width="150" height="120" rx="7" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="105" y="120" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f4e79">AF</text>
+  <text x="105" y="150" text-anchor="middle" font-size="15" fill="#22303f">添加片段</text>
+  <text x="105" y="178" text-anchor="middle" font-size="13" fill="#6b7a8a">新增控制流</text>
+  <rect x="200" y="85" width="150" height="120" rx="7" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="275" y="120" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f4e79">DF</text>
+  <text x="275" y="150" text-anchor="middle" font-size="15" fill="#22303f">删除片段</text>
+  <text x="275" y="178" text-anchor="middle" font-size="13" fill="#6b7a8a">AF 的逆向演化</text>
+  <rect x="370" y="85" width="150" height="120" rx="7" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="445" y="120" text-anchor="middle" font-size="20" font-weight="bold" fill="#c05621">FTC</text>
+  <text x="445" y="150" text-anchor="middle" font-size="15" fill="#22303f">改变类型</text>
+  <text x="445" y="178" text-anchor="middle" font-size="13" fill="#6b7a8a">删除＋添加组合</text>
+  <rect x="540" y="85" width="150" height="120" rx="7" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="615" y="120" text-anchor="middle" font-size="20" font-weight="bold" fill="#c05621">FCC</text>
+  <text x="615" y="150" text-anchor="middle" font-size="15" fill="#22303f">改变条件</text>
+  <text x="615" y="178" text-anchor="middle" font-size="13" fill="#6b7a8a">同步改两条转移</text>
+  <rect x="55" y="245" width="260" height="95" rx="8" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.5"/>
+  <text x="185" y="278" text-anchor="middle" font-size="18" font-weight="bold" fill="#4a6130">AC：添加约束</text>
+  <text x="185" y="310" text-anchor="middle" font-size="14" fill="#22303f">必须检查设计是否满足新约束</text>
+  <rect x="405" y="245" width="260" height="95" rx="8" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.5"/>
+  <text x="535" y="278" text-anchor="middle" font-size="18" font-weight="bold" fill="#4a6130">DC：删除约束</text>
+  <text x="535" y="310" text-anchor="middle" font-size="14" fill="#22303f">去除不再需要的条件</text>
+  <text x="360" y="370" text-anchor="middle" font-size="14" font-weight="bold" fill="#c05621">修改约束 = 删除旧约束（DC）＋ 添加新约束（AC）</text>
+</svg>
+<figcaption>图10-3 复合片段与约束演化</figcaption></figure><div class="card mnemonic"><p><span class="tagline">助记</span>　对象只增删，消息“增删换序、反向换端”；片段“增删改型改条件”，约束只增删、修改先删后增。</p></div></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>3</td><td>对象演化</td><td>影响动态行为的对象操作是 AO、DO</td><td>接口等自身属性变化不直接列为对象动态行为演化</td></tr><tr><td>5</td><td>消息与约束</td><td>可无关、相关不违背、相关且违背</td><td>消息变化不必然破坏约束</td></tr><tr><td>6</td><td>复合片段</td><td>AF、DF、FTC、FCC</td><td>FCC 要同步改成立/不成立两条转移</td></tr><tr><td>4</td><td>消息演化</td><td>AM、DM、SMO、OM、CMM</td><td>SMO 换顺序，OM 换方向，CMM 换端点</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>1.</b> 在面向对象软件架构演化中，交换两条消息时间顺序的操作是（ ）。</p></div><div class="quiz"><p class="q"><b>3.</b> 静态演化的一般过程，正确的先后顺序是（ ）。</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>1.</b> <b>B</b>。SMO（SwapMessageOrder）交换消息先后顺序；OM 反转方向，CMM 改变发送或接收对象。</p><p><b>3.</b> <b>B</b>。静态演化为软件理解、需求变更分析、演化计划、系统重构、系统测试，并可循环迭代。</p></div></details></section>
+  <footer>第 10 章 · 10.2 面向对象软件架构演化过程 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="10.1软件架构演化和定义的关系精讲.html">10.1软件架构演化和定义的关系</a>　下一讲：<a href="10.3软件架构演化方式的分类精讲.html">10.3软件架构演化方式的分类</a></footer>
+</div>
+</body>
+</html>

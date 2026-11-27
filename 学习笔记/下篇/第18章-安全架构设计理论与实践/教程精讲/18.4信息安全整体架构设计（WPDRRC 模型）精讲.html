@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>18.4 信息安全整体架构设计（WPDRRC 模型） · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#a16207;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#713f12 0%,#a16207 55%,#ca8a04 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 18 章 · 第 4 讲</div>
+    <h1>18.4 信息安全整体架构设计（WPDRRC 模型）</h1>
+    <p class="sub">WPDRRC 模型概述（6 个环节和 3 大要素） 18.4.1（图 18-12、表 18-1）；安全保障体系（安全策略、统一防病毒、网络安全管理）；信息安全体系架构（物理/系统/网络/应用/管理 5 方面）；面向企业安全控制系统的安全架构设计 18.4.2（图 18-13；图 18-14 数据层/功能层/展现层）</p>
+    <div class="tags"><span class="tag">⭐ 重点</span><span class="tag">高频考点</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">18.4</span>信息安全整体架构设计（WPDRRC 模型）</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><h4>18.4.1 WPDRRC 模型</h4><ul class="list"><li><b>WPDRRC</b>（Warning/Protect/Detect/React/Restore/Counterattack）是我国「八六三」信息安全专家组提出的适合中国国情的安全保障体系建设模型，在 <b>PDRR</b>（保护、检测、响应、恢复，强调自动故障恢复能力）基础上<b>前后增加预警（W）和反击（C）</b>。美国经典模型有 PDRR、P2DR 等。</li><li><b>6 个环节</b>（有时序性和动态性）：</li></ul><table class="tbl"><thead><tr><th>环节</th><th>含义</th><th>主要技术内容</th></tr></thead><tbody><tr><td>W 预警</td><td>模拟攻击检查薄弱环节，分析风险趋势与严重风险点</td><td>远程安全评估、风险报告与解决建议</td></tr><tr><td>P 保护</td><td>采用成熟安全技术实现网络与信息安全</td><td>加密、数字签名、访问控制、认证、信息隐藏、防火墙</td></tr><tr><td>D 检测</td><td>发现新威胁和弱点，强制执行安全策略</td><td>入侵检测、系统脆弱性检测、数据完整性检测、攻击性检测</td></tr><tr><td>R 响应</td><td>检测到漏洞/事件后及时响应，把系统调整回安全状态</td><td>应急策略/机制/手段、封堵隔离报告、入侵过程分析</td></tr><tr><td>R 恢复</td><td>受攻击破坏后尽快恢复正常，强调自动故障恢复能力</td><td>容错、冗余、备份、替换、修复、恢复</td></tr><tr><td>C 反击</td><td>侦察提取犯罪线索与证据，依法打击</td><td>取证能力、依法打击手段</td></tr></tbody></table><ul class="list"><li><b>3 大要素：人员（核心）、策略（桥梁）、技术（保证）</b>⭐【高频考点】，落实在 6 环节的各个方面，将安全策略变为安全现实。</li></ul><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 386" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <ellipse cx="360" cy="190" rx="110" ry="64" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.5"/>
+  <text x="360" y="162" text-anchor="middle" font-size="13" fill="#4a6130" font-weight="bold">3 大要素</text>
+  <text x="360" y="186" text-anchor="middle" font-size="12" fill="#22303f">人员—核心</text>
+  <text x="360" y="208" text-anchor="middle" font-size="12" fill="#22303f">策略—桥梁</text>
+  <text x="360" y="230" text-anchor="middle" font-size="12" fill="#22303f">技术—保证</text>
+  <rect x="110" y="30" width="130" height="44" rx="4" fill="#fdf0e6" stroke="#c05621" stroke-width="1.2"/>
+  <text x="175" y="57" text-anchor="middle" font-size="14" fill="#c05621" font-weight="bold">W 预警</text>
+  <rect x="480" y="30" width="130" height="44" rx="4" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="545" y="57" text-anchor="middle" font-size="14" fill="#1f4e79" font-weight="bold">P 保护</text>
+  <rect x="540" y="160" width="130" height="44" rx="4" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="605" y="187" text-anchor="middle" font-size="14" fill="#1f4e79" font-weight="bold">D 检测</text>
+  <rect x="480" y="290" width="130" height="44" rx="4" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="545" y="317" text-anchor="middle" font-size="14" fill="#1f4e79" font-weight="bold">R 响应</text>
+  <rect x="110" y="290" width="130" height="44" rx="4" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="175" y="317" text-anchor="middle" font-size="14" fill="#1f4e79" font-weight="bold">R 恢复</text>
+  <rect x="40" y="160" width="130" height="44" rx="4" fill="#fdf0e6" stroke="#c05621" stroke-width="1.2"/>
+  <text x="105" y="187" text-anchor="middle" font-size="14" fill="#c05621" font-weight="bold">C 反击</text>
+  <line x1="240" y1="52" x2="469" y2="52" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="477,52 469,47.5 469,56.5" fill="#1f4e79"/>
+  <polyline points="545,74 545,110 605,110 605,149" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="605,157 600.5,149 609.5,149" fill="#1f4e79"/>
+  <polyline points="605,204 605,250 545,250 545,279" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="545,287 540.5,279 549.5,279" fill="#1f4e79"/>
+  <line x1="480" y1="312" x2="251" y2="312" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="243,312 251,307.5 251,316.5" fill="#1f4e79"/>
+  <polyline points="175,290 175,250 105,250 105,215" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="105,207 100.5,215 109.5,215" fill="#1f4e79"/>
+  <polyline points="105,160 105,110 175,110 175,85" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="175,77 170.5,85 179.5,85" fill="#1f4e79"/>
+  <text x="360" y="368" text-anchor="middle" font-size="12" fill="#6b7a8a">6 环节：预警→保护→检测→响应→恢复→反击（时序性、动态性），3 大要素落实于各环节</text>
+</svg>
+<figcaption>WPDRRC模型示意</figcaption></figure><ul class="list"><li>模型演进功能对照（表 18-1，记「谁多了什么」）：</li></ul><table class="tbl"><thead><tr><th>模型</th><th>预警</th><th>保护</th><th>检测</th><th>响应</th><th>恢复</th><th>反击</th><th>管理</th></tr></thead><tbody><tr><td>PDR</td><td>无</td><td>有</td><td>有</td><td>有</td><td>无</td><td>无</td><td>无</td></tr><tr><td>PPDR</td><td>无</td><td>有</td><td>有</td><td>有</td><td>无</td><td>无</td><td>无</td></tr><tr><td>PDRR</td><td>无</td><td>有</td><td>有</td><td>有</td><td>有</td><td>无</td><td>无</td></tr><tr><td>MPDRR</td><td>无</td><td>有</td><td>有</td><td>有</td><td>有</td><td>无</td><td>有</td></tr><tr><td>WPDRRC</td><td>有</td><td>有</td><td>有</td><td>有</td><td>有</td><td>有</td><td>有</td></tr></tbody></table><div class="card mnemonic"><p><span class="tagline">助记</span>　「PDRR 加恢复，M 加管理，WPDRRC 预警反击全都有」；六环节口诀「预保检响恢反」。</p></div><h4>18.4.2 信息安全体系架构设计</h4><ul class="list"><li>设计重点两方面：<b>系统安全保障体系</b> + <b>信息安全体系架构</b>。系统安全保障体系由<b>安全服务、协议层次、系统单元</b>三个层面组成，每层都涵盖安全管理（图 18-13）。安全服务含数据完整性、访问控制、数据保密、抗抵赖、可用性、认证、审计；系统单元含通信平台、网络平台、系统平台、应用平台、物理环境。保障体系设计三要点：①<b>安全区域策略的确定</b>（分区域制定定时审计评估、入侵检测、统一授权认证等策略）；②<b>统一配置和管理防病毒系统</b>（全面性、易用性、实时性、可扩展性）；③<b>网络安全管理</b>（遵循 ISO 17799，至少成立一个安全运行组织、制定一套安全管理制度、建立一个应急响应机制；制度遵循多人负责、任期有限、职责分离原则）。面向企业的安全控制系统架构（图 18-14）分<b>数据层、功能层、展现层</b>：数据层统一管理数据（自动/人工采集，按安全特性存储隔离保护）；功能层含可信性监控、服务支持、安全性监控；展现层面向运维人员、管理人员、客户完成使用、维护、决策。</li><li>信息安全体系架构从 <b>5 个方面</b>开展⭐【高频考点】：</li></ul><table class="tbl"><thead><tr><th>方面</th><th>主要内容</th></tr></thead><tbody><tr><td>物理安全</td><td>环境安全、设备安全、媒体安全（整个网络系统安全的前提）</td></tr><tr><td>系统安全</td><td>网络结构安全（拓扑合理、线路/路由冗余、防单点失败）、操作系统安全（安全配置+安全扫描）、应用系统安全（关闭不常用协议端口、加强登录认证）</td></tr><tr><td>网络安全</td><td>访问控制（制度+防火墙隔离）、通信保密、入侵检测（控制台+探测器/网络引擎）、安全扫描、防病毒（预防/检测/杀毒三种技术）</td></tr><tr><td>应用安全</td><td>资源共享（不轻易开放共享目录、共享须口令认证）、信息存储（少开网络服务、数据库安全备份/远程备份）</td></tr><tr><td>安全管理</td><td>健全安全管理体制、构建安全管理平台（安全管理子网、集中统一管理软件）、增强人员安全防范意识</td></tr></tbody></table></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>8</td><td>WPDRRC</td><td>6 环节「预保检响恢反」；3 要素人（核心）、策略（桥梁）、技术（保证）；中国 863 提出</td><td>是在 PDRR 上「前加 W、后加 C」；PDRR 比 PDR 多恢复，MPDRR 再多管理，WPDRRC 独有预警反击</td></tr><tr><td>9</td><td>OSI 5 服务 8 机制</td><td>服务：鉴别/访问控制/机密性/完整性/抗抵赖；机制：加密/数字签名/访问控制/数据完整性/鉴别交换/业务流填充/路由控制/公证</td><td>「数据完整性」既是服务也是机制；公证机制主要支撑抗抵赖</td></tr><tr><td>14</td><td>架构脆弱性</td><td>B/S 用 HTTP 比 C/S 更易被病毒入侵；微内核进程间通信开销大；事件驱动易死循环；缺陷不一定产生脆弱性，修补旧漏洞可能引入新漏洞</td><td>C/S 二层结构客户端直连数据库且存用户名密码，是开放性隐患而非优势</td></tr><tr><td>1</td><td>三道安全防线</td><td>产品安全架构、安全技术体系架构、审计架构</td><td>产品安全架构强调「不依赖外部防御、从源头打造」，不是堆砌外部安全设备</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>1.</b> 在安全架构的三道安全防线中，强调「在不依赖外部防御系统的情况下，从源头打造自身安全的产品」的是（ ）。</p></div><div class="quiz"><p class="q"><b>7.</b> OSI 安全体系结构定义的 5 类安全服务不包括（ ）。</p></div><div class="quiz"><p class="q"><b>8.</b> 访问控制框架中，负责「通过对访问请求、ADI 及上下文使用访问控制策略规则做出访问控制判决」的功能实体是（ ）。</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>1.</b> 答案 B。三道防线中产品安全架构负责从源头打造自身安全的产品，安全技术体系架构构建通用安全基础设施，审计架构提供独立风险发现能力。</p><p><b>7.</b> 答案 D。5 类服务为鉴别、访问控制、数据机密性、数据完整性、抗抵赖；业务流填充是 8 类安全机制之一。</p><p><b>8.</b> 答案 B。ADF（访问控制判决功能）负责判决，AEF 负责实施执行，ACI 是访问控制信息而非功能实体。</p></div></details></section>
+  <footer>第 18 章 · 18.4 信息安全整体架构设计（WPDRRC 模型） 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="18.3系统安全体系架构规划框架精讲.html">18.3系统安全体系架构规划框架</a>　下一讲：<a href="18.5网络安全体系架构设计精讲.html">18.5网络安全体系架构设计</a></footer>
+</div>
+</body>
+</html>

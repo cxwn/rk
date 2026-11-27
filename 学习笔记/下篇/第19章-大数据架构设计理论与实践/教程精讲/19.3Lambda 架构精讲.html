@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>19.3 Lambda 架构 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#1d4ed8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#153e75 0%,#1d4ed8 55%,#3b82f6 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 19 章 · 第 3 讲</div>
+    <h1>19.3 Lambda 架构</h1>
+    <p class="sub">Lambda 的来源、定义、应用场景和优缺点 19.3.1、19.3.2、19.3.5；Lambda 体系结构：Batch、Speed、Serving 19.3.3、19.3.4（图 19-4～19-9）</p>
+    <div class="tags"><span class="tag">考点精讲</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">19.3</span>Lambda 架构</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><h4>19.3.1～19.3.2 定义与场景</h4><div class="card quote"><p><span class="tagline">要点</span>　教材原文：Lambda 是用于同时处理离线和实时数据的、可容错的、可扩展的分布式系统，具备强鲁棒性，提供低延迟和持续更新。</p></div><ul class="list"><li>提出者是 Storm 之父 <b>Nathan Marz</b>；核心手段是整合离线与实时计算，融合<b>不可变性、读写分离、复杂性隔离</b>。</li><li>机器学习可利用其处理后的数据做模式识别；物联网传感器则是典型的海量实时输入源。</li><li>速度层追求最新数据的低延迟视图，允许暂时近似；后续批视图覆盖相同数据后，系统达到<b>最终精度</b>。</li></ul><h4>19.3.3 三层体系结构 ⭐【重点】【高频考点】</h4><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 495" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="26" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f4e79">Lambda 三层架构（教材图 19-4 重绘）</text>
+  <rect x="250" y="45" width="220" height="50" rx="7" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.4"/>
+  <text x="360" y="66" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f4e79">数据源 Data Source</text>
+  <text x="360" y="85" text-anchor="middle" font-size="10" fill="#22303f">原始、不可变、永远真实的事实</text>
+  <line x1="360" y1="95" x2="360" y2="110" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="185" y1="110" x2="535" y2="110" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="185" y1="110" x2="185" y2="119" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="185,127 180.5,119 189.5,119" fill="#1f4e79"/>
+  <line x1="535" y1="110" x2="535" y2="119" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="535,127 530.5,119 539.5,119" fill="#1f4e79"/>
+  <rect x="65" y="130" width="240" height="70" rx="7" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.4"/>
+  <text x="185" y="154" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f4e79">批处理层 Batch Layer</text>
+  <text x="185" y="176" text-anchor="middle" font-size="11" fill="#22303f">全量主数据 · MapReduce 预计算</text>
+  <text x="185" y="192" text-anchor="middle" font-size="10" fill="#6b7a8a">准确、全量、时延高</text>
+  <rect x="415" y="130" width="240" height="70" rx="7" fill="#fdf0e6" stroke="#c05621" stroke-width="1.4"/>
+  <text x="535" y="154" text-anchor="middle" font-size="14" font-weight="bold" fill="#c05621">加速层 Speed Layer</text>
+  <text x="535" y="176" text-anchor="middle" font-size="11" fill="#22303f">最近增量 · 流式持续更新</text>
+  <text x="535" y="192" text-anchor="middle" font-size="10" fill="#6b7a8a">低延迟、可暂时近似</text>
+  <line x1="185" y1="200" x2="185" y2="239" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="185,247 180.5,239 189.5,239" fill="#1f4e79"/>
+  <line x1="535" y1="200" x2="535" y2="239" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <polygon points="535,247 530.5,239 539.5,239" fill="#c05621"/>
+  <rect x="65" y="250" width="240" height="52" rx="6" fill="#ffffff" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="185" y="281" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f4e79">Batch View 批处理视图</text>
+  <rect x="415" y="250" width="240" height="52" rx="6" fill="#ffffff" stroke="#c05621" stroke-width="1.2"/>
+  <text x="535" y="281" text-anchor="middle" font-size="13" font-weight="bold" fill="#c05621">Real-time View 实时视图</text>
+  <line x1="185" y1="302" x2="290" y2="329" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="297,337 288,333 291,325" fill="#1f4e79"/>
+  <line x1="535" y1="302" x2="430" y2="329" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <polygon points="423,337 429,325 432,333" fill="#c05621"/>
+  <rect x="240" y="340" width="240" height="60" rx="7" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.4"/>
+  <text x="360" y="365" text-anchor="middle" font-size="14" font-weight="bold" fill="#4a6130">服务层 Serving Layer</text>
+  <text x="360" y="387" text-anchor="middle" font-size="11" fill="#22303f">索引、合并两类视图，响应查询</text>
+  <line x1="360" y1="400" x2="360" y2="419" stroke="#8aa15c" stroke-width="1.5" fill="none"/>
+  <polygon points="360,427 355.5,419 364.5,419" fill="#8aa15c"/>
+  <rect x="270" y="430" width="180" height="40" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="360" y="455" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f4e79">统一查询结果</text>
+  <text x="360" y="486" text-anchor="middle" font-size="11" fill="#4a6130">新批视图覆盖增量后，旧实时视图可丢弃，结果走向最终精度</text>
+</svg><figcaption>Lambda 三层架构</figcaption></figure><table class="tbl"><thead><tr><th>层次</th><th>输入与职责</th><th>输出/特点</th></tr></thead><tbody><tr><td>Batch Layer 批处理层</td><td>管理全量主数据集，预计算业务查询</td><td>Batch View；精准、全量，但时延高</td></tr><tr><td>Speed Layer 加速层/流处理层</td><td>只处理最近增量数据流，持续增量更新</td><td>Real-time View；低延迟，可能暂时不精确或不完整</td></tr><tr><td>Serving Layer 服务层</td><td>响应查询，合并两类视图并建立必要索引</td><td>最终查询结果；要求随机读、批量写、可伸缩、容错</td></tr></tbody></table><div class="card mnemonic"><p><span class="tagline">助记</span>　「批全量、速增量、服合并」；「批求准确速求快，服务对外统一看」。</p></div><p><b>主数据集三属性</b>：数据是<b>原始的、不可变的、永远真实的</b>。它保存事实，不随视图算法错误而被覆盖。 <b>1. Monoid（幺半群）与视图合并</b>⭐【易错】</p><ul class="list"><li>关键性质是<b>结合律</b>：<code>(a+b)+c=a+(b+c)</code>，因此可分组并行计算，再合并部分结果；部分结果还能复用。</li><li>加法、求和满足结合律；平均值不能直接合并两个平均值，但可拆成「总和与计数」分别合并，最后再相除。</li><li>举例：两班平均成绩不能直接取平均；应分别汇总「总分、人数」，相加后用「全部总分÷全部人数」得到总平均。</li></ul><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 370" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="26" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f4e79">Monoid 结合律：分组计算、结果合并与复用（图 19-5 重绘）</text>
+  <rect x="25" y="65" width="140" height="48" rx="6" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="95" y="94" text-anchor="middle" font-size="12" fill="#22303f">数据子集 A</text>
+  <rect x="25" y="145" width="140" height="48" rx="6" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="95" y="174" text-anchor="middle" font-size="12" fill="#22303f">数据子集 B</text>
+  <rect x="25" y="225" width="140" height="48" rx="6" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="95" y="254" text-anchor="middle" font-size="12" fill="#22303f">数据子集 C</text>
+  <line x1="165" y1="89" x2="237" y2="89" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="245,89 237,84.5 237,93.5" fill="#1f4e79"/>
+  <line x1="165" y1="169" x2="237" y2="169" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="245,169 237,164.5 237,173.5" fill="#1f4e79"/>
+  <line x1="165" y1="249" x2="237" y2="249" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="245,249 237,244.5 237,253.5" fill="#1f4e79"/>
+  <rect x="250" y="65" width="145" height="48" rx="6" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="322" y="94" text-anchor="middle" font-size="12" fill="#4a6130">机器 1：ΣA</text>
+  <rect x="250" y="145" width="145" height="48" rx="6" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="322" y="174" text-anchor="middle" font-size="12" fill="#4a6130">机器 2：ΣB</text>
+  <rect x="250" y="225" width="145" height="48" rx="6" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="322" y="254" text-anchor="middle" font-size="12" fill="#4a6130">机器 3：ΣC</text>
+  <line x1="395" y1="89" x2="487" y2="151" stroke="#8aa15c" stroke-width="1.5" fill="none"/>
+  <polygon points="495,157 486,154 489,146" fill="#8aa15c"/>
+  <line x1="395" y1="169" x2="487" y2="169" stroke="#8aa15c" stroke-width="1.5" fill="none"/>
+  <polygon points="495,169 487,164.5 487,173.5" fill="#8aa15c"/>
+  <line x1="395" y1="249" x2="487" y2="187" stroke="#8aa15c" stroke-width="1.5" fill="none"/>
+  <polygon points="495,181 489,192 486,184" fill="#8aa15c"/>
+  <rect x="500" y="140" width="190" height="60" rx="7" fill="#fdf0e6" stroke="#c05621" stroke-width="1.4"/>
+  <text x="595" y="164" text-anchor="middle" font-size="13" font-weight="bold" fill="#c05621">合并：ΣA + ΣB + ΣC</text>
+  <text x="595" y="186" text-anchor="middle" font-size="11" fill="#22303f">分组顺序不影响最终结果</text>
+  <rect x="500" y="65" width="190" height="50" rx="6" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="595" y="85" text-anchor="middle" font-size="11" fill="#1f4e79">结合律</text>
+  <text x="595" y="104" text-anchor="middle" font-size="12" fill="#22303f">(a+b)+c = a+(b+c)</text>
+  <rect x="500" y="225" width="190" height="50" rx="6" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="595" y="245" text-anchor="middle" font-size="11" fill="#4a6130">部分结果可保存复用</text>
+  <text x="595" y="264" text-anchor="middle" font-size="10" fill="#22303f">避免重复子计算</text>
+  <rect x="25" y="300" width="665" height="50" rx="7" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="357" y="321" text-anchor="middle" font-size="12" font-weight="bold" fill="#c05621">易错：平均值不能直接合并平均值</text>
+  <text x="357" y="341" text-anchor="middle" font-size="11" fill="#22303f">分别合并「总分」和「人数」，再用全部总分 ÷ 全部人数</text>
+</svg><figcaption>Monoid 结合律与分布式复用</figcaption></figure><p><b>2. 批视图预计算与实时视图滚动更新</b></p><ul class="list"><li>Batch Layer 按业务可能需要的有限查询，在全量数据上预先构建 View；查询时直接读取或简单加工，避免每次全量重算。</li><li>Speed Layer 接收新数据便更新 Real-time View；当新的 Batch View 已覆盖这些增量数据，旧实时视图可丢弃。</li></ul><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="26" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f4e79">批处理预计算与加速层增量视图（图 19-6、19-7 重绘）</text>
+  <rect x="20" y="45" width="330" height="330" rx="8" fill="#f7fafc" stroke="#6b7a8a"/>
+  <text x="185" y="70" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f4e79">Batch Layer：全量预计算</text>
+  <rect x="60" y="88" width="250" height="45" rx="6" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="185" y="115" text-anchor="middle" font-size="12" fill="#22303f">全体不可变主数据集</text>
+  <line x1="185" y1="133" x2="185" y2="154" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="185,162 180.5,154 189.5,154" fill="#1f4e79"/>
+  <rect x="60" y="165" width="250" height="45" rx="6" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="185" y="192" text-anchor="middle" font-size="12" fill="#4a6130">MapReduce 按业务查询预计算</text>
+  <line x1="185" y1="210" x2="185" y2="235" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="90" y1="235" x2="280" y2="235" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="90" y1="235" x2="90" y2="249" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="90,257 85.5,249 94.5,249" fill="#1f4e79"/>
+  <line x1="185" y1="235" x2="185" y2="249" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="185,257 180.5,249 189.5,249" fill="#1f4e79"/>
+  <line x1="280" y1="235" x2="280" y2="249" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="280,257 275.5,249 284.5,249" fill="#1f4e79"/>
+  <rect x="45" y="260" width="90" height="42" rx="5" fill="#ffffff" stroke="#1f4e79"/>
+  <text x="90" y="285" text-anchor="middle" font-size="10" fill="#1f4e79">Batch View 1</text>
+  <rect x="140" y="260" width="90" height="42" rx="5" fill="#ffffff" stroke="#1f4e79"/>
+  <text x="185" y="285" text-anchor="middle" font-size="10" fill="#1f4e79">Batch View 2</text>
+  <rect x="235" y="260" width="90" height="42" rx="5" fill="#ffffff" stroke="#1f4e79"/>
+  <text x="280" y="285" text-anchor="middle" font-size="10" fill="#1f4e79">Batch View 3</text>
+  <text x="185" y="330" text-anchor="middle" font-size="11" fill="#22303f">查询直接读视图或简单加工</text>
+  <text x="185" y="352" text-anchor="middle" font-size="10" fill="#6b7a8a">准确全量，但生成时延高</text>
+  <rect x="370" y="45" width="330" height="330" rx="8" fill="#f7fafc" stroke="#6b7a8a"/>
+  <text x="535" y="70" text-anchor="middle" font-size="13" font-weight="bold" fill="#c05621">Speed Layer：增量滚动更新</text>
+  <rect x="390" y="88" width="80" height="40" rx="5" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="430" y="112" text-anchor="middle" font-size="11" fill="#c05621">增量 t1</text>
+  <rect x="495" y="88" width="80" height="40" rx="5" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="535" y="112" text-anchor="middle" font-size="11" fill="#c05621">增量 t2</text>
+  <rect x="600" y="88" width="80" height="40" rx="5" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="640" y="112" text-anchor="middle" font-size="11" fill="#c05621">增量 t3</text>
+  <line x1="430" y1="128" x2="430" y2="154" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <polygon points="430,162 425.5,154 434.5,154" fill="#c05621"/>
+  <line x1="535" y1="128" x2="535" y2="154" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <polygon points="535,162 530.5,154 539.5,154" fill="#c05621"/>
+  <line x1="640" y1="128" x2="640" y2="154" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <polygon points="640,162 635.5,154 644.5,154" fill="#c05621"/>
+  <rect x="400" y="165" width="280" height="48" rx="6" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="540" y="194" text-anchor="middle" font-size="12" fill="#c05621">流式引擎：新到一条，增量算一次</text>
+  <line x1="540" y1="213" x2="540" y2="259" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <polygon points="540,267 535.5,259 544.5,259" fill="#c05621"/>
+  <rect x="400" y="270" width="280" height="45" rx="6" fill="#ffffff" stroke="#c05621"/>
+  <text x="540" y="297" text-anchor="middle" font-size="12" font-weight="bold" fill="#c05621">Real-time View 持续更新</text>
+  <text x="535" y="340" text-anchor="middle" font-size="11" fill="#22303f">只补批视图尚未覆盖的新数据</text>
+  <text x="535" y="360" text-anchor="middle" font-size="10" fill="#6b7a8a">低延迟、可暂时近似，后续被批算纠正</text>
+  <text x="360" y="403" text-anchor="middle" font-size="12" font-weight="bold" fill="#4a6130">助记：批层「全量重算得准确」，速层「增量快算补新鲜」</text>
+</svg><figcaption>批处理预计算与加速层增量视图</figcaption></figure><p><b>3. 服务层合并与复杂性隔离</b></p><ul class="list"><li>查询函数满足 Monoid 性质时可直接合并两类结果；不满足时先拆成可合并的中间结果，或按明确业务规则合并。</li><li>新数据同时进入批、速两条链路，实时误差会由后续全量重算修正，体现教材所述的<b>最终一致性</b>。</li><li>离线与实时拆开，把高复杂度的增量算法隔离在 Speed Layer，提高整体鲁棒性；代价是两套计算逻辑。</li></ul><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 310" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="26" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f4e79">服务层：合并视图并对外查询（教材图 19-8 重绘）</text>
+  <rect x="40" y="55" width="220" height="65" rx="7" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.4"/>
+  <text x="150" y="81" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f4e79">Batch View</text>
+  <text x="150" y="103" text-anchor="middle" font-size="11" fill="#22303f">截至上次批算的准确结果</text>
+  <rect x="460" y="55" width="220" height="65" rx="7" fill="#fdf0e6" stroke="#c05621" stroke-width="1.4"/>
+  <text x="570" y="81" text-anchor="middle" font-size="14" font-weight="bold" fill="#c05621">Real-time View</text>
+  <text x="570" y="103" text-anchor="middle" font-size="11" fill="#22303f">最近增量的低延迟结果</text>
+  <line x1="150" y1="120" x2="277" y2="159" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="284,167 275,163 278,155" fill="#1f4e79"/>
+  <line x1="570" y1="120" x2="443" y2="159" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <polygon points="436,167 442,155 445,163" fill="#c05621"/>
+  <rect x="250" y="170" width="220" height="55" rx="7" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.4"/>
+  <text x="360" y="193" text-anchor="middle" font-size="14" font-weight="bold" fill="#4a6130">Serving Layer</text>
+  <text x="360" y="214" text-anchor="middle" font-size="11" fill="#22303f">按 Monoid 或业务规则合并</text>
+  <line x1="360" y1="225" x2="360" y2="239" stroke="#8aa15c" stroke-width="1.5" fill="none"/>
+  <polygon points="360,247 355.5,239 364.5,239" fill="#8aa15c"/>
+  <rect x="250" y="250" width="220" height="40" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="360" y="275" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f4e79">最终查询视图</text>
+  <rect x="25" y="165" width="180" height="90" rx="6" fill="#ffffff" stroke="#6b7a8a"/>
+  <text x="115" y="188" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f4e79">可结合函数</text>
+  <text x="115" y="212" text-anchor="middle" font-size="10" fill="#22303f">直接合并部分结果</text>
+  <text x="115" y="233" text-anchor="middle" font-size="10" fill="#4a6130">如求和、计数</text>
+  <rect x="515" y="165" width="180" height="90" rx="6" fill="#ffffff" stroke="#6b7a8a"/>
+  <text x="605" y="188" text-anchor="middle" font-size="11" font-weight="bold" fill="#c05621">不可直接结合</text>
+  <text x="605" y="212" text-anchor="middle" font-size="10" fill="#22303f">先拆中间量再合并</text>
+  <text x="605" y="233" text-anchor="middle" font-size="10" fill="#4a6130">或采用明确业务规则</text>
+</svg><figcaption>服务层合并 Batch View 与 Real-time View</figcaption></figure><h4>19.3.4 技术实现</h4><table class="tbl"><thead><tr><th>角色</th><th>教材常见选型</th><th>选择理由</th></tr></thead><tbody><tr><td>主数据集/分布式存储</td><td>Hadoop HDFS</td><td>通用硬件、高容错、高吞吐，适合大规模数据集</td></tr><tr><td>批处理与批视图</td><td>MapReduce、Hive</td><td>全量离线计算，构建可查询 Batch View</td></tr><tr><td>实时计算</td><td>Spark 或 Storm</td><td>处理最近增量；Spark 中间结果可留内存，适合迭代计算</td></tr><tr><td>服务存储</td><td>HBase 或 Cassandra</td><td>面向列、可伸缩的分布式存储，支持低延迟查询</td></tr></tbody></table><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 425" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="26" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f4e79">Lambda 技术选型：组件如何落到三层（教材图 19-9 重绘）</text>
+  <rect x="250" y="45" width="220" height="48" rx="7" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.3"/>
+  <text x="360" y="74" text-anchor="middle" font-size="14" font-weight="bold" fill="#4a6130">Kafka Topic：数据入口</text>
+  <line x1="360" y1="93" x2="360" y2="110" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="175" y1="110" x2="545" y2="110" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="175" y1="110" x2="175" y2="129" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="175,137 170.5,129 179.5,129" fill="#1f4e79"/>
+  <line x1="545" y1="110" x2="545" y2="129" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <polygon points="545,137 540.5,129 549.5,129" fill="#c05621"/>
+  <rect x="45" y="140" width="260" height="70" rx="7" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.3"/>
+  <text x="175" y="164" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f4e79">Hadoop HDFS</text>
+  <text x="175" y="185" text-anchor="middle" font-size="11" fill="#22303f">主数据集 · MapReduce / Hive</text>
+  <text x="175" y="202" text-anchor="middle" font-size="10" fill="#6b7a8a">高容错、高吞吐的离线批算</text>
+  <rect x="415" y="140" width="260" height="70" rx="7" fill="#fdf0e6" stroke="#c05621" stroke-width="1.3"/>
+  <text x="545" y="164" text-anchor="middle" font-size="13" font-weight="bold" fill="#c05621">Spark / Storm</text>
+  <text x="545" y="185" text-anchor="middle" font-size="11" fill="#22303f">Speed Layer 实时处理作业</text>
+  <text x="545" y="202" text-anchor="middle" font-size="10" fill="#6b7a8a">Spark 中间结果可保存在内存</text>
+  <line x1="175" y1="210" x2="175" y2="249" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="175,257 170.5,249 179.5,249" fill="#1f4e79"/>
+  <line x1="545" y1="210" x2="545" y2="249" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <polygon points="545,257 540.5,249 549.5,249" fill="#c05621"/>
+  <rect x="45" y="260" width="260" height="48" rx="6" fill="#ffffff" stroke="#1f4e79"/>
+  <text x="175" y="289" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f4e79">Hive 可查询 Batch View</text>
+  <rect x="415" y="260" width="260" height="48" rx="6" fill="#ffffff" stroke="#c05621"/>
+  <text x="545" y="289" text-anchor="middle" font-size="12" font-weight="bold" fill="#c05621">Speed Table / Real-time View</text>
+  <line x1="175" y1="308" x2="280" y2="329" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="287,337 278,333 281,325" fill="#1f4e79"/>
+  <line x1="545" y1="308" x2="440" y2="329" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <polygon points="433,337 439,325 442,333" fill="#c05621"/>
+  <rect x="230" y="340" width="260" height="55" rx="7" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.4"/>
+  <text x="360" y="363" text-anchor="middle" font-size="13" font-weight="bold" fill="#4a6130">HBase / Cassandra</text>
+  <text x="360" y="384" text-anchor="middle" font-size="11" fill="#22303f">Serving Layer：合并、索引、低延迟查询</text>
+  <text x="360" y="414" text-anchor="middle" font-size="10" fill="#6b7a8a">技术可替换，答题重点是组件职责与层次匹配，而非背唯一产品组合</text>
+</svg><figcaption>Lambda 架构技术选型</figcaption></figure><h4>19.3.5～19.3.6 优缺点与相关模式</h4><table class="tbl"><thead><tr><th>方面</th><th>内容</th></tr></thead><tbody><tr><td>优点</td><td>容错好，可修复算法后重算；批层支持灵活查询；各层可分布式扩展；新增视图较容易</td></tr><tr><td>缺点</td><td>全场景覆盖编码开销大；具体场景反复离线重训收益未必高；重新部署和迁移成本高</td></tr><tr><td>与事件溯源相同点</td><td>都以事件/事实为核心，业务视图由事实产生；出错可定位事件并重算恢复</td></tr><tr><td>与 CQRS 相同点</td><td>写入负责把数据加工成 View，查询直接读 View，属于读写职责分离</td></tr></tbody></table><div class="card mnemonic"><p><span class="tagline">助记</span>　Lambda 优点「容错、灵活、好扩、易加视图」，代价牢记「两套代码、两套系统、迁移重」。</p></div></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>9</td><td>Monoid</td><td>结合律支持分组并行、部分结果合并与复用</td><td>平均值须拆成总和与计数，不能直接平均平均值</td></tr><tr><td>6</td><td>Speed Layer</td><td>处理最近增量并更新 Real-time View，快但可暂时近似</td><td>不是长期保存全量主数据之处</td></tr><tr><td>10</td><td>最终精度</td><td>后续批视图覆盖并纠正实时近似结果</td><td>不代表实时视图永远精确</td></tr><tr><td>11</td><td>Lambda 成本</td><td>两套代码、两套系统，维护与迁移成本高</td><td>查询灵活不代表实现简单</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>4.</b> Lambda 架构中，负责管理全量主数据集并生成 Batch View 的是哪一层？</p></div><div class="quiz"><p class="q"><b>7.</b> 当新的 Batch View 已覆盖 Speed Layer 处理过的数据后，通常可以怎样处理旧 Real-time View？</p></div><div class="quiz"><p class="q"><b>11.</b> 某业务需要对十年海量历史数据频繁做探索性批分析，同时提供实时查询，优先考虑哪种架构？</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>4.</b> <b>C</b>。批处理层保存全量主数据并预计算批视图。</p><p><b>7.</b> <b>B</b>。批视图覆盖同一批数据后，临时实时视图可丢弃，实时误差也被重算纠正。</p><p><b>11.</b> <b>A</b>。Lambda 的批处理层擅长大规模历史全量分析，加速层同时满足实时需求。</p></div></details></section>
+  <footer>第 19 章 · 19.3 Lambda 架构 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="19.2大数据处理系统架构分析精讲.html">19.2大数据处理系统架构分析</a>　下一讲：<a href="19.4Kappa 架构精讲.html">19.4Kappa 架构</a></footer>
+</div>
+</body>
+</html>

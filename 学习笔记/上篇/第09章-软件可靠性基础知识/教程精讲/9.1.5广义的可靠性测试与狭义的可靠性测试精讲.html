@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>9.1.5 广义的可靠性测试与狭义的可靠性测试 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#0f766e;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#134e4a 0%,#0f766e 55%,#14b8a6 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 09 章 · 第 5 讲</div>
+    <h1>9.1.5 广义的可靠性测试与狭义的可靠性测试</h1>
+    <p class="sub">两种测试的定义 9.1.5、图9-1 狭义＝软件可靠性试验；测试目的 3 方面</p>
+    <div class="tags"><span class="tag">考点精讲</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">9.1.5</span>广义的可靠性测试与狭义的可靠性测试</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><div class="card quote"><p><span class="tagline">要点</span>　教材原文：狭义的软件可靠性测试是指为了获取可靠性数据，按预先确定的测试用例，在软件的预期使用环境中，对软件实施的一种测试。</p></div><p>狭义测试也叫「<b>软件可靠性试验</b>」，是面向缺陷的测试：以用户将要使用的方式测试软件，每次测试代表用户将完成的一组操作，是最终产品使用的预演，所得数据接近实际运行数据，可用于可靠性评价。广义测试则是为最终评价软件可靠性而运用<b>建模、统计、试验、分析和评价</b>等一系列手段实施的完整过程。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 460" width="720" height="460" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="460" fill="#ffffff"/>
+  <text x="360" y="30" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f4e79">广义与狭义的软件可靠性测试（教材图 9-1）</text>
+  <rect x="15" y="45" width="690" height="400" rx="10" fill="#fbfdfe" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="30" y="68" font-size="14" font-weight="bold" fill="#1f4e79">广义的软件可靠性测试</text>
+  <rect x="45" y="150" width="630" height="210" rx="8" fill="none" stroke="#6b7a8a" stroke-width="1.2" stroke-dasharray="6,4"/>
+  <rect x="290" y="80" width="140" height="44" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="360" y="107" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f4e79">确定可靠性目标</text>
+  <rect x="70" y="180" width="120" height="44" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="130" y="207" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f4e79">定义运行剖面</text>
+  <rect x="300" y="180" width="120" height="44" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="360" y="207" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f4e79">设计测试用例</text>
+  <rect x="530" y="180" width="120" height="44" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="590" y="207" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f4e79">实施测试</text>
+  <rect x="70" y="270" width="120" height="44" rx="6" fill="#fdf0e6" stroke="#c05621" stroke-width="1.5"/>
+  <text x="130" y="288" text-anchor="middle" font-size="14" font-weight="bold" fill="#c05621">排错</text>
+  <text x="130" y="306" text-anchor="middle" font-size="11" fill="#22303f">修改软件配置</text>
+  <rect x="300" y="270" width="120" height="44" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="360" y="288" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f4e79">测试数据</text>
+  <text x="360" y="306" text-anchor="middle" font-size="11" fill="#22303f">测试问题集</text>
+  <text x="360" y="348" text-anchor="middle" font-size="12" fill="#6b7a8a">虚线框内＝狭义的软件可靠性测试（软件可靠性试验）</text>
+  <rect x="70" y="390" width="120" height="44" rx="6" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.5"/>
+  <text x="130" y="417" text-anchor="middle" font-size="14" font-weight="bold" fill="#4a6130">可靠性评价</text>
+  <rect x="300" y="390" width="120" height="44" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="360" y="417" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f4e79">分析可靠性数据</text>
+  <rect x="530" y="390" width="120" height="44" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="590" y="408" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f4e79">建模或选取模型</text>
+  <text x="590" y="426" text-anchor="middle" font-size="11" fill="#22303f">可靠性模型</text>
+  <g stroke="#1f4e79" stroke-width="1.5" fill="none">
+    <polyline points="290,102 130,102 130,169"/>
+    <line x1="190" y1="202" x2="289" y2="202"/>
+    <line x1="420" y1="202" x2="519" y2="202"/>
+    <polyline points="590,224 590,247 360,247 360,259"/>
+    <line x1="300" y1="292" x2="201" y2="292"/>
+    <line x1="360" y1="314" x2="360" y2="379"/>
+    <line x1="530" y1="412" x2="431" y2="412"/>
+    <line x1="300" y1="412" x2="201" y2="412"/>
+  </g>
+  <g fill="#1f4e79">
+    <polygon points="130,177 125.5,169 134.5,169"/>
+    <polygon points="297,202 289,197.5 289,206.5"/>
+    <polygon points="527,202 519,197.5 519,206.5"/>
+    <polygon points="360,267 355.5,259 364.5,259"/>
+    <polygon points="193,292 201,287.5 201,296.5"/>
+    <polygon points="360,387 355.5,379 364.5,379"/>
+    <polygon points="423,412 431,407.5 431,416.5"/>
+    <polygon points="193,412 201,407.5 201,416.5"/>
+  </g>
+</svg>
+<figcaption>广义与狭义的软件可靠性测试</figcaption></figure><p>可靠性测试的目的可归纳为 3 方面：①发现软件在需求、设计、编码、测试和实施等方面的缺陷；②为软件使用和维护提供可靠性数据；③确认软件是否达到可靠性的定量要求。</p></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>7</td><td>广义/狭义测试</td><td>狭义＝软件可靠性试验，面向缺陷获取数据</td><td>广义还包含建模、分析与可靠性评价</td></tr><tr><td>15</td><td>测试实施</td><td>同一版本受控测试，新版本＝新测试开始</td><td>非统计测试宜在可靠性测试前做，之后做或影响评估</td></tr><tr><td>16</td><td>可靠性评价</td><td>选模型→收数据→评估预测</td><td>无失效≠可靠度 1.0；数据不准误差或超模型一个数量级</td></tr><tr><td>6</td><td>失效严重程度类</td><td>对用户影响程度相同的失效集合，可按成本/系统能力分级</td><td>等级越高可靠性要求越高（99.9999% 对 114 年）</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>5.</b> 为获取可靠性数据，按预先确定的测试用例在软件预期使用环境中实施的测试，称为（ ）。</p></div><div class="quiz"><p class="q"><b>11.</b> 关于软件可靠性测试的实施，下列说法正确的是（ ）。</p></div><div class="quiz"><p class="q"><b>13.</b> 定义软件运行剖面时，将输入域编码为使用状态集、用弧表示激励转换并分配转换概率，常用的建模方法是（ ）。</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>5.</b> A。狭义的软件可靠性测试也叫「软件可靠性试验」，面向缺陷、以用户使用方式测试以获取可靠性数据。</p><p><b>11.</b> C。受控测试要求所有用例使用相同版本，新版本意味着新测试开始；非统计测试宜在可靠性测试前完成。</p><p><b>13.</b> B。运行剖面用马尔可夫链建模：状态集代表用户使用方式，弧表示激励转换并分配转换概率。</p></div></details></section>
+  <footer>第 09 章 · 9.1.5 广义的可靠性测试与狭义的可靠性测试 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="9.1.4可靠性测试的意义精讲.html">9.1.4可靠性测试的意义</a>　下一讲：<a href="9.2.1影响软件可靠性的因素精讲.html">9.2.1影响软件可靠性的因素</a></footer>
+</div>
+</body>
+</html>

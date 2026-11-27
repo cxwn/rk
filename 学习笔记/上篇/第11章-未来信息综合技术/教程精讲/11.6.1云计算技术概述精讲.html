@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>11.6.1 云计算技术概述 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#4338ca;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#312e81 0%,#4338ca 55%,#6366f1 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 11 章 · 第 16 讲</div>
+    <h1>11.6.1 云计算技术概述</h1>
+    <p class="sub">云计算服务与部署模式、大数据定义与研究内容 11.6.1～11.6.2 SaaS/PaaS/IaaS 对比；四种部署模式；大数据 3V/4V；分析五阶段</p>
+    <div class="tags"><span class="tag">考点精讲</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">11.6.1</span>云计算技术概述</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><p>云计算概念于 <b>2007 年 10 月</b>正式出现（谷歌与 IBM 宣布联合研究）。IBM 定义的内涵包含<b>平台和应用</b>两方面：平台即基础设施，地位相当于 PC 上的操作系统；云应用所需的计算与存储通常在「云端」完成，客户端通过互联网访问。 ⭐【重点】【高频考点】三类典型服务方式：</p><table class="tbl"><thead><tr><th>服务方式</th><th>提供内容</th><th>用户要做的事</th><th>类比</th></tr></thead><tbody><tr><td>IaaS 基础设施即服务</td><td>内存、I/O、存储、计算能力整合成虚拟资源池</td><td>自己在之上搭建系统与应用</td><td>租毛坯房</td></tr><tr><td>PaaS 平台即服务</td><td>分布式开发环境、服务器平台、硬件资源，对外提供 Web API</td><td>在平台上定制开发自己的应用程序</td><td>租带精装修的房，自己布置软装</td></tr><tr><td>SaaS 软件即服务</td><td>统一部署的应用软件，按数量、时长订购，浏览器访问</td><td>简单配置后即可上线使用</td><td>直接住酒店</td></tr></tbody></table><p>⭐【易错】<b>灵活性 SaaS→PaaS→IaaS 依次增强</b>（可控资源越来越底层），<b>方便性 IaaS→PaaS→SaaS 依次增强</b>。PaaS 是云计算服务模式中最为关键的一层，地位相当于系统软件，为上层 SaaS 应用提供 API。 ⭐【重点】NIST 定义的四种部署模式：<b>公有云</b>（基础设施公开分配给公众）、<b>社区云</b>（分配给共同关注任务、安全需求、政策的一些社区组织专有，属公有云范畴内的组成部分）、<b>私有云</b>（分配给单个组织）、<b>混合云</b>（公有云、私有云和社区云的组合）。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 470" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="26" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f4e79">云计算三种服务方式与四种部署模式</text>
+  <text x="30" y="56" font-size="13" font-weight="bold" fill="#1f4e79">三种服务方式：底层资源逐层封装，使用越来越方便</text>
+  <rect x="30" y="74" width="210" height="184" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="135" y="101" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f4e79">IaaS</text>
+  <text x="135" y="123" text-anchor="middle" font-size="12" font-weight="bold" fill="#22303f">基础设施即服务</text>
+  <text x="135" y="151" text-anchor="middle" font-size="11" fill="#22303f">内存 / I/O / 存储 / 计算</text>
+  <text x="135" y="173" text-anchor="middle" font-size="11" fill="#22303f">整合成虚拟资源池</text>
+  <text x="135" y="204" text-anchor="middle" font-size="11" fill="#22303f">用户搭建系统与应用</text>
+  <text x="135" y="235" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f4e79">类比：租毛坯房</text>
+  <line x1="240" y1="142" x2="244" y2="142" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="252,142 244,137.5 244,146.5" fill="#1f4e79"/>
+  <rect x="255" y="74" width="210" height="184" rx="6" fill="#fdf0e6" stroke="#c05621" stroke-width="1.5"/>
+  <text x="360" y="101" text-anchor="middle" font-size="18" font-weight="bold" fill="#c05621">PaaS</text>
+  <text x="360" y="123" text-anchor="middle" font-size="12" font-weight="bold" fill="#22303f">平台即服务</text>
+  <text x="360" y="151" text-anchor="middle" font-size="11" fill="#22303f">分布式开发环境</text>
+  <text x="360" y="173" text-anchor="middle" font-size="11" fill="#22303f">服务器平台与 Web API</text>
+  <text x="360" y="204" text-anchor="middle" font-size="11" fill="#22303f">用户定制开发应用</text>
+  <text x="360" y="228" text-anchor="middle" font-size="11" font-weight="bold" fill="#c05621">类比：租精装房</text>
+  <text x="360" y="247" text-anchor="middle" font-size="10" fill="#6b7a8a">自己布置软装</text>
+  <line x1="465" y1="142" x2="469" y2="142" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="477,142 469,137.5 469,146.5" fill="#1f4e79"/>
+  <rect x="480" y="74" width="210" height="184" rx="6" fill="#f3f6ee" stroke="#4a6130" stroke-width="1.5"/>
+  <text x="585" y="101" text-anchor="middle" font-size="18" font-weight="bold" fill="#4a6130">SaaS</text>
+  <text x="585" y="123" text-anchor="middle" font-size="12" font-weight="bold" fill="#22303f">软件即服务</text>
+  <text x="585" y="151" text-anchor="middle" font-size="11" fill="#22303f">统一部署的应用软件</text>
+  <text x="585" y="173" text-anchor="middle" font-size="11" fill="#22303f">浏览器访问、按需订购</text>
+  <text x="585" y="204" text-anchor="middle" font-size="11" fill="#22303f">简单配置即可上线</text>
+  <text x="585" y="235" text-anchor="middle" font-size="12" font-weight="bold" fill="#4a6130">类比：直接住酒店</text>
+  <rect x="60" y="280" width="600" height="48" rx="6" fill="#ffffff" stroke="#8aa15c" stroke-width="1.2"/>
+  <text x="360" y="301" text-anchor="middle" font-size="12" font-weight="bold" fill="#4a6130">灵活性：SaaS → PaaS → IaaS 依次增强</text>
+  <text x="360" y="320" text-anchor="middle" font-size="11" fill="#22303f">方便性：IaaS → PaaS → SaaS 依次增强；PaaS 为上层 SaaS 提供 API</text>
+  <text x="30" y="354" font-size="13" font-weight="bold" fill="#1f4e79">NIST 四种部署模式</text>
+  <rect x="30" y="370" width="155" height="76" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="107.5" y="397" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f4e79">公有云</text>
+  <text x="107.5" y="424" text-anchor="middle" font-size="11" fill="#22303f">基础设施向公众公开</text>
+  <rect x="200" y="370" width="155" height="76" rx="6" fill="#f3f6ee" stroke="#4a6130" stroke-width="1.2"/>
+  <text x="277.5" y="397" text-anchor="middle" font-size="14" font-weight="bold" fill="#4a6130">社区云</text>
+  <text x="277.5" y="419" text-anchor="middle" font-size="10" fill="#22303f">共同关注的社区组织</text>
+  <text x="277.5" y="437" text-anchor="middle" font-size="10" fill="#22303f">专有使用</text>
+  <rect x="370" y="370" width="155" height="76" rx="6" fill="#fdf0e6" stroke="#c05621" stroke-width="1.2"/>
+  <text x="447.5" y="397" text-anchor="middle" font-size="14" font-weight="bold" fill="#c05621">私有云</text>
+  <text x="447.5" y="424" text-anchor="middle" font-size="11" fill="#22303f">分配给单个组织</text>
+  <rect x="540" y="370" width="150" height="76" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="615" y="397" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f4e79">混合云</text>
+  <text x="615" y="419" text-anchor="middle" font-size="10" fill="#22303f">公有云、私有云</text>
+  <text x="615" y="437" text-anchor="middle" font-size="10" fill="#22303f">与社区云的组合</text>
+</svg>
+<figcaption>云计算三种服务方式与四种部署模式</figcaption></figure><p>云计算发展历程三条线索：<b>虚拟化技术</b>（1959 年 Christopher Strachey 首次提出，对应 IaaS 的发展）、<b>分布式计算技术</b>（经历多处理器运行、分布式对象、Web 服务、网格计算、对等计算、效用计算等阶段，对应 PaaS 的发展）、<b>软件应用模式</b>（SaaS 概念 2001 年 SIIA 白皮书确立，2003 年起 Salesforce 等企业成功实践，对应 SaaS 的发展）。</p></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>15</td><td>云计算服务与部署</td><td>灵活性 IaaS 最强、方便性 SaaS 最强；部署分公有/社区/私有/混合四云</td><td>PaaS 是最关键一层，相当于系统软件</td></tr><tr><td>11</td><td>机器人 4.0 五大技术</td><td>云-边-端协同计算、持续与协同学习、知识图谱、场景自适应、数据安全</td><td>云侧重计算与知识存储，端侧重实时操作</td></tr><tr><td>14</td><td>数字孪生体核心技术</td><td>建模、仿真、数字线程三项核心；MBSE 顶层框架；物联网底层伴生</td><td>云计算、大数据、区块链只是外围使能技术</td></tr><tr><td>4</td><td>CPS 四要素</td><td>一硬（感知和自动控制）、一软（工业软件）、一网（工业网络）、一平台（工业云和智能服务平台）</td><td>工业软件是 CPS 的核心，不是硬件</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>12.</b> 关于云计算三种服务方式，下列说法错误的是（ ）。</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>12.</b> D。SaaS 由服务商统一部署应用软件，用户浏览器订购使用、简单配置即可，无需自行搭建平台；其余三项均正确。</p></div></details></section>
+  <footer>第 11 章 · 11.6.1 云计算技术概述 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="11.5.4数字孪生体的应用精讲.html">11.5.4数字孪生体的应用</a>　下一讲：<a href="11.6.2大数据技术概述精讲.html">11.6.2大数据技术概述</a></footer>
+</div>
+</body>
+</html>

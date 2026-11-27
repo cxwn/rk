@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10.4 软件架构可持续演化原则 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#b91c1c;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#7f1d1d 0%,#b91c1c 55%,#ef4444 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 10 章 · 第 4 讲</div>
+    <h1>10.4 软件架构可持续演化原则</h1>
+    <p class="sub">演化的定义、重要性、原因和原则；组件、连接件、约束三类关注点 10.1；原则集中见 10.4；18 项原则及相应度量方案 10.4</p>
+    <div class="tags"><span class="tag">考点精讲</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">10.4</span>软件架构可持续演化原则</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><p>⭐【高频考点】18 项原则可归成“成本进度风险、结构行为、模块复杂性、重构重用、技术环境标准、质量需求”六组；考试常给度量方案反选原则。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f4e79">软件架构可持续演化 18 原则分组</text>
+  <rect x="30" y="60" width="320" height="125" rx="8" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="190" y="90" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f4e79">成本、进度与风险</text>
+  <text x="55" y="122" font-size="14" fill="#22303f">1 演化成本控制 ECC</text>
+  <text x="55" y="148" font-size="14" fill="#22303f">2 进度可控　3 风险可控</text>
+  <text x="55" y="172" font-size="12" fill="#6b7a8a">先判断演化是否值得、能否如期完成</text>
+  <rect x="370" y="60" width="320" height="125" rx="8" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="530" y="90" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f4e79">主体、结构与目标</text>
+  <text x="395" y="120" font-size="14" fill="#22303f">4 主体维持　5 总体结构优化</text>
+  <text x="395" y="146" font-size="14" fill="#22303f">6 平滑演化 IWR　7 目标一致</text>
+  <text x="395" y="172" font-size="12" fill="#6b7a8a">主体稳、增量稳，阶段目标服务最终目标</text>
+  <rect x="30" y="210" width="320" height="125" rx="8" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="190" y="240" text-anchor="middle" font-size="17" font-weight="bold" fill="#c05621">模块影响与复杂性</text>
+  <text x="55" y="272" font-size="14" fill="#22303f">8 模块独立演化（修改局部化）</text>
+  <text x="55" y="298" font-size="14" fill="#22303f">9 影响可控　10 复杂性可控</text>
+  <text x="55" y="322" font-size="12" fill="#6b7a8a">修改范围可预测，复杂度增长受控</text>
+  <rect x="370" y="210" width="320" height="125" rx="8" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="530" y="240" text-anchor="middle" font-size="17" font-weight="bold" fill="#c05621">重构、重用与设计</text>
+  <text x="395" y="272" font-size="14" fill="#22303f">11 有利于重构　12 有利于重用</text>
+  <text x="395" y="298" font-size="14" fill="#22303f">13 设计原则遵从性</text>
+  <text x="395" y="322" font-size="12" fill="#6b7a8a">高内聚低耦合，不破坏好的设计经验</text>
+  <rect x="30" y="360" width="320" height="125" rx="8" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="190" y="390" text-anchor="middle" font-size="17" font-weight="bold" fill="#4a6130">技术、环境与标准</text>
+  <text x="55" y="422" font-size="14" fill="#22303f">14 适应新技术（技术独立性）</text>
+  <text x="55" y="448" font-size="14" fill="#22303f">15 环境适应性　16 标准依从性</text>
+  <text x="55" y="472" font-size="12" fill="#6b7a8a">降低技术依赖，兼容环境并遵循标准</text>
+  <rect x="370" y="360" width="320" height="125" rx="8" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="530" y="390" text-anchor="middle" font-size="17" font-weight="bold" fill="#4a6130">质量与新需求</text>
+  <text x="395" y="422" font-size="14" fill="#22303f">17 质量向好 QI</text>
+  <text x="395" y="448" font-size="14" fill="#22303f">18 适应新需求</text>
+  <text x="395" y="472" font-size="12" fill="#6b7a8a">演化后质量更好，适应变化能力不降低</text>
+  <text x="360" y="508" text-anchor="middle" font-size="13" fill="#6b7a8a">记忆主线：控成本 → 稳主体 → 限影响 → 易重构 → 适环境 → 提质量</text>
+</svg>
+<figcaption>图10-10 可持续演化18原则分组</figcaption></figure><table class="tbl"><thead><tr><th>#</th><th>原则</th><th>必须掌握的度量或判断</th></tr></thead><tbody><tr><td>1</td><td>演化成本控制 ECC</td><td><code>CoE ≪ CoRD</code>：演化成本远小于重新开发成本最佳</td></tr><tr><td>2</td><td>进度可控</td><td>实际与预期完成时间差越小越好，体现迭代递增</td></tr><tr><td>3</td><td>风险可控</td><td>分别检验经济、时间、人力、技术、环境风险</td></tr><tr><td>4</td><td>主体维持</td><td><code>AIG=主体规模变更量/主体规模</code>，主体行为稳定、增量平稳</td></tr><tr><td>5</td><td>系统总体结构优化</td><td>用整体可靠性和性能判断结构是否更合理</td></tr><tr><td>6</td><td>平滑演化 IWR</td><td><code>IWR=变更总量/项目规模</code>，相邻版本更新率相对固定</td></tr><tr><td>7</td><td>目标一致</td><td>阶段目标与最终目标一致，实际与预期目标差越小越好</td></tr><tr><td>8</td><td>模块独立演化（修改局部化）</td><td>修改尽量局部，对其他模块影响小</td></tr><tr><td>9</td><td>影响可控</td><td>修改波及范围可预测、可控制</td></tr><tr><td>10</td><td>复杂性可控</td><td>CC 低于阈值且增长可控，保证易维护、扩展、分析、测试</td></tr><tr><td>11</td><td>有利于重构</td><td>复杂度越低，通常越容易重构</td></tr><tr><td>12</td><td>有利于重用</td><td>高内聚、低耦合有利于维持或提高重用性</td></tr><tr><td>13</td><td>设计原则遵从性</td><td>冲突原则占比越小越好，不与既有设计原则冲突</td></tr><tr><td>14</td><td>适应新技术（技术独立性 TI）</td><td>降低对特定技术依赖，使软件可跨平台运行</td></tr><tr><td>15</td><td>环境适应性</td><td>用硬件/软件兼容性衡量新环境适应能力</td></tr><tr><td>16</td><td>标准依从性</td><td>不违背国际、国家、行业、企业等质量标准，需人工判定</td></tr><tr><td>17</td><td>质量向好 QI</td><td>演化后质量优于演化前，关注指标综合效果更好</td></tr><tr><td>18</td><td>适应新需求</td><td>不降低、最好提高架构适应新需求的能力，比较适应需求集与实际需求集</td></tr></tbody></table><div class="card mnemonic"><p><span class="tagline">助记</span>　成本进度先控险，主体优化求平滑；目标模块控影响，复杂重构促重用；设计技术适环境，标准质量迎需求。</p></div></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>13</td><td>18原则</td><td>ECC 看成本、IWR 看平稳、模块独立看局部修改</td><td>主体维持与平滑演化都求稳定，但度量对象不同</td></tr><tr><td>18</td><td>六指标</td><td>CCN 看整体，其余通常取组件平均；高内聚低耦合</td><td>无子组件时 TCC/LCC 为 not applied，不是填 0</td></tr><tr><td>1</td><td>演化本质</td><td>整体结构演化，贯穿全生命周期</td><td>不等同于局部代码修改</td></tr><tr><td>14</td><td>质量距离</td><td>衡量同一架构版本间质量差异，不可累加</td><td>不用于推断两个不同软件的结构相似度</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>4.</b> 正交软件架构能够限制修改波及范围，主要依赖（ ）。</p></div><div class="quiz"><p class="q"><b>7.</b> 判断架构演化成本是否值得，最符合演化成本控制原则的是（ ）。</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>4.</b> <b>C</b>。分层和线索化且同层不互调，使每次变动只影响一条线索。</p><p><b>7.</b> <b>C</b>。ECC 要求演化成本 CoE 明显小于重新开发成本 CoRD，远小于最佳。</p></div></details></section>
+  <footer>第 10 章 · 10.4 软件架构可持续演化原则 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="10.3软件架构演化方式的分类精讲.html">10.3软件架构演化方式的分类</a>　下一讲：<a href="10.5软件架构演化评估方法精讲.html">10.5软件架构演化评估方法</a></footer>
+</div>
+</body>
+</html>

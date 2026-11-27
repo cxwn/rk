@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>9.1.1 软件可靠性定义 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#0f766e;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#134e4a 0%,#0f766e 55%,#14b8a6 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 09 章 · 第 1 讲</div>
+    <h1>9.1.1 软件可靠性定义</h1>
+    <p class="sub">定义、与硬件可靠性的区别；框架性定义；软件可靠性工程的阶段（分配、设计、分析、测试、评估） 9.1.1 三个「规定」；软硬件 4 点区别；定义 3 个特点</p>
+    <div class="tags"><span class="tag">考点精讲</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">9.1.1</span>软件可靠性定义</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><div class="card quote"><p><span class="tagline">要点</span>　教材原文：软件可靠性是软件产品在规定的条件下和规定的时间区间完成规定功能的能力。</p></div><p>通俗地说，可靠性回答「软件在约定环境和时间内，不犯错地把该做的事做好的把握有多大」。IEEE 计算机学会 1983 年的定义（我国 GB/T-11457 于 1989 年采用）进一步强调：⭐【重点】在规定的条件下、规定的时间内，软件不引起系统失效的<b>概率</b>，该概率是系统输入和系统使用的函数，也是软件中存在缺陷的函数——系统输入决定是否会遇到已存在的缺陷。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 500" width="720" height="500" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="500" fill="#ffffff"/>
+  <text x="360" y="32" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f4e79">软件可靠性定义：三个“规定”缺一不可</text>
+  <rect x="60" y="55" width="600" height="50" rx="8" fill="#1f4e79"/>
+  <text x="360" y="87" text-anchor="middle" font-size="17" font-weight="bold" fill="#ffffff">规定条件下、规定时间区间内，完成规定功能的能力</text>
+  <g stroke="#1f4e79" stroke-width="1.5" fill="none">
+    <line x1="150" y1="105" x2="150" y2="139"/>
+    <line x1="360" y1="105" x2="360" y2="139"/>
+    <line x1="570" y1="105" x2="570" y2="139"/>
+  </g>
+  <g fill="#1f4e79">
+    <polygon points="150,147 145.5,139 154.5,139"/>
+    <polygon points="360,147 355.5,139 364.5,139"/>
+    <polygon points="570,147 565.5,139 574.5,139"/>
+  </g>
+  <rect x="45" y="150" width="210" height="110" rx="8" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="150" y="180" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f4e79">规定的时间</text>
+  <text x="150" y="208" text-anchor="middle" font-size="12.5" fill="#22303f">指实际运行时间区间</text>
+  <text x="150" y="230" text-anchor="middle" font-size="12.5" fill="#22303f">含工作与挂起的累计时间</text>
+  <text x="150" y="252" text-anchor="middle" font-size="12.5" fill="#22303f">失效是随机事件</text>
+  <rect x="255" y="150" width="210" height="110" rx="8" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="360" y="180" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f4e79">规定的条件</text>
+  <text x="360" y="208" text-anchor="middle" font-size="12.5" fill="#22303f">即软件运行环境</text>
+  <text x="360" y="230" text-anchor="middle" font-size="12.5" fill="#22303f">硬件、OS、数据库、中间件</text>
+  <text x="360" y="252" text-anchor="middle" font-size="12.5" fill="#22303f">及输入数据格式与范围</text>
+  <rect x="465" y="150" width="210" height="110" rx="8" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="570" y="180" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f4e79">所要求的功能</text>
+  <text x="570" y="208" text-anchor="middle" font-size="12.5" fill="#22303f">为提供服务必须具备的功能</text>
+  <text x="570" y="230" text-anchor="middle" font-size="12.5" fill="#22303f">任务不同，调用模块不同</text>
+  <text x="570" y="252" text-anchor="middle" font-size="12.5" fill="#22303f">可靠性也可能不同</text>
+  <text x="360" y="300" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f4e79">软件与硬件可靠性的 4 点区别</text>
+  <g font-size="13" fill="#22303f">
+    <rect x="60" y="318" width="120" height="34" rx="6" fill="#fdf0e6" stroke="#c05621"/>
+    <text x="120" y="340" text-anchor="middle" font-size="14" font-weight="bold" fill="#c05621">复杂性</text>
+    <text x="200" y="340">软件逻辑复杂，设计错误是失效主因；硬件相对简单</text>
+    <rect x="60" y="360" width="120" height="34" rx="6" fill="#fdf0e6" stroke="#c05621"/>
+    <text x="120" y="382" text-anchor="middle" font-size="14" font-weight="bold" fill="#c05621">物理退化</text>
+    <text x="200" y="382">软件无物理退化，正确即始终可靠；硬件多因退化失效</text>
+    <rect x="60" y="402" width="120" height="34" rx="6" fill="#fdf0e6" stroke="#c05621"/>
+    <text x="120" y="424" text-anchor="middle" font-size="14" font-weight="bold" fill="#c05621">唯一性</text>
+    <text x="200" y="424">软件复制不改变本身；任何两个硬件不可能绝对相同</text>
+    <rect x="60" y="444" width="120" height="34" rx="6" fill="#fdf0e6" stroke="#c05621"/>
+    <text x="120" y="466" text-anchor="middle" font-size="14" font-weight="bold" fill="#c05621">版本更新</text>
+    <text x="200" y="466">软件版本更新快、评估难；硬件定型后一般不更改</text>
+  </g>
+</svg>
+<figcaption>软件可靠性定义三要素与软硬件四点区别</figcaption></figure><p>框架性定义的三个要素与三个特点：</p><table class="tbl"><thead><tr><th>要素/特点</th><th>内容</th><th>一句话理解</th></tr></thead><tbody><tr><td>规定的时间</td><td>指运行时间，含工作与挂起（开启但空闲）的累计时间</td><td>失效是随机事件，运行时间是随机变量</td></tr><tr><td>规定的条件</td><td>运行环境：硬件平台、OS、数据库、中间件、输入数据格式范围与操作规程</td><td>环境不同可靠性不同，也用于划分失效责任</td></tr><tr><td>所要求的功能</td><td>任务不同则调用子模块、程序路径不同</td><td>先明确任务功能才能准确度量可靠性</td></tr><tr><td>特点①</td><td>用内在「缺陷」和外在「失效」的关系描述可靠性</td><td>缺陷是固有病根，失效是随机发病</td></tr><tr><td>特点②</td><td>使量化评估成为可能</td><td>可按不同目的建立数学模型分析</td></tr><tr><td>特点③</td><td>用概率描述可靠性比较科学</td><td>失效随机、缺陷无损耗，概率方法合理</td></tr></tbody></table><p>举例：同一订票软件，平时少量查询与春运集中抢票是两种「规定条件」，可靠性表现不同；只要求查询功能与要求支付功能，调用的模块不同，可靠性结论也不同。 ⭐【易错】软件<b>不存在物理退化</b>，软件正确性与可靠性密切相关，一个正确的软件任何时刻均可靠；硬件则主要由物理退化导致失效。软件的<b>唯一性</b>（复制不改变本身，任何两个硬件不可能绝对相同）正是概率方法在硬件可靠性领域大获成功、在软件领域却不令人满意的原因。</p></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>5</td><td>软硬件区别</td><td>软件无物理退化，设计错误是失效主因</td><td>软件唯一性使概率方法不如硬件领域成功</td></tr><tr><td>1</td><td>可靠性定义</td><td>规定条件＋规定时间＋规定功能，缺一不可</td><td>「规定时间」不是单指日历时间</td></tr><tr><td>2</td><td>三种时间</td><td>执行时间（CPU 时间）度量可靠性最准确</td><td>运行时间含挂起空闲，不等于执行时间</td></tr><tr><td>6</td><td>失效严重程度类</td><td>对用户影响程度相同的失效集合，可按成本/系统能力分级</td><td>等级越高可靠性要求越高（99.9999% 对 114 年）</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>1.</b> 软件可靠性定义中的「规定时间」，用于度量软件可靠性最准确的是（ ）。</p></div><div class="quiz"><p class="q"><b>5.</b> 为获取可靠性数据，按预先确定的测试用例在软件预期使用环境中实施的测试，称为（ ）。</p></div><div class="quiz"><p class="q"><b>13.</b> 定义软件运行剖面时，将输入域编码为使用状态集、用弧表示激励转换并分配转换概率，常用的建模方法是（ ）。</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>1.</b> C。执行时间是 CPU 执行程序指令的时间总和，用它度量软件可靠性最准确、效果最好。</p><p><b>5.</b> A。狭义的软件可靠性测试也叫「软件可靠性试验」，面向缺陷、以用户使用方式测试以获取可靠性数据。</p><p><b>13.</b> B。运行剖面用马尔可夫链建模：状态集代表用户使用方式，弧表示激励转换并分配转换概率。</p></div></details></section>
+  <footer>第 09 章 · 9.1.1 软件可靠性定义 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a>下一讲：<a href="9.1.2软件可靠性的定量描述精讲.html">9.1.2软件可靠性的定量描述</a></footer>
+</div>
+</body>
+</html>

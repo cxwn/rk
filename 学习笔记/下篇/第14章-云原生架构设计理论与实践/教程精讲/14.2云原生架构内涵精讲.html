@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>14.2 云原生架构内涵 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#14532d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#052e16 0%,#14532d 55%,#16a34a 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 14 章 · 第 2 讲</div>
+    <h1>14.2 云原生架构内涵</h1>
+    <p class="sub">云原生的背景、定义和特征 14.1、14.2.1；云原生架构的设计原则 14.2.2（七大原则）；架构模式：服务化、Mesh 化、Serverless、存储计算分离、分布式事务、可观测架构、事件驱动架构 14.2.3（七大模式）、14.2.4（反模式）</p>
+    <div class="tags"><span class="tag">考点精讲</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">14.2</span>云原生架构内涵</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><h4>14.2.1 云原生架构定义</h4><div class="card quote"><p><span class="tagline">要点</span>　教材原文：云原生架构是基于云原生技术的一组架构原则和设计模式的集合，旨在将云应用中的非业务代码部分进行最大化的剥离，从而让云设施接管应用中原有的大量非功能特性（如弹性、韧性、安全、可观测性、灰度等），使业务不再有非功能性业务中断困扰的同时，具备轻量、敏捷、高度自动化的特点。</p></div><p>⭐【重点】云原生应用代码包含<b>三部分</b>：业务代码（实现业务逻辑，唯一核心）、三方软件（业务依赖的所有三方库）、处理非功能特性的代码（高可用、安全、可观测性等）。云原生架构把后两类尽可能剥离到 IaaS/PaaS，让开发者只聚焦业务代码；但<b>不是所有非功能特性都能剥离（如易用性不能剥离）</b>【易错】。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="28" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f4e79">云原生应用代码组成与非功能特性剥离</text>
+  <!-- 左框 应用代码 -->
+  <rect x="40" y="50" width="280" height="220" rx="8" fill="#ffffff" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="180" y="74" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f4e79">云原生应用代码（三部分）</text>
+  <rect x="60" y="86" width="240" height="48" rx="6" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.5"/>
+  <text x="180" y="106" text-anchor="middle" font-size="13" font-weight="bold" fill="#4a6130">业务代码（唯一核心）</text>
+  <text x="180" y="124" text-anchor="middle" font-size="10.5" fill="#22303f">实现业务逻辑，真正带来业务价值</text>
+  <rect x="60" y="146" width="240" height="48" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="180" y="166" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f4e79">三方软件</text>
+  <text x="180" y="184" text-anchor="middle" font-size="10.5" fill="#22303f">业务依赖的三方库（业务库、基础库）</text>
+  <rect x="60" y="206" width="240" height="48" rx="6" fill="#fdf0e6" stroke="#c05621" stroke-width="1.5"/>
+  <text x="180" y="226" text-anchor="middle" font-size="13" font-weight="bold" fill="#c05621">处理非功能特性的代码</text>
+  <text x="180" y="244" text-anchor="middle" font-size="10.5" fill="#22303f">高可用、安全、可观测性等</text>
+  <!-- 右框 云设施 -->
+  <rect x="440" y="86" width="240" height="168" rx="8" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="560" y="112" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f4e79">云设施（IaaS / PaaS）</text>
+  <text x="560" y="140" text-anchor="middle" font-size="12" fill="#22303f">接管非功能特性：</text>
+  <text x="560" y="164" text-anchor="middle" font-size="12" fill="#22303f">弹性、韧性、安全</text>
+  <text x="560" y="186" text-anchor="middle" font-size="12" fill="#22303f">可观测性、灰度……</text>
+  <text x="560" y="216" text-anchor="middle" font-size="11" fill="#6b7a8a">轻量、敏捷、高度自动化</text>
+  <!-- 箭头1 三方软件右缘 -> 云设施 -->
+  <line x1="304" y1="170" x2="429" y2="170" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <polygon points="437,170 429,165.5 429,174.5" fill="#c05621"/>
+  <!-- 箭头2 非功能代码 -> 折线 -> 云设施 -->
+  <polyline points="304,230 380,230 380,214 429,214" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <polygon points="437,214 429,209.5 429,218.5" fill="#c05621"/>
+  <text x="366" y="160" text-anchor="middle" font-size="11" fill="#c05621">最大化剥离</text>
+  <!-- 底部说明 -->
+  <text x="360" y="296" text-anchor="middle" font-size="12" fill="#22303f">业务代码保留在应用内、开发者聚焦；并非全部剥离（如易用性不能剥离）</text>
+</svg>
+<figcaption>云原生应用代码组成与非功能特性剥离</figcaption></figure><p>定义带来的三个变化（理解即可，常作为案例题答题素材）：</p><table class="tbl"><thead><tr><th>变化</th><th>核心内容</th><th>举例</th></tr></thead><tbody><tr><td>代码结构发生巨大变化</td><td>存储、网络等能力变成云服务，云产品解决分布式高可用、扩缩容、安全升级等挑战</td><td>用对象存储代替自己维护文件服务器，不用关心节点宕机与扩容</td></tr><tr><td>非功能性特性大量委托</td><td>虚拟机热迁移、容器自动重启切换、云服务托管有状态部分，应用变薄、无状态化</td><td>应用把缓存、数据库交给云服务，自身故障恢复降到分钟级</td></tr><tr><td>高度自动化的软件交付</td><td>容器标准化打包屏蔽环境差异，以「面向终态」方式完成安装、配置、运行和变更</td><td>微服务部署到成千上万节点时，靠自动化而非安装手册交付</td></tr></tbody></table><h4>14.2.2 云原生架构原则 ⭐【重点】【高频考点】</h4><table class="tbl"><thead><tr><th>原则</th><th>一句话通俗解释</th><th>关键要点/关键词</th></tr></thead><tbody><tr><td>服务化原则</td><td>把大软件拆成按生命周期独立迭代的服务，面向接口编程</td><td>微服务/小服务拆分；限流降级、熔断隔仓、灰度、零信任等本质是基于<b>服务流量</b>（而非网络流量）的控制策略</td></tr><tr><td>弹性原则</td><td>部署规模随业务量自动伸缩，不按峰值预先采购固定资源</td><td>免容量规划、降闲置成本、扛得住突发流量</td></tr><tr><td>可观测原则</td><td>让一次点击背后的多次服务调用全程可见、可下钻</td><td>日志、链路跟踪、度量三种手段；区别于传统监控/业务探活/APM</td></tr><tr><td>韧性原则</td><td>依赖的软硬件出异常时，软件仍能抵御并持续提供服务</td><td>核心目标提升 MTBF（平均无故障时间）；手段含异步化、重试/限流/降级/熔断/反压、主从、集群、AZ 高可用、单元化、跨 region 容灾、异地多活</td></tr><tr><td>所有过程自动化原则</td><td>交付与运维全过程标准化后再自动化</td><td>IaC、GitOps、OAM、Kubernetes Operator、CI/CD；配置数据自描述、面向终态交付</td></tr><tr><td>零信任原则</td><td>默认不信任网络内外任何人/设备/系统，先认证授权再访问</td><td>IP、主机、地理位置、所处网络均不能作为可信凭证；从「网络中心化」走向「身份中心化」；核心是身份 Identity</td></tr><tr><td>架构持续演进原则</td><td>架构不是一次定死的封闭设计，而要能持续演进</td><td>兼顾架构治理与风险控制；存量迁移要评估迁出/迁入成本风险，用微服务、网关、服务网格、数据迁移、在线灰度等细粒度控制</td></tr></tbody></table><div class="card mnemonic"><p><span class="tagline">助记</span>　「服弹可观韧，自动零信任，演进」——服务化、弹性、可观测、韧性、所有过程自动化、零信任、架构持续演进，共七原则。</p></div><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 490" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f4e79">云原生架构七大原则</text>
+  <!-- 左竖条 -->
+  <rect x="40" y="50" width="130" height="420" rx="10" fill="#1f4e79"/>
+  <text x="105" y="200" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">云原生架构</text>
+  <text x="105" y="228" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">七大原则</text>
+  <text x="105" y="262" text-anchor="middle" font-size="11" fill="#dbe7f3">核心架构控制面</text>
+  <text x="105" y="284" text-anchor="middle" font-size="11" fill="#dbe7f3">技术选择不跑偏</text>
+  <!-- 卡片1 服务化 -->
+  <rect x="230" y="50" width="460" height="48" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="246" y="70" font-size="13" font-weight="bold" fill="#1f4e79">1 服务化原则</text>
+  <text x="246" y="88" font-size="11" fill="#22303f">按生命周期拆分服务、面向接口编程；基于服务流量（非网络流量）治理</text>
+  <line x1="174" y1="74" x2="219" y2="74" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="227,74 219,69.5 219,78.5" fill="#1f4e79"/>
+  <!-- 卡片2 弹性 -->
+  <rect x="230" y="110" width="460" height="48" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="246" y="130" font-size="13" font-weight="bold" fill="#1f4e79">2 弹性原则</text>
+  <text x="246" y="148" font-size="11" fill="#22303f">部署规模随业务量自动伸缩，免预先容量规划、降低闲置成本</text>
+  <line x1="174" y1="134" x2="219" y2="134" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="227,134 219,129.5 219,138.5" fill="#1f4e79"/>
+  <!-- 卡片3 可观测 -->
+  <rect x="230" y="170" width="460" height="48" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="246" y="190" font-size="13" font-weight="bold" fill="#1f4e79">3 可观测原则</text>
+  <text x="246" y="208" font-size="11" fill="#22303f">日志、链路跟踪、度量手段，让多次服务调用的耗时与参数清晰可见</text>
+  <line x1="174" y1="194" x2="219" y2="194" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="227,194 219,189.5 219,198.5" fill="#1f4e79"/>
+  <!-- 卡片4 韧性 -->
+  <rect x="230" y="230" width="460" height="48" rx="6" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.2"/>
+  <text x="246" y="250" font-size="13" font-weight="bold" fill="#4a6130">4 韧性原则</text>
+  <text x="246" y="268" font-size="11" fill="#22303f">依赖组件异常时抵御并持续服务，核心目标提升 MTBF；重试/熔断/多活</text>
+  <line x1="174" y1="254" x2="219" y2="254" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="227,254 219,249.5 219,258.5" fill="#1f4e79"/>
+  <!-- 卡片5 自动化 -->
+  <rect x="230" y="290" width="460" height="48" rx="6" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.2"/>
+  <text x="246" y="310" font-size="13" font-weight="bold" fill="#4a6130">5 所有过程自动化原则</text>
+  <text x="246" y="328" font-size="11" fill="#22303f">IaC、GitOps、OAM、K8s Operator + CI/CD，面向终态标准化自动交付</text>
+  <line x1="174" y1="314" x2="219" y2="314" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="227,314 219,309.5 219,318.5" fill="#1f4e79"/>
+  <!-- 卡片6 零信任 -->
+  <rect x="230" y="350" width="460" height="48" rx="6" fill="#fdf0e6" stroke="#c05621" stroke-width="1.2"/>
+  <text x="246" y="370" font-size="13" font-weight="bold" fill="#c05621">6 零信任原则</text>
+  <text x="246" y="388" font-size="11" fill="#22303f">默认不信任内外任何人/设备/系统；从网络中心化走向身份中心化</text>
+  <line x1="174" y1="374" x2="219" y2="374" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="227,374 219,369.5 219,378.5" fill="#1f4e79"/>
+  <!-- 卡片7 演进 -->
+  <rect x="230" y="410" width="460" height="48" rx="6" fill="#fdf0e6" stroke="#c05621" stroke-width="1.2"/>
+  <text x="246" y="430" font-size="13" font-weight="bold" fill="#c05621">7 架构持续演进原则</text>
+  <text x="246" y="448" font-size="11" fill="#22303f">非封闭式架构；兼顾治理与风险，存量迁移评估迁出/迁入成本风险</text>
+  <line x1="174" y1="434" x2="219" y2="434" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="227,434 219,429.5 219,438.5" fill="#1f4e79"/>
+</svg>
+<figcaption>云原生架构七大原则全景</figcaption></figure><p>举例：弹性原则就像餐饮店的「共享充电宝机柜」，旺季人多自动多投放、淡季收回，不用按一年最高峰一次性买死设备；零信任则像小区「进每栋楼都要刷卡验证身份」，而不是进了大门就畅行无阻。</p><h4>14.2.3 主要架构模式 ⭐【重点】【高频考点】</h4><p><b>1. 服务化架构模式</b>：以应用模块为颗粒度划分软件，以接口契约（如 IDL）定义业务关系，以标准协议（HTTP、gRPC 等）互联互通，结合 DDD、TDD、容器化部署提升质量与迭代速度。典型模式为<b>微服务</b>与<b>小服务（MiniService）</b>：小服务是一组关系密切、共享数据的服务组合，适用于非常大型系统，避免接口颗粒度过细带来的调用损耗与治理复杂度。收益：代码模块关系与部署关系分离，每个接口可独立部署实例数、独立扩缩容与升级。 <b>2. Mesh 化架构模式</b>：把中间件框架（RPC、缓存、异步消息等）从业务进程中分离，让中间件 SDK 与业务代码解耦；业务进程只保留很「薄」的 Client，流量控制、安全等逻辑由 Mesh 进程完成。熔断、限流、降级、重试、反压、隔仓等分布式模式都由 Mesh 进程承担，业务代码无需引入对应三方包。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="170" y="30" text-anchor="middle" font-size="16" font-weight="bold" fill="#6b7a8a">传统架构</text>
+  <text x="510" y="30" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f4e79">Mesh 化架构</text>
+  <!-- 左 业务进程 -->
+  <rect x="50" y="50" width="240" height="200" rx="8" fill="#f4f6f8" stroke="#6b7a8a" stroke-width="1.5"/>
+  <text x="170" y="72" text-anchor="middle" font-size="13" font-weight="bold" fill="#22303f">业务进程</text>
+  <rect x="70" y="82" width="200" height="36" rx="5" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.2"/>
+  <text x="170" y="105" text-anchor="middle" font-size="12" font-weight="bold" fill="#4a6130">业务代码</text>
+  <rect x="70" y="130" width="95" height="30" rx="4" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1"/>
+  <text x="117" y="149" text-anchor="middle" font-size="11" fill="#1f4e79">RPC SDK</text>
+  <rect x="175" y="130" width="95" height="30" rx="4" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1"/>
+  <text x="222" y="149" text-anchor="middle" font-size="11" fill="#1f4e79">Redis SDK</text>
+  <rect x="70" y="168" width="95" height="30" rx="4" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1"/>
+  <text x="117" y="187" text-anchor="middle" font-size="11" fill="#1f4e79">MQ SDK</text>
+  <rect x="175" y="168" width="95" height="30" rx="4" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1"/>
+  <text x="222" y="187" text-anchor="middle" font-size="11" fill="#1f4e79">DB SDK</text>
+  <text x="170" y="224" text-anchor="middle" font-size="11" fill="#6b7a8a">SDK 与业务代码耦合</text>
+  <!-- 左网络 -->
+  <line x1="170" y1="254" x2="170" y2="269" stroke="#6b7a8a" stroke-width="1.5" fill="none"/>
+  <polygon points="170,277 165.5,269 174.5,269" fill="#6b7a8a"/>
+  <rect x="50" y="280" width="240" height="34" rx="5" fill="#e4e9ee" stroke="#6b7a8a" stroke-width="1.2"/>
+  <text x="170" y="302" text-anchor="middle" font-size="12" fill="#22303f">网络</text>
+  <!-- 右 业务进程 -->
+  <rect x="330" y="50" width="170" height="200" rx="8" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="415" y="72" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f4e79">业务进程</text>
+  <rect x="345" y="82" width="140" height="36" rx="5" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.2"/>
+  <text x="415" y="105" text-anchor="middle" font-size="12" font-weight="bold" fill="#4a6130">业务代码</text>
+  <rect x="345" y="130" width="140" height="30" rx="4" fill="#ffffff" stroke="#1f4e79" stroke-width="1"/>
+  <text x="415" y="149" text-anchor="middle" font-size="11" fill="#1f4e79">薄 Client（少变化）</text>
+  <text x="415" y="190" text-anchor="middle" font-size="11" fill="#6b7a8a">只负责与 Mesh 通信</text>
+  <text x="415" y="212" text-anchor="middle" font-size="11" fill="#6b7a8a">中间件升级业务无感</text>
+  <!-- 右 Mesh 进程 -->
+  <rect x="530" y="50" width="160" height="200" rx="8" fill="#fdf0e6" stroke="#c05621" stroke-width="1.5"/>
+  <text x="610" y="72" text-anchor="middle" font-size="13" font-weight="bold" fill="#c05621">Mesh 进程</text>
+  <text x="610" y="104" text-anchor="middle" font-size="12" fill="#22303f">流量控制</text>
+  <text x="610" y="130" text-anchor="middle" font-size="12" fill="#22303f">安全策略</text>
+  <text x="610" y="156" text-anchor="middle" font-size="12" fill="#22303f">微隔离……</text>
+  <text x="610" y="190" text-anchor="middle" font-size="11" fill="#c05621">熔断/限流/降级</text>
+  <text x="610" y="212" text-anchor="middle" font-size="11" fill="#c05621">重试/反压/隔仓</text>
+  <!-- Client -> Mesh -->
+  <line x1="489" y1="145" x2="519" y2="145" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <polygon points="527,145 519,140.5 519,149.5" fill="#c05621"/>
+  <!-- Mesh -> 网络 -->
+  <line x1="610" y1="254" x2="610" y2="269" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <polygon points="610,277 605.5,269 614.5,269" fill="#c05621"/>
+  <rect x="330" y="280" width="360" height="34" rx="5" fill="#e4e9ee" stroke="#6b7a8a" stroke-width="1.2"/>
+  <text x="510" y="302" text-anchor="middle" font-size="12" fill="#22303f">网络（新协议、加密、染色……）</text>
+  <!-- 底部说明 -->
+  <text x="360" y="342" text-anchor="middle" font-size="12" fill="#22303f">中间件 SDK 从业务进程剥离为 Mesh 进程，分布式治理与零信任安全由 Mesh 承担</text>
+</svg>
+<figcaption>Mesh化架构（教材图14-1重绘）</figcaption></figure><p><b>3. Serverless 模式</b>：把「部署」从运维中收走，业务流量到来/事件发生时云启动或调度业务进程处理，处理完自动关闭/调度，把整个运行委托给云。【易错】<b>并非适用所有应用</b>：①有状态应用（调度不做状态同步，可能丢上下文）；②长时间后台运行的密集型计算；③频繁外部 I/O 的应用均不适合。适合事件驱动的数据计算、计算时间短的请求/响应应用、无复杂相互调用的长周期任务。 <b>4. 存储计算分离模式</b>：分布式 CAP 困难主要针对<b>有状态应用</b>；无状态应用不存在 C（一致性）维度，可获得更好的 A、P 与弹性。推荐把暂态数据（session）、结构化/非结构化持久数据交给云服务保存。若状态放远端导致交易性能下降，可用「时间日志+快照（检查点）」实现重启后快速增量恢复。 <b>5. 分布式事务模式</b> ⭐【高频考点】【易错】：微服务提倡每个服务私有数据源，跨服务大业务必然带来分布式事务问题，须按场景选型：</p><table class="tbl"><thead><tr><th>模式</th><th>一致性/性能特点</th><th>主要缺点或限制</th></tr></thead><tbody><tr><td>XA</td><td>一致性很强</td><td>性能差</td></tr><tr><td>基于消息的最终一致性（BASE）</td><td>性能通常很高</td><td>通用性有限</td></tr><tr><td>TCC</td><td>应用层控制事务，隔离性可控，可做到较高效</td><td>业务侵入性非常强，设计开发维护成本高</td></tr><tr><td>SAGA</td><td>优缺点与 TCC 类似，但<b>没有 Try 阶段</b>，每个正向事务对应一个补偿事务</td><td>开发维护成本高</td></tr><tr><td>SEATA 的 AT</td><td>高性能、无代码开发工作量，可自动回滚</td><td>存在一些使用场景限制</td></tr></tbody></table><p><b>6. 可观测架构</b>：包括 <b>Logging、Tracing、Metrics</b> 三方面。Logging 提供 verbose/debug/warning/error/fatal 多级别详细信息，由开发者主动提供；Tracing 提供请求从前端到后端的完整调用链路跟踪，分布式场景尤其有用；Metrics 提供系统量化的多维度度量。落地时要选 OpenTracing、OpenTelemetry 等框架，规范上下文数据，利用 spanid/traceid 做关联分析；主要目标是度量服务 SLO（并发度、耗时、可用时长、容量等）从而优化 SLA。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="24" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f4e79">可观测架构三支柱</text>
+  <!-- 顶条 -->
+  <rect x="60" y="38" width="600" height="36" rx="6" fill="#1f4e79"/>
+  <text x="360" y="61" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">可观测能力：一次点击背后的多次服务调用全程可见、可下钻</text>
+  <!-- 三柱 -->
+  <rect x="60" y="110" width="180" height="130" rx="8" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="150" y="136" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f4e79">Logging 日志</text>
+  <text x="150" y="160" text-anchor="middle" font-size="11" fill="#22303f">多级别详细信息跟踪</text>
+  <text x="150" y="180" text-anchor="middle" font-size="10.5" fill="#6b7a8a">verbose/debug/warning</text>
+  <text x="150" y="198" text-anchor="middle" font-size="10.5" fill="#6b7a8a">error/fatal</text>
+  <text x="150" y="222" text-anchor="middle" font-size="11" fill="#22303f">由开发者主动提供</text>
+  <rect x="270" y="110" width="180" height="130" rx="8" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.5"/>
+  <text x="360" y="136" text-anchor="middle" font-size="14" font-weight="bold" fill="#4a6130">Tracing 链路跟踪</text>
+  <text x="360" y="160" text-anchor="middle" font-size="11" fill="#22303f">请求从前端到后端</text>
+  <text x="360" y="180" text-anchor="middle" font-size="11" fill="#22303f">完整调用链路跟踪</text>
+  <text x="360" y="202" text-anchor="middle" font-size="10.5" fill="#6b7a8a">分布式场景尤其有用</text>
+  <text x="360" y="222" text-anchor="middle" font-size="10.5" fill="#6b7a8a">spanid/traceid 关联分析</text>
+  <rect x="480" y="110" width="180" height="130" rx="8" fill="#fdf0e6" stroke="#c05621" stroke-width="1.5"/>
+  <text x="570" y="136" text-anchor="middle" font-size="14" font-weight="bold" fill="#c05621">Metrics 度量</text>
+  <text x="570" y="160" text-anchor="middle" font-size="11" fill="#22303f">系统量化的多维度度量</text>
+  <text x="570" y="182" text-anchor="middle" font-size="10.5" fill="#6b7a8a">并发度、耗时</text>
+  <text x="570" y="202" text-anchor="middle" font-size="10.5" fill="#6b7a8a">可用时长、容量等</text>
+  <text x="570" y="222" text-anchor="middle" font-size="11" fill="#22303f">数字化衡量健康度</text>
+  <!-- 顶条到三柱箭头 -->
+  <line x1="150" y1="78" x2="150" y2="99" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="150,107 145.5,99 154.5,99" fill="#1f4e79"/>
+  <line x1="360" y1="78" x2="360" y2="99" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="360,107 355.5,99 364.5,99" fill="#1f4e79"/>
+  <line x1="540" y1="78" x2="540" y2="99" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="540,107 535.5,99 544.5,99" fill="#1f4e79"/>
+  <!-- 三柱到底条箭头 -->
+  <line x1="150" y1="244" x2="150" y2="269" stroke="#8aa15c" stroke-width="1.5" fill="none"/>
+  <polygon points="150,277 145.5,269 154.5,269" fill="#8aa15c"/>
+  <line x1="360" y1="244" x2="360" y2="269" stroke="#8aa15c" stroke-width="1.5" fill="none"/>
+  <polygon points="360,277 355.5,269 364.5,269" fill="#8aa15c"/>
+  <line x1="540" y1="244" x2="540" y2="269" stroke="#8aa15c" stroke-width="1.5" fill="none"/>
+  <polygon points="540,277 535.5,269 544.5,269" fill="#8aa15c"/>
+  <!-- 底条 -->
+  <rect x="60" y="280" width="600" height="40" rx="6" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.2"/>
+  <text x="360" y="297" text-anchor="middle" font-size="12" fill="#4a6130">为各组件定义清晰 SLO（并发度、耗时、可用时长、容量）</text>
+  <text x="360" y="313" text-anchor="middle" font-size="12" fill="#4a6130">度量服务 SLO → 优化 SLA；可选 OpenTracing / OpenTelemetry 框架</text>
+</svg>
+<figcaption>可观测架构三支柱与SLO</figcaption></figure><p><b>7. 事件驱动架构（EDA）</b>：本质是一种应用/组件间的集成架构模式。【易错】<b>事件不同于传统消息</b>：事件具有 schema 可校验有效性，EDA 具备 QoS 保障机制，能对事件处理失败进行响应。适用场景：增强服务韧性（异步集成，下游宕机不影响上游）、CQRS（命令走事件、查询走同步 API；结合 Event Sourcing 重放事件重建状态）、数据变化通知（订单完成通知积分/信用服务）、构建开放式接口（提供者不关心订阅者）、事件流处理（如基于 Kafka 的日志处理）、基于事件触发的响应（IoT 传感器数据）。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f4e79">事件驱动架构（EDA）：应用/组件间的集成架构模式</text>
+  <!-- 生产者 -->
+  <rect x="50" y="60" width="140" height="160" rx="8" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="120" y="130" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f4e79">生产者</text>
+  <text x="120" y="156" text-anchor="middle" font-size="11" fill="#6b7a8a">发布事件</text>
+  <!-- 主题 -->
+  <rect x="290" y="60" width="140" height="160" rx="8" fill="#fdf0e6" stroke="#c05621" stroke-width="1.5"/>
+  <text x="360" y="130" text-anchor="middle" font-size="15" font-weight="bold" fill="#c05621">主题 Topic</text>
+  <text x="360" y="156" text-anchor="middle" font-size="11" fill="#6b7a8a">事件通道</text>
+  <!-- 消费者 -->
+  <rect x="530" y="60" width="140" height="160" rx="8" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.5"/>
+  <text x="600" y="130" text-anchor="middle" font-size="15" font-weight="bold" fill="#4a6130">消费者</text>
+  <text x="600" y="156" text-anchor="middle" font-size="11" fill="#6b7a8a">订阅并处理事件</text>
+  <!-- 生产者->主题 三条事件箭头 -->
+  <text x="240" y="80" text-anchor="middle" font-size="11" fill="#22303f">事件</text>
+  <line x1="194" y1="90" x2="279" y2="90" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="287,90 279,85.5 279,94.5" fill="#1f4e79"/>
+  <line x1="194" y1="120" x2="279" y2="120" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="287,120 279,115.5 279,124.5" fill="#1f4e79"/>
+  <line x1="194" y1="150" x2="279" y2="150" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="287,150 279,145.5 279,154.5" fill="#1f4e79"/>
+  <!-- 主题->消费者 三条事件箭头 -->
+  <text x="480" y="80" text-anchor="middle" font-size="11" fill="#22303f">事件</text>
+  <line x1="434" y1="90" x2="519" y2="90" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <polygon points="527,90 519,85.5 519,94.5" fill="#c05621"/>
+  <line x1="434" y1="120" x2="519" y2="120" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <polygon points="527,120 519,115.5 519,124.5" fill="#c05621"/>
+  <line x1="434" y1="150" x2="519" y2="150" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <polygon points="527,150 519,145.5 519,154.5" fill="#c05621"/>
+  <!-- 消费者->主题 订阅（左向） -->
+  <text x="480" y="182" text-anchor="middle" font-size="11" fill="#4a6130">订阅</text>
+  <line x1="526" y1="192" x2="441" y2="192" stroke="#8aa15c" stroke-width="1.5" fill="none"/>
+  <polygon points="433,192 441,187.5 441,196.5" fill="#8aa15c"/>
+  <!-- 底部说明 -->
+  <text x="360" y="248" text-anchor="middle" font-size="12" fill="#22303f">事件具有 schema、可校验有效性；EDA 具备 QoS 保障，能对处理失败进行响应</text>
+  <text x="360" y="268" text-anchor="middle" font-size="11" fill="#6b7a8a">典型场景：服务解耦与韧性、CQRS/Event Sourcing、数据变化通知、开放接口、事件流、IoT</text>
+</svg>
+<figcaption>事件驱动架构（教材图14-2重绘）</figcaption></figure><h4>14.2.4 典型的云原生架构反模式 ⭐【重点】</h4><table class="tbl"><thead><tr><th>反模式</th><th>问题本质</th><th>典型表现</th></tr></thead><tbody><tr><td>庞大的单体应用</td><td>缺乏依赖隔离</td><td>代码耦合责任不清、变更影响扩散、发布难协调、局部不稳定拖慢整体、只能整体扩容</td></tr><tr><td>单体应用「硬拆」为微服务</td><td>拆分过度，与组织能力不匹配</td><td>小软件强行拆分；服务拆了但共享数据库造成数据依赖；本地调用变分布式调用，响应时间变大、链路性能急剧下降</td></tr><tr><td>缺乏自动化能力的微服务</td><td>模块数量激增而人效未提升</td><td>人均负责模块数直线上升；测试发布排队、多环境发布靠专家；人工运维不可重现、故障难以快速止血</td></tr></tbody></table><p>一句话：服务化拆分要「适度」，先梳理聚合根与模块边界、让组织关系与架构关系匹配，并配套自动化与治理能力。</p></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>7</td><td>小服务模式</td><td>一组关系密切、共享数据的服务组合，用于非常大型系统</td><td>不是服务越小越好，颗粒度过细会增加调用损耗与治理复杂度</td></tr><tr><td>2</td><td>云原生代码三部分</td><td>业务代码、三方软件、处理非功能特性的代码；只有业务代码是核心</td><td>非功能特性是「最大化剥离」而非全部剥离，易用性不能剥离</td></tr><tr><td>10</td><td>分布式事务选型</td><td>XA 强一致性能差；BASE 高性能通用性有限；TCC/SAGA 侵入强成本高；SEATA AT 高性能零代码侵入可自动回滚</td><td>SAGA 没有 Try 阶段，靠补偿事务回滚</td></tr><tr><td>3</td><td>七大架构原则</td><td>服务化、弹性、可观测、韧性、所有过程自动化、零信任、持续演进</td><td>勿与七大架构模式混淆，原则与模式是两张清单</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>2.</b> 云原生应用代码通常包括业务代码、三方软件和处理非功能特性的代码三部分，其中对业务真正带来价值的核心是（ ）。</p></div><div class="quiz"><p class="q"><b>5.</b> 某系统要求「默认不信任网络内部和外部的任何人、设备与系统，访问前必须认证授权」，这体现的是（ ）。</p></div><div class="quiz"><p class="q"><b>14.</b> 某团队把强耦合模块强行拆成多个微服务后，原来本地调用变成分布式调用、响应时间急剧恶化，且各服务仍共享数据库。这属于（ ）反模式。</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>2.</b> C。三部分中只有业务代码真正为业务带来价值，三方软件与非功能代码属附属物，应最大化剥离给云设施。</p><p><b>5.</b> B。零信任默认不信任任何人/设备/系统，基于认证授权重构信任基础，以身份为中心。</p><p><b>14.</b> B。强行拆分强耦合模块导致性能下降、共享数据库造成数据依赖，是典型的「硬拆微服务」反模式。</p></div></details></section>
+  <footer>第 14 章 · 14.2 云原生架构内涵 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="14.1云原生架构产生背景精讲.html">14.1云原生架构产生背景</a>　下一讲：<a href="14.3云原生架构相关技术精讲.html">14.3云原生架构相关技术</a></footer>
+</div>
+</body>
+</html>

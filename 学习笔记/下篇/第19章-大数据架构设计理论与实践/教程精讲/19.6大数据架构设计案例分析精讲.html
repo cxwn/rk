@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>19.6 大数据架构设计案例分析 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#1d4ed8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#153e75 0%,#1d4ed8 55%,#3b82f6 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 19 章 · 第 6 讲</div>
+    <h1>19.6 大数据架构设计案例分析</h1>
+    <p class="sub">奥运转播、广告平台、证券日志、电商智能决策 19.6.1～19.6.4</p>
+    <div class="tags"><span class="tag">考点精讲</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">19.6</span>大数据架构设计案例分析</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><h4>19.6.1 奥运视频平台：Lambda 同时满足秒级与历史统计</h4><ul class="list"><li>当日概览要求秒级刷新在线人数、浏览量、播放次数等，采用 Spark Streaming 增量计算；赛事回顾要求自定义时段的历史峰值与排行，采用不可变主数据和离线批算。</li><li>采集 PC/App/TV 数据，实时链路经 Nginx、Flume、Kafka，离线链路经 Sqoop；存储含 HDFS、HBase、MemSQL；计算分离线、实时、合并三部分，最终服务当日概览与赛事回顾。</li></ul><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 535" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="26" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f4e79">某网奥运视频平台：Lambda 分层落地（教材图 19-13 重绘）</text>
+  <text x="20" y="58" font-size="11" font-weight="bold" fill="#6b7a8a">数据采集层</text>
+  <rect x="100" y="42" width="100" height="48" rx="6" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="150" y="71" text-anchor="middle" font-size="12" fill="#22303f">PC 端</text>
+  <rect x="310" y="42" width="100" height="48" rx="6" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="360" y="71" text-anchor="middle" font-size="12" fill="#22303f">App 端</text>
+  <rect x="520" y="42" width="100" height="48" rx="6" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="570" y="71" text-anchor="middle" font-size="12" fill="#22303f">TV 端</text>
+  <line x1="150" y1="90" x2="150" y2="124" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="150,132 145.5,124 154.5,124" fill="#1f4e79"/>
+  <line x1="360" y1="90" x2="360" y2="124" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="360,132 355.5,124 364.5,124" fill="#1f4e79"/>
+  <line x1="570" y1="90" x2="570" y2="124" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="570,132 565.5,124 574.5,124" fill="#1f4e79"/>
+  <rect x="50" y="135" width="620" height="70" rx="7" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.3"/>
+  <text x="75" y="158" font-size="11" font-weight="bold" fill="#4a6130">数据集成层</text>
+  <text x="230" y="158" text-anchor="middle" font-size="11" font-weight="bold" fill="#4a6130">实时：Nginx → Flume → Kafka</text>
+  <text x="230" y="184" text-anchor="middle" font-size="10" fill="#22303f">聚合实时流并分发至流计算</text>
+  <line x1="360" y1="150" x2="360" y2="190" stroke="#8aa15c" stroke-width="1" fill="none"/>
+  <text x="510" y="158" text-anchor="middle" font-size="11" font-weight="bold" fill="#4a6130">离线：Sqoop / ETL</text>
+  <text x="510" y="184" text-anchor="middle" font-size="10" fill="#22303f">持续追加到不可变主数据集</text>
+  <line x1="200" y1="205" x2="200" y2="229" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="200,237 195.5,229 204.5,229" fill="#1f4e79"/>
+  <line x1="520" y1="205" x2="520" y2="229" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="520,237 515.5,229 524.5,229" fill="#1f4e79"/>
+  <rect x="50" y="240" width="620" height="65" rx="7" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.3"/>
+  <text x="75" y="263" font-size="11" font-weight="bold" fill="#1f4e79">数据存储层</text>
+  <rect x="170" y="252" width="110" height="38" rx="5" fill="#ffffff" stroke="#1f4e79"/>
+  <text x="225" y="276" text-anchor="middle" font-size="11" fill="#1f4e79">HDFS</text>
+  <rect x="315" y="252" width="110" height="38" rx="5" fill="#ffffff" stroke="#1f4e79"/>
+  <text x="370" y="276" text-anchor="middle" font-size="11" fill="#1f4e79">HBase</text>
+  <rect x="460" y="252" width="110" height="38" rx="5" fill="#ffffff" stroke="#1f4e79"/>
+  <text x="515" y="276" text-anchor="middle" font-size="11" fill="#1f4e79">MemSQL</text>
+  <line x1="200" y1="305" x2="200" y2="329" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="200,337 195.5,329 204.5,329" fill="#1f4e79"/>
+  <line x1="520" y1="305" x2="520" y2="329" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="520,337 515.5,329 524.5,329" fill="#1f4e79"/>
+  <rect x="50" y="340" width="620" height="85" rx="7" fill="#fdf0e6" stroke="#c05621" stroke-width="1.3"/>
+  <text x="75" y="363" font-size="11" font-weight="bold" fill="#c05621">数据计算层</text>
+  <rect x="140" y="355" width="150" height="52" rx="5" fill="#ffffff" stroke="#c05621"/>
+  <text x="215" y="376" text-anchor="middle" font-size="11" font-weight="bold" fill="#c05621">实时计算</text>
+  <text x="215" y="397" text-anchor="middle" font-size="10" fill="#22303f">Spark Streaming</text>
+  <rect x="300" y="355" width="150" height="52" rx="5" fill="#ffffff" stroke="#c05621"/>
+  <text x="375" y="376" text-anchor="middle" font-size="11" font-weight="bold" fill="#c05621">离线计算</text>
+  <text x="375" y="397" text-anchor="middle" font-size="10" fill="#22303f">Spark / M-R / Hive</text>
+  <rect x="460" y="355" width="150" height="52" rx="5" fill="#ffffff" stroke="#c05621"/>
+  <text x="535" y="376" text-anchor="middle" font-size="11" font-weight="bold" fill="#c05621">合并计算</text>
+  <text x="535" y="397" text-anchor="middle" font-size="10" fill="#22303f">Batch + Real-time</text>
+  <line x1="360" y1="425" x2="360" y2="449" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <polygon points="360,457 355.5,449 364.5,449" fill="#c05621"/>
+  <rect x="145" y="460" width="430" height="48" rx="7" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.3"/>
+  <text x="360" y="480" text-anchor="middle" font-size="11" font-weight="bold" fill="#4a6130">数据展现层</text>
+  <text x="360" y="500" text-anchor="middle" font-size="11" fill="#22303f">当日概览：秒级实时指标　｜　赛事回顾：历史趋势与排行</text>
+  <text x="360" y="527" text-anchor="middle" font-size="10" fill="#6b7a8a">存储采用多副本与故障迁移；实时做增量计算，离线做预运算，合并后支撑查询</text>
+</svg><figcaption>某网奥运 Lambda 平台分层架构</figcaption></figure><h4>19.6.2 广告平台：把工作从查询端前移 ⭐【案例高频】</h4><table class="tbl"><thead><tr><th>版本</th><th>主要做法</th><th>暴露瓶颈/下一步改进</th></tr></thead><tbody><tr><td>第一版</td><td>Hive/Spark 离线结果入 MySQL，Spark Streaming 实时结果入 Redis，Java 查询时多源关联合并</td><td>Java 服务逻辑重、性能差；第三方曝光等数据不够实时</td></tr><tr><td>第二版</td><td>定时同步第三方报表，离线预先 join 并导出结果</td><td>Java 压力下降，但 Redis 键关联聚合成为瓶颈；离线依赖链长</td></tr><tr><td>第三版</td><td>单一 MySQL 统计表，当天行存实时、历史行存离线；下单处理时提前完成业务关联</td><td>服务层只读一表；将关联工作前移到数据收集/计算阶段</td></tr></tbody></table><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 455" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="26" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f4e79">广告平台 Lambda 三版演进：持续为服务层减负（图 19-14 重绘）</text>
+  <rect x="20" y="45" width="680" height="180" rx="8" fill="#f7fafc" stroke="#6b7a8a"/>
+  <text x="360" y="68" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f4e79">第一版：标准三层，Java 查询时完成多源合并</text>
+  <rect x="35" y="105" width="90" height="48" rx="5" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="80" y="134" text-anchor="middle" font-size="11" fill="#4a6130">Kafka</text>
+  <line x1="125" y1="119" x2="157" y2="93" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="165,87 156,89 159,97" fill="#1f4e79"/>
+  <line x1="125" y1="139" x2="157" y2="165" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <polygon points="165,171 159,161 156,169" fill="#c05621"/>
+  <rect x="170" y="75" width="140" height="42" rx="5" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="240" y="101" text-anchor="middle" font-size="10" fill="#1f4e79">HDFS / Hive 批算</text>
+  <rect x="170" y="145" width="140" height="42" rx="5" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="240" y="171" text-anchor="middle" font-size="10" fill="#c05621">Spark Streaming</text>
+  <line x1="310" y1="96" x2="342" y2="96" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="350,96 342,91.5 342,100.5" fill="#1f4e79"/>
+  <line x1="310" y1="166" x2="342" y2="166" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <polygon points="350,166 342,161.5 342,170.5" fill="#c05621"/>
+  <rect x="355" y="75" width="110" height="42" rx="5" fill="#ffffff" stroke="#1f4e79"/>
+  <text x="410" y="101" text-anchor="middle" font-size="11" fill="#1f4e79">MySQL</text>
+  <rect x="355" y="145" width="110" height="42" rx="5" fill="#ffffff" stroke="#c05621"/>
+  <text x="410" y="171" text-anchor="middle" font-size="11" fill="#c05621">Redis</text>
+  <line x1="465" y1="96" x2="527" y2="122" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="535,128 526,126 529,118" fill="#1f4e79"/>
+  <line x1="465" y1="166" x2="527" y2="140" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <polygon points="535,134 529,144 526,136" fill="#c05621"/>
+  <rect x="540" y="105" width="140" height="55" rx="6" fill="#fdf0e6" stroke="#c05621" stroke-width="1.3"/>
+  <text x="610" y="127" text-anchor="middle" font-size="11" font-weight="bold" fill="#c05621">Java Merge / Query</text>
+  <text x="610" y="148" text-anchor="middle" font-size="10" fill="#22303f">多表、多 key 关联</text>
+  <text x="360" y="208" text-anchor="middle" font-size="10" fill="#c05621">瓶颈：服务层逻辑复杂；外部曝光数据不能实时支撑调价与定向</text>
+  <rect x="20" y="245" width="330" height="175" rx="8" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="185" y="270" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f4e79">第二版：离线预 join</text>
+  <text x="45" y="300" font-size="11" fill="#22303f">• 常驻脚本分时频同步第三方报表</text>
+  <text x="45" y="326" font-size="11" fill="#22303f">• Hive 预先关联曝光表与转化表</text>
+  <text x="45" y="352" font-size="11" fill="#22303f">• Java 压力下降，读 Redis 成新瓶颈</text>
+  <rect x="45" y="370" width="280" height="32" rx="5" fill="#ffffff" stroke="#1f4e79"/>
+  <text x="185" y="391" text-anchor="middle" font-size="10" fill="#c05621">仍有：key 关联聚合、离线依赖链长</text>
+  <rect x="370" y="245" width="330" height="175" rx="8" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="535" y="270" text-anchor="middle" font-size="13" font-weight="bold" fill="#4a6130">第三版：一表查询、关联前移</text>
+  <text x="395" y="300" font-size="11" fill="#22303f">• 单 MySQL 表：当天实时、历史离线</text>
+  <text x="395" y="326" font-size="11" fill="#22303f">• 下单处理时完成广告维度关联</text>
+  <text x="395" y="352" font-size="11" fill="#22303f">• Java 服务最终只需读取一张表</text>
+  <rect x="395" y="370" width="280" height="32" rx="5" fill="#ffffff" stroke="#8aa15c"/>
+  <text x="535" y="391" text-anchor="middle" font-size="10" fill="#4a6130">结果：内外部数据结合，多维准实时分析</text>
+  <text x="360" y="443" text-anchor="middle" font-size="11" font-weight="bold" fill="#c05621">演进主线：把 join、聚合、维度关联从查询端前移到收集与计算阶段</text>
+</svg><figcaption>广告平台 Lambda 三版演进</figcaption></figure><p>案例结论：标准分层不是终点；当服务层成为瓶颈，应把<b>可预先完成的 join、聚合和维度关联前移</b>，让查询端保持简单。</p><h4>19.6.3～19.6.4 两类 Kappa 实践</h4><table class="tbl"><thead><tr><th>案例</th><th>流式链路</th><th>业务价值</th></tr></thead><tbody><tr><td>证券实时日志</td><td>Filebeat → Kafka → Flink 清洗解析 → ElasticSearch 存日志、OpenTSDB 存指标</td><td>智能搜索、可视化、全息监控、异常预警与故障溯源</td></tr><tr><td>电商智能决策</td><td>B 端事件 → Kafka → Flink 窗口聚合 → Tair/Hive → 决策服务计算参数</td><td>实时数据参与模型迭代；Zookeeper 通知客户端拉取参数并本地保存，业务读取无网络延迟</td></tr></tbody></table><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 490" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="26" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f4e79">Kappa 实践：证券日志与电商智能决策（图 19-15、19-16 重绘）</text>
+  <rect x="20" y="45" width="680" height="190" rx="8" fill="#f7fafc" stroke="#6b7a8a"/>
+  <text x="360" y="69" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f4e79">证券实时日志：统一采集、流式解析、分类存储</text>
+  <rect x="30" y="92" width="100" height="52" rx="6" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="80" y="114" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f4e79">Filebeat</text>
+  <text x="80" y="134" text-anchor="middle" font-size="10" fill="#22303f">分布式采集</text>
+  <line x1="130" y1="118" x2="157" y2="118" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="165,118 157,113.5 157,122.5" fill="#1f4e79"/>
+  <rect x="170" y="92" width="90" height="52" rx="6" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="215" y="123" text-anchor="middle" font-size="11" fill="#4a6130">Kafka</text>
+  <line x1="260" y1="118" x2="287" y2="118" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="295,118 287,113.5 287,122.5" fill="#1f4e79"/>
+  <rect x="300" y="92" width="100" height="52" rx="6" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="350" y="114" text-anchor="middle" font-size="11" font-weight="bold" fill="#c05621">Flink</text>
+  <text x="350" y="134" text-anchor="middle" font-size="10" fill="#22303f">清洗解析</text>
+  <line x1="400" y1="118" x2="427" y2="118" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="435,118 427,113.5 427,122.5" fill="#1f4e79"/>
+  <rect x="440" y="82" width="125" height="72" rx="6" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="502" y="105" text-anchor="middle" font-size="10" font-weight="bold" fill="#1f4e79">ElasticSearch</text>
+  <text x="502" y="124" text-anchor="middle" font-size="10" fill="#22303f">日志全文与历史</text>
+  <text x="502" y="144" text-anchor="middle" font-size="10" fill="#1f4e79">OpenTSDB：指标</text>
+  <line x1="565" y1="118" x2="587" y2="118" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="595,118 587,113.5 587,122.5" fill="#1f4e79"/>
+  <rect x="600" y="82" width="90" height="72" rx="6" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="645" y="104" text-anchor="middle" font-size="10" fill="#4a6130">智能搜索</text>
+  <text x="645" y="124" text-anchor="middle" font-size="10" fill="#4a6130">可视化</text>
+  <text x="645" y="144" text-anchor="middle" font-size="10" fill="#4a6130">监控预警</text>
+  <text x="360" y="184" text-anchor="middle" font-size="11" fill="#22303f">日志转指标并支持全文检索、正则筛选、趋势预判和故障溯源</text>
+  <text x="360" y="210" text-anchor="middle" font-size="10" fill="#4a6130">价值：集中管理日志，统一实时计算口径，降低跨系统排查成本</text>
+  <rect x="20" y="255" width="680" height="210" rx="8" fill="#f7fafc" stroke="#6b7a8a"/>
+  <text x="360" y="279" text-anchor="middle" font-size="13" font-weight="bold" fill="#c05621">电商智能决策：实时窗口聚合驱动参数迭代</text>
+  <rect x="30" y="300" width="100" height="52" rx="6" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="80" y="322" text-anchor="middle" font-size="10" font-weight="bold" fill="#1f4e79">B 端实时事件</text>
+  <text x="80" y="341" text-anchor="middle" font-size="9" fill="#22303f">点击/下单/出价</text>
+  <line x1="130" y1="326" x2="152" y2="326" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="160,326 152,321.5 152,330.5" fill="#1f4e79"/>
+  <rect x="165" y="300" width="85" height="52" rx="6" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="207" y="331" text-anchor="middle" font-size="11" fill="#4a6130">Kafka</text>
+  <line x1="250" y1="326" x2="272" y2="326" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="280,326 272,321.5 272,330.5" fill="#1f4e79"/>
+  <rect x="285" y="300" width="100" height="52" rx="6" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="335" y="322" text-anchor="middle" font-size="11" font-weight="bold" fill="#c05621">Flink</text>
+  <text x="335" y="341" text-anchor="middle" font-size="9" fill="#22303f">清洗/窗口聚合</text>
+  <line x1="385" y1="326" x2="407" y2="326" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="415,326 407,321.5 407,330.5" fill="#1f4e79"/>
+  <rect x="420" y="300" width="105" height="52" rx="6" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="472" y="322" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f4e79">Tair / Hive</text>
+  <text x="472" y="341" text-anchor="middle" font-size="9" fill="#22303f">指标缓存/日志</text>
+  <line x1="525" y1="326" x2="547" y2="326" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="555,326 547,321.5 547,330.5" fill="#1f4e79"/>
+  <rect x="560" y="300" width="130" height="52" rx="6" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="625" y="322" text-anchor="middle" font-size="11" font-weight="bold" fill="#c05621">决策服务端</text>
+  <text x="625" y="341" text-anchor="middle" font-size="9" fill="#22303f">计算参数与模型</text>
+  <line x1="625" y1="352" x2="625" y2="379" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <polygon points="625,387 620.5,379 629.5,379" fill="#c05621"/>
+  <rect x="555" y="390" width="140" height="45" rx="6" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="625" y="417" text-anchor="middle" font-size="10" fill="#4a6130">Zookeeper 发更新通知</text>
+  <line x1="555" y1="412" x2="437" y2="412" stroke="#8aa15c" stroke-width="1.5" fill="none"/>
+  <polygon points="429,412 437,407.5 437,416.5" fill="#8aa15c"/>
+  <rect x="285" y="390" width="140" height="45" rx="6" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="355" y="409" text-anchor="middle" font-size="10" fill="#1f4e79">业务客户端拉取参数</text>
+  <text x="355" y="427" text-anchor="middle" font-size="9" fill="#22303f">本地保存、本地读取</text>
+  <text x="45" y="404" font-size="10" fill="#4a6130">实时性：</text>
+  <text x="45" y="425" font-size="10" fill="#22303f">当天数据立即参与计算</text>
+  <text x="360" y="481" text-anchor="middle" font-size="10" fill="#6b7a8a">客户端从本地读取最新参数，避免每次业务调用都产生远程网络延迟</text>
+</svg><figcaption>证券日志与电商智能决策的 Kappa 实践</figcaption></figure><p><b>案例题通用分析路径</b>：先找数据特征（全量/增量、结构化程度、历史跨度），再找质量属性（延迟、准确、容错、成本），然后映射架构层次与组件，最后检查存储、重放、合并和查询瓶颈。</p></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>18</td><td>广告演进</td><td>将 join、聚合、关联从服务查询端前移</td><td>分层正确不代表查询端可以无限复杂</td></tr><tr><td>12</td><td>Kappa 本质</td><td>删除独立批层，用同一流链路处理实时与历史重放</td><td>不是 Lambda 的全场景替代品</td></tr><tr><td>7</td><td>Serving Layer</td><td>合并批/实时视图并对查询提供低延迟访问</td><td>不是重新执行全量计算的层</td></tr><tr><td>5</td><td>Batch Layer</td><td>管全量主数据并生成 Batch View，准确但慢</td><td>不负责毫秒级增量刷新</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>11.</b> 某业务需要对十年海量历史数据频繁做探索性批分析，同时提供实时查询，优先考虑哪种架构？</p></div><div class="quiz"><p class="q"><b>12.</b> 广告平台第三版将实时关联工作提前到下单处理阶段，主要解决了什么瓶颈？</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>11.</b> <b>A</b>。Lambda 的批处理层擅长大规模历史全量分析，加速层同时满足实时需求。</p><p><b>12.</b> <b>B</b>。把业务关联从查询阶段前移到事件处理阶段，服务层只需读取一张统计表。</p></div></details></section><section class="sec" id="quiz-all"><h2 class="sec-title"><span class="no">全章</span>全章练习与参考答案</h2><div class="quiz"><p class="q"><b>1.</b> 在 Web 服务器与数据库之间增加异步队列后，仍无法根本解决什么问题？</p></div><div class="quiz"><p class="q"><b>2.</b> 大数据知识发现中，将粗糙知识与经验、情境和用户偏好结合的过程称为什么？</p></div><div class="quiz"><p class="q"><b>3.</b> 下列哪一项最能体现大数据系统的横向扩容？</p></div><div class="quiz"><p class="q"><b>4.</b> Lambda 架构中，负责管理全量主数据集并生成 Batch View 的是哪一层？</p></div><div class="quiz"><p class="q"><b>5.</b> 关于 Speed Layer 的说法，正确的是哪一项？</p></div><div class="quiz"><p class="q"><b>6.</b> 两个分组已知平均值和样本数，要合并求总平均值，最符合 Monoid 思路的做法是哪一项？</p></div><div class="quiz"><p class="q"><b>7.</b> 当新的 Batch View 已覆盖 Speed Layer 处理过的数据后，通常可以怎样处理旧 Real-time View？</p></div><div class="quiz"><p class="q"><b>8.</b> 在 Lambda 技术选型中，HBase 或 Cassandra 通常用于承担什么角色？</p></div><div class="quiz"><p class="q"><b>9.</b> Kappa 架构相对 Lambda 最突出的结构变化是什么？</p></div><div class="quiz"><p class="q"><b>10.</b> Kappa 升级计算逻辑时，正确的版本切换顺序是哪一项？</p></div><div class="quiz"><p class="q"><b>11.</b> 某业务需要对十年海量历史数据频繁做探索性批分析，同时提供实时查询，优先考虑哪种架构？</p></div><div class="quiz"><p class="q"><b>12.</b> 广告平台第三版将实时关联工作提前到下单处理阶段，主要解决了什么瓶颈？</p></div><details><summary>点开核对全章参考答案</summary><div class="ans"><p><b>1.</b> <b>B</b>。队列只能削峰缓冲，消费或数据库处理能力不足时仍会积压和过载。</p><p><b>2.</b> <b>C</b>。二次挖掘把一次挖掘所得粗糙知识与主观知识融合，形成智能知识。</p><p><b>3.</b> <b>B</b>。scale out 通过增加机器数量扩展，另外三项属于升级单机或缩减数据。</p><p><b>4.</b> <b>C</b>。批处理层保存全量主数据并预计算批视图。</p><p><b>5.</b> <b>A</b>。加速层处理最近增量并持续更新 Real-time View，以低延迟弥补批视图滞后。</p><p><b>6.</b> <b>C</b>。总和与计数都可结合合并，全部总分除以全部人数才是总平均。</p><p><b>7.</b> <b>B</b>。批视图覆盖同一批数据后，临时实时视图可丢弃，实时误差也被重算纠正。</p><p><b>8.</b> <b>A</b>。HBase/Cassandra 常作为服务层可伸缩存储，支撑低延迟查询。</p><p><b>9.</b> <b>B</b>。Kappa 去掉独立批处理层，以统一流处理及日志重放承担实时和历史计算。</p><p><b>10.</b> <b>B</b>。先让新实例安全地产出并追平新视图，再切流和清理旧版本，避免服务中断。</p><p><b>11.</b> <b>A</b>。Lambda 的批处理层擅长大规模历史全量分析，加速层同时满足实时需求。</p><p><b>12.</b> <b>B</b>。把业务关联从查询阶段前移到事件处理阶段，服务层只需读取一张统计表。</p></div></details></section>
+  <footer>第 19 章 · 19.6 大数据架构设计案例分析 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="19.5Lambda 与 Kappa 的对比和选择精讲.html">19.5Lambda 与 Kappa 的对比和选择</a></footer>
+</div>
+</body>
+</html>

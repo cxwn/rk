@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10.1 软件架构演化和定义的关系 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#b91c1c;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#7f1d1d 0%,#b91c1c 55%,#ef4444 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 10 章 · 第 1 讲</div>
+    <h1>10.1 软件架构演化和定义的关系</h1>
+    <p class="sub">演化的定义、重要性、原因和原则；组件、连接件、约束三类关注点 10.1；原则集中见 10.4</p>
+    <div class="tags"><span class="tag">考点精讲</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">10.1</span>软件架构演化和定义的关系</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><div class="card quote"><p><span class="tagline">要点</span>　教材原文：软件架构的演化就是为了维持软件架构自身的有用性。</p></div><p>演化不是只改代码，而是软件<b>整体结构</b>随需求、业务环境和运行环境变化而调整，覆盖需求获取、架构建模、文档、实现和维护等全生命周期。“架构是演化来的，而不是设计来的”强调初始设计要在使用中持续校正。 ⭐【重点】架构层演化优于直接改代码的三个原因：</p><table class="tbl"><thead><tr><th>原因</th><th>通俗理解</th></tr></thead><tbody><tr><td>形式化、可视化表示提高可构造性</td><td>先看全城交通图再改道路，比沿街盲目施工更可控</td></tr><tr><td>整体结构、配置和约束信息支持预判</td><td>设计时就能考虑未来可能怎样扩展</td></tr><tr><td>明确组件耦合关系，支持动态调整</td><td>知道“谁连着谁”，才能估计拆改会波及哪里</td></tr></tbody></table><p>不同架构定义决定不同演化视角。若 <code>SA={components, connectors, constraints}</code>，演化就围绕三要素的添加、修改和删除展开。</p><table class="tbl"><thead><tr><th>要素</th><th>含义与演化表现</th><th>典型波及效应</th></tr></thead><tbody><tr><td>组件 Component</td><td>计算元素、数据存储或重要模块；增删改内部模块</td><td>新模块带来新消息，删模块删消息，改模块改消息</td></tr><tr><td>连接件 Connector</td><td>组件之间的交互关系；增删改交互消息</td><td>常伴随组件演化，也可由内部结构或交互流程调整引起</td></tr><tr><td>约束 Constraint</td><td>组件与连接件的拓扑关系、配置及参数</td><td>约束数据增删改，可能改变架构正确性判断</td></tr></tbody></table><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="32" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f4e79">架构演化三要素与波及效应</text>
+  <rect x="35" y="70" width="190" height="120" rx="8" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="130" y="103" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f4e79">组件</text>
+  <text x="130" y="130" text-anchor="middle" font-size="14" fill="#22303f">计算、存储、模块</text>
+  <text x="130" y="157" text-anchor="middle" font-size="14" fill="#22303f">增 / 删 / 改模块</text>
+  <line x1="225" y1="130" x2="259" y2="130" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="267,130 259,125.5 259,134.5" fill="#1f4e79"/>
+  <rect x="270" y="70" width="180" height="120" rx="8" fill="#fdf0e6" stroke="#c05621" stroke-width="1.5"/>
+  <text x="360" y="103" text-anchor="middle" font-size="18" font-weight="bold" fill="#c05621">连接件</text>
+  <text x="360" y="130" text-anchor="middle" font-size="14" fill="#22303f">组件间交互关系</text>
+  <text x="360" y="157" text-anchor="middle" font-size="14" fill="#22303f">增 / 删 / 改消息</text>
+  <line x1="450" y1="130" x2="484" y2="130" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="492,130 484,125.5 484,134.5" fill="#1f4e79"/>
+  <rect x="495" y="70" width="190" height="120" rx="8" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.5"/>
+  <text x="590" y="103" text-anchor="middle" font-size="18" font-weight="bold" fill="#4a6130">约束</text>
+  <text x="590" y="130" text-anchor="middle" font-size="14" fill="#22303f">拓扑、配置、参数</text>
+  <text x="590" y="157" text-anchor="middle" font-size="14" fill="#22303f">增 / 删 / 改约束数据</text>
+  <text x="360" y="222" text-anchor="middle" font-size="15" font-weight="bold" fill="#6b7a8a">一次变更可能产生直接与间接影响</text>
+  <rect x="35" y="245" width="200" height="75" rx="7" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="135" y="275" text-anchor="middle" font-size="15" font-weight="bold" fill="#c05621">直接受影响元素</text>
+  <text x="135" y="301" text-anchor="middle" font-size="13" fill="#22303f">被显式增删改</text>
+  <rect x="260" y="245" width="200" height="75" rx="7" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="360" y="275" text-anchor="middle" font-size="15" font-weight="bold" fill="#c05621">受波及元素</text>
+  <text x="360" y="301" text-anchor="middle" font-size="13" fill="#22303f">依赖与交互间接受影响</text>
+  <rect x="485" y="245" width="200" height="75" rx="7" fill="#eaf1f8" stroke="#6b7a8a"/>
+  <text x="585" y="275" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f4e79">未受影响元素</text>
+  <text x="585" y="301" text-anchor="middle" font-size="13" fill="#22303f">共同组成演化后架构</text>
+</svg>
+<figcaption>图10-1 架构演化三要素与波及效应</figcaption></figure><p>变更元素分为<b>直接受影响</b>与<b>间接受波及</b>两类，它们再与未受影响元素共同组成演化后架构。 举例：给商城增加“积分服务”是组件演化；订单服务调用积分服务是连接件演化；规定“扣积分必须先于发货”是约束演化。只加服务却没有消息交互，它对当前系统行为就没有实际意义。</p></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>1</td><td>演化本质</td><td>整体结构演化，贯穿全生命周期</td><td>不等同于局部代码修改</td></tr><tr><td>2</td><td>架构三要素</td><td>组件、连接件、约束</td><td>约束不是连接件本身</td></tr><tr><td>3</td><td>对象演化</td><td>影响动态行为的对象操作是 AO、DO</td><td>接口等自身属性变化不直接列为对象动态行为演化</td></tr><tr><td>10</td><td>三级动态性</td><td>交互动态、结构动态、架构动态</td><td>增删实例属级别2；新组件类型属级别3</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>1.</b> 在面向对象软件架构演化中，交换两条消息时间顺序的操作是（ ）。</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>1.</b> <b>B</b>。SMO（SwapMessageOrder）交换消息先后顺序；OM 反转方向，CMM 改变发送或接收对象。</p></div></details></section>
+  <footer>第 10 章 · 10.1 软件架构演化和定义的关系 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a>下一讲：<a href="10.2面向对象软件架构演化过程精讲.html">10.2面向对象软件架构演化过程</a></footer>
+</div>
+</body>
+</html>

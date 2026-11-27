@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>18.3 系统安全体系架构规划框架 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#a16207;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#713f12 0%,#a16207 55%,#ca8a04 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 18 章 · 第 3 讲</div>
+    <h1>18.3 系统安全体系架构规划框架</h1>
+    <p class="sub">安全技术体系架构；信息系统安全体系规划（技术体系、组织机构体系、管理体系） 18.3.1（图 18-9，应用/存储/主机/网络/物理 5 层实体）、18.3.2（图 18-10）；信息系统安全规划框架 18.3.3（图 18-11，蓝图/现状/需求/措施）</p>
+    <div class="tags"><span class="tag">考点精讲</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">18.3</span>系统安全体系架构规划框架</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><h4>18.3.1 安全技术体系架构</h4><ul class="list"><li>安全技术体系架构是对组织机构信息技术系统安全体系结构的整体描述，目标是<b>建立可持续改进的安全技术体系架构的能力</b>。信息技术系统分析模型（图 18-9）：按网络中风险威胁存在的实体划分出 <b>5 个层次的实体对象：应用、存储、主机、网络、物理</b>⭐。主机和存储虽属应用层，因评估工作量大、重要性高而单独列为层次。</li></ul><h4>18.3.2 信息系统安全体系规划 ⭐【重点】</h4><div class="card quote"><p><span class="tagline">要点</span>　教材原文：信息系统安全体系主要是由技术体系、组织机构体系和管理体系三部分共同构成的。</p></div><table class="tbl"><thead><tr><th>体系</th><th>构成</th><th>要点</th></tr></thead><tbody><tr><td>技术体系</td><td>物理安全技术 + 系统安全技术两大类</td><td>全面提供信息系统安全保护的技术保障</td></tr><tr><td>组织机构体系</td><td>机构、岗位、人事三模块</td><td>机构分领导决策层、日常管理层、具体执行层；岗位负责一个或几个安全事务；人事负责在职/待职/离职员工的素质教育、业绩考核和安全监管</td></tr><tr><td>管理体系</td><td>法律管理、制度管理、培训管理三部分</td><td>法律为体系规范/ISO 标准，制度为实施细则，培训提升意识</td></tr></tbody></table><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect x="260" y="16" width="200" height="34" rx="4" fill="#1f4e79"/>
+  <text x="360" y="38" text-anchor="middle" font-size="15" fill="#ffffff" font-weight="bold">信息系统安全体系</text>
+  <line x1="360" y1="50" x2="360" y2="70" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="130" y1="70" x2="590" y2="70" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="130" y1="70" x2="130" y2="79" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="130,87 125.5,79 134.5,79" fill="#1f4e79"/>
+  <line x1="360" y1="70" x2="360" y2="79" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="360,87 355.5,79 364.5,79" fill="#1f4e79"/>
+  <line x1="590" y1="70" x2="590" y2="79" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="590,87 585.5,79 594.5,79" fill="#1f4e79"/>
+  <rect x="30" y="90" width="200" height="34" rx="3" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="130" y="112" text-anchor="middle" font-size="13" fill="#1f4e79" font-weight="bold">技术体系</text>
+  <rect x="260" y="90" width="200" height="34" rx="3" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="360" y="112" text-anchor="middle" font-size="13" fill="#1f4e79" font-weight="bold">组织机构体系</text>
+  <rect x="490" y="90" width="200" height="34" rx="3" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="590" y="112" text-anchor="middle" font-size="13" fill="#1f4e79" font-weight="bold">管理体系</text>
+  <line x1="130" y1="124" x2="130" y2="129" stroke="#6b7a8a" stroke-width="1.2" fill="none"/>
+  <polygon points="130,137 125.5,129 134.5,129" fill="#6b7a8a"/>
+  <line x1="360" y1="124" x2="360" y2="129" stroke="#6b7a8a" stroke-width="1.2" fill="none"/>
+  <polygon points="360,137 355.5,129 364.5,129" fill="#6b7a8a"/>
+  <line x1="590" y1="124" x2="590" y2="129" stroke="#6b7a8a" stroke-width="1.2" fill="none"/>
+  <polygon points="590,137 585.5,129 594.5,129" fill="#6b7a8a"/>
+  <rect x="30" y="140" width="200" height="220" rx="3" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1"/>
+  <text x="42" y="164" font-size="12" fill="#1f4e79" font-weight="bold">物理安全技术</text>
+  <text x="42" y="186" font-size="11" fill="#22303f">环境/设备/媒体安全</text>
+  <text x="42" y="214" font-size="12" fill="#1f4e79" font-weight="bold">系统安全技术</text>
+  <text x="42" y="236" font-size="11" fill="#22303f">网络安全、系统安全</text>
+  <text x="42" y="258" font-size="11" fill="#22303f">信息安全、安全服务</text>
+  <text x="42" y="280" font-size="11" fill="#22303f">安全评估、入侵检测</text>
+  <text x="42" y="302" font-size="11" fill="#22303f">安全审计、密钥管理</text>
+  <rect x="260" y="140" width="200" height="190" rx="3" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1"/>
+  <text x="272" y="164" font-size="12" fill="#1f4e79" font-weight="bold">机构</text>
+  <text x="272" y="186" font-size="11" fill="#22303f">领导决策/日常管理/执行</text>
+  <text x="272" y="214" font-size="12" fill="#1f4e79" font-weight="bold">岗位</text>
+  <text x="272" y="236" font-size="11" fill="#22303f">负责一个/几个安全事务</text>
+  <text x="272" y="264" font-size="12" fill="#1f4e79" font-weight="bold">人事</text>
+  <text x="272" y="286" font-size="11" fill="#22303f">在职/待职/离职员工</text>
+  <text x="272" y="308" font-size="11" fill="#22303f">素质教育、考核、监管</text>
+  <rect x="490" y="140" width="200" height="160" rx="3" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1"/>
+  <text x="502" y="164" font-size="12" fill="#1f4e79" font-weight="bold">法律管理</text>
+  <text x="502" y="186" font-size="11" fill="#22303f">体系规范、ISO 标准</text>
+  <text x="502" y="214" font-size="12" fill="#1f4e79" font-weight="bold">制度管理</text>
+  <text x="502" y="236" font-size="11" fill="#22303f">实施细则</text>
+  <text x="502" y="264" font-size="12" fill="#1f4e79" font-weight="bold">培训管理</text>
+  <text x="502" y="286" font-size="11" fill="#22303f">安全意识与技能培训</text>
+</svg>
+<figcaption>信息系统安全体系框架</figcaption></figure><h4>18.3.3 信息系统安全规划框架</h4><ul class="list"><li>规划框架（图 18-11）三条主线：①<b>依托企业信息化战略规划</b>（远景、目标、使命、战略），安全规划目标与信息化目标一致且更具体、更贴近安全；②围绕<b>技术安全、管理安全、组织安全</b>全面考虑，内容涵盖物理安全、网络安全、系统安全、运营安全、人员安全；③<b>以信息系统与信息资源的安全保护为核心</b>，规划包括<b>蓝图、现状、需求、措施</b> 4 个方面⭐。</li></ul><div class="card mnemonic"><p><span class="tagline">助记</span>　规划四件事「蓝图—现状—需求—措施」：想去哪、现在哪、缺什么、怎么补。</p></div></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>1</td><td>三道安全防线</td><td>产品安全架构、安全技术体系架构、审计架构</td><td>产品安全架构强调「不依赖外部防御、从源头打造」，不是堆砌外部安全设备</td></tr><tr><td>10</td><td>安全服务配置层次</td><td>除会话层外均可提供；最适合物理、网络、运输、应用层</td><td>不是「7 层全配」也不是「只有应用层」</td></tr><tr><td>11</td><td>访问控制框架</td><td>AEF 实施、ADF 判决；ACI 是全部访问控制信息，ADI 是判决可用子集</td><td>判决由 ADF 做，AEF 只执行；三种 ADI=发起者/目标/访问请求</td></tr><tr><td>8</td><td>WPDRRC</td><td>6 环节「预保检响恢反」；3 要素人（核心）、策略（桥梁）、技术（保证）；中国 863 提出</td><td>是在 PDRR 上「前加 W、后加 C」；PDRR 比 PDR 多恢复，MPDRR 再多管理，WPDRRC 独有预警反击</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>7.</b> OSI 安全体系结构定义的 5 类安全服务不包括（ ）。</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>7.</b> 答案 D。5 类服务为鉴别、访问控制、数据机密性、数据完整性、抗抵赖；业务流填充是 8 类安全机制之一。</p></div></details></section>
+  <footer>第 18 章 · 18.3 系统安全体系架构规划框架 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="18.2安全模型精讲.html">18.2安全模型</a>　下一讲：<a href="18.4信息安全整体架构设计（WPDRRC 模型）精讲.html">18.4信息安全整体架构设计（WPDRRC 模型）</a></footer>
+</div>
+</body>
+</html>

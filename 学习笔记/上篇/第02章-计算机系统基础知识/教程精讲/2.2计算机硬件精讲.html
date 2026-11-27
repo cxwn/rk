@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2.2 计算机硬件 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#0369a1;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#0c4a6e 0%,#0369a1 55%,#0891b2 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 02 章 · 第 2 讲</div>
+    <h1>2.2 计算机硬件</h1>
+    <p class="sub">⭐冯·诺依曼计算机结构；典型计算机体系结构；**CPU、GPU、DSP、FPGA**；**CISC 和 RISC**；国产处理器芯片结构；片上缓存、片外缓存、主存和外存；内总线、系统总线和外部总线；显示、音频、网络和 SATA 等接口；鼠标、显示器、扫描仪和摄像头等外部设备 2.2</p>
+    <div class="tags"><span class="tag">考点精讲</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">2.2</span>计算机硬件</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><h4>1. 硬件组成与处理器 ⭐【重点】</h4><p>冯·诺依曼结构把计算机硬件划分为<b>运算器、控制器、存储器、输入设备、输出设备</b> 5 部分；现实硬件中，<b>控制单元和运算单元集成为处理器</b>，输入/输出设备常集成为一体，因此按<b>处理器、存储器、总线、接口和外部设备</b>来阐述。 <b>处理器（CPU）</b>是运算和控制的核心：位宽从 4 位发展到 64 位；能力上集成多级缓存、多种总线和接口；内核从单核发展为多核、异构多核和众核。指令集按复杂程度分两类 ⭐【高频考点】：</p><table class="tbl"><thead><tr><th>指令集</th><th>全称</th><th>代表</th><th>趋势</th></tr></thead><tbody><tr><td>CISC 复杂指令集</td><td>Complex Instruction Set Computers</td><td>Intel、AMD 的 <b>x86</b> CPU</td><td>因历史原因仍存在</td></tr><tr><td>RISC 精简指令集</td><td>Reduced Instruction Set Computers</td><td><b>ARM 和 Power</b></td><td><b>几乎所有后期出现的指令集均为 RISC</b>，是发展趋势</td></tr></tbody></table><p>典型处理器体系结构中：指令部件通过 <b>MMU-Cache</b> 存储结构取得指令并译码控制；<b>存取部件</b>取数据；<b>寄存器组</b>为运算器准备数据与结果寄存器；<b>运算部件</b>（整型、浮点、向量）执行运算；<b>完成部件</b>对结果排队并向指令部件反馈，控制指令顺序执行、跳转等时序。各部件经<b>地址总线、数据总线</b>互连。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <!-- 上排：指令部件、MMU、Cache -->
+  <g font-size="14" font-weight="bold" fill="#1f4e79">
+    <rect x="40" y="40" width="150" height="60" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+    <text x="115" y="76" text-anchor="middle">指令部件</text>
+    <rect x="270" y="40" width="150" height="60" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+    <text x="345" y="76" text-anchor="middle">MMU 部件</text>
+    <rect x="500" y="40" width="150" height="60" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+    <text x="575" y="76" text-anchor="middle">Cache 部件</text>
+  </g>
+  <!-- 中排：存取、寄存器、运算 -->
+  <g font-size="14" font-weight="bold" fill="#1f4e79">
+    <rect x="40" y="160" width="150" height="60" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+    <text x="115" y="196" text-anchor="middle">存取部件</text>
+    <rect x="270" y="160" width="150" height="60" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+    <text x="345" y="196" text-anchor="middle">寄存器组</text>
+    <rect x="500" y="160" width="150" height="60" rx="6" fill="#fdf0e6" stroke="#c05621" stroke-width="1.2"/>
+    <text x="575" y="188" text-anchor="middle" fill="#c05621">运算部件</text>
+    <text x="575" y="208" text-anchor="middle" font-size="10" font-weight="normal" fill="#22303f">整型 / 浮点 / 向量</text>
+  </g>
+  <!-- 完成部件 -->
+  <rect x="270" y="270" width="150" height="50" rx="6" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.2"/>
+  <text x="345" y="300" font-size="14" font-weight="bold" fill="#4a6130" text-anchor="middle">完成部件</text>
+  <!-- 总线 -->
+  <rect x="40" y="344" width="610" height="36" rx="5" fill="#ffffff" stroke="#6b7a8a" stroke-width="1"/>
+  <text x="345" y="367" font-size="12" fill="#6b7a8a" text-anchor="middle">地址总线 / 数据总线（各部件互连）</text>
+  <!-- 连线：指令->MMU->Cache -->
+  <g stroke="#1f4e79" stroke-width="1.5" fill="none">
+    <line x1="193" y1="70" x2="259" y2="70"/>
+    <polygon points="267,70 259,65.5 259,74.5" fill="#1f4e79"/>
+    <line x1="423" y1="70" x2="489" y2="70"/>
+    <polygon points="497,70 489,65.5 489,74.5" fill="#1f4e79"/>
+    <!-- 指令->存取 -->
+    <line x1="115" y1="103" x2="115" y2="149"/>
+    <polygon points="115,157 110.5,149 119.5,149" fill="#1f4e79"/>
+    <!-- 存取->寄存器->运算 -->
+    <line x1="193" y1="190" x2="259" y2="190"/>
+    <polygon points="267,190 259,185.5 259,194.5" fill="#1f4e79"/>
+    <line x1="423" y1="190" x2="489" y2="190"/>
+    <polygon points="497,190 489,185.5 489,194.5" fill="#1f4e79"/>
+    <!-- 运算/存取/寄存器 -> 完成部件（顶缘三个独立连接点） -->
+    <polyline points="575,223 575,246 400,246 400,262"/>
+    <polygon points="400,267 395.5,259 404.5,259" fill="#1f4e79"/>
+    <polyline points="190,223 190,246 320,246 320,262"/>
+    <polygon points="320,267 315.5,259 324.5,259" fill="#1f4e79"/>
+    <line x1="345" y1="223" x2="345" y2="262"/>
+    <polygon points="345,267 340.5,259 349.5,259" fill="#1f4e79"/>
+    <!-- 完成部件 -> 指令部件（结果反馈，绕行最左侧） -->
+    <polyline points="267,295 15,295 15,70 32,70" stroke="#c05621"/>
+    <polygon points="40,70 32,65.5 32,74.5" fill="#c05621"/>
+  </g>
+  <text x="360" y="394" font-size="11" fill="#c05621" text-anchor="middle">完成部件向指令部件反馈执行结果，控制顺序执行与跳转时序</text>
+</svg>
+<figcaption>典型的处理器体系结构（据教材图 2-3 重绘）</figcaption></figure><p>常见专用处理器芯片 ⭐：</p><table class="tbl"><thead><tr><th>芯片</th><th>特点</th><th>典型应用</th></tr></thead><tbody><tr><td>GPU 图形处理器</td><td>具有<b>数百或数千个内核</b>，优化为<b>并行</b>运行大量计算</td><td>深度学习、机器学习</td></tr><tr><td>DSP 数字信号处理器</td><td>专用于<b>实时数字信号处理</b>：饱和算法处理溢出、乘积累加提高矩阵效率、傅里叶变换专用指令</td><td>各类高速信号采集设备</td></tr><tr><td>FPGA 现场可编程逻辑门阵列</td><td>硬件逻辑<b>可编程重构</b>，设计阶段可当软件对待、运行时以逻辑门物理形态存在</td><td>需要灵活定制硬件逻辑的场合</td></tr></tbody></table><p>国产处理器呈现百花齐放局面，知名度较高的有<b>龙芯、飞腾、申威、兆芯、国微、国芯、华睿、翔腾微和景嘉微</b>等。</p><h4>2. 存储器 ⭐【重点】</h4><p>存储器按硬件结构可分为 SRAM、DRAM、NVRAM、Flash、EPROM、Disk 等。计算机系统通常采用<b>分层体系（Memory Hierarchy）</b>，按与处理器的物理距离分 4 个层次 ⭐【高频考点】：</p><table class="tbl"><thead><tr><th>层次</th><th>位置与介质</th><th>典型容量</th><th>特点</th></tr></thead><tbody><tr><td>片上缓存</td><td>处理器核心内，<b>SRAM</b></td><td>16kB～512kB（L1/L2）</td><td>速度最快、容量最小</td></tr><tr><td>片外缓存</td><td>处理器核心外，需经交换互联开关访问，一般也是 <b>SRAM</b></td><td>256kB～4MB（L2/L3 或平台 Cache）</td><td>容量较片上略大</td></tr><tr><td>主存（内存）</td><td>独立部件/芯片，<b>DRAM</b>，经总线连接</td><td>数百 MB～数十 GB</td><td><b>依赖不断充电维持数据</b>（易失）</td></tr><tr><td>外存</td><td>磁带、磁盘、光盘、各类 Flash</td><td>Nor Flash 为 MB 级，磁盘为 GB/TB 级</td><td>速度慢、容量大、<b>掉电保持数据</b></td></tr></tbody></table><p>外存掉电保持数据但并非永久：Flash 约 10 年、光盘数年至数十年、磁盘 10 年以上、磁带 30 年以上。整体规律：<b>越靠近处理器，速度越快、容量越小、单位成本越高</b>。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="26" font-size="12" fill="#1f4e79" text-anchor="middle">靠近 CPU：速度更快、容量更小、单位成本更高</text>
+  <!-- 四层金字塔 -->
+  <g>
+    <rect x="240" y="44" width="240" height="66" rx="5" fill="#1f4e79"/>
+    <text x="360" y="70" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">片上缓存</text>
+    <text x="360" y="92" font-size="11" fill="#ffffff" text-anchor="middle">SRAM ｜ 16kB～512kB（L1/L2）</text>
+    <rect x="180" y="134" width="360" height="66" rx="5" fill="#3a6b99"/>
+    <text x="360" y="160" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">片外缓存</text>
+    <text x="360" y="182" font-size="11" fill="#ffffff" text-anchor="middle">SRAM ｜ 256kB～4MB（L2/L3/平台 Cache）</text>
+    <rect x="120" y="224" width="480" height="66" rx="5" fill="#6a8fb5"/>
+    <text x="360" y="250" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">主存（内存）</text>
+    <text x="360" y="272" font-size="11" fill="#ffffff" text-anchor="middle">DRAM ｜ 数百 MB～数十 GB（不断充电维持，易失）</text>
+    <rect x="60" y="314" width="600" height="66" rx="5" fill="#c05621"/>
+    <text x="360" y="340" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">外存</text>
+    <text x="360" y="362" font-size="11" fill="#ffffff" text-anchor="middle">磁带 / 磁盘 / 光盘 / Flash ｜ MB～TB 级（掉电保持数据）</text>
+  </g>
+  <!-- 层间箭头：距离拉远 -->
+  <g stroke="#6b7a8a" stroke-width="1.4" fill="none">
+    <line x1="360" y1="113" x2="360" y2="126"/>
+    <polygon points="360,131 355.5,123 364.5,123" fill="#6b7a8a"/>
+    <line x1="360" y1="203" x2="360" y2="216"/>
+    <polygon points="360,221 355.5,213 364.5,213" fill="#6b7a8a"/>
+    <line x1="360" y1="293" x2="360" y2="306"/>
+    <polygon points="360,311 355.5,303 364.5,303" fill="#6b7a8a"/>
+  </g>
+  <text x="360" y="404" font-size="12" fill="#6b7a8a" text-anchor="middle">远离 CPU：速度更慢、容量更大、成本更低；外存保持数据也有年限（Flash≈10 年、磁带＞30 年）</text>
+</svg>
+<figcaption>存储器的四层体系</figcaption></figure><h4>3. 总线、接口与外部设备</h4><p><b>总线（Bus）是计算机部件间遵循某一特定协议实现数据交换的形式</b>。按所处位置分三类 ⭐：</p><table class="tbl"><thead><tr><th>类型</th><th>别称</th><th>作用范围</th></tr></thead><tbody><tr><td>内总线</td><td>片上总线、片内总线</td><td>各类<b>芯片内部</b>互连</td></tr><tr><td>系统总线</td><td>局部总线（广义次级联）</td><td>计算机中 <b>CPU、主存、I/O 接口</b>之间</td></tr><tr><td>外部总线</td><td>通信总线</td><td>计算机板与<b>外部设备</b>之间、或计算机系统之间</td></tr></tbody></table><p>总线之间通过<b>桥（Bridge）</b>连接，桥是一种特殊外设，主要实现<b>总线协议间的转换</b>。总线性能指标有总线带宽、服务质量 QoS、时延和抖动等。常见<b>并行总线</b>：PCI、PCIe、ATA(IDE)；常见<b>串行总线</b>：USB、SATA、CAN、RS-232、RS-485、RapidIO 和以太网等；专业领域还有航空 ARINC429/659/664、MIL-STD-1553B，工控 CAN、IEEE1394、VME 等。 <b>接口是同一计算机不同功能层之间的通信规则</b>：显示类（HDMI、DVI）、音频类（TRS、RCA、XLR）、网络类（RJ45、FC）、PS/2、USB、SATA、LPT 打印、RS-232 等；离散量接口与 A/D 转换接口多随需求设计。<b>一种总线可对应多种接口</b>（如以太网总线可用 RJ-45 或同轴电缆连接）。 <b>外部设备（外围设备）是计算机的非必要设备</b>：包括所有输入输出设备以及部分存储设备（外存），如键盘、鼠标、显示器、扫描仪、摄像头、麦克风、打印机、光驱、网卡、存储卡/盘；移动穿戴设备中有加速计、GPS、陀螺仪、感光和指纹识别设备等。外设都通过<b>接口</b>与计算机主体连接。</p></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>2</td><td>存储器四层</td><td>片上缓存（SRAM，16kB～512kB）→ 片外缓存（SRAM，256kB～4MB）→ 主存（DRAM，充电维持）→ 外存（掉电保持）</td><td>DRAM 主存是<b>易失</b>的；外存保持数据也有年限</td></tr><tr><td>1</td><td>CISC 与 RISC</td><td>CISC 代表 x86（Intel/AMD）；RISC 代表 ARM/Power，后期指令集几乎均为 RISC</td><td>不要记成「RISC 指令多而全」，其特点是<b>精简</b></td></tr><tr><td>5</td><td>数据库设计 6 阶段与分布式 4 层</td><td>需求 → 概念（E-R）→ 逻辑（转数据模型）→ 物理 → 应用程序设计 → 运行维护；分布式 4 层：全局外层/全局概念层/局部概念层/局部内层</td><td>全局概念层含<b>分片模式与分配模式</b>；概念结构设计与 DBMS 无关</td></tr><tr><td>13</td><td>OSI 与 TCP/IP、设备层级</td><td>物数网传会表应；TCP/IP 四层：网络接口/网际/传输/应用；中继器物理层、网桥与交换机数据链路层、路由器网络层</td><td><b>OSI 高三层对应 TCP/IP 应用层</b>；STP 解决交换环路、BGP 用于 AS 之间</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>2.</b> 计算机存储器分层体系中，主存（内存）通常采用的结构是（ ）。</p></div><div class="quiz"><p class="q"><b>7.</b> 嵌入式系统软件通常采用层次化结构，其中硬件抽象（HAL）和板级支持包（BSP）位于（ ）。</p></div><div class="quiz"><p class="q"><b>13.</b> 某系统中，可采用增强方式改进的部件占总执行时间的 60%，增强后该部分速度提高到原来的 10 倍。根据阿姆达尔定律，系统的总加速比约为（ ）。</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>2.</b> <b>B</b>。主存通常采用 DRAM，依赖不断充电维持数据（易失）；片上/片外缓存一般为 SRAM；外存掉电保持数据。</p><p><b>7.</b> <b>B</b>。抽象层由硬件抽象（HAL）和板级支持包（BSP）组成，为上层提供虚拟硬件资源与驱动支持。</p><p><b>13.</b> <b>B</b>。总加速比 = 1/[(1−0.6) + 0.6/10] = 1/0.46 ≈ 2.17。</p></div></details></section>
+  <footer>第 02 章 · 2.2 计算机硬件 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="2.1计算机系统概述精讲.html">2.1计算机系统概述</a>　下一讲：<a href="2.3计算机软件精讲.html">2.3计算机软件</a></footer>
+</div>
+</body>
+</html>

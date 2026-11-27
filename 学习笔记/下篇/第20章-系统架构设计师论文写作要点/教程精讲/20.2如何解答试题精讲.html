@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>20.2 如何解答试题 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#9d174d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#831843 0%,#9d174d 55%,#be123c 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 20 章 · 第 2 讲</div>
+    <h1>20.2 如何解答试题</h1>
+    <p class="sub">定义问题与归结模型；结构化/面向对象建模；数据库、可靠性、系统评估建模 第 5～9 章；20.2.2 实例一「论软件系统建模方法及其应用」；架构风格与设计；特定领域架构；ABSD/ADD/DARTS；架构演化、质量评估、脆弱性分析 第 7、8、10 章；20.2.2 实例二「论软件架构风格」</p>
+    <div class="tags"><span class="tag">考点精讲</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">20.2</span>如何解答试题</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><h4>20.2.1 论文解答步骤 ⭐【重点】【高频考点】</h4><table class="tbl"><thead><tr><th>环节</th><th>时间</th><th>关键动作</th></tr></thead><tbody><tr><td>试题选择</td><td>3 分钟</td><td>选最熟悉、把握最大的题；<b>画圈标记所选题目并填考号</b></td></tr><tr><td>论文构思</td><td>12 分钟</td><td>定论点与下过功夫之处；项目结合论点；定摘要内容；列简草稿；分配字数</td></tr><tr><td>写摘要</td><td>15 分钟</td><td>用语简洁明快，阐明论点</td></tr><tr><td>正文撰写</td><td>80 分钟</td><td>按草稿追忆项目素材；控制篇幅；调整时避免前后矛盾</td></tr><tr><td>检查修改</td><td>10 分钟</td><td>查漏、查错字；卷面整洁、格式整齐；<b>力求写完，切忌有头无尾</b></td></tr></tbody></table><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="400" fill="#ffffff"/>
+  <text x="360" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f4e79">论文 120 分钟时间分配</text>
+  <text x="360" y="60" text-anchor="middle" font-size="13" fill="#6b7a8a">先保完整，再求精彩；正文约占三分之二</text>
+
+  <g font-size="16" font-weight="bold" text-anchor="middle">
+    <rect x="35" y="85" width="110" height="120" rx="8" fill="#eaf1f8" stroke="#1f4e79"/>
+    <text x="90" y="116" fill="#1f4e79">① 试题选择</text>
+    <text x="90" y="157" font-size="25" fill="#1f4e79">3 分钟</text>
+    <text x="90" y="185" font-size="12" font-weight="normal" fill="#22303f">选题画圈填考号</text>
+    <rect x="170" y="85" width="110" height="120" rx="8" fill="#f3f6ee" stroke="#8aa15c"/>
+    <text x="225" y="116" fill="#4a6130">② 论文构思</text>
+    <text x="225" y="157" font-size="25" fill="#4a6130">12 分钟</text>
+    <text x="225" y="185" font-size="12" font-weight="normal" fill="#22303f">论点提纲配字数</text>
+    <rect x="305" y="85" width="110" height="120" rx="8" fill="#fdf0e6" stroke="#c05621"/>
+    <text x="360" y="116" fill="#c05621">③ 写摘要</text>
+    <text x="360" y="157" font-size="25" fill="#c05621">15 分钟</text>
+    <text x="360" y="185" font-size="12" font-weight="normal" fill="#22303f">四要素压缩全文</text>
+    <rect x="440" y="85" width="110" height="120" rx="8" fill="#1f4e79" stroke="#1f4e79"/>
+    <text x="495" y="116" fill="#ffffff">④ 正文撰写</text>
+    <text x="495" y="157" font-size="25" fill="#ffffff">80 分钟</text>
+    <text x="495" y="185" font-size="12" font-weight="normal" fill="#ffffff">项目理论应用</text>
+    <rect x="575" y="85" width="110" height="120" rx="8" fill="#eaf1f8" stroke="#6b7a8a"/>
+    <text x="630" y="116" fill="#1f4e79">⑤ 检查修改</text>
+    <text x="630" y="157" font-size="25" fill="#1f4e79">10 分钟</text>
+    <text x="630" y="185" font-size="12" font-weight="normal" fill="#22303f">查缺纠错保完整</text>
+  </g>
+  <g stroke="#1f4e79" stroke-width="1.5" fill="none">
+    <line x1="145" y1="145" x2="159" y2="145"/><line x1="280" y1="145" x2="294" y2="145"/>
+    <line x1="415" y1="145" x2="429" y2="145"/><line x1="550" y1="145" x2="564" y2="145"/>
+  </g>
+  <g fill="#1f4e79">
+    <polygon points="167,145 159,140.5 159,149.5"/><polygon points="302,145 294,140.5 294,149.5"/>
+    <polygon points="437,145 429,140.5 429,149.5"/><polygon points="572,145 564,140.5 564,149.5"/>
+  </g>
+
+  <text x="50" y="244" font-size="14" font-weight="bold" fill="#22303f">按比例看时间预算</text>
+  <rect x="50" y="260" width="15.5" height="58" fill="#6b7a8a"/>
+  <rect x="65.5" y="260" width="62" height="58" fill="#8aa15c"/>
+  <rect x="127.5" y="260" width="77.5" height="58" fill="#c05621"/>
+  <rect x="205" y="260" width="413.3" height="58" fill="#1f4e79"/>
+  <rect x="618.3" y="260" width="51.7" height="58" fill="#9aacbb"/>
+  <rect x="50" y="260" width="620" height="58" fill="none" stroke="#ffffff" stroke-width="1"/>
+  <text x="411.5" y="295" text-anchor="middle" font-size="18" font-weight="bold" fill="#ffffff">正文 80 分钟</text>
+  <text x="360" y="350" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f4e79">3 ＋ 12 ＋ 15 ＋ 80 ＋ 10 ＝ 120 分钟</text>
+  <text x="360" y="378" text-anchor="middle" font-size="13" fill="#6b7a8a">时间方案是通用框架，可微调，但必须预留检查与收尾时间</text>
+</svg>
+<figcaption>论文120分钟时间分配</figcaption></figure><div class="card mnemonic"><p><span class="tagline">助记</span>　「选三构十二，摘要一刻钟，正文八十攻，检查十分终」（3＋12＋15＋80＋10＝120）。</p></div><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="440" fill="#ffffff"/>
+  <text x="360" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f4e79">论文解答五步流程</text>
+
+  <rect x="60" y="60" width="600" height="52" rx="7" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="88" y="93" font-size="18" font-weight="bold" fill="#1f4e79">1</text>
+  <text x="132" y="93" font-size="17" font-weight="bold" fill="#1f4e79">选择题目</text>
+  <text x="286" y="93" font-size="15" fill="#22303f">最熟悉、把握最大｜画圈并填考号</text>
+
+  <rect x="60" y="130" width="600" height="52" rx="7" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="88" y="163" font-size="18" font-weight="bold" fill="#4a6130">2</text>
+  <text x="132" y="163" font-size="17" font-weight="bold" fill="#4a6130">论文构思</text>
+  <text x="286" y="163" font-size="15" fill="#22303f">定论点｜配项目｜列简稿｜分字数</text>
+
+  <rect x="60" y="200" width="600" height="52" rx="7" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="88" y="233" font-size="18" font-weight="bold" fill="#c05621">3</text>
+  <text x="132" y="233" font-size="17" font-weight="bold" fill="#c05621">写摘要</text>
+  <text x="286" y="233" font-size="15" fill="#22303f">简洁明快｜概括项目、角色、措施、效果</text>
+
+  <rect x="60" y="270" width="600" height="52" rx="7" fill="#1f4e79" stroke="#1f4e79"/>
+  <text x="88" y="303" font-size="18" font-weight="bold" fill="#ffffff">4</text>
+  <text x="132" y="303" font-size="17" font-weight="bold" fill="#ffffff">正文撰写</text>
+  <text x="286" y="303" font-size="15" fill="#ffffff">按稿展开｜控制篇幅｜避免前后矛盾</text>
+
+  <rect x="60" y="340" width="600" height="52" rx="7" fill="#eaf1f8" stroke="#6b7a8a"/>
+  <text x="88" y="373" font-size="18" font-weight="bold" fill="#1f4e79">5</text>
+  <text x="132" y="373" font-size="17" font-weight="bold" fill="#1f4e79">检查纠正</text>
+  <text x="286" y="373" font-size="15" fill="#22303f">查遗漏错字｜整洁工整｜务必写完</text>
+
+  <g stroke="#1f4e79" stroke-width="1.5" fill="none">
+    <line x1="360" y1="112" x2="360" y2="119"/><line x1="360" y1="182" x2="360" y2="189"/>
+    <line x1="360" y1="252" x2="360" y2="259"/><line x1="360" y1="322" x2="360" y2="329"/>
+  </g>
+  <g fill="#1f4e79">
+    <polygon points="360,127 355.5,119 364.5,119"/><polygon points="360,197 355.5,189 364.5,189"/>
+    <polygon points="360,267 355.5,259 364.5,259"/><polygon points="360,337 355.5,329 364.5,329"/>
+  </g>
+  <text x="360" y="421" text-anchor="middle" font-size="14" fill="#c05621">核心顺序：先审题定骨架，再填充真实实践，最后保完整与一致</text>
+</svg>
+<figcaption>论文解答五步流程</figcaption></figure><ul class="list"><li>上述步骤是<b>通用框架而非死规矩</b>，可按题目与自身情况微调；若试题与准备内容出入大，仍选把握最大的论题，按平时节奏写，不临场慌乱。</li></ul><h4>20.2.2 论文解答实例 ⭐【重点】</h4><p>两个实例都展示「三问结构」，问题 1、2、3 分别对应「<b>项目—理论—应用</b>」：</p><table class="tbl"><thead><tr><th>问题</th><th>考查意图</th><th>作答要点</th></tr></thead><tbody><tr><td>问题 1：项目与工作</td><td>实践经验真实性</td><td>简述背景、功能、规模，明确<b>本人主要任务</b>；项目必须与论题相符</td></tr><tr><td>问题 2：专业知识</td><td>理论掌握程度</td><td>列出常用方法/风格，阐述特点、含义或适用范围，体现完整与准确</td></tr><tr><td>问题 3：项目应用</td><td>理论联系实际</td><td>说明实际采用的方法/风格、实施效果，以及为何这样选择</td></tr></tbody></table><p>实例一「论软件系统建模方法及其应用」问题 2 的建模方法清单：</p><table class="tbl"><thead><tr><th>建模方法</th><th>核心思想一句话</th></tr></thead><tbody><tr><td>功能分解法</td><td>以功能为中心分而治之，逐层拆分子功能并定义接口，再按功能需求设计数据结构</td></tr><tr><td>数据流法（结构化分析）</td><td>跟踪数据流动，把问题域映射为数据流、加工、数据存储，画数据流图并配数据字典</td></tr><tr><td>信息工程建模法</td><td>在实体关系图基础上识别实体及关系；发展后以对象为实体、关系属性归入关系对象</td></tr><tr><td>面向对象建模法</td><td>用对象完整映射问题域，以封装、继承、消息机制控制复杂性</td></tr></tbody></table><p>实例二「论软件架构风格」问题 2 列出 9 种风格：<b>管道/过滤器、数据抽象和面向对象、基于事件的隐式调用、分层系统、仓库系统及知识库、C2、客户/服务器、三层 C/S、浏览器/服务器</b>。其中黑板三要素是<b>知识源、黑板数据结构、控制</b>；问题 3 要说明本项目采用的风格并<b>分析选择原因</b>，不能只报名称。</p></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>4</td><td>时间分配</td><td>选题 3＋构思 12＋摘要 15＋正文 80＋检查 10＝120 分钟</td><td>正文独占 80 分钟，构思不能无限延长</td></tr><tr><td>5</td><td>三问结构</td><td>项目概要 → 理论知识 → 项目应用与效果/原因</td><td>问题 2 与问题 3 都要答，不可只写项目故事</td></tr><tr><td>1</td><td>考试形式</td><td>下午 120 分钟，通常 4 题选 1</td><td>不是写 4 篇；选题后画圈并填考号</td></tr><tr><td>6</td><td>走题</td><td>按试题 3 个问题组织内容，而非按标题套文</td><td>同主题不同次考试侧重点不同，硬套最高危</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>4.</b> 按教材推荐的时间分配方案，「正文撰写」环节应安排（ ）。</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>4.</b> C。时间分配为选题 3、构思 12、摘要 15、正文 80、检查 10 分钟，合计 120 分钟。</p></div></details></section>
+  <footer>第 20 章 · 20.2 如何解答试题 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="20.1写作注意事项精讲.html">20.1写作注意事项</a>　下一讲：<a href="20.3论文写作方法精讲.html">20.3论文写作方法</a></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>20.4 常见问题及解决办法 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#9d174d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#831843 0%,#9d174d 55%,#be123c 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 20 章 · 第 4 讲</div>
+    <h1>20.4 常见问题及解决办法</h1>
+    <p class="sub">大纲样题（书页 64）为「论系统设计中对用户需求的把握」，要求依次回答三个问题 20.1～20.4：准备、格式、步骤、写作方法、常见问题</p>
+    <div class="tags"><span class="tag">⭐ 重点</span><span class="tag">高频考点</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">20.4</span>常见问题及解决办法</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><table class="tbl"><thead><tr><th>#</th><th>常见问题</th><th>解决办法</th></tr></thead><tbody><tr><td>1</td><td>走题：只看标题就套写</td><td>认真读 <b>3 个问题</b>并逐一回应；同主题每次侧重点不同，背文不能硬套</td></tr><tr><td>2</td><td>字数不够</td><td>摘要 350 字以上、正文约 2500 字；含标点与图形，按格估算</td></tr><tr><td>3</td><td>字数偏多</td><td>严格 2 小时限时练习；正文超 3000、摘要超 350 即需警惕，最多不超 400</td></tr><tr><td>4</td><td>摘要归纳欠妥</td><td>直接压缩正文重点，少加帽子性语句</td></tr><tr><td>5</td><td>深度不够</td><td>只选<b>最有特色的 2～3 个措施</b>深入展开，不面面俱到</td></tr><tr><td>6</td><td>缺少特色、泛泛而谈</td><td>所有措施紧扣主题项目的具体内容，写经验而非理论罗列</td></tr><tr><td>7</td><td>口语化、满篇是「我」</td><td>用书面语言，以「我们」替代部分「我」；本人贡献仍要写清</td></tr><tr><td>8</td><td>文字表达差</td><td>平时多读文章、多写文档</td></tr><tr><td>9</td><td>缺乏主题项目</td><td>写明某年某月参加的具体项目、背景功能与本人角色</td></tr><tr><td>10</td><td>项目年代久远</td><td>主题项目应为<b>近 3 年内</b>完成</td></tr><tr><td>11</td><td>数字条目堆砌</td><td>可用数字标识顺序，但避免全文多级编号，保持自然段表达</td></tr><tr><td>12</td><td>结构不清、段落太长</td><td><b>每个自然段最好不超过 8 行</b>，必要时重排段落</td></tr></tbody></table><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 590" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="590" fill="#ffffff"/>
+  <text x="360" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f4e79">论文常见 12 类问题分类自查</text>
+  <text x="360" y="60" text-anchor="middle" font-size="13" fill="#6b7a8a">写完按编号逐项打勾，先处理走题、缺摘要、缺项目等致命问题</text>
+
+  <g text-anchor="middle" font-size="17" font-weight="bold">
+    <rect x="25" y="82" width="145" height="48" rx="7" fill="#1f4e79"/>
+    <text x="97.5" y="112" fill="#ffffff">审题与篇幅</text>
+    <rect x="200" y="82" width="145" height="48" rx="7" fill="#c05621"/>
+    <text x="272.5" y="112" fill="#ffffff">摘要与深度</text>
+    <rect x="375" y="82" width="145" height="48" rx="7" fill="#8aa15c"/>
+    <text x="447.5" y="112" fill="#ffffff">表达与项目</text>
+    <rect x="550" y="82" width="145" height="48" rx="7" fill="#6b7a8a"/>
+    <text x="622.5" y="112" fill="#ffffff">项目与形式</text>
+  </g>
+
+  <g font-size="15" fill="#22303f">
+    <rect x="25" y="150" width="145" height="92" rx="7" fill="#eaf1f8" stroke="#1f4e79"/>
+    <text x="42" y="181" font-weight="bold" fill="#1f4e79">01 走题</text><text x="42" y="211">按三问组织</text><text x="42" y="232">不能只看标题</text>
+    <rect x="25" y="262" width="145" height="92" rx="7" fill="#eaf1f8" stroke="#1f4e79"/>
+    <text x="42" y="293" font-weight="bold" fill="#1f4e79">02 字数不够</text><text x="42" y="323">摘要约 350 字</text><text x="42" y="344">正文约 2500 字</text>
+    <rect x="25" y="374" width="145" height="92" rx="7" fill="#eaf1f8" stroke="#1f4e79"/>
+    <text x="42" y="405" font-weight="bold" fill="#1f4e79">03 字数偏多</text><text x="42" y="435">严格限时练习</text><text x="42" y="456">拒绝肆意发挥</text>
+
+    <rect x="200" y="150" width="145" height="92" rx="7" fill="#fdf0e6" stroke="#c05621"/>
+    <text x="217" y="181" font-weight="bold" fill="#c05621">04 摘要欠妥</text><text x="217" y="211">压缩正文重点</text><text x="217" y="232">少写空泛帽子</text>
+    <rect x="200" y="262" width="145" height="92" rx="7" fill="#fdf0e6" stroke="#c05621"/>
+    <text x="217" y="293" font-weight="bold" fill="#c05621">05 深度不够</text><text x="217" y="323">精选 2～3 个</text><text x="217" y="344">措施深入展开</text>
+    <rect x="200" y="374" width="145" height="92" rx="7" fill="#fdf0e6" stroke="#c05621"/>
+    <text x="217" y="405" font-weight="bold" fill="#c05621">06 缺少特色</text><text x="217" y="435">紧扣项目细节</text><text x="217" y="456">拒绝理论罗列</text>
+
+    <rect x="375" y="150" width="145" height="92" rx="7" fill="#f3f6ee" stroke="#8aa15c"/>
+    <text x="392" y="181" font-weight="bold" fill="#4a6130">07 口语化重</text><text x="392" y="211">书面语言表达</text><text x="392" y="232">多用“我们”</text>
+    <rect x="375" y="262" width="145" height="92" rx="7" fill="#f3f6ee" stroke="#8aa15c"/>
+    <text x="392" y="293" font-weight="bold" fill="#4a6130">08 表达较差</text><text x="392" y="323">平时多读多写</text><text x="392" y="344">训练准确表达</text>
+    <rect x="375" y="374" width="145" height="92" rx="7" fill="#f3f6ee" stroke="#8aa15c"/>
+    <text x="392" y="405" font-weight="bold" fill="#4a6130">09 缺主题项目</text><text x="392" y="435">时间背景功能</text><text x="392" y="456">本人角色齐全</text>
+
+    <rect x="550" y="150" width="145" height="92" rx="7" fill="#eaf1f8" stroke="#6b7a8a"/>
+    <text x="567" y="181" font-weight="bold" fill="#1f4e79">10 项目久远</text><text x="567" y="211">选近 3 年内</text><text x="567" y="232">代表性项目</text>
+    <rect x="550" y="262" width="145" height="92" rx="7" fill="#eaf1f8" stroke="#6b7a8a"/>
+    <text x="567" y="293" font-weight="bold" fill="#1f4e79">11 条目堆砌</text><text x="567" y="323">保留自然段</text><text x="567" y="344">避免多级编号</text>
+    <rect x="550" y="374" width="145" height="92" rx="7" fill="#eaf1f8" stroke="#6b7a8a"/>
+    <text x="567" y="405" font-weight="bold" fill="#1f4e79">12 结构不清</text><text x="567" y="435">重排过长段落</text><text x="567" y="456">每段不超 8 行</text>
+  </g>
+
+  <rect x="60" y="500" width="600" height="56" rx="9" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="360" y="525" text-anchor="middle" font-size="15" font-weight="bold" fill="#c05621">优先级：审题完整 ＞ 摘要与项目真实 ＞ 措施深度 ＞ 文字与卷面</text>
+  <text x="360" y="547" text-anchor="middle" font-size="13" fill="#22303f">所有项目、措施和效果必须真实，模板只负责组织表达</text>
+</svg>
+<figcaption>论文常见12类问题分类自查</figcaption></figure><p>### 本章可直接套用的应试清单</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 610" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="610" fill="#ffffff"/>
+  <text x="360" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f4e79">论文整体结构与“三问”映射</text>
+  <text x="115" y="151" text-anchor="middle" font-size="16" font-weight="bold" fill="#6b7a8a">试题三问</text>
+  <text x="482" y="53" text-anchor="middle" font-size="16" font-weight="bold" fill="#6b7a8a">可套用的论文骨架</text>
+
+  <rect x="280" y="68" width="405" height="72" rx="8" fill="#fdf0e6" stroke="#c05621" stroke-width="1.5"/>
+  <text x="302" y="98" font-size="18" font-weight="bold" fill="#c05621">摘要｜300～400 字</text>
+  <text x="302" y="125" font-size="14" fill="#22303f">背景功能＋本人角色＋重点措施＋效果改进</text>
+
+  <rect x="35" y="175" width="160" height="80" rx="8" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="115" y="207" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f4e79">问题 1｜项目</text>
+  <text x="115" y="234" text-anchor="middle" font-size="14" fill="#22303f">概要与本人工作</text>
+  <rect x="280" y="175" width="405" height="80" rx="8" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="302" y="207" font-size="18" font-weight="bold" fill="#1f4e79">正文① 项目概述</text>
+  <text x="302" y="234" font-size="14" fill="#22303f">背景、意义、规模、开发过程、本人任务</text>
+
+  <rect x="35" y="275" width="160" height="80" rx="8" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="115" y="307" text-anchor="middle" font-size="17" font-weight="bold" fill="#4a6130">问题 2｜理论</text>
+  <text x="115" y="334" text-anchor="middle" font-size="14" fill="#22303f">分类特点与适用性</text>
+  <rect x="280" y="275" width="405" height="80" rx="8" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.5"/>
+  <text x="302" y="307" font-size="18" font-weight="bold" fill="#4a6130">正文② 理论铺垫</text>
+  <text x="302" y="334" font-size="14" fill="#22303f">准确回应专业知识，为项目选型建立依据</text>
+
+  <rect x="35" y="375" width="160" height="100" rx="8" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="115" y="413" text-anchor="middle" font-size="17" font-weight="bold" fill="#c05621">问题 3｜应用</text>
+  <text x="115" y="442" text-anchor="middle" font-size="14" fill="#22303f">措施、效果</text>
+  <text x="115" y="463" text-anchor="middle" font-size="14" fill="#22303f">或选型原因</text>
+  <rect x="280" y="375" width="405" height="100" rx="8" fill="#fdf0e6" stroke="#c05621" stroke-width="1.5"/>
+  <text x="302" y="407" font-size="18" font-weight="bold" fill="#c05621">正文③ 实践主体｜2～3 个特色措施</text>
+  <text x="302" y="435" font-size="14" fill="#22303f">每项按“由来→问题→做法→效果”展开</text>
+  <text x="302" y="459" font-size="14" fill="#22303f">突出本人贡献，以真实项目细节和效果支撑</text>
+
+  <rect x="280" y="510" width="405" height="60" rx="8" fill="#eaf1f8" stroke="#6b7a8a" stroke-width="1.5"/>
+  <text x="302" y="537" font-size="17" font-weight="bold" fill="#1f4e79">结尾｜回扣论点＋不足与改进</text>
+  <text x="302" y="560" font-size="13" fill="#22303f">与摘要、开头一致，不引入新论点</text>
+
+  <g stroke="#1f4e79" stroke-width="1.5" fill="none">
+    <line x1="195" y1="215" x2="269" y2="215"/>
+    <line x1="195" y1="315" x2="269" y2="315"/>
+    <line x1="195" y1="425" x2="269" y2="425"/>
+    <line x1="482" y1="140" x2="482" y2="164"/>
+    <line x1="482" y1="475" x2="482" y2="499"/>
+  </g>
+  <g fill="#1f4e79">
+    <polygon points="277,215 269,210.5 269,219.5"/>
+    <polygon points="277,315 269,310.5 269,319.5"/>
+    <polygon points="277,425 269,420.5 269,429.5"/>
+    <polygon points="482,172 477.5,164 486.5,164"/>
+    <polygon points="482,507 477.5,499 486.5,499"/>
+  </g>
+  <text x="115" y="510" text-anchor="middle" font-size="14" font-weight="bold" fill="#4a6130">摘要统摄全文</text>
+  <text x="115" y="537" text-anchor="middle" font-size="13" fill="#6b7a8a">正文扩展摘要</text>
+  <text x="115" y="560" text-anchor="middle" font-size="13" fill="#6b7a8a">而非逐句拉长</text>
+  <text x="360" y="596" text-anchor="middle" font-size="14" fill="#c05621">审题后逐问映射，确保项目、理论、应用一个不缺</text>
+</svg>
+<figcaption>论文整体结构与三问映射</figcaption></figure><ul class="list"><li><b>整体框架</b>：摘要四要素 → 项目概述（背景、意义、规模、过程、角色）→ 理论铺垫（回应问题 2）→ 实践主体（2～3 个特色措施，回应问题 3）→ 结尾（呼应、不足与改进）。</li><li><b>临场自查 6 问</b>：①选题画圈填考号了吗？②摘要够 300 字且有实质内容吗？③三个问题逐一回应了吗？④项目具体且近 3 年吗？⑤正文约 2500 字、段落不超 8 行吗？⑥首尾一致、无错字、写完了吗？</li></ul></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>6</td><td>走题</td><td>按试题 3 个问题组织内容，而非按标题套文</td><td>同主题不同次考试侧重点不同，硬套最高危</td></tr><tr><td>10</td><td>深度与广度</td><td>选 2～3 个有特色措施深入展开</td><td>罗列七八个措施、每个蜻蜓点水是典型低分文</td></tr><tr><td>11</td><td>人称与语体</td><td>书面语言，用「我们」替代部分「我」</td><td>「以自我为中心」指突出本人贡献，不是满篇写我</td></tr><tr><td>5</td><td>三问结构</td><td>项目概要 → 理论知识 → 项目应用与效果/原因</td><td>问题 2 与问题 3 都要答，不可只写项目故事</td></tr></tbody></table></section><section class="sec" id="quiz-all"><h2 class="sec-title"><span class="no">全章</span>全章练习与参考答案</h2><div class="quiz"><p class="q"><b>1.</b> 系统架构设计师论文科目的考试时长与选题方式，正确的是（ ）。</p></div><div class="quiz"><p class="q"><b>2.</b> 关于论文摘要与正文的字数要求，下列说法正确的是（ ）。</p></div><div class="quiz"><p class="q"><b>3.</b> 某考生正文内容优秀，但摘要仅写了约 100 字。按教材所述规则，最可能的处理结果是（ ）。</p></div><div class="quiz"><p class="q"><b>4.</b> 按教材推荐的时间分配方案，「正文撰写」环节应安排（ ）。</p></div><div class="quiz"><p class="q"><b>5.</b> 关于「以不变应万变」的备考策略，下列理解正确的是（ ）。</p></div><div class="quiz"><p class="q"><b>6.</b> 论文试题通常要求依次论述三个方面，其标准结构是（ ）。</p></div><div class="quiz"><p class="q"><b>7.</b> 关于摘要与正文的写作顺序及二者关系，下列说法正确的是（ ）。</p></div><div class="quiz"><p class="q"><b>8.</b> 下列做法中，符合教材对论文正文写作要求的是（ ）。</p></div><details><summary>点开核对全章参考答案</summary><div class="ans"><p><b>1.</b> A。教材 20.1.2：论文考试下午 120 分钟，备选通常 4 题、任选 1 题作答。</p><p><b>2.</b> B。摘要 300～400 字、正文 2000～3000 字，教材建议正文最佳约 2500 字。</p><p><b>3.</b> C。摘要少于 120 字论文「给予不及格」；无摘要、过简或无实质内容对应扣 5～10 分。</p><p><b>4.</b> C。时间分配为选题 3、构思 12、摘要 15、正文 80、检查 10 分钟，合计 120 分钟。</p><p><b>5.</b> B。「不变」是代表性项目概要与所任角色，「万变」是共性论题，项目应近 3 年内完成。</p><p><b>6.</b> B。三问结构为「项目—理论—应用」，先概述项目与本人工作，再写专业知识，最后结合项目说明应用。</p><p><b>7.</b> C。顺序无固定法则，慢者先摘要以保完整；正文是摘要的扩展而非延伸，先正文有缺摘要风险。</p><p><b>8.</b> C。深度优先，选 2～3 个特色措施深入展开且段落不超 8 行；其余分别犯深度不够、口语化、条目堆砌问题。</p></div></details></section>
+  <footer>第 20 章 · 20.4 常见问题及解决办法 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="20.3论文写作方法精讲.html">20.3论文写作方法</a></footer>
+</div>
+</body>
+</html>

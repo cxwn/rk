@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5.2 需求工程 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#b45309;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#7c2d12 0%,#b45309 55%,#d97706 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 05 章 · 第 2 讲</div>
+    <h1>5.2 需求工程</h1>
+    <p class="sub">发展、内容、特点及五项主要活动 5.2；基本步骤；面谈、讨论会、问卷、观察、原型、头脑风暴 5.2.1；变更控制过程；CCB 职责和权益 5.2.2；内涵、作用、双向跟踪、跟踪矩阵 5.2.3</p>
+    <div class="tags"><span class="tag">考点精讲</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">5.2</span>需求工程</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><p><b>1. 需求层次与需求工程活动</b> ⭐【重点】 软件需求描述“系统必须满足什么”，包括功能需求和非功能需求。三个层次要会区分：</p><table class="tbl"><thead><tr><th>层次</th><th>含义</th><th>例子（图书借阅系统）</th></tr></thead><tbody><tr><td>业务需求</td><td>组织或客户的高层次目标</td><td>减少排队，提高图书周转率</td></tr><tr><td>用户需求</td><td>用户必须完成的任务或期望</td><td>读者能查询图书并预约</td></tr><tr><td>功能需求</td><td>开发人员必须实现的软件功能</td><td>系统提供按书名检索、预约登记功能</td></tr></tbody></table><p>非功能需求补充规定性能、质量属性、外部接口、标准规范和设计约束。例如“检索响应不超过 2 秒”不是新功能，而是性能要求。 需求工程覆盖体系结构设计前的活动，并贯穿生命周期：<b>需求获取 → 需求分析 → 形成需求规格 → 需求确认与验证 → 需求管理</b>。需求规格经评审批准形成<b>需求基线</b>，它是客户与开发者关于产品需求的约定，也是后续变更控制的基准。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 365" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="365" fill="#ffffff"/>
+  <text x="360" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f4e79">需求管理的四项主要活动</text>
+  <rect x="25" y="50" width="670" height="285" rx="10" fill="#f7fafc" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="360" y="80" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f4e79">围绕需求基线控制变化，并保持需求与工作成果可追踪</text>
+  <g text-anchor="middle">
+    <rect x="55" y="100" width="280" height="88" rx="7" fill="#fdf0e6" stroke="#c05621" stroke-width="1.5"/>
+    <text x="195" y="127" font-size="18" font-weight="bold" fill="#c05621">变更控制</text>
+    <text x="195" y="151" font-size="13" fill="#22303f">建议变更 · 分析影响 · 做出决策</text>
+    <text x="195" y="173" font-size="13" fill="#22303f">交流 · 合并 · 测量需求稳定性</text>
+    <rect x="385" y="100" width="280" height="88" rx="7" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+    <text x="525" y="127" font-size="18" font-weight="bold" fill="#1f4e79">版本控制</text>
+    <text x="525" y="151" font-size="13" fill="#22303f">确定需求文档版本</text>
+    <text x="525" y="173" font-size="13" fill="#22303f">确定单个需求的版本</text>
+    <rect x="55" y="216" width="280" height="88" rx="7" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+    <text x="195" y="243" font-size="18" font-weight="bold" fill="#1f4e79">需求跟踪</text>
+    <text x="195" y="267" font-size="13" fill="#22303f">定义需求之间的连接链</text>
+    <text x="195" y="289" font-size="13" fill="#22303f">定义需求与系统元素的连接链</text>
+    <rect x="385" y="216" width="280" height="88" rx="7" fill="#f3f6ee" stroke="#4a6130" stroke-width="1.5"/>
+    <text x="525" y="243" font-size="18" font-weight="bold" fill="#4a6130">需求状态跟踪</text>
+    <text x="525" y="267" font-size="13" fill="#22303f">定义需求状态</text>
+    <text x="525" y="289" font-size="13" fill="#22303f">跟踪每个需求的状态变化</text>
+  </g>
+  <text x="360" y="355" text-anchor="middle" font-size="13" fill="#6b7a8a">基线是经评审批准的需求约定，后续变更必须受控</text>
+</svg>
+<figcaption>需求管理的主要活动</figcaption></figure><p><b>2. 需求获取</b> 基本步骤为：开发高层业务模型 → 定义项目范围和高层需求 → 识别用户角色和用户代表 → 获取具体需求 → 确定业务工作流 → 整理与总结。需求陈述应说明<b>做什么，而不是怎样做</b>。</p><table class="tbl"><thead><tr><th>方法</th><th>最适合的场景</th><th>注意事项</th></tr></thead><tbody><tr><td>用户面谈</td><td>深入理解个别用户任务，是最常见有效的方法</td><td>会前准备，会后复查并文档化</td></tr><tr><td>专题讨论会</td><td>多方集中讨论、快速达成共识、解决冲突</td><td>需要主持人及用户、技术等代表</td></tr><tr><td>问卷调查</td><td>验证假设、收集统计倾向</td><td>不利于探索未知问题和追问模糊回答</td></tr><tr><td>现场观察</td><td>了解真实业务流程与细节</td><td>观察实际操作，而非只听转述</td></tr><tr><td>原型化方法</td><td>界面、报表等高度不确定需求</td><td>多轮反馈，避免原型无限演化</td></tr><tr><td>头脑风暴</td><td>新业务、高不确定性需求</td><td>鼓励发散设想，再收敛筛选</td></tr></tbody></table><p><b>3. 需求变更与 CCB</b> ⭐【重点】【易错】</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 285" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="285" fill="#ffffff"/>
+  <text x="360" y="32" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f4e79">需求变更管理过程</text>
+  <g text-anchor="middle">
+    <rect x="18" y="85" width="126" height="74" rx="7" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+    <text x="81" y="116" font-size="16" fill="#22303f">识别出问题</text><text x="81" y="140" font-size="13" fill="#6b7a8a">提出变更提议</text>
+    <rect x="160" y="85" width="126" height="74" rx="7" fill="#fdf0e6" stroke="#c05621" stroke-width="1.5"/>
+    <text x="223" y="112" font-size="16" fill="#c05621">问题分析</text><text x="223" y="137" font-size="16" fill="#c05621">变更描述</text>
+    <rect x="302" y="85" width="126" height="74" rx="7" fill="#fdf0e6" stroke="#c05621" stroke-width="1.5"/>
+    <text x="365" y="112" font-size="16" fill="#c05621">变更分析</text><text x="365" y="137" font-size="16" fill="#c05621">成本计算</text>
+    <rect x="444" y="85" width="126" height="74" rx="7" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+    <text x="507" y="116" font-size="16" fill="#22303f">变更实现</text><text x="507" y="140" font-size="13" fill="#6b7a8a">按影响范围执行</text>
+    <rect x="586" y="85" width="126" height="74" rx="7" fill="#f3f6ee" stroke="#4a6130" stroke-width="1.5"/>
+    <text x="649" y="116" font-size="16" fill="#4a6130">修改后的需求</text><text x="649" y="140" font-size="13" fill="#6b7a8a">更新基线及制品</text>
+  </g>
+  <g stroke="#1f4e79" stroke-width="1.5" fill="none">
+    <line x1="144" y1="122" x2="149" y2="122"/><line x1="286" y1="122" x2="291" y2="122"/>
+    <line x1="428" y1="122" x2="433" y2="122"/><line x1="570" y1="122" x2="575" y2="122"/>
+  </g>
+  <g fill="#1f4e79">
+    <polygon points="157,122 149,117.5 149,126.5"/>
+    <polygon points="299,122 291,117.5 291,126.5"/>
+    <polygon points="441,122 433,117.5 433,126.5"/>
+    <polygon points="583,122 575,117.5 575,126.5"/>
+  </g>
+  <text x="223" y="190" text-anchor="middle" font-size="13" fill="#c05621">检查有效性，明确提议</text>
+  <text x="365" y="211" text-anchor="middle" font-size="13" fill="#c05621">评估全部影响并决策</text>
+  <rect x="90" y="230" width="540" height="34" rx="6" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="360" y="252" text-anchor="middle" font-size="14" fill="#4a6130">变更控制是渠道和过滤器，不是为变更设置障碍</text>
+</svg>
+<figcaption>需求变更管理过程</figcaption></figure><p>变更成本不能只算“改代码”，还要算需求文档、设计、测试、进度及相关工作产品的联动成本。<b>CCB 是决策机构，不是作业机构</b>：负责评审并裁定接受哪些变更，通常不负责提出具体变更方案，也不直接实施变更。 未获批准的变更不得进入设计实现；原始变更请求不得从配置库删除或修改；已集成的需求变更必须能追溯到核准的变更请求。重要变更被接受后，可能需要重新协商交付期、人员、范围或质量折中。 <b>4. 需求追踪</b></p><table class="tbl"><thead><tr><th>方式</th><th>检查方向</th><th>能发现的问题</th></tr></thead><tbody><tr><td>正向跟踪</td><td>需求规格中的需求 → 设计、代码、测试等后继成果</td><td>需求是否漏实现、漏测试</td></tr><tr><td>逆向跟踪</td><td>设计、代码、测试用例 → 需求规格中的出处</td><td>是否做了无需求依据的多余功能</td></tr></tbody></table><p>二者合称<b>双向跟踪</b>；需求跟踪矩阵保存需求与后继工作成果的对应关系。其目的不是“多填一张表”，而是维持“需求—设计—编程—测试”一致性并支持变更影响分析。</p></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>9</td><td>需求追踪</td><td>正向查漏实现，逆向查无依据成果</td><td>双向追踪需要维护跟踪矩阵</td></tr><tr><td>8</td><td>需求基线与 CCB</td><td>基线是变更基准；CCB 负责裁定</td><td>CCB 不是实施小组，未批准不开发</td></tr><tr><td>1</td><td>软件危机</td><td>进度、成本、期望、质量、维护、文档六类问题</td><td>软件危机不是单纯“程序员技术差”</td></tr><tr><td>2</td><td>瀑布与原型</td><td>瀑布适合稳定需求；原型用于澄清不确定需求</td><td>抛弃型与演化型原型的结局不同</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>1.</b> 某项目需求大体明确，但关键技术方案存在很大不确定性，管理者希望每一轮都专门识别和处置风险。最适宜的软件过程模型是：</p></div><div class="quiz"><p class="q"><b>4.</b> 某组织已建立统一的软件开发标准流程，并要求各项目按裁剪规则使用，同时持续沉淀组织过程资产。其 CMMI 成熟度至少达到：</p></div><div class="quiz"><p class="q"><b>6.</b> 测试人员检查每个测试用例是否都能在需求规格说明书中找到依据，这属于：</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>1.</b> <b>B</b>。螺旋模型每圈都包含风险分析，适合大型、高风险和技术不确定性强的项目。</p><p><b>4.</b> <b>C</b>。已定义级的标志是组织级标准过程制度化并积累过程资产，已管理级主要管单个项目。</p><p><b>6.</b> <b>B</b>。由测试、代码或设计成果反查需求出处是逆向跟踪，可发现无需求依据的多余工作。</p></div></details></section>
+  <footer>第 05 章 · 5.2 需求工程 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="5.1软件工程与过程模型精讲.html">5.1软件工程与过程模型</a>　下一讲：<a href="5.3系统分析与设计精讲.html">5.3系统分析与设计</a></footer>
+</div>
+</body>
+</html>

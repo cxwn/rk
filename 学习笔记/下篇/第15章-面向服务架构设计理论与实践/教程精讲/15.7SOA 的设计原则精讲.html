@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>15.7 SOA 的设计原则 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#6d28d9;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#3b0764 0%,#6d28d9 55%,#8b5cf6 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 15 章 · 第 7 讲</div>
+    <h1>15.7 SOA 的设计原则</h1>
+    <p class="sub">SOA 的设计原则 15.7（八项原则）、15.5（标准要求）</p>
+    <div class="tags"><span class="tag">⭐ 重点</span><span class="tag">高频考点</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">15.7</span>SOA 的设计原则</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><table class="tbl"><thead><tr><th>原则</th><th>必须理解的含义</th><th>设计提醒</th></tr></thead><tbody><tr><td>无状态</td><td>请求不依赖提供者保存的前次调用状态</td><td>请求消息带齐本次处理所需信息</td></tr><tr><td>单一实例</td><td>同一功能避免重复建设</td><td>不是限制系统只能部署一个运行副本</td></tr><tr><td>明确定义的接口</td><td>WSDL 划清公共接口与私有实现，Schema 定义消息，WS-Policy 描述规约</td><td>接口发布后应长期稳定，不暴露私有数据</td></tr><tr><td>自包含和模块化</td><td>服务独立部署、版本控制、自我管理和恢复</td><td>封装稳定、重复出现的业务活动</td></tr><tr><td>粗粒度</td><td>一次消息完成较完整业务，交互频次较低</td><td>不是绝对越粗越好，要控制边界与数量</td></tr><tr><td>松耦合</td><td>位置、实现技术、当前状态和私有数据对调用者透明</td><td>依赖契约而非内部实现</td></tr><tr><td>重用能力</td><td>服务可被多个流程和消费者复用</td><td>复用要靠通用边界与标准契约</td></tr><tr><td>互操作、兼容和策略声明</td><td>明确安全、费用、服务级别等技术与业务语义</td><td>用 WS-Policy 声明期望、约束和行为</td></tr></tbody></table><div class="card mnemonic"><p><span class="tagline">助记</span>　「无单明自粗，松重互策略」——无状态、单一实例、明确接口、自包含、粗粒度、松耦合、重用、互操作与策略。</p></div></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>14</td><td>无状态</td><td>请求带齐处理信息，不依赖前次调用上下文</td><td>无状态不等于没有数据库或业务状态</td></tr><tr><td>13</td><td>服务粒度</td><td>外部推荐粗粒度，内部可细粒度，用 BPEL 组合</td><td>不是越粗或越细越好，接口操作要语义相关</td></tr><tr><td>2</td><td>BPEL</td><td>组合、编排、协调多个 Web 服务形成复合服务</td><td>WSDL 描述服务，BPEL 编排流程，职责不同</td></tr><tr><td>4</td><td>参考架构</td><td>业务逻辑、控制、连接、创新优化、开发、IT 服务管理六类</td><td>ESB 属于连接服务，不是全部参考架构</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>11.</b> 某团队通过盘点已有系统功能目录，找出多个系统重复实现且可复用的模块并包装成服务。这种服务建模方法是（ ）。</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>11.</b> <b>C</b>。自底向上分析从遗留资产中发现重复、可复用功能并验证服务实现可行性。</p></div></details></section>
+  <footer>第 15 章 · 15.7 SOA 的设计原则 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="15.6SOA 的作用精讲.html">15.6SOA 的作用</a>　下一讲：<a href="15.8SOA 的设计模式精讲.html">15.8SOA 的设计模式</a></footer>
+</div>
+</body>
+</html>

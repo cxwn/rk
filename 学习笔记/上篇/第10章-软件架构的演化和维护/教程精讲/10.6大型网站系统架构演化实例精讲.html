@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10.6 大型网站系统架构演化实例 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#b91c1c;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#7f1d1d 0%,#b91c1c 55%,#ef4444 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 10 章 · 第 6 讲</div>
+    <h1>10.6 大型网站系统架构演化实例</h1>
+    <p class="sub">大型网站架构的 10 个演化阶段 10.6.1～10.6.10</p>
+    <div class="tags"><span class="tag">考点精讲</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">10.6</span>大型网站系统架构演化实例</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><p>⭐【高频考点】十阶段的主线是<b>瓶颈驱动演化</b>，不是任何网站必须机械照搬的固定路线。</p><table class="tbl"><thead><tr><th>阶段</th><th>主要瓶颈</th><th>核心演化手段与结果</th></tr></thead><tbody><tr><td>1 单体架构</td><td>初期访问量小</td><td>应用、数据库、文件同机，简单但资源互相争用</td></tr><tr><td>2 垂直架构</td><td>单机性能与存储不足</td><td>应用、文件、数据库分服务器，按角色配置硬件</td></tr><tr><td>3 缓存</td><td>数据库访问压力大</td><td>本地缓存＋远程分布式缓存，利用“80% 访问集中于 20% 数据”</td></tr><tr><td>4 服务集群</td><td>单应用服务器连接与处理能力有限</td><td>负载均衡＋应用服务器集群，提高并发与可伸缩性</td></tr><tr><td>5 数据库读写分离</td><td>缓存未命中读及全部写仍压数据库</td><td>写主库、读从库、主从复制，数据访问模块屏蔽差异</td></tr><tr><td>6 反向代理和 CDN</td><td>地域网络差异、响应慢</td><td>二者均靠缓存尽早返回数据，加速并减轻后端压力</td></tr><tr><td>7 分布式文件与数据库</td><td>单库、单文件系统到极限</td><td>文件和数据分布式；数据库拆分是最后手段，优先业务分库</td></tr><tr><td>8 NoSQL 和搜索引擎</td><td>存储与检索需求复杂</td><td>引入可伸缩的非关系存储和检索，统一数据访问模块管理多源</td></tr><tr><td>9 业务拆分</td><td>业务场景复杂</td><td>按产品线拆应用、独立部署，以链接、消息队列或共享存储关联</td></tr><tr><td>10 分布式服务</td><td>应用与存储连接过多、公共业务重复</td><td>抽取共用业务独立部署，应用专注界面并远程调用服务</td></tr></tbody></table><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 500" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f4e79">大型网站演化：第 1～5 阶段</text>
+  <rect x="25" y="55" width="145" height="66" rx="6" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="97" y="84" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f4e79">1 单体架构</text>
+  <text x="97" y="106" text-anchor="middle" font-size="12" fill="#6b7a8a">小型网站起步</text>
+  <line x1="170" y1="88" x2="184" y2="88" stroke="#1f4e79" stroke-width="1.4" fill="none"/>
+  <polygon points="192,88 184,83.5 184,92.5" fill="#1f4e79"/>
+  <rect x="195" y="55" width="190" height="66" rx="6" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="290" y="84" text-anchor="middle" font-size="14" fill="#22303f">初期访问量小</text>
+  <text x="290" y="106" text-anchor="middle" font-size="12" fill="#6b7a8a">单机即可支撑</text>
+  <line x1="385" y1="88" x2="399" y2="88" stroke="#c05621" stroke-width="1.4" fill="none"/>
+  <polygon points="407,88 399,83.5 399,92.5" fill="#c05621"/>
+  <rect x="410" y="55" width="285" height="66" rx="6" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="552" y="84" text-anchor="middle" font-size="14" font-weight="bold" fill="#4a6130">应用、数据库、文件同机</text>
+  <text x="552" y="106" text-anchor="middle" font-size="12" fill="#6b7a8a">结构简单，资源共享</text>
+  <rect x="25" y="140" width="145" height="66" rx="6" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="97" y="169" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f4e79">2 垂直架构</text>
+  <text x="97" y="191" text-anchor="middle" font-size="12" fill="#6b7a8a">应用与数据分离</text>
+  <line x1="170" y1="173" x2="184" y2="173" stroke="#1f4e79" stroke-width="1.4" fill="none"/>
+  <polygon points="192,173 184,168.5 184,177.5" fill="#1f4e79"/>
+  <rect x="195" y="140" width="190" height="66" rx="6" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="290" y="169" text-anchor="middle" font-size="14" fill="#22303f">单机性能下降</text>
+  <text x="290" y="191" text-anchor="middle" font-size="12" fill="#6b7a8a">存储空间不足</text>
+  <line x1="385" y1="173" x2="399" y2="173" stroke="#c05621" stroke-width="1.4" fill="none"/>
+  <polygon points="407,173 399,168.5 399,177.5" fill="#c05621"/>
+  <rect x="410" y="140" width="285" height="66" rx="6" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="552" y="169" text-anchor="middle" font-size="14" font-weight="bold" fill="#4a6130">应用 / 文件 / 数据库分机</text>
+  <text x="552" y="191" text-anchor="middle" font-size="12" fill="#6b7a8a">按角色配置处理器、内存与硬盘</text>
+  <rect x="25" y="225" width="145" height="66" rx="6" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="97" y="254" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f4e79">3 使用缓存</text>
+  <text x="97" y="276" text-anchor="middle" font-size="12" fill="#6b7a8a">热点数据入内存</text>
+  <line x1="170" y1="258" x2="184" y2="258" stroke="#1f4e79" stroke-width="1.4" fill="none"/>
+  <polygon points="192,258 184,253.5 184,262.5" fill="#1f4e79"/>
+  <rect x="195" y="225" width="190" height="66" rx="6" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="290" y="254" text-anchor="middle" font-size="14" fill="#22303f">数据库访问压力大</text>
+  <text x="290" y="276" text-anchor="middle" font-size="12" fill="#6b7a8a">热点数据被反复读取</text>
+  <line x1="385" y1="258" x2="399" y2="258" stroke="#c05621" stroke-width="1.4" fill="none"/>
+  <polygon points="407,258 399,253.5 399,262.5" fill="#c05621"/>
+  <rect x="410" y="225" width="285" height="66" rx="6" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="552" y="254" text-anchor="middle" font-size="14" font-weight="bold" fill="#4a6130">本地缓存＋远程分布式缓存</text>
+  <text x="552" y="276" text-anchor="middle" font-size="12" fill="#6b7a8a">降低数据库读取与写入压力</text>
+  <rect x="25" y="310" width="145" height="66" rx="6" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="97" y="339" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f4e79">4 服务集群</text>
+  <text x="97" y="361" text-anchor="middle" font-size="12" fill="#6b7a8a">提升并发能力</text>
+  <line x1="170" y1="343" x2="184" y2="343" stroke="#1f4e79" stroke-width="1.4" fill="none"/>
+  <polygon points="192,343 184,338.5 184,347.5" fill="#1f4e79"/>
+  <rect x="195" y="310" width="190" height="66" rx="6" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="290" y="339" text-anchor="middle" font-size="14" fill="#22303f">单应用服务器到极限</text>
+  <text x="290" y="361" text-anchor="middle" font-size="12" fill="#6b7a8a">高峰期连接数有限</text>
+  <line x1="385" y1="343" x2="399" y2="343" stroke="#c05621" stroke-width="1.4" fill="none"/>
+  <polygon points="407,343 399,338.5 399,347.5" fill="#c05621"/>
+  <rect x="410" y="310" width="285" height="66" rx="6" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="552" y="339" text-anchor="middle" font-size="14" font-weight="bold" fill="#4a6130">负载均衡＋应用服务器集群</text>
+  <text x="552" y="361" text-anchor="middle" font-size="12" fill="#6b7a8a">加机器分担压力，实现可伸缩</text>
+  <rect x="25" y="395" width="145" height="66" rx="6" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="97" y="424" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f4e79">5 读写分离</text>
+  <text x="97" y="446" text-anchor="middle" font-size="12" fill="#6b7a8a">数据库主从复制</text>
+  <line x1="170" y1="428" x2="184" y2="428" stroke="#1f4e79" stroke-width="1.4" fill="none"/>
+  <polygon points="192,428 184,423.5 184,432.5" fill="#1f4e79"/>
+  <rect x="195" y="395" width="190" height="66" rx="6" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="290" y="424" text-anchor="middle" font-size="14" fill="#22303f">未命中读与全部写</text>
+  <text x="290" y="446" text-anchor="middle" font-size="12" fill="#6b7a8a">仍使数据库成为瓶颈</text>
+  <line x1="385" y1="428" x2="399" y2="428" stroke="#c05621" stroke-width="1.4" fill="none"/>
+  <polygon points="407,428 399,423.5 399,432.5" fill="#c05621"/>
+  <rect x="410" y="395" width="285" height="66" rx="6" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="552" y="424" text-anchor="middle" font-size="14" font-weight="bold" fill="#4a6130">写主库、读从库、主从复制</text>
+  <text x="552" y="446" text-anchor="middle" font-size="12" fill="#6b7a8a">数据访问模块对应用屏蔽差异</text>
+  <text x="360" y="486" text-anchor="middle" font-size="13" fill="#6b7a8a">演化动因：从单机资源不足，逐步转向数据库与并发瓶颈</text>
+</svg>
+<figcaption>图10-13 大型网站演化第1～5阶段</figcaption></figure><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 500" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f4e79">大型网站演化：第 6～10 阶段</text>
+  <rect x="25" y="55" width="145" height="66" rx="6" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="97" y="81" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f4e79">6 CDN 与</text>
+  <text x="97" y="103" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f4e79">反向代理</text>
+  <line x1="170" y1="88" x2="184" y2="88" stroke="#1f4e79" stroke-width="1.4" fill="none"/>
+  <polygon points="192,88 184,83.5 184,92.5" fill="#1f4e79"/>
+  <rect x="195" y="55" width="190" height="66" rx="6" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="290" y="84" text-anchor="middle" font-size="14" fill="#22303f">地域网络环境复杂</text>
+  <text x="290" y="106" text-anchor="middle" font-size="12" fill="#6b7a8a">访问延迟导致用户流失</text>
+  <line x1="385" y1="88" x2="399" y2="88" stroke="#c05621" stroke-width="1.4" fill="none"/>
+  <polygon points="407,88 399,83.5 399,92.5" fill="#c05621"/>
+  <rect x="410" y="55" width="285" height="66" rx="6" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="552" y="84" text-anchor="middle" font-size="14" font-weight="bold" fill="#4a6130">CDN 就近缓存＋中心入口缓存</text>
+  <text x="552" y="106" text-anchor="middle" font-size="12" fill="#6b7a8a">尽早返回数据，减轻后端压力</text>
+  <rect x="25" y="140" width="145" height="66" rx="6" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="97" y="166" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f4e79">7 分布式文件</text>
+  <text x="97" y="188" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f4e79">与数据库</text>
+  <line x1="170" y1="173" x2="184" y2="173" stroke="#1f4e79" stroke-width="1.4" fill="none"/>
+  <polygon points="192,173 184,168.5 184,177.5" fill="#1f4e79"/>
+  <rect x="195" y="140" width="190" height="66" rx="6" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="290" y="169" text-anchor="middle" font-size="14" fill="#22303f">单库、单文件系统</text>
+  <text x="290" y="191" text-anchor="middle" font-size="12" fill="#6b7a8a">仍无法满足持续增长</text>
+  <line x1="385" y1="173" x2="399" y2="173" stroke="#c05621" stroke-width="1.4" fill="none"/>
+  <polygon points="407,173 399,168.5 399,177.5" fill="#c05621"/>
+  <rect x="410" y="140" width="285" height="66" rx="6" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="552" y="169" text-anchor="middle" font-size="14" font-weight="bold" fill="#4a6130">文件与数据库分布式</text>
+  <text x="552" y="191" text-anchor="middle" font-size="12" fill="#6b7a8a">优先业务分库，拆库是最后手段</text>
+  <rect x="25" y="225" width="145" height="66" rx="6" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="97" y="251" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f4e79">8 NoSQL 与</text>
+  <text x="97" y="273" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f4e79">搜索引擎</text>
+  <line x1="170" y1="258" x2="184" y2="258" stroke="#1f4e79" stroke-width="1.4" fill="none"/>
+  <polygon points="192,258 184,253.5 184,262.5" fill="#1f4e79"/>
+  <rect x="195" y="225" width="190" height="66" rx="6" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="290" y="254" text-anchor="middle" font-size="14" fill="#22303f">存储与检索需求</text>
+  <text x="290" y="276" text-anchor="middle" font-size="12" fill="#6b7a8a">随业务变得越来越复杂</text>
+  <line x1="385" y1="258" x2="399" y2="258" stroke="#c05621" stroke-width="1.4" fill="none"/>
+  <polygon points="407,258 399,253.5 399,262.5" fill="#c05621"/>
+  <rect x="410" y="225" width="285" height="66" rx="6" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="552" y="254" text-anchor="middle" font-size="14" font-weight="bold" fill="#4a6130">非关系存储＋专业检索</text>
+  <text x="552" y="276" text-anchor="middle" font-size="12" fill="#6b7a8a">统一数据访问模块管理多数据源</text>
+  <rect x="25" y="310" width="145" height="66" rx="6" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="97" y="339" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f4e79">9 业务拆分</text>
+  <text x="97" y="361" text-anchor="middle" font-size="12" fill="#6b7a8a">按产品线分而治之</text>
+  <line x1="170" y1="343" x2="184" y2="343" stroke="#1f4e79" stroke-width="1.4" fill="none"/>
+  <polygon points="192,343 184,338.5 184,347.5" fill="#1f4e79"/>
+  <rect x="195" y="310" width="190" height="66" rx="6" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="290" y="339" text-anchor="middle" font-size="14" fill="#22303f">业务场景日益复杂</text>
+  <text x="290" y="361" text-anchor="middle" font-size="12" fill="#6b7a8a">单一应用难维护</text>
+  <line x1="385" y1="343" x2="399" y2="343" stroke="#c05621" stroke-width="1.4" fill="none"/>
+  <polygon points="407,343 399,338.5 399,347.5" fill="#c05621"/>
+  <rect x="410" y="310" width="285" height="66" rx="6" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="552" y="339" text-anchor="middle" font-size="14" font-weight="bold" fill="#4a6130">应用按产品线拆分独立部署</text>
+  <text x="552" y="361" text-anchor="middle" font-size="12" fill="#6b7a8a">链接、消息队列或共享存储关联</text>
+  <rect x="25" y="395" width="145" height="66" rx="6" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="97" y="424" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f4e79">10 分布式服务</text>
+  <text x="97" y="446" text-anchor="middle" font-size="12" fill="#6b7a8a">公共业务服务化</text>
+  <line x1="170" y1="428" x2="184" y2="428" stroke="#1f4e79" stroke-width="1.4" fill="none"/>
+  <polygon points="192,428 184,423.5 184,432.5" fill="#1f4e79"/>
+  <rect x="195" y="395" width="190" height="66" rx="6" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="290" y="424" text-anchor="middle" font-size="14" fill="#22303f">连接数随规模平方增长</text>
+  <text x="290" y="446" text-anchor="middle" font-size="12" fill="#6b7a8a">公共业务重复且部署困难</text>
+  <line x1="385" y1="428" x2="399" y2="428" stroke="#c05621" stroke-width="1.4" fill="none"/>
+  <polygon points="407,428 399,423.5 399,432.5" fill="#c05621"/>
+  <rect x="410" y="395" width="285" height="66" rx="6" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="552" y="424" text-anchor="middle" font-size="14" font-weight="bold" fill="#4a6130">共用业务抽取并独立部署</text>
+  <text x="552" y="446" text-anchor="middle" font-size="12" fill="#6b7a8a">应用专注界面，远程调用服务</text>
+  <text x="360" y="486" text-anchor="middle" font-size="13" fill="#6b7a8a">演化动因：从响应与数据瓶颈，逐步转向业务复杂度与连接复杂度</text>
+</svg>
+<figcaption>图10-14 大型网站演化第6～10阶段</figcaption></figure><table class="tbl"><thead><tr><th>易混技术</th><th>部署位置与特点</th></tr></thead><tbody><tr><td>本地缓存</td><td>应用服务器内，速度快但容量有限，并与应用争内存</td></tr><tr><td>远程分布式缓存</td><td>独立缓存服务器集群，容量可扩展，需网络访问</td></tr><tr><td>CDN</td><td>网络提供商机房，用户就近获取缓存数据</td></tr><tr><td>反向代理</td><td>网站中心机房，请求先到达代理，命中缓存就直接返回</td></tr></tbody></table></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>16</td><td>网站演化</td><td>缓存→集群→读写分离→CDN/代理→分布式→业务与服务拆分</td><td>CDN 在网络商机房，反向代理在中心机房</td></tr><tr><td>11</td><td>DSA/DR</td><td>DSA 修改自身架构；DR 修改部署后配置</td><td>二者是不同侧面，不是严格互斥分类</td></tr><tr><td>2</td><td>架构三要素</td><td>组件、连接件、约束</td><td>约束不是连接件本身</td></tr><tr><td>3</td><td>对象演化</td><td>影响动态行为的对象操作是 AO、DO</td><td>接口等自身属性变化不直接列为对象动态行为演化</td></tr></tbody></table></section>
+  <footer>第 10 章 · 10.6 大型网站系统架构演化实例 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="10.5软件架构演化评估方法精讲.html">10.5软件架构演化评估方法</a>　下一讲：<a href="10.7软件架构维护精讲.html">10.7软件架构维护</a></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2.8 系统工程 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#0369a1;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#0c4a6e 0%,#0369a1 55%,#0891b2 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 02 章 · 第 7 讲</div>
+    <h1>2.8 系统工程</h1>
+    <p class="sub">系统工程基本概念；系统工程方法（**霍尔三维结构、切克兰德方法、并行工程方法、综合集成法、WSR 系统方法**）；系统工程全生命周期七阶段（探索研究、概念、开发、生产、使用、保障、退役）；采用方法（计划驱动、渐进迭代式、精益、敏捷）；**MBSE 基本概念与三大支柱（建模语言、建模工具、建模思路）** 2.8</p>
+    <div class="tags"><span class="tag">⭐ 重点</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">2.8</span>系统工程</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><h4>1. 基本概念</h4><p><b>系统工程是一种组织管理技术</b>：把研究对象看作由很多相互联系、相互制约的组成部分构成的总体，运用运筹学理论方法及电子计算机技术，对各组成部分进行分析、预测和评价，最后综合使系统达到最优。产生于第二次世界大战期间，<b>1960 年美国阿波罗登月计划成功运用系统工程</b>，此后获迅速发展。 <b>系统（ISO/IEC 15288:2008）</b>是人造的、被创建用于在定义明确的环境中提供产品或服务的组合，系统元素包括硬件、软件、数据、人员、流程、设施、材料等；<b>系统是由交互的元素组织起来的组合，用以实现一个或多个特定目的</b>。<b>系统之系统（SoS）</b>指系统元素本身也是系统的情况（如 GPS 既是飞机机载导航系统的组成，也是汽车导航系统的组成），部件系统互操作能产生单个系统无法单独达成的结果。 钱学森（1978）：系统工程是<b>组织管理「系统」的规划、研究、设计、制造、试验和使用的科学方法，是一种对所有「系统」都具有普遍意义的科学方法</b>。INCOSE：系统工程是<b>一种使系统能够成功实现的跨学科的方法和手段</b>，专注开发周期<b>早期</b>定义客户需求与功能并文件化，再考虑运行、成本、进度、性能、培训、保障、制造和退出等完整问题。核心特征：<b>跨学科、技术和整体性（系统思维）</b>——分析和设计与其部分截然不同的整体，全面看问题并把社会方面与技术方面联系起来。</p><h4>2. 系统工程方法 ⭐【高频考点】</h4><p>系统工程方法的特点是<b>整体性、综合性、协调性、科学性和实践性</b>，包括整体观念、综合观念、科学观念和创新观念。 <b>① 霍尔三维结构（硬系统方法论 HSM）</b>：美国系统工程专家<b>霍尔（A.D.Hall）1969 年</b>提出，将系统工程活动分为前后衔接的 <b>7 个时间阶段和 7 个逻辑步骤</b>，加上所需专业知识技能，形成<b>时间维、逻辑维、知识维</b>三维结构 ⭐【必背】：</p><table class="tbl"><thead><tr><th>维度</th><th>内容</th></tr></thead><tbody><tr><td>时间维</td><td><b>规划、拟订方案、研制、生产、安装、运行、更新</b> 7 个时间阶段</td></tr><tr><td>逻辑维</td><td><b>明确问题、确定目标、系统综合、系统分析、优化、决策、实施</b> 7 个逻辑步骤</td></tr><tr><td>知识维</td><td>工程、医学、建筑、商业、法律、管理、社会科学、艺术等各种专业知识和技能</td></tr></tbody></table><p>霍尔三维结构集中体现系统工程方法的<b>系统化、综合化、最优化、程序化和标准化</b>特点，为解决大型复杂系统的规划、组织、管理提供统一思想方法。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 450" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="26" font-size="14" font-weight="bold" fill="#1f4e79" text-anchor="middle">霍尔三维结构（A.D.Hall，1969，硬系统方法论 HSM）</text>
+  <!-- 时间×逻辑平面（虚线参考面） -->
+  <rect x="180" y="50" width="440" height="250" fill="none" stroke="#d5dde5" stroke-width="1" stroke-dasharray="4,3"/>
+  <!-- 时间维（横轴） -->
+  <line x1="180" y1="300" x2="648" y2="300" stroke="#1f4e79" stroke-width="1.8"/>
+  <polygon points="660,300 648,295 648,305" fill="#1f4e79"/>
+  <text x="664" y="290" font-size="13" font-weight="bold" fill="#1f4e79">时间维</text>
+  <g font-size="10" fill="#22303f">
+    <text x="210" y="322" text-anchor="middle">规划</text>
+    <text x="272" y="322" text-anchor="middle">拟订方案</text>
+    <text x="334" y="322" text-anchor="middle">研制</text>
+    <text x="396" y="322" text-anchor="middle">生产</text>
+    <text x="458" y="322" text-anchor="middle">安装</text>
+    <text x="520" y="322" text-anchor="middle">运行</text>
+    <text x="582" y="322" text-anchor="middle">更新</text>
+  </g>
+  <g fill="#1f4e79">
+    <circle cx="210" cy="300" r="3.5"/>
+    <circle cx="272" cy="300" r="3.5"/>
+    <circle cx="334" cy="300" r="3.5"/>
+    <circle cx="396" cy="300" r="3.5"/>
+    <circle cx="458" cy="300" r="3.5"/>
+    <circle cx="520" cy="300" r="3.5"/>
+    <circle cx="582" cy="300" r="3.5"/>
+  </g>
+  <!-- 逻辑维（纵轴） -->
+  <line x1="180" y1="300" x2="180" y2="52" stroke="#c05621" stroke-width="1.8"/>
+  <polygon points="180,40 175,52 185,52" fill="#c05621"/>
+  <text x="130" y="60" font-size="13" font-weight="bold" fill="#c05621" text-anchor="middle">逻辑维</text>
+  <g font-size="10" fill="#22303f">
+    <text x="196" y="290">明确问题</text>
+    <text x="196" y="255">确定目标</text>
+    <text x="196" y="220">系统综合</text>
+    <text x="196" y="185">系统分析</text>
+    <text x="196" y="150">优化</text>
+    <text x="196" y="115">决策</text>
+    <text x="196" y="80">实施</text>
+  </g>
+  <g fill="#c05621">
+    <circle cx="180" cy="286" r="3.5"/>
+    <circle cx="180" cy="251" r="3.5"/>
+    <circle cx="180" cy="216" r="3.5"/>
+    <circle cx="180" cy="181" r="3.5"/>
+    <circle cx="180" cy="146" r="3.5"/>
+    <circle cx="180" cy="111" r="3.5"/>
+    <circle cx="180" cy="76" r="3.5"/>
+  </g>
+  <!-- 知识维（斜轴） -->
+  <line x1="180" y1="300" x2="52" y2="390" stroke="#8aa15c" stroke-width="1.8"/>
+  <polygon points="42,396 53,389 50,380" fill="#8aa15c"/>
+  <text x="120" y="418" font-size="13" font-weight="bold" fill="#4a6130" text-anchor="middle">知识维</text>
+  <text x="330" y="418" font-size="11" fill="#22303f" text-anchor="middle">工程、医学、建筑、商业、法律、管理、社会科学、艺术等</text>
+  <text x="420" y="350" font-size="11" fill="#6b7a8a" text-anchor="middle">7 个时间阶段 × 7 个逻辑步骤 × 专业知识技能</text>
+  <text x="420" y="372" font-size="11" fill="#6b7a8a" text-anchor="middle">体现系统化、综合化、最优化、程序化、标准化</text>
+</svg>
+<figcaption>霍尔三维结构</figcaption></figure><p><b>② 切克兰德方法（软系统方法论）</b>：英国 <b>P.切克兰德 20 世纪 80 年代中前期</b>提出。社会经济系统的问题难以事先确定需求、难以定量分析，<b>核心不是「最优化」而是「比较」与「探寻」</b>——从模型和现状的比较中学习改善现状的途径，含有组织讨论、听取各方意见的意思，更好反映人的因素。工作过程 7 步：<b>认识问题 → 根底定义 → 建立概念模型 → 比较及探寻 → 选择 → 设计与实施 → 评估与反馈</b>。 <b>③ 并行工程（Concurrent Engineering）</b>：对产品及其相关过程（制造和支持过程）进行<b>并行、集成化处理</b>的系统方法，要求设计开始即考虑<b>产品生命周期全过程</b>（质量、成本、用户要求及工艺与服务质量）。<b>目标是提高质量、降低成本、缩短产品开发周期和上市时间</b>；做法是<b>产品开发初期组织多职能协同项目组</b>，使问题在开发早期解决、避免返工；强调设计开发期间结合概念/结构/工艺设计与最终需求、项目小组随时或定期反馈协调、依据信息系统工具（如 CIM）辅助并行化。 <b>④ 综合集成法</b>：<b>钱学森等 1990 年初提出「从定性到定量的综合集成法」</b>，用于处理<b>开放的复杂巨系统</b>（子系统种类很多且有层次结构、关联复杂且开放），区别于培根式还原论。系统分类：简单系统 → 巨系统（子系统成千上万）→ 简单巨系统（种类不多、关联简单，如激光系统）→ <b>开放的复杂巨系统</b>。开放复杂巨系统性质：<b>开放性、复杂性、进化与涌现性、层次性、巨量性</b>。1992 年钱学森又提出<b>综合集成研讨厅体系</b>：将<b>专家群体、数据和各种信息与计算机网络</b>有机结合。主要特点：定性与定量结合贯穿全过程、科学理论与经验知识结合、多学科综合、宏观与微观统一、<b>必须有大型计算机系统支持</b>。 <b>⑤ WSR 系统方法</b>：<b>物理（Wuli）- 事理（Shili）- 人理（Renli）方法论</b>，<b>顾基发教授和朱志昌博士 1994 年</b>在英国 HULL 大学提出，属定性与定量综合集成的东方系统思想。实践准则是「<b>懂物理、明事理、通人理</b>」。一般工作过程 7 步：<b>理解意图、制定目标、调查分析、构造策略、选择方案、协调关系、实现构想</b>；<b>协调关系始终贯穿整个过程</b>（协调每一步物理事理人理、意图目标现实策略方案构想、投入产出成效的关系）。物理主要用自然科学方法，事理主要用运筹学、系统工程、管理科学、控制论及软计算、特尔斐法、层次分析法等，人理可细分为关系、感情、习惯、知识、利益、和解与管理等。</p><h4>3. 系统工程的生命周期 ⭐【高频考点】</h4><p>ISO/IEC 15288:2008 定义生命周期的目的是<b>以有序高效的方式建立满足利益攸关者需求的框架</b>，通过定义阶段并决策是否就绪进入下一阶段实现；<b>跳过阶段和决策会大幅增加成本与进度风险</b>；系统工程的任务通常集中在初期，但生产运行后仍需修改，故系统工程贯穿所有生命周期阶段。 七个一般生命周期阶段 ⭐【必背，注意与霍尔时间维区分】：</p><table class="tbl"><thead><tr><th>阶段</th><th>目的</th><th>要点</th></tr></thead><tbody><tr><td>探索性研究阶段</td><td><b>识别利益攸关者需求，探索创意和技术</b></td><td>大量创造性系统工程在此完成，可引入概念阶段</td></tr><tr><td>概念阶段</td><td><b>细化需求，探索可行概念，提出有望实现的解决方案</b></td><td>需求识别、明确并文档化（无探索阶段时在此完成）；退出计划也在此阶段定义</td></tr><tr><td>开发阶段</td><td><b>细化系统需求，创建解决方案描述，构建系统，验证并确认</b></td><td>含详细计划与 V&amp;V 活动，可自主选择开发模型，不限于瀑布</td></tr><tr><td>生产阶段</td><td><b>生产系统并进行检验和验证</b></td><td>可能为降本或提升能力更改产品，需重新验证与系统工程评估</td></tr><tr><td>使用阶段</td><td><b>运行系统以满足用户需求</b></td><td>在预期环境交付服务，可有计划升级（运行流程）</td></tr><tr><td>保障阶段</td><td><b>提供持续的系统能力</b></td><td>服务、维护使系统持续运行，可延寿降本（维护流程）</td></tr><tr><td>退役阶段</td><td><b>存储、归档或退出系统</b></td><td>确保退出需求满足；许多国家强制创建者负责生命终止退出</td></tr></tbody></table><p>生命周期方法 4 种 ⭐【易错：适用场景】：</p><table class="tbl"><thead><tr><th>方法</th><th>核心思想</th><th>适用/特点</th></tr></thead><tbody><tr><td>计划驱动方法</td><td>需求、设计、构建、测试、部署的传统方式，全程遵守规定流程</td><td>适合需协调多家公司的大型团队项目；<b>特别关注文档完整性、需求可追溯性及事后验证</b></td></tr><tr><td>渐进迭代式开发 IID</td><td>先提供初始能力，再连续交付达期望系统，快速产生价值</td><td><b>需求不清晰或引入新技术时</b>使用；不断评估演进直至满足要求；<b>适用于较小、不太复杂的系统</b>，重点在灵活性</td></tr><tr><td>精益开发</td><td>源于丰田「准时化」，彻底消除浪费、不一致及不合理需求，<b>向客户交付最大价值并使浪费最小化</b></td><td>精益 SE 是把精益原则实践工具用于系统工程，提升对利益攸关者的价值交付</td></tr><tr><td>敏捷开发</td><td>关键目标在<b>灵活性</b>，风险可接受时允许从序列排除选定事件</td><td>原则：尽早持续交付有价值软件、<b>欢迎需求变更（即使后期）</b>、短周期交付可用软件、业务与开发每天一起工作、<b>面对面交谈最有效</b>、<b>工作软件是进展主要度量</b>、简单性、自组织团队、定期反省调整</td></tr></tbody></table><h4>4. 基于模型的系统工程（MBSE）⭐【高频考点】</h4><p><b>2007 年 INCOSE 在《系统工程 2020 年愿景》中正式提出 MBSE 定义：MBSE 是建模方法的形式化应用，以使建模方法支持系统需求、分析、设计、验证和确认等活动，这些活动从概念性设计阶段开始，持续贯穿到设计开发以及后来的所有生命周期阶段</b>。MBSE 仍是系统工程，层层分解、综合集成思路不变，<b>核心是采用形式化、图形化、关联化的建模语言及工具改造系统工程的技术过程</b>。 系统工程过程三阶段产物：<b>需求分析阶段</b>产生需求图、用例图及包图；<b>功能分析与分配阶段</b>产生顺序图、活动图及状态机图；<b>设计综合阶段</b>产生模块定义图、内部块图及参数图。 <b>MBSE 三大支柱</b> ⭐【必背】：</p><table class="tbl"><thead><tr><th>支柱</th><th>内容</th><th>要点</th></tr></thead><tbody><tr><td>建模语言</td><td><b>SysML</b>（OMG 在重用和扩展 <b>UML 2.0 子集</b>基础上提出的系统建模语言），作为系统工程的标准建模语言</td><td>统一建模语言：跨学科通用语言、图形化可视化便于理解、形式化关联化便于计算机处理</td></tr><tr><td>建模工具</td><td>支持系统建模语言画图的计算机和网络环境（核心为支持 SysML 的软件），底层关联数据形成<b>模型库</b>，可构建分布式协同建模环境</td><td>已有数据转换标准可与热学、力学等专业分析软件交换数据、迭代优化</td></tr><tr><td>建模思路</td><td>设计团队如何利用各种图形建立系统模型（工作流程）</td><td>代表方法：<b>IBM Telelogic Harmony-SE、Weilkiens SYSMOD、INCOSE OOSEM</b>；应根据组织特点研究适合自身的思路流程，是前置重点工作</td></tr></tbody></table></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>17</td><td>系统工程方法</td><td>霍尔三维（时间/逻辑/知识，硬系统）；切克兰德（软系统，<b>比较与探寻</b>）；并行工程（生命周期全过程、缩短周期）；综合集成法（钱学森、开放复杂巨系统）；WSR（物理事理人理，协调贯穿）</td><td>切克兰德核心<b>不是最优化</b>；WSR 是顾基发、朱志昌 1994 年提出</td></tr><tr><td>18</td><td>生命周期 7 阶段与 4 方法</td><td>探索研究 → 概念 → 开发 → 生产 → 使用 → 保障 → 退役；计划驱动/IID/精益/敏捷</td><td><b>霍尔时间维 7 阶段 ≠ 生命周期 7 阶段</b>；IID 适合较小不太复杂系统；敏捷欢迎后期变更</td></tr><tr><td>19</td><td>MBSE 三大支柱</td><td>建模语言（<b>SysML</b>，UML 2.0 子集扩展）、建模工具、建模思路（Harmony-SE/SYSMOD/OOSEM）</td><td>MBSE 由 INCOSE 于 <b>2007 年</b>提出，<b>仍是系统工程</b>，思路流程不变</td></tr><tr><td>5</td><td>数据库设计 6 阶段与分布式 4 层</td><td>需求 → 概念（E-R）→ 逻辑（转数据模型）→ 物理 → 应用程序设计 → 运行维护；分布式 4 层：全局外层/全局概念层/局部概念层/局部内层</td><td>全局概念层含<b>分片模式与分配模式</b>；概念结构设计与 DBMS 无关</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>2.</b> 计算机存储器分层体系中，主存（内存）通常采用的结构是（ ）。</p></div><div class="quiz"><p class="q"><b>4.</b> 在数据库设计过程中，将 E-R 图转换为指定数据模型、确定完整性约束和用户视图的工作属于（ ）。</p></div><div class="quiz"><p class="q"><b>13.</b> 某系统中，可采用增强方式改进的部件占总执行时间的 60%，增强后该部分速度提高到原来的 10 倍。根据阿姆达尔定律，系统的总加速比约为（ ）。</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>2.</b> <b>B</b>。主存通常采用 DRAM，依赖不断充电维持数据（易失）；片上/片外缓存一般为 SRAM；外存掉电保持数据。</p><p><b>4.</b> <b>C</b>。逻辑结构设计阶段确定数据模型，将 E-R 图转换为指定数据模型，确定完整性约束和用户视图。</p><p><b>13.</b> <b>B</b>。总加速比 = 1/[(1−0.6) + 0.6/10] = 1/0.46 ≈ 2.17。</p></div></details></section>
+  <footer>第 02 章 · 2.8 系统工程 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="2.7多媒体精讲.html">2.7多媒体</a>　下一讲：<a href="2.9系统性能精讲.html">2.9系统性能</a></footer>
+</div>
+</body>
+</html>

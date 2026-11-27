@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>15.3 SOA 的参考架构 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#6d28d9;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#3b0764 0%,#6d28d9 55%,#8b5cf6 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 15 章 · 第 3 讲</div>
+    <h1>15.3 SOA 的参考架构</h1>
+    <p class="sub">SOA 参考架构：IBM WebSphere 业务集成参考架构 15.3（六类服务）</p>
+    <div class="tags"><span class="tag">⭐ 重点</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">15.3</span>SOA 的参考架构</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><p>IBM WebSphere 业务集成参考架构以<b>关注点分离</b>规划企业集成：既关注每类元素提供什么服务，也关注服务如何组合完成集成。六类服务如下：</p><table class="tbl"><thead><tr><th>类别</th><th>核心职责</th><th>典型成员/关键词</th></tr></thead><tbody><tr><td>业务逻辑服务</td><td>实现或复用业务逻辑</td><td>业务应用服务、伙伴服务、应用和信息资产</td></tr><tr><td>控制服务</td><td>实现人、流程和信息的集成</td><td>交互服务、流程服务、信息服务</td></tr><tr><td>连接服务</td><td>为分布式服务提供连接</td><td>企业服务总线 ESB</td></tr><tr><td>业务创新和优化服务</td><td>监控业务性能并持续优化</td><td>公共事件框架、采集、监控、KPI</td></tr><tr><td>开发服务</td><td>支持整个软件开发生命周期</td><td>建模、设计、实现、测试</td></tr><tr><td>IT 服务管理</td><td>提供安全、高效、健康的运行环境</td><td>安全与目录、系统管理、资源虚拟化</td></tr></tbody></table><div class="card mnemonic"><p><span class="tagline">助记</span>　「业务要控制，连接促优化；开发做支撑，IT 管运行」——对应六类参考架构服务。</p></div><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f4e79">IBM WebSphere 业务集成参考架构：六类服务</text>
+  <rect x="60" y="50" width="600" height="42" rx="6" fill="#fdf0e6" stroke="#c05621" stroke-width="1.5"/>
+  <text x="360" y="76" text-anchor="middle" font-size="14" font-weight="bold" fill="#c05621">开发服务 Development Services</text>
+  <rect x="60" y="104" width="600" height="42" rx="6" fill="#fdf0e6" stroke="#c05621" stroke-width="1.5"/>
+  <text x="360" y="130" text-anchor="middle" font-size="14" font-weight="bold" fill="#c05621">业务创新和优化服务 · 事件采集 · KPI 监控</text>
+  <rect x="60" y="158" width="600" height="90" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="360" y="179" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f4e79">控制服务 Control Services</text>
+  <rect x="85" y="190" width="165" height="40" rx="5" fill="#ffffff" stroke="#1f4e79"/>
+  <rect x="278" y="190" width="165" height="40" rx="5" fill="#ffffff" stroke="#1f4e79"/>
+  <rect x="470" y="190" width="165" height="40" rx="5" fill="#ffffff" stroke="#1f4e79"/>
+  <text x="167" y="215" text-anchor="middle" font-size="12" fill="#22303f">交互服务 · 人</text>
+  <text x="360" y="215" text-anchor="middle" font-size="12" fill="#22303f">流程服务 · 流程</text>
+  <text x="552" y="215" text-anchor="middle" font-size="12" fill="#22303f">信息服务 · 信息</text>
+  <rect x="60" y="260" width="600" height="46" rx="6" fill="#1f4e79" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="360" y="288" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">连接服务 Connectivity Services · 企业服务总线 ESB</text>
+  <rect x="60" y="318" width="600" height="90" rx="6" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.5"/>
+  <text x="360" y="339" text-anchor="middle" font-size="13" font-weight="bold" fill="#4a6130">业务逻辑服务 Business Logic Services</text>
+  <rect x="78" y="350" width="175" height="40" rx="5" fill="#ffffff" stroke="#8aa15c"/>
+  <rect x="273" y="350" width="175" height="40" rx="5" fill="#ffffff" stroke="#8aa15c"/>
+  <rect x="468" y="350" width="175" height="40" rx="5" fill="#ffffff" stroke="#8aa15c"/>
+  <text x="165" y="375" text-anchor="middle" font-size="12" fill="#22303f">伙伴服务</text>
+  <text x="360" y="375" text-anchor="middle" font-size="12" fill="#22303f">业务应用服务</text>
+  <text x="555" y="375" text-anchor="middle" font-size="12" fill="#22303f">应用和信息资产</text>
+  <rect x="60" y="420" width="600" height="42" rx="6" fill="#f4f6f8" stroke="#6b7a8a" stroke-width="1.5"/>
+  <text x="360" y="446" text-anchor="middle" font-size="14" font-weight="bold" fill="#22303f">IT 服务管理 · 安全目录 · 系统管理 · 资源虚拟化</text>
+</svg>
+<figcaption>IBM WebSphere业务集成参考架构（教材图15-2重绘）</figcaption></figure><h4>1. 连接服务——企业服务总线（ESB）⭐【高频考点】</h4><p>ESB 是消息中间件的发展，以「总线」模式简化集成拓扑，基于开放标准支持应用在<b>消息、事件和服务</b>级别动态互联互通。它是<b>架构模式，不等同于某个产品</b>。</p><ul class="list"><li><b>基本能力</b>：服务元数据与注册管理；数据传递和转换；同步/异步交互；发现、路由、匹配和选择。</li><li><b>高级能力</b>：安全、QoS、可管理性、负载均衡。</li><li><b>解耦原理</b>：中介自动完成服务查找、消息路由、数据转换和协议转换，请求者无需知道提供者位置与实现技术，接口不变时双方可独立演进。</li></ul><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f4e79">典型企业服务总线：标准化接入与中介转换</text>
+  <rect x="150" y="55" width="100" height="42" rx="5" fill="#eaf1f8" stroke="#1f4e79"/>
+  <rect x="310" y="55" width="100" height="42" rx="5" fill="#eaf1f8" stroke="#1f4e79"/>
+  <rect x="470" y="55" width="100" height="42" rx="5" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="200" y="81" text-anchor="middle" font-size="12" fill="#22303f">服务请求者</text>
+  <text x="360" y="81" text-anchor="middle" font-size="12" fill="#22303f">服务请求者</text>
+  <text x="520" y="81" text-anchor="middle" font-size="12" fill="#22303f">服务请求者</text>
+  <rect x="110" y="155" width="500" height="105" rx="8" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.8"/>
+  <text x="360" y="177" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f4e79">企业服务总线 ESB（架构模式）</text>
+  <rect x="140" y="192" width="120" height="44" rx="5" fill="#ffffff" stroke="#1f4e79"/>
+  <rect x="300" y="192" width="120" height="44" rx="5" fill="#ffffff" stroke="#1f4e79"/>
+  <rect x="460" y="192" width="120" height="44" rx="5" fill="#ffffff" stroke="#1f4e79"/>
+  <text x="200" y="211" text-anchor="middle" font-size="12" font-weight="bold" fill="#22303f">Transport</text>
+  <text x="200" y="228" text-anchor="middle" font-size="10" fill="#6b7a8a">传输 / 协议转换</text>
+  <text x="360" y="211" text-anchor="middle" font-size="12" font-weight="bold" fill="#22303f">Transform</text>
+  <text x="360" y="228" text-anchor="middle" font-size="10" fill="#6b7a8a">数据格式转换</text>
+  <text x="520" y="211" text-anchor="middle" font-size="12" font-weight="bold" fill="#22303f">Route</text>
+  <text x="520" y="228" text-anchor="middle" font-size="10" fill="#6b7a8a">发现 / 路由 / 选择</text>
+  <rect x="15" y="165" width="75" height="85" rx="5" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="52" y="184" text-anchor="middle" font-size="10" font-weight="bold" fill="#c05621">标准协议</text>
+  <text x="52" y="201" text-anchor="middle" font-size="9" fill="#22303f">SOAP / WSDL</text>
+  <text x="52" y="217" text-anchor="middle" font-size="9" fill="#22303f">HTTP(S) / JMS</text>
+  <text x="52" y="233" text-anchor="middle" font-size="9" fill="#22303f">FTP / SMTP</text>
+  <line x1="90" y1="208" x2="102" y2="208" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <polygon points="107,208 99,203.5 99,212.5" fill="#c05621"/>
+  <line x1="200" y1="97" x2="200" y2="147" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="200,152 195.5,144 204.5,144" fill="#1f4e79"/>
+  <line x1="360" y1="97" x2="360" y2="147" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="360,152 355.5,144 364.5,144" fill="#1f4e79"/>
+  <line x1="520" y1="97" x2="520" y2="147" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="520,152 515.5,144 524.5,144" fill="#1f4e79"/>
+  <rect x="150" y="305" width="100" height="42" rx="5" fill="#f3f6ee" stroke="#8aa15c"/>
+  <rect x="310" y="305" width="100" height="42" rx="5" fill="#f3f6ee" stroke="#8aa15c"/>
+  <rect x="470" y="305" width="100" height="42" rx="5" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="200" y="331" text-anchor="middle" font-size="12" fill="#22303f">服务提供者</text>
+  <text x="360" y="331" text-anchor="middle" font-size="12" fill="#22303f">服务提供者</text>
+  <text x="520" y="331" text-anchor="middle" font-size="12" fill="#22303f">服务提供者</text>
+  <line x1="200" y1="260" x2="200" y2="297" stroke="#8aa15c" stroke-width="1.5" fill="none"/>
+  <polygon points="200,302 195.5,294 204.5,294" fill="#8aa15c"/>
+  <line x1="360" y1="260" x2="360" y2="297" stroke="#8aa15c" stroke-width="1.5" fill="none"/>
+  <polygon points="360,302 355.5,294 364.5,294" fill="#8aa15c"/>
+  <line x1="520" y1="260" x2="520" y2="297" stroke="#8aa15c" stroke-width="1.5" fill="none"/>
+  <polygon points="520,302 515.5,294 524.5,294" fill="#8aa15c"/>
+  <text x="360" y="374" text-anchor="middle" font-size="11" fill="#6b7a8a">请求者无需关心提供者位置与实现技术，实现位置透明、协议透明</text>
+</svg>
+<figcaption>典型企业服务总线（教材图15-3重绘）</figcaption></figure><h4>2. 业务逻辑服务与控制服务</h4><table class="tbl"><thead><tr><th>服务组</th><th>子类</th><th>一句话职责</th></tr></thead><tbody><tr><td>应用和信息访问</td><td>可接入服务、事件发现服务</td><td>包装遗留逻辑与数据供 ESB 访问；把数据或应用变化以事件发布</td></tr><tr><td>业务应用</td><td>组件、核心、接口服务</td><td>管理可复用组件运行；提供内存、实例、负载等运行时能力；连接其他企业系统</td></tr><tr><td>伙伴</td><td>社区、文档、协议服务</td><td>管理贸易伙伴；支持 EDI 等文档交换；提供认证、路由和传输</td></tr><tr><td>信息</td><td>联邦、复制、转换、搜索</td><td>聚合异构数据、保留本地副本、转换格式、检索结构化与非结构化数据</td></tr><tr><td>流程</td><td>编排、事务、人工服务</td><td>控制活动并恢复错误；短流程用两阶段提交、长流程用补偿；接入人工任务</td></tr><tr><td>交互</td><td>交付、体验、资源服务</td><td>多端交付；个性化、协作、单点登录；管理界面与安全配置</td></tr></tbody></table><p>【易错】<b>联邦</b>强调数据仍按原方式管理，<b>复制</b>则在本地维护数据源副本；<b>流程编排</b>控制业务活动，<b>事务服务</b>保证 ACID，长流程通常采用补偿而不是长期锁定资源。</p><h4>3. 开发、优化与 IT 管理</h4><ul class="list"><li><b>开发服务</b>：建模 → 设计 → 实现 → 测试；相关方法/模型包括 SOMA、WSDL、BPEL、SCA、SDO。</li><li><b>业务创新和优化</b>：公共事件框架截获事件 → 采集服务按策略过滤与关联 → 监控服务结合上下文计算 KPI → 用指标重构或优化流程，形成闭环。</li><li><b>IT 服务管理</b>：安全和目录服务（用户、认证、授权、SSO）+ 系统管理和虚拟化服务（服务器、存储、网络等）。</li></ul></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>4</td><td>参考架构</td><td>业务逻辑、控制、连接、创新优化、开发、IT 服务管理六类</td><td>ESB 属于连接服务，不是全部参考架构</td></tr><tr><td>6</td><td>信息服务</td><td>联邦保留原数据管理方式，复制在本地维护副本</td><td>两者都用于异构数据集成，但数据存放方式不同</td></tr><tr><td>7</td><td>事务服务</td><td>短流程常用两阶段提交，长流程一般用补偿</td><td>长流程不宜靠长期资源锁定维持 ACID</td></tr><tr><td>5</td><td>ESB 定位</td><td>总线式架构模式，提供中介、路由、转换、注册和 QoS</td><td>不能把 ESB 等同某个具体中间件产品</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>4.</b> 在 IBM WebSphere 业务集成参考架构中，负责提供服务间连接、路由、转换和动态选择的是（ ）。</p></div><div class="quiz"><p class="q"><b>7.</b> 某长周期业务流程涉及多个服务，教材建议保证事务性的常用方式是（ ）。</p></div><div class="quiz"><p class="q"><b>11.</b> 某团队通过盘点已有系统功能目录，找出多个系统重复实现且可复用的模块并包装成服务。这种服务建模方法是（ ）。</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>4.</b> <b>B</b>。连接服务以 ESB 为核心，提供路由、转换、发现、匹配和选择等中介能力。</p><p><b>7.</b> <b>B</b>。短流程常用两阶段提交，长流程通常以补偿机制处理事务失败。</p><p><b>11.</b> <b>C</b>。自底向上分析从遗留资产中发现重复、可复用功能并验证服务实现可行性。</p></div></details></section>
+  <footer>第 15 章 · 15.3 SOA 的参考架构 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="15.2SOA 的发展历史精讲.html">15.2SOA 的发展历史</a>　下一讲：<a href="15.4SOA 主要协议和规范精讲.html">15.4SOA 主要协议和规范</a></footer>
+</div>
+</body>
+</html>

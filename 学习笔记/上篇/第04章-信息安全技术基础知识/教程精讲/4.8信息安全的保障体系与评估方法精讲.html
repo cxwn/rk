@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4.8 信息安全的保障体系与评估方法 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#7e22ce;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#581c87 0%,#7e22ce 55%,#a855f7 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 04 章 · 第 8 讲</div>
+    <h1>4.8 信息安全的保障体系与评估方法</h1>
+    <p class="sub">安全保护能力 5 个等级；安全法规制度、安全保密管理及协议（SSL、PGP、IPSec）、数字水印；安全风险管理、风险评估要素及关系、脆弱性评估方法 4.8.1～4.8.2（部分未展开，见板块五）</p>
+    <div class="tags"><span class="tag">考点精讲</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">4.8</span>信息安全的保障体系与评估方法</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><p><b>1. 计算机信息系统安全保护等级（4.8.1）</b> ⭐【重点】【高频考点】 《计算机信息系统安全保护等级划分准则》（GB 17859—1999）规定 5 个等级：</p><table class="tbl"><thead><tr><th>级别</th><th>名称</th><th>对应 TCSEC</th><th>必须记住的核心特征</th></tr></thead><tbody><tr><td>第 1 级</td><td>用户自主保护级</td><td>C1</td><td>隔离用户与数据，自主访问控制，保护用户和用户组信息</td></tr><tr><td>第 2 级</td><td>系统审计保护级</td><td>C2</td><td>粒度更细的自主访问控制 + 登录规程、审计、隔离资源，用户对自己行为负责</td></tr><tr><td>第 3 级</td><td>安全标记保护级</td><td>B1</td><td>安全策略模型、数据标记、<b>强制访问控制</b>的非形式化描述，准确标记输出信息</td></tr><tr><td>第 4 级</td><td>结构化保护级</td><td>B2</td><td>明确定义的<b>形式化</b>安全策略模型；自主+强制访问控制扩展到所有主客体；考虑隐蔽通道；划分为关键/非关键保护元素</td></tr><tr><td>第 5 级</td><td>访问验证保护级</td><td>B3</td><td><b>访问监控器</b>仲裁全部访问，本身抗篡改、足够小可分析测试；扩充审计、系统恢复，抗渗透能力很高</td></tr></tbody></table><div class="card mnemonic"><p><span class="tagline">助记</span>　「自、审、标、结、验，C1、C2、B1、B2、B3」——自主→审计→标记→结构化→访问验证；第 3 级出现「强制」，第 4 级出现「形式化」，第 5 级出现「监控器」。</p></div><p><b>2. 安全风险管理（4.8.2）</b> ⭐【重点】</p><ul class="list"><li>安全风险 = 系统存在的<b>脆弱性</b>被人为或自然的<b>威胁</b>利用而导致安全事件造成的影响；风险评估就是对 CIA 安全属性科学评价，识别风险，是信息安全保障体系的评价方法和决策机制。</li><li>评估准备 5 项：确定范围、确定目标、建立组织结构、建立系统性评估方法、获得最高管理者批准。</li><li>按实施者分<b>自评估</b>（系统拥有者依靠自身力量）与<b>他评估</b>（上级/业务主管机关发起，具强制意味的检查评估）。</li><li>基本要素：<b>脆弱性、资产、威胁、风险、安全措施</b>；相关属性：业务战略、资产价值、安全需求、安全事件、残余风险。</li></ul><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 345" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="26" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f4e79">风险评估各要素关系</text>
+  <rect x="40" y="40" width="110" height="40" rx="4" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="95" y="65" text-anchor="middle" font-size="12.5" fill="#22303f">业务战略</text>
+  <rect x="240" y="40" width="100" height="40" rx="4" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="290" y="65" text-anchor="middle" font-size="12.5" fill="#22303f">资产</text>
+  <rect x="430" y="40" width="110" height="40" rx="4" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="485" y="65" text-anchor="middle" font-size="12.5" fill="#22303f">资产价值</text>
+  <rect x="600" y="40" width="90" height="40" rx="4" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.2"/>
+  <text x="645" y="65" text-anchor="middle" font-size="12.5" fill="#4a6130">残余风险</text>
+  <rect x="40" y="140" width="110" height="40" rx="4" fill="#fdf0e6" stroke="#c05621" stroke-width="1.2"/>
+  <text x="95" y="165" text-anchor="middle" font-size="12.5" fill="#c05621">威胁</text>
+  <rect x="240" y="140" width="100" height="40" rx="4" fill="#fdf0e6" stroke="#c05621" stroke-width="1.2"/>
+  <text x="290" y="165" text-anchor="middle" font-size="12.5" fill="#c05621">脆弱性</text>
+  <rect x="430" y="140" width="110" height="40" rx="4" fill="#ffffff" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="485" y="165" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1f4e79">风险</text>
+  <rect x="600" y="140" width="90" height="40" rx="4" fill="#fdf0e6" stroke="#c05621" stroke-width="1.2"/>
+  <text x="645" y="165" text-anchor="middle" font-size="12.5" fill="#c05621">安全事件</text>
+  <rect x="240" y="240" width="110" height="40" rx="4" fill="#ffffff" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="295" y="265" text-anchor="middle" font-size="12.5" fill="#22303f">安全需求</text>
+  <rect x="430" y="240" width="110" height="40" rx="4" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.2"/>
+  <text x="485" y="265" text-anchor="middle" font-size="12.5" fill="#4a6130">安全措施</text>
+  <text x="193" y="52" text-anchor="middle" font-size="11" fill="#6b7a8a">依赖</text>
+  <line x1="150" y1="60" x2="229" y2="60" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="237,60 229,55.5 229,64.5" fill="#1f4e79"/>
+  <text x="383" y="52" text-anchor="middle" font-size="11" fill="#6b7a8a">拥有</text>
+  <line x1="340" y1="60" x2="419" y2="60" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="427,60 419,55.5 419,64.5" fill="#1f4e79"/>
+  <text x="493" y="112" font-size="11" fill="#6b7a8a">增加</text>
+  <line x1="485" y1="80" x2="485" y2="129" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="485,137 480.5,129 489.5,129" fill="#1f4e79"/>
+  <text x="193" y="152" text-anchor="middle" font-size="11" fill="#6b7a8a">利用</text>
+  <line x1="150" y1="160" x2="229" y2="160" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <polygon points="237,160 229,155.5 229,164.5" fill="#c05621"/>
+  <text x="298" y="115" font-size="11" fill="#6b7a8a">暴露</text>
+  <line x1="290" y1="140" x2="290" y2="91" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <polygon points="290,83 285.5,91 294.5,91" fill="#c05621"/>
+  <text x="383" y="152" text-anchor="middle" font-size="11" fill="#6b7a8a">形成风险</text>
+  <line x1="340" y1="160" x2="419" y2="160" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="427,160 419,155.5 419,164.5" fill="#1f4e79"/>
+  <text x="298" y="212" font-size="11" fill="#6b7a8a">未被满足</text>
+  <line x1="290" y1="180" x2="290" y2="229" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="290,237 285.5,229 294.5,229" fill="#1f4e79"/>
+  <text x="388" y="252" text-anchor="middle" font-size="11" fill="#6b7a8a">被满足</text>
+  <line x1="350" y1="260" x2="419" y2="260" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="427,260 419,255.5 419,264.5" fill="#1f4e79"/>
+  <text x="568" y="152" text-anchor="middle" font-size="11" fill="#6b7a8a">演变</text>
+  <line x1="540" y1="160" x2="589" y2="160" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <polygon points="597,160 589,155.5 589,164.5" fill="#c05621"/>
+  <text x="560" y="100" text-anchor="middle" font-size="11" fill="#6b7a8a">残留</text>
+  <polyline points="520,140 520,110 645,110 645,91" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="645,83 640.5,91 649.5,91" fill="#1f4e79"/>
+  <text x="682" y="112" font-size="11" fill="#6b7a8a">诱发</text>
+  <line x1="675" y1="80" x2="675" y2="129" stroke="#8aa15c" stroke-width="1.5" fill="none"/>
+  <polygon points="675,137 670.5,129 679.5,129" fill="#8aa15c"/>
+  <text x="463" y="215" font-size="11" fill="#6b7a8a">降低</text>
+  <line x1="455" y1="240" x2="455" y2="191" stroke="#8aa15c" stroke-width="1.5" fill="none"/>
+  <polygon points="455,183 450.5,191 459.5,191" fill="#8aa15c"/>
+  <text x="360" y="306" text-anchor="middle" font-size="11.5" fill="#6b7a8a">安全措施：抗击威胁、降低风险、满足安全需求（有成本）；资产价值越大、脆弱性越大，风险越大</text>
+  <text x="360" y="328" text-anchor="middle" font-size="11.5" fill="#6b7a8a">残余风险＝措施不当或无效＋有意接受的部分；风险不必降为零，残余风险须密切监视</text>
+</svg>
+<figcaption>风险评估各要素关系图（教材图 4-11）</figcaption></figure><ul class="list"><li>【高频】核心关系：业务战略依赖资产，资产拥有价值且价值越大风险越大；<b>威胁利用脆弱性形成风险</b>；脆弱性使资产暴露、是未被满足的安全需求；安全需求由安全措施满足（有成本）；安全措施抗击威胁、降低风险、减弱安全事件影响；风险演变为安全事件。</li><li>残余风险 = 措施不当或无效留下的风险 + 权衡成本与资产价值后<b>有意接受</b>的风险；风险不可能也没必要降为零，残余风险须密切监视，可能诱发新的安全事件。</li><li>资产赋值：估的是<b>安全价值而非账面价格</b>，看资产损失引发的潜在业务影响（违法、业务中断、信誉、隐私、经济损失等），即对 CIA 影响分析。</li><li>威胁来源：人为因素（有意/无意）与环境因素（自然不可抗力、其他物理因素）；一项资产可面临多个威胁，一个威胁可影响多项资产。</li><li>脆弱性评估【易错】：<b>弱点本身不会造成损失，只是可被威胁利用的条件</b>；没有威胁的弱点可不实施保护措施但必须记录；不正确或没正确实施的安全措施本身就是脆弱性。评估方法：问卷调查、人员问询、工具扫描、手动检查、文档审查、渗透测试；分技术与管 理两方面。</li><li>风险计算 5 步：①资产识别并赋值；②威胁分析并给发生可能性赋值；③识别脆弱性并给严重程度赋值；④由威胁与脆弱性算安全事件发生可能性；⑤结合资产重要性与发生可能性算风险值。</li></ul></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>19</td><td>风险要素关系</td><td>威胁利用脆弱性形成风险，措施降低风险，残余风险需监视</td><td>脆弱性本身不造成损失，只是条件；风险不必降为零</td></tr><tr><td>18</td><td>安全保护等级</td><td>自/审/标/结/验 ↔ C1/C2/B1/B2/B3</td><td>强制访问控制从第 3 级开始，形式化模型是第 4 级</td></tr><tr><td>3</td><td>安全措施目标</td><td>访问控制、认证、完整性、审计、保密</td><td>「审计」对应不可抵赖性，不是查账那么窄</td></tr><tr><td>12</td><td>访问控制实现</td><td>ACL 按列（每客体一表）、能力表按行（每主体一表）、授权关系表存非空元素</td><td>授权关系表按主体排序≈能力表，按客体排序≈ACL</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>8.</b> 在访问控制的实现技术中，「每个客体一张表、按列保存访问矩阵，查询谁能访问某客体很方便」描述的是（ ）。</p></div><div class="quiz"><p class="q"><b>13.</b> 依据 GB 17859—1999，提供数据标记和强制访问控制非形式化描述、对应 TCSEC B1 级的是（ ）。</p></div><div class="quiz"><p class="q"><b>14.</b> 关于信息安全风险评估，下列说法正确的是（ ）。</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>8.</b> B。ACL 按列保存、每个客体一张表；能力表按行保存、每个主体一张表；授权关系表只存非空元素。</p><p><b>13.</b> C。第 3 级安全标记保护级对应 B1，引入数据标记与强制访问控制；第 4 级结构化保护级对应 B2。</p><p><b>14.</b> C。脆弱性只是可被利用的条件，本身不造成损失；风险不可能也没必要降为零，残余风险须监视；资产赋值看安全价值而非账面价格。</p></div></details></section><section class="sec" id="quiz-all"><h2 class="sec-title"><span class="no">全章</span>全章练习与参考答案</h2><div class="quiz"><p class="q"><b>1.</b> 信息安全五要素中，「对出现的信息安全问题提供调查的依据和手段」指的是（ ）。</p></div><div class="quiz"><p class="q"><b>2.</b> 关于 DES 算法，下列说法正确的是（ ）。</p></div><div class="quiz"><p class="q"><b>3.</b> 三重 DES 采用两把密钥按「加密—解密—加密」运算，其有效密钥长度及不采用两重 DES 的原因分别是（ ）。</p></div><div class="quiz"><p class="q"><b>4.</b> AES 高级加密标准不支持的密钥长度是（ ）。</p></div><div class="quiz"><p class="q"><b>5.</b> RSA 算法中取 p=3、q=11、d=7、e=3，对明文 P=2 加密（C=P^e mod n），得到的密文为（ ）。</p></div><div class="quiz"><p class="q"><b>6.</b> 关于公钥证书，下列说法错误的是（ ）。</p></div><div class="quiz"><p class="q"><b>7.</b> 某网络有 N 个用户，采用 KDC 方式为任意两用户分配会话密钥，则系统中需要驻留的主密钥数量为（ ）。</p></div><div class="quiz"><p class="q"><b>8.</b> 在访问控制的实现技术中，「每个客体一张表、按列保存访问矩阵，查询谁能访问某客体很方便」描述的是（ ）。</p></div><div class="quiz"><p class="q"><b>9.</b> 实际数字签名协议常与单向 Hash 函数结合使用，其主要目的是（ ）。</p></div><div class="quiz"><p class="q"><b>10.</b> DDoS 三级控制结构中，负责接收主控端命令并对目标实施实际攻击的是（ ）。</p></div><div class="quiz"><p class="q"><b>11.</b> SYN Flooding 攻击者通常伪造不可达的源 IP 地址，其原因是（ ）。</p></div><div class="quiz"><p class="q"><b>12.</b> 使用 FIN 扫描探测目标端口时，若目标端口处于开放（活动）状态，扫描方通常会观察到（ ）。</p></div><div class="quiz"><p class="q"><b>13.</b> 依据 GB 17859—1999，提供数据标记和强制访问控制非形式化描述、对应 TCSEC B1 级的是（ ）。</p></div><div class="quiz"><p class="q"><b>14.</b> 关于信息安全风险评估，下列说法正确的是（ ）。</p></div><details><summary>点开核对全章参考答案</summary><div class="ans"><p><b>1.</b> B。可审查性强调为安全事件提供调查依据和手段；可控性是控制授权范围内的信息流向与行为方式。</p><p><b>2.</b> A。DES 为 64 位分组、56 位密钥、16 轮替代与换位；B 选项的参数属于 IDEA，且对称算法加解密密钥相同。</p><p><b>3.</b> B。两密钥 EDE 有效长度 112 位；两重 DES 对中间相遇攻击极为脆弱，故采用三重结构。</p><p><b>4.</b> A。AES 支持 128、192、256 位三种密钥长度，不含 64 位。</p><p><b>5.</b> C。n=pq=33，C=2³ mod 33=8；解密 8⁷ mod 33=2 可还原明文。</p><p><b>6.</b> C。公钥证书的价值正在于接收方用 CA 公钥离线验证即可，交换公钥无须再实时联系管理机构。</p><p><b>7.</b> C。KDC 方式下每个用户只与 KDC 共享一个主密钥，共 N 个；N(N-1)/2 是会话密钥数量。</p><p><b>8.</b> B。ACL 按列保存、每个客体一张表；能力表按行保存、每个主体一张表；授权关系表只存非空元素。</p><p><b>9.</b> B。长文件直接公钥签名效率太低，只对 Hash 摘要签名可提速、减少存储，且签名与文件可分开保存。</p><p><b>10.</b> C。Agent 代理端运行在被控制主机上，接收 Handler 命令实施实际攻击；Client 负责发起控制，Handler 负责转发命令。</p><p><b>11.</b> B。可达主机收到与自己无关的 SYN+ACK 会回 RST 重置连接，半连接无法保持，故攻击者伪造不可达源地址。</p><p><b>12.</b> C。FIN 报文发到开放端口仅被丢弃、无回应；发到关闭端口才返回 RST，判定逻辑与 SYN 扫描相反。</p><p><b>13.</b> C。第 3 级安全标记保护级对应 B1，引入数据标记与强制访问控制；第 4 级结构化保护级对应 B2。</p><p><b>14.</b> C。脆弱性只是可被利用的条件，本身不造成损失；风险不可能也没必要降为零，残余风险须监视；资产赋值看安全价值而非账面价格。</p></div></details></section>
+  <footer>第 04 章 · 4.8 信息安全的保障体系与评估方法 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="4.7信息安全的抗攻击技术精讲.html">4.7信息安全的抗攻击技术</a></footer>
+</div>
+</body>
+</html>

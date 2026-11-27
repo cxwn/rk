@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>11.2.3 人工智能关键技术 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#4338ca;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#312e81 0%,#4338ca 55%,#6366f1 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 11 章 · 第 6 讲</div>
+    <h1>11.2.3 人工智能关键技术</h1>
+    <p class="sub">AI 概念、发展历程、关键技术 11.2.1～11.2.3 弱/强 AI 辨析；发展里程碑事件；机器学习四分类与传统/深度学习对比</p>
+    <div class="tags"><span class="tag">考点精讲</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">11.2.3</span>人工智能关键技术</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><p>六大关键技术先建立整体印象：<b>自然语言处理</b>（机器翻译、语义理解、问答系统）、<b>计算机视觉</b>（模仿人类视觉，端到端算法）、<b>知识图谱</b>（结构化的语义知识库，由节点和边组成的图数据结构，从「关系」角度分析问题）、<b>人机交互</b>（语音、情感、体感、脑机交互等）、<b>VR/AR</b>（生成高度近似的数字化环境）、<b>机器学习</b>（核心研究领域）。 ⭐【重点】【高频考点】机器学习定义：从经验数据 E 中对任务 T 进行学习的算法，其在任务 T 上的性能度量 P 随经验数据 E 的学习而变得更好（E、T、P 三要素）。按学习模式分四类：</p><table class="tbl"><thead><tr><th>类型</th><th>训练数据要求</th><th>典型算法</th><th>典型应用</th></tr></thead><tbody><tr><td>监督学习</td><td>已标注的样本集</td><td>回归、分类</td><td>垃圾邮件侦测、手写体辨识</td></tr><tr><td>无监督学习</td><td>无需标注样本</td><td>Apriori、KMeans、随机森林、主成分分析</td><td>市场分割、异常检测、社交网络分析</td></tr><tr><td>半监督学习</td><td>少量标注样本+大量未标注样本</td><td>图论推理、拉普拉斯支持向量机</td><td>减少标注代价的分类与回归</td></tr><tr><td>强化学习</td><td>需要反馈机制（奖赏）</td><td>Q-Learning、时间差学习</td><td>机器人控制、无人驾驶、工业控制</td></tr></tbody></table><p>⭐【易错】「强化学习需要反馈机制」是与其他三类最本质的区别；「半监督=少量标注+大量未标注」不要与无监督混淆。 按学习方法分为传统机器学习与深度学习：</p><table class="tbl"><thead><tr><th>对比项</th><th>传统机器学习</th><th>深度学习</th></tr></thead><tbody><tr><td>特征提取</td><td>需人工完成，依赖大量领域专业知识</td><td>不需人工特征提取，自动学习特征</td></tr><tr><td>数据与算力</td><td>适合有限样本</td><td>需要大量训练数据和强大 GPU 算力</td></tr><tr><td>典型算法</td><td>逻辑回归、支持向量机、K 近邻、决策树、贝叶斯、Adaboost、三层人工神经网络等</td><td>卷积神经网络（CNN）、循环神经网络（RNN）等</td></tr></tbody></table><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect x="300" y="14" width="120" height="34" rx="6" fill="#1f4e79"/>
+  <text x="360" y="37" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">机器学习</text>
+  <polyline points="340,48 340,66 200,66 200,79" fill="none" stroke="#1f4e79" stroke-width="1.5"/>
+  <polygon points="200,87 195.5,79 204.5,79" fill="#1f4e79"/>
+  <polyline points="380,48 380,66 520,66 520,79" fill="none" stroke="#1f4e79" stroke-width="1.5"/>
+  <polygon points="520,87 515.5,79 524.5,79" fill="#1f4e79"/>
+  <rect x="60" y="90" width="280" height="30" rx="5" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="200" y="111" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f4e79">按学习模式（四分法）</text>
+  <rect x="400" y="90" width="280" height="30" rx="5" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="540" y="111" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f4e79">按学习方法（两分法）</text>
+  <rect x="60" y="138" width="280" height="58" rx="5" fill="#ffffff" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="72" y="160" font-size="13" font-weight="bold" fill="#1f4e79">监督学习</text>
+  <text x="72" y="182" font-size="11" fill="#22303f">已标注样本集 → 回归、分类；垃圾邮件侦测</text>
+  <rect x="60" y="204" width="280" height="58" rx="5" fill="#ffffff" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="72" y="226" font-size="13" font-weight="bold" fill="#1f4e79">无监督学习</text>
+  <text x="72" y="248" font-size="11" fill="#22303f">无标注样本 → KMeans、Apriori；市场分割</text>
+  <rect x="60" y="270" width="280" height="58" rx="5" fill="#ffffff" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="72" y="292" font-size="13" font-weight="bold" fill="#1f4e79">半监督学习</text>
+  <text x="72" y="314" font-size="11" fill="#22303f">少量标注＋大量未标注，减少标注代价</text>
+  <rect x="60" y="336" width="280" height="58" rx="5" fill="#fdf0e6" stroke="#c05621" stroke-width="1.2"/>
+  <text x="72" y="358" font-size="13" font-weight="bold" fill="#c05621">强化学习</text>
+  <text x="72" y="380" font-size="11" fill="#22303f">需反馈机制（奖赏）→ Q-Learning；无人驾驶</text>
+  <rect x="400" y="138" width="280" height="76" rx="5" fill="#ffffff" stroke="#4a6130" stroke-width="1.2"/>
+  <text x="412" y="160" font-size="13" font-weight="bold" fill="#4a6130">传统机器学习</text>
+  <text x="412" y="180" font-size="11" fill="#22303f">人工特征提取，依赖领域专业知识</text>
+  <text x="412" y="200" font-size="11" fill="#22303f">逻辑回归、SVM、决策树、贝叶斯等</text>
+  <rect x="400" y="230" width="280" height="76" rx="5" fill="#ffffff" stroke="#4a6130" stroke-width="1.2"/>
+  <text x="412" y="252" font-size="13" font-weight="bold" fill="#4a6130">深度学习</text>
+  <text x="412" y="272" font-size="11" fill="#22303f">多层神经网络自动学特征，需海量数据＋GPU</text>
+  <text x="412" y="292" font-size="11" fill="#22303f">典型算法：CNN、RNN</text>
+  <rect x="400" y="322" width="280" height="88" rx="5" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.2"/>
+  <text x="412" y="344" font-size="13" font-weight="bold" fill="#4a6130">其他常见算法思想</text>
+  <text x="412" y="364" font-size="11" fill="#22303f">迁移学习：已训练模型参数迁移到新领域</text>
+  <text x="412" y="382" font-size="11" fill="#22303f">主动学习：挑选最有用样本交专家标记</text>
+  <text x="412" y="400" font-size="11" fill="#22303f">演化学习：粒子群优化等演化算法求解</text>
+  <text x="60" y="420" font-size="11" fill="#6b7a8a">定义三要素：经验数据 E、任务 T、性能度量 P——P 随对 E 的学习而变得更好。</text>
+</svg>
+<figcaption>机器学习分类全景</figcaption></figure><p>此外还有三类常见算法思想：<b>迁移学习</b>（把已训练好的模型参数迁移到新领域，解决目标领域数据不足）、<b>主动学习</b>（算法主动查询最有用的未标记样本交专家标记，用较少样本获得高性能）、<b>演化学习</b>（用演化算法的优化工具设计机器学习算法，如粒子群优化）。</p></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>8</td><td>机器学习四分类</td><td>监督（标注样本）、无监督（无标注）、半监督（少量标注）、强化（反馈机制）</td><td>随机森林在教材中列入无监督常见算法，按教材记忆</td></tr><tr><td>9</td><td>传统 ML vs 深度学习</td><td>传统 ML 需人工特征提取；深度学习靠多层神经网络自动学特征，需海量数据+GPU</td><td>CNN、RNN 属深度学习；SVM、决策树属传统 ML</td></tr><tr><td>11</td><td>机器人 4.0 五大技术</td><td>云-边-端协同计算、持续与协同学习、知识图谱、场景自适应、数据安全</td><td>云侧重计算与知识存储，端侧重实时操作</td></tr><tr><td>5</td><td>CPS 建设路径重点</td><td>单元级重感控设备与工艺数字化；系统级重工业网络；SoS 级重大数据与智能服务平台</td><td>各阶段建设重点常交叉出题</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>6.</b> 某系统仅利用少量标注样本和大量未标注样本进行训练分类，以降低标注代价，该学习方式属于（ ）。</p></div><div class="quiz"><p class="q"><b>7.</b> 与传统机器学习相比，深度学习的主要特点是（ ）。</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>6.</b> C。半监督学习利用少量标注样本加大量未标注样本训练，目的是减少标注代价、提高学习能力。</p><p><b>7.</b> C。深度学习基于多层神经网络自动学习特征，需海量训练数据和强大 GPU 算力；SVM、决策树属传统机器学习。</p></div></details></section>
+  <footer>第 11 章 · 11.2.3 人工智能关键技术 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="11.2.2人工智能的发展历程精讲.html">11.2.2人工智能的发展历程</a>　下一讲：<a href="11.3.1～11.3.2 机器人概念与发展历程精讲.html">11.3.1～11.3.2 机器人概念与发展历程</a></footer>
+</div>
+</body>
+</html>

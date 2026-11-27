@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>15.10 SOA 实施的过程 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#6d28d9;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#3b0764 0%,#6d28d9 55%,#8b5cf6 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 15 章 · 第 10 讲</div>
+    <h1>15.10 SOA 实施的过程</h1>
+    <p class="sub">选择 SOA 解决方案 15.10.1；业务流程分析：建立服务模型和建立业务流程 15.10.2</p>
+    <div class="tags"><span class="tag">考点精讲</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">15.10</span>SOA 实施的过程</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><h4>15.10.1 选择 SOA 解决方案</h4><ol class="list"><li><b>全局规划</b>：评估现有系统可复用、需改造和需新建部分，规划投入、工具和演进次序。</li><li><b>符合自身需求</b>：根据 IT 资产沉淀与目标层次安排进度和投资，认识共享服务带来的长期业务价值。</li><li><b>技术考察</b>：平台看开放性和标准支持；实施看业务战略和流程、基础架构、构建模块、项目应用、成本效益、规划管理六方面；供应商看产品案例与专业服务能力。</li></ol><h4>15.10.2 业务流程分析 ⭐【重点】</h4><p><b>第一步：建立服务模型——三种候选服务发现方法</b></p><table class="tbl"><thead><tr><th>方法</th><th>从哪里出发</th><th>产出与价值</th></tr></thead><tbody><tr><td>自顶向下分解</td><td>业务组件模型和端到端流程，逐层分解到最小业务活动并做变化分析</td><td>活动树节点形成候选服务；按业务组件归为层次化服务目录；分离稳定与易变逻辑</td></tr><tr><td>业务目标分析</td><td>企业业务目标和 KPI，目标分解后分派给服务</td><td>形成目标服务树，叶子服务可回溯业务目标，验证并补齐候选服务</td></tr><tr><td>自底向上分析</td><td>已有系统、套装/定制应用、行业规范等资产</td><td>找重复与可复用功能，包装为服务；同时验证技术可行性</td></tr></tbody></table><p><b>第二步：建立业务流程——业务对象、服务接口、流程模型</b></p><table class="tbl"><thead><tr><th>业务对象</th><th>表达内容</th><th>例子</th></tr></thead><tbody><tr><td>实体业务对象</td><td>人、地点、事物或概念，通常来自业务名词</td><td>客户、订单、物品</td></tr><tr><td>过程业务对象</td><td>处理过程或工作流任务，通常对应业务动词并依赖实体</td><td>审核订单、计算价格</td></tr><tr><td>事件业务对象</td><td>系统操作造成或产生的事件</td><td>支付完成、库存不足</td></tr></tbody></table><ul class="list"><li><b>服务接口</b>：操作应语义相关，请求消息带齐处理信息；优先无状态接口，避免 <code>setCustomerNumber()</code> 后再靠内存状态调用 <code>getCustomerInfo()</code>。</li><li><b>流程模型</b>：把业务流程分解为子流程，明确组件、服务、输入输出、策略和测量；控制流连接活动与决策点，决策点按业务规则选择路线，正常与异常路径都要覆盖。</li><li><b>流程元素</b>：把任务、决策、数据引用、策略、角色及测试封装成可复用流程段，如「登录」「购物篮定价」。</li></ul><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f4e79">SOA 实施路线：方案选择 → 服务建模 → 流程建模 → 持续治理</text>
+  <rect x="20" y="65" width="155" height="200" rx="8" fill="#f4f6f8" stroke="#6b7a8a" stroke-width="1.5"/>
+  <text x="97" y="94" text-anchor="middle" font-size="14" font-weight="bold" fill="#22303f">① 选择方案</text>
+  <text x="97" y="132" text-anchor="middle" font-size="11" fill="#22303f">全局规划</text>
+  <text x="97" y="160" text-anchor="middle" font-size="11" fill="#22303f">符合自身需求</text>
+  <text x="97" y="188" text-anchor="middle" font-size="11" fill="#22303f">平台与标准</text>
+  <text x="97" y="216" text-anchor="middle" font-size="11" fill="#22303f">实施与供应商</text>
+  <text x="97" y="246" text-anchor="middle" font-size="10" fill="#6b7a8a">先盘点资产与投入</text>
+  <rect x="195" y="65" width="155" height="200" rx="8" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="272" y="94" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f4e79">② 建立服务模型</text>
+  <text x="272" y="132" text-anchor="middle" font-size="11" fill="#22303f">自顶向下：业务</text>
+  <text x="272" y="160" text-anchor="middle" font-size="11" fill="#22303f">目标分析：KPI</text>
+  <text x="272" y="188" text-anchor="middle" font-size="11" fill="#22303f">自底向上：资产</text>
+  <text x="272" y="216" text-anchor="middle" font-size="11" fill="#22303f">变化分析与归类</text>
+  <text x="272" y="246" text-anchor="middle" font-size="10" fill="#1f4e79">形成层次化服务目录</text>
+  <rect x="370" y="65" width="155" height="200" rx="8" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.5"/>
+  <text x="447" y="94" text-anchor="middle" font-size="14" font-weight="bold" fill="#4a6130">③ 建立业务流程</text>
+  <text x="447" y="132" text-anchor="middle" font-size="11" fill="#22303f">业务对象</text>
+  <text x="447" y="153" text-anchor="middle" font-size="10" fill="#6b7a8a">实体 / 过程 / 事件</text>
+  <text x="447" y="184" text-anchor="middle" font-size="11" fill="#22303f">语义相关服务接口</text>
+  <text x="447" y="212" text-anchor="middle" font-size="11" fill="#22303f">子流程与控制流</text>
+  <text x="447" y="246" text-anchor="middle" font-size="10" fill="#4a6130">复用流程元素</text>
+  <rect x="545" y="65" width="155" height="200" rx="8" fill="#fdf0e6" stroke="#c05621" stroke-width="1.5"/>
+  <text x="622" y="94" text-anchor="middle" font-size="14" font-weight="bold" fill="#c05621">④ 运行与优化</text>
+  <text x="622" y="132" text-anchor="middle" font-size="11" fill="#22303f">注册 · 绑定 · 部署</text>
+  <text x="622" y="160" text-anchor="middle" font-size="11" fill="#22303f">安全 · 可靠 · 事务</text>
+  <text x="622" y="188" text-anchor="middle" font-size="11" fill="#22303f">事件采集与 KPI</text>
+  <text x="622" y="216" text-anchor="middle" font-size="11" fill="#22303f">监控反馈重构流程</text>
+  <text x="622" y="246" text-anchor="middle" font-size="10" fill="#c05621">治理贯穿生命周期</text>
+  <line x1="175" y1="165" x2="187" y2="165" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="192,165 184,160.5 184,169.5" fill="#1f4e79"/>
+  <line x1="350" y1="165" x2="362" y2="165" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="367,165 359,160.5 359,169.5" fill="#1f4e79"/>
+  <line x1="525" y1="165" x2="537" y2="165" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="542,165 534,160.5 534,169.5" fill="#1f4e79"/>
+  <rect x="75" y="290" width="570" height="32" rx="6" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="360" y="311" text-anchor="middle" font-size="11" fill="#1f4e79">三种服务发现方法互补使用；接口优先无状态，外部粗粒度、内部可细粒度</text>
+</svg>
+<figcaption>SOA实施与服务建模路线</figcaption></figure></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>18</td><td>服务建模</td><td>自顶向下看业务、目标分析看 KPI、自底向上看资产</td><td>三种方法互补，候选服务还要按业务组件归类</td></tr><tr><td>14</td><td>无状态</td><td>请求带齐处理信息，不依赖前次调用上下文</td><td>无状态不等于没有数据库或业务状态</td></tr><tr><td>4</td><td>参考架构</td><td>业务逻辑、控制、连接、创新优化、开发、IT 服务管理六类</td><td>ESB 属于连接服务，不是全部参考架构</td></tr><tr><td>1</td><td>SOA 本质</td><td>服务通过中立接口和契约联系，接口独立于平台、OS、语言</td><td>SOA 是架构思想，不等于 Web Service 产品</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>2.</b> 某企业希望把库存、支付、物流三个 Web 服务按订单流程组合成一个新的复合服务，最适合使用（ ）。</p></div><div class="quiz"><p class="q"><b>11.</b> 某团队通过盘点已有系统功能目录，找出多个系统重复实现且可复用的模块并包装成服务。这种服务建模方法是（ ）。</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>2.</b> <b>A</b>。BPEL 用于组合、编排和协调多个 Web 服务，形成可执行的复合业务流程。</p><p><b>11.</b> <b>C</b>。自底向上分析从遗留资产中发现重复、可复用功能并验证服务实现可行性。</p></div></details></section><section class="sec" id="quiz-all"><h2 class="sec-title"><span class="no">全章</span>全章练习与参考答案</h2><div class="quiz"><p class="q"><b>1.</b> 从软件基本原理看，SOA 实现异构服务统一交互的关键是（ ）。</p></div><div class="quiz"><p class="q"><b>2.</b> 某企业希望把库存、支付、物流三个 Web 服务按订单流程组合成一个新的复合服务，最适合使用（ ）。</p></div><div class="quiz"><p class="q"><b>3.</b> SOA 标准化阶段的「Web 服务三剑客」是（ ）。</p></div><div class="quiz"><p class="q"><b>4.</b> 在 IBM WebSphere 业务集成参考架构中，负责提供服务间连接、路由、转换和动态选择的是（ ）。</p></div><div class="quiz"><p class="q"><b>5.</b> 关于 WSDL 元素的说法，正确的是（ ）。</p></div><div class="quiz"><p class="q"><b>6.</b> 关于 REST 的理解，正确的是（ ）。</p></div><div class="quiz"><p class="q"><b>7.</b> 某长周期业务流程涉及多个服务，教材建议保证事务性的常用方式是（ ）。</p></div><div class="quiz"><p class="q"><b>8.</b> 关于 SOA 服务设计，下列做法最合理的是（ ）。</p></div><div class="quiz"><p class="q"><b>9.</b> 服务注册表模式的三项基本治理活动是（ ）。</p></div><div class="quiz"><p class="q"><b>10.</b> 服务 A 同步调用服务 B，服务 B 再同步调用服务 C，结果逐级合并返回，且调用完成前客户端一直等待。该模式是（ ）。</p></div><div class="quiz"><p class="q"><b>11.</b> 某团队通过盘点已有系统功能目录，找出多个系统重复实现且可复用的模块并包装成服务。这种服务建模方法是（ ）。</p></div><div class="quiz"><p class="q"><b>12.</b> 关于微服务架构的收益与代价，下列说法正确的是（ ）。</p></div><details><summary>点开核对全章参考答案</summary><div class="ans"><p><b>1.</b> <b>B</b>。SOA 依靠平台、操作系统和语言中立的服务接口与契约实现统一交互。</p><p><b>2.</b> <b>A</b>。BPEL 用于组合、编排和协调多个 Web 服务，形成可执行的复合业务流程。</p><p><b>3.</b> <b>C</b>。SOAP 管通信、WSDL 管描述、UDDI 管注册发现，是标准化阶段三项核心规范。</p><p><b>4.</b> <b>B</b>。连接服务以 ESB 为核心，提供路由、转换、发现、匹配和选择等中介能力。</p><p><b>5.</b> <b>B</b>。binding 规定 portType 如何映射到具体协议与数据格式，port 再叠加网络地址。</p><p><b>6.</b> <b>C</b>。REST 中资源状态在服务端，应用状态在客户端；一个 URI 只对应一种资源。</p><p><b>7.</b> <b>B</b>。短流程常用两阶段提交，长流程通常以补偿机制处理事务失败。</p><p><b>8.</b> <b>C</b>。外部粗粒度接口更稳定，内部细粒度操作可由 BPEL 编排成完整业务服务。</p><p><b>9.</b> <b>A</b>。提供者注册、消费者定位并依据合同绑定，是注册表治理的基本闭环。</p><p><b>10.</b> <b>B</b>。链式模式逐级同步调用并合并响应，链过长会导致客户端长时间阻塞。</p><p><b>11.</b> <b>C</b>。自底向上分析从遗留资产中发现重复、可复用功能并验证服务实现可行性。</p><p><b>12.</b> <b>C</b>。微服务带来独立部署和扩展收益，也引入最终一致性、测试、追踪及运维挑战。</p></div></details></section>
+  <footer>第 15 章 · 15.10 SOA 实施的过程 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="15.9构建 SOA 架构时应注意的问题精讲.html">15.9构建 SOA 架构时应注意的问题</a></footer>
+</div>
+</body>
+</html>

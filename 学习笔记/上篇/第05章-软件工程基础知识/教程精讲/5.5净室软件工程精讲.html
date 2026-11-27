@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5.5 净室软件工程 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#b45309;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#7c2d12 0%,#b45309 55%,#d97706 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 05 章 · 第 5 讲</div>
+    <h1>5.5 净室软件工程</h1>
+    <p class="sub">构件与软件重用、逆向工程、形式化方法 5.5、5.6；逆向工程见补充；定义、函数与抽样理论、四项技术、应用与缺点 5.5</p>
+    <div class="tags"><span class="tag">考点精讲</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">5.5</span>净室软件工程</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><p>净室软件工程 CSE 用数学和统计学方法，在规约、设计和验证阶段预防错误，追求零缺陷或接近零缺陷，而不是先做出产品再大量排错。</p><table class="tbl"><thead><tr><th>理论/技术</th><th>必须掌握的内容</th></tr></thead><tbody><tr><td>函数理论</td><td>程序视为定义域到值域的映射；完备性是每种输入有输出，一致性是同一输入至多一个输出，正确性可据此推理验证</td></tr><tr><td>抽样理论</td><td>所有使用情况构成总体，抽取样本测试，统计推导性能与可靠性</td></tr><tr><td>增量式开发</td><td>在统计过程控制下划分较小累积增量</td></tr><tr><td>基于函数的规范与设计</td><td>盒子结构：黑盒行为视图 → 状态盒有限状态机视图 → 明盒过程视图</td></tr><tr><td>正确性验证</td><td>CSE 核心，以推理验证取代对事后排错的依赖</td></tr><tr><td>统计测试与软件认证</td><td>由使用模型产生随机样本用例，推导预期操作性能</td></tr></tbody></table><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="330" fill="#ffffff"/>
+  <text x="360" y="32" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f4e79">净室盒子结构：从外部行为到过程实现</text>
+  <g text-anchor="middle">
+    <rect x="35" y="85" width="200" height="145" rx="8" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.8"/>
+    <text x="135" y="120" font-size="21" font-weight="bold" fill="#1f4e79">黑盒</text>
+    <text x="135" y="148" font-size="16" fill="#22303f">行为视图</text>
+    <text x="135" y="179" font-size="14" fill="#6b7a8a">外部可观察行为</text>
+    <text x="135" y="204" font-size="14" fill="#6b7a8a">输入 → 输出</text>
+    <rect x="260" y="85" width="200" height="145" rx="8" fill="#fdf0e6" stroke="#c05621" stroke-width="1.8"/>
+    <text x="360" y="120" font-size="21" font-weight="bold" fill="#c05621">状态盒</text>
+    <text x="360" y="148" font-size="16" fill="#22303f">有限状态机视图</text>
+    <text x="360" y="179" font-size="14" fill="#6b7a8a">状态 + 状态迁移</text>
+    <text x="360" y="204" font-size="14" fill="#6b7a8a">仍隐藏具体过程</text>
+    <rect x="485" y="85" width="200" height="145" rx="8" fill="#f3f6ee" stroke="#4a6130" stroke-width="1.8"/>
+    <text x="585" y="120" font-size="21" font-weight="bold" fill="#4a6130">明盒</text>
+    <text x="585" y="148" font-size="16" fill="#22303f">过程视图</text>
+    <text x="585" y="179" font-size="14" fill="#6b7a8a">过程与算法实现</text>
+    <text x="585" y="204" font-size="14" fill="#6b7a8a">逐步求精</text>
+  </g>
+  <line x1="235" y1="157" x2="249" y2="157" stroke="#1f4e79" stroke-width="1.5"/>
+  <polygon points="257,157 249,152.5 249,161.5" fill="#1f4e79"/>
+  <line x1="460" y1="157" x2="474" y2="157" stroke="#1f4e79" stroke-width="1.5"/>
+  <polygon points="482,157 474,152.5 474,161.5" fill="#1f4e79"/>
+  <rect x="95" y="260" width="530" height="44" rx="7" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="360" y="288" text-anchor="middle" font-size="15" fill="#4a6130">规范逐层细化，正确性验证贯穿；统计测试依据使用模型抽样</text>
+</svg>
+<figcaption>净室盒子结构：黑盒、状态盒到明盒</figcaption></figure><p>⭐【易错】“提倡不进行传统单元测试”不等于“不验证、不测试”；净室强调测试前的正确性验证和统计质量控制。其缺点是数学门槛高、验证耗时、人员训练成本高，且完全不做传统模块测试在现实中存在风险。</p></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>13</td><td>测试分类</td><td>静/动看是否运行，黑/白看是否依据内部结构</td><td>黑盒不等于静态，白盒也不等于单元测试专用</td></tr><tr><td>15</td><td>净室与 CBSE</td><td>净室重正确性验证；CBSE 重复用、适配、组装</td><td>净室并非不测试；接口不兼容用适配器</td></tr><tr><td>1</td><td>软件危机</td><td>进度、成本、期望、质量、维护、文档六类问题</td><td>软件危机不是单纯“程序员技术差”</td></tr><tr><td>3</td><td>螺旋模型</td><td>每圈为目标、风险、开发验证、评审</td><td>风险分析是标志，不只是“多次原型”</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>1.</b> 某项目需求大体明确，但关键技术方案存在很大不确定性，管理者希望每一轮都专门识别和处置风险。最适宜的软件过程模型是：</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>1.</b> <b>B</b>。螺旋模型每圈都包含风险分析，适合大型、高风险和技术不确定性强的项目。</p></div></details></section>
+  <footer>第 05 章 · 5.5 净室软件工程 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="5.4软件测试精讲.html">5.4软件测试</a>　下一讲：<a href="5.6基于构件的软件工程 CBSE精讲.html">5.6基于构件的软件工程 CBSE</a></footer>
+</div>
+</body>
+</html>

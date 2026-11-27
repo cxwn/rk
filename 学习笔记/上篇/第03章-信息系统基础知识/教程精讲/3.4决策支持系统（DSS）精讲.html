@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3.4 决策支持系统（DSS） · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#059669;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#065f46 0%,#059669 55%,#10b981 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 03 章 · 第 4 讲</div>
+    <h1>3.4 决策支持系统（DSS）</h1>
+    <p class="sub">概念、九项功能、特点、组成 3.4 两库结构、数据仓库、数据挖掘、模型</p>
+    <div class="tags"><span class="tag">考点精讲</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">3.4</span>决策支持系统（DSS）</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><h4>3.4.1 概念、基本模式与结构</h4><div class="card quote"><p><span class="tagline">要点</span>　教材原文：DSS 能帮助决策者利用数据和模型去解决半结构化决策问题和非结构化决策问题，是交互式系统。</p></div><p>⭐【高频考点】DSS 的四条判别标准：以<b>数据和模型</b>为主要资源；<b>支持而不代替</b>用户决策；面向半结构化、非结构化问题；目标是提高决策<b>有效性</b>而非单纯效率。 DSS 从「模型库＋数据库＋人机交互」发展到增加知识库、方法库，再与人工智能、网络结合，形成智能、群体和分布式 DSS。基本模式中管理者处于核心，结合个人知识经验和系统支持，对真实系统进行决策。</p><table class="tbl"><thead><tr><th>结构</th><th>组成</th><th>识别要点</th></tr></thead><tbody><tr><td>两库结构</td><td>数据库子系统、模型库子系统、对话子系统</td><td>「两库」仍有对话部件，呈三角关系</td></tr><tr><td>基于知识的结构</td><td>语言系统、知识系统、问题处理系统</td><td>强调知识表达与问题处理</td></tr></tbody></table><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 510" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="510" fill="#ffffff"/>
+  <text x="360" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#22303f">DSS 基本模式与两库结构</text>
+  <rect x="25" y="52" width="320" height="425" rx="10" fill="#f8fafc" stroke="#6b7a8a"/>
+  <text x="185" y="80" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f4e79">基本模式：管理者处于核心</text>
+  <rect x="70" y="105" width="230" height="52" rx="7" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="185" y="137" text-anchor="middle" font-size="16" fill="#22303f">真实系统</text>
+  <rect x="95" y="230" width="180" height="60" rx="8" fill="#fdf0e6" stroke="#c05621" stroke-width="1.5"/>
+  <text x="185" y="255" text-anchor="middle" font-size="16" font-weight="bold" fill="#c05621">管理者</text>
+  <text x="185" y="276" text-anchor="middle" font-size="12" fill="#22303f">知识、经验与判断</text>
+  <rect x="85" y="365" width="200" height="55" rx="7" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="185" y="398" text-anchor="middle" font-size="15" fill="#4a6130">决策支持系统（DSS）</text>
+  <line x1="140" y1="157" x2="140" y2="217" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="140,227 135.5,219 144.5,219" fill="#1f4e79"/>
+  <text x="105" y="197" text-anchor="middle" font-size="12" fill="#6b7a8a">决策问题</text>
+  <line x1="240" y1="230" x2="240" y2="170" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <polygon points="240,160 235.5,168 244.5,168" fill="#c05621"/>
+  <text x="260" y="197" font-size="12" fill="#6b7a8a">操作</text>
+  <line x1="140" y1="290" x2="140" y2="352" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="140,362 135.5,354 144.5,354" fill="#1f4e79"/>
+  <text x="95" y="330" font-size="12" fill="#6b7a8a">处理数据</text>
+  <line x1="240" y1="365" x2="240" y2="303" stroke="#4a6130" stroke-width="1.5" fill="none"/>
+  <polygon points="240,293 235.5,301 244.5,301" fill="#4a6130"/>
+  <text x="270" y="330" text-anchor="middle" font-size="12" fill="#6b7a8a">响应／信息</text>
+  <text x="185" y="452" text-anchor="middle" font-size="12" fill="#6b7a8a">MIS 信息与外部信息共同支持决策</text>
+  <rect x="375" y="52" width="320" height="425" rx="10" fill="#f8fafc" stroke="#6b7a8a"/>
+  <text x="535" y="80" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f4e79">两库结构：两库＋对话</text>
+  <rect x="460" y="100" width="150" height="45" rx="7" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="535" y="128" text-anchor="middle" font-size="15" fill="#c05621">用户</text>
+  <rect x="460" y="185" width="150" height="50" rx="7" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="535" y="215" text-anchor="middle" font-size="15" fill="#1f4e79">对话子系统</text>
+  <rect x="392" y="340" width="135" height="55" rx="7" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="459.5" y="373" text-anchor="middle" font-size="14" fill="#4a6130">数据库子系统</text>
+  <rect x="543" y="340" width="135" height="55" rx="7" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="610.5" y="373" text-anchor="middle" font-size="14" fill="#4a6130">模型库子系统</text>
+  <line x1="535" y1="145" x2="535" y2="172" stroke="#1f4e79" stroke-width="1.5"/>
+  <polygon points="535,182 530.5,174 539.5,174" fill="#1f4e79"/>
+  <polyline points="485,235 485,275 460,275 460,327" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="460,337 455.5,329 464.5,329" fill="#1f4e79"/>
+  <polyline points="585,235 585,275 610,275 610,327" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="610,337 605.5,329 614.5,329" fill="#1f4e79"/>
+  <line x1="527" y1="367" x2="532" y2="367" stroke="#4a6130" stroke-width="1.5"/>
+  <polygon points="540,367 532,362.5 532,371.5" fill="#4a6130"/>
+  <text x="535" y="438" text-anchor="middle" font-size="14" font-weight="bold" fill="#c05621">“两库”不等于总共两个部件</text>
+  <text x="535" y="460" text-anchor="middle" font-size="12" fill="#6b7a8a">数据与模型是主要资源，对话连接用户</text>
+</svg>
+<figcaption>DSS 基本模式与两库结构</figcaption></figure><h4>3.4.2 九项功能与系统特点</h4><p>DSS 的总体功能是<b>支持各种层次的人们进行决策</b>，再细分为以下九项具体功能。</p><table class="tbl"><thead><tr><th>功能组</th><th>对应大纲九项功能</th><th>通俗理解</th></tr></thead><tbody><tr><td>数据支持</td><td>整理内部数据；收集外部信息；收集活动反馈</td><td>给决策者「看清现状」</td></tr><tr><td>模型方法</td><td>存储管理模型；存储管理数学、统计、运筹方法</td><td>给决策者「分析工具」</td></tr><tr><td>资源管理</td><td>对数据、模型、方法查找、变更、增加、删除</td><td>工具可维护、可复用</td></tr><tr><td>加工交互</td><td>用模型方法加工数据；人机接口、图形加工与输出</td><td>支持汇总、预测和 What-if 分析</td></tr><tr><td>分布使用</td><td>支持分布方式与有效传输</td><td>异地共享数据、模型和方法</td></tr></tbody></table><p>DSS 的五个特点：面向决策者；支持半结构化问题；辅助而不替代；随环境和认识动态调整；提倡交互，把人的经验判断与客观信息结合。</p><h4>3.4.3 数据仓库、数据挖掘与模型管理</h4><p>作业数据需经<b>重组和确认</b>才适合决策。数据仓库与作业层系统分离，数据经提炼、清洗、一致化并载入，支持分析查询；数据字典用于统一数据含义和表示。 ⭐【高频考点】数据挖掘四类结果：</p><table class="tbl"><thead><tr><th>类型</th><th>要回答的问题</th><th>例子</th></tr></thead><tbody><tr><td>联合</td><td>哪些事件经常一起发生</td><td>找出常被同时选修的课程，避免同时排课</td></tr><tr><td>定序</td><td>事件按什么先后次序出现</td><td>分析学生多个学期的选课次序</td></tr><tr><td>分类</td><td>按已知标准把对象归入哪类</td><td>按学制内或超学制完成学业分组</td></tr><tr><td>聚类</td><td>依据相似性可自然形成哪些群，并归纳区分规则</td><td>按兴趣、年龄、经验发现学生群体</td></tr></tbody></table><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 510" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="510" fill="#ffffff"/>
+  <text x="360" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#22303f">数据仓库与数据挖掘</text>
+  <g text-anchor="middle" font-size="14">
+    <rect x="40" y="65" width="130" height="60" rx="7" fill="#eaf1f8" stroke="#1f4e79"/><text x="105" y="101">TPS／业务数据</text>
+    <rect x="295" y="65" width="130" height="60" rx="7" fill="#eaf1f8" stroke="#1f4e79"/><text x="360" y="101">外部信息</text>
+    <rect x="550" y="65" width="130" height="60" rx="7" fill="#eaf1f8" stroke="#1f4e79"/><text x="615" y="101">活动反馈信息</text>
+  </g>
+  <polyline points="105,125 105,155 270,155 270,177" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="270,187 265.5,179 274.5,179" fill="#1f4e79"/>
+  <line x1="360" y1="125" x2="360" y2="177" stroke="#1f4e79" stroke-width="1.5"/>
+  <polygon points="360,187 355.5,179 364.5,179" fill="#1f4e79"/>
+  <polyline points="615,125 615,155 450,155 450,177" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="450,187 445.5,179 454.5,179" fill="#1f4e79"/>
+  <rect x="210" y="190" width="300" height="60" rx="8" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.5"/>
+  <text x="360" y="215" text-anchor="middle" font-size="17" font-weight="bold" fill="#4a6130">数据仓库（独立于作业层）</text>
+  <text x="360" y="238" text-anchor="middle" font-size="12" fill="#22303f">面向分析查询，保持数据一致、准确、可用</text>
+  <text x="360" y="278" text-anchor="middle" font-size="13" fill="#6b7a8a">提炼 → 清洗确认 → 一致化 → 载入</text>
+  <line x1="360" y1="250" x2="360" y2="302" stroke="#4a6130" stroke-width="1.5"/>
+  <polygon points="360,312 355.5,304 364.5,304" fill="#4a6130"/>
+  <rect x="45" y="315" width="630" height="50" rx="8" fill="#fdf0e6" stroke="#c05621" stroke-width="1.5"/>
+  <text x="360" y="346" text-anchor="middle" font-size="16" font-weight="bold" fill="#c05621">数据挖掘／智能体：查询、趋势、异常、模式与规则</text>
+  <g stroke="#c05621" stroke-width="1.5" fill="none">
+    <line x1="120" y1="365" x2="120" y2="387"/><line x1="295" y1="365" x2="295" y2="387"/>
+    <line x1="470" y1="365" x2="470" y2="387"/><line x1="645" y1="365" x2="645" y2="387"/>
+  </g>
+  <g fill="#c05621">
+    <polygon points="120,397 115.5,389 124.5,389"/><polygon points="295,397 290.5,389 299.5,389"/>
+    <polygon points="470,397 465.5,389 474.5,389"/><polygon points="645,397 640.5,389 644.5,389"/>
+  </g>
+  <g text-anchor="middle">
+    <rect x="50" y="400" width="140" height="82" rx="7" fill="#eaf1f8" stroke="#1f4e79"/>
+    <text x="120" y="427" font-size="16" font-weight="bold" fill="#1f4e79">联合</text><text x="120" y="452" font-size="12" fill="#22303f">事件经常一起发生</text><text x="120" y="471" font-size="12" fill="#6b7a8a">看共现</text>
+    <rect x="225" y="400" width="140" height="82" rx="7" fill="#eaf1f8" stroke="#1f4e79"/>
+    <text x="295" y="427" font-size="16" font-weight="bold" fill="#1f4e79">定序</text><text x="295" y="452" font-size="12" fill="#22303f">识别先后次序</text><text x="295" y="471" font-size="12" fill="#6b7a8a">看顺序</text>
+    <rect x="400" y="400" width="140" height="82" rx="7" fill="#f3f6ee" stroke="#8aa15c"/>
+    <text x="470" y="427" font-size="16" font-weight="bold" fill="#4a6130">分类</text><text x="470" y="452" font-size="12" fill="#22303f">按已知标准归类</text><text x="470" y="471" font-size="12" fill="#6b7a8a">看类别</text>
+    <rect x="575" y="400" width="140" height="82" rx="7" fill="#f3f6ee" stroke="#8aa15c"/>
+    <text x="645" y="427" font-size="16" font-weight="bold" fill="#4a6130">聚类</text><text x="645" y="452" font-size="12" fill="#22303f">按相似性发现群组</text><text x="645" y="471" font-size="12" fill="#6b7a8a">找群组</text>
+  </g>
+</svg>
+<figcaption>数据仓库与数据挖掘</figcaption></figure><p>模型建立方法包括<b>穷枚举法、算法、启发式、模拟法</b>。启发式是经验规则，适合结构化程度低的问题；模拟用于仿真环境并比较策略变化；模型既有经验模型，也有客观模型。</p></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>14</td><td>DSS 两库</td><td>数据库、模型库，另有对话子系统</td><td>两库结构不等于总共两个部件</td></tr><tr><td>13</td><td>DSS 目标</td><td>支持而不代替，提高有效性</td><td>不是自动替领导做最终决定</td></tr><tr><td>15</td><td>数据挖掘</td><td>联合看共现，定序看先后，分类按标准，聚类找群组</td><td>分类与聚类最易混</td></tr><tr><td>16</td><td>ES 核心</td><td>知识库＋推理机；综合数据库是动态工作存储器</td><td>知识库静态不等于永远不可修改</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>1.</b> 某信息系统能够自动校验录入数据、限制越权操作并监控报表输出，这最直接体现其哪项基本功能？</p></div><div class="quiz"><p class="q"><b>2.</b> 按诺兰模型，企业开始成立领导小组、采用数据库技术，并着手解决数据共享问题，通常处于哪个阶段？</p></div><div class="quiz"><p class="q"><b>8.</b> 从客户交易数据中发现「购买甲商品的人常同时购买乙商品」，属于数据挖掘的哪类结果？</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>1.</b> <b>C</b>。校验、权限约束与环节监控属于控制功能。</p><p><b>2.</b> <b>B</b>。领导小组、数据库技术和整体控制是控制阶段的典型标志。</p><p><b>8.</b> <b>A</b>。联合发现事件共现关系；定序关注先后，分类与聚类关注归组。</p></div></details></section>
+  <footer>第 03 章 · 3.4 决策支持系统（DSS） 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="3.3管理信息系统（MIS）精讲.html">3.3管理信息系统（MIS）</a>　下一讲：<a href="3.5专家系统（ES）精讲.html">3.5专家系统（ES）</a></footer>
+</div>
+</body>
+</html>

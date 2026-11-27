@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>15.8 SOA 的设计模式 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#6d28d9;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#3b0764 0%,#6d28d9 55%,#8b5cf6 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 15 章 · 第 8 讲</div>
+    <h1>15.8 SOA 的设计模式</h1>
+    <p class="sub">设计模式：服务注册表、企业服务总线、微服务 15.8.1、15.8.2、15.8.4</p>
+    <div class="tags"><span class="tag">考点精讲</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">15.8</span>SOA 的设计模式</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><h4>15.8.1 服务注册表模式</h4><p>服务注册表管理服务合同、策略和元数据，是服务注册与发现的主控制点/策略执行点（PEP）；UDDI 是一种主要注册环境，但不是唯一实现。</p><ul class="list"><li><b>服务注册</b>：提供者发布身份、位置、方法、绑定、配置、方案和策略，并控制谁发布、谁审批。</li><li><b>服务位置</b>：消费者检索合同，注册表控制访问者和可见属性。</li><li><b>服务绑定</b>：消费者依据合同开发调用代码，绑定相应协议与接口。</li><li><b>配置文件管理</b>：为开发、质量保证、生产等生命周期阶段维护不同机器和参数，服务晋级时切换配置文件并执行审查。</li></ul><h4>15.8.2 企业服务总线模式 ⭐【重点】</h4><p>典型过程：请求者产生并标准化消息 → ESB 按服务名或接口名查找目的组件 → 路由消息并转换数据/协议 → 目的服务处理 → 结果逆向返回。交互由直接点对点转为<b>事件驱动的消息交互</b>，实现位置透明与协议透明。</p><table class="tbl"><thead><tr><th>ESB 核心功能</th><th>记忆要点</th></tr></thead><tbody><tr><td>消息路由和寻址</td><td>提供位置透明性</td></tr><tr><td>服务注册和命名管理</td><td>知道服务是谁、在哪里</td></tr><tr><td>多种消息传递范型</td><td>请求/响应、发布/订阅等</td></tr><tr><td>多种传输协议</td><td>屏蔽异构通信方式</td></tr><tr><td>多数据格式及转换</td><td>让不同数据表达互相理解</td></tr><tr><td>日志和监控</td><td>支撑可管理与问题追踪</td></tr></tbody></table><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f4e79">ESB：以服务单元连接企业应用与数据</text>
+  <rect x="20" y="55" width="120" height="70" rx="6" fill="#eaf1f8" stroke="#1f4e79"/>
+  <rect x="158" y="55" width="120" height="70" rx="6" fill="#eaf1f8" stroke="#1f4e79"/>
+  <rect x="296" y="55" width="120" height="70" rx="6" fill="#eaf1f8" stroke="#1f4e79"/>
+  <rect x="434" y="55" width="120" height="70" rx="6" fill="#eaf1f8" stroke="#1f4e79"/>
+  <rect x="572" y="55" width="120" height="70" rx="6" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="80" y="82" text-anchor="middle" font-size="11" font-weight="bold" fill="#22303f">User Interaction</text>
+  <text x="80" y="103" text-anchor="middle" font-size="11" fill="#22303f">用户交互服务</text>
+  <text x="218" y="82" text-anchor="middle" font-size="11" font-weight="bold" fill="#22303f">Application</text>
+  <text x="218" y="103" text-anchor="middle" font-size="11" fill="#22303f">应用服务</text>
+  <text x="356" y="82" text-anchor="middle" font-size="11" font-weight="bold" fill="#22303f">Information</text>
+  <text x="356" y="103" text-anchor="middle" font-size="11" fill="#22303f">信息服务</text>
+  <text x="494" y="82" text-anchor="middle" font-size="11" font-weight="bold" fill="#22303f">Process</text>
+  <text x="494" y="103" text-anchor="middle" font-size="11" fill="#22303f">流程服务</text>
+  <text x="632" y="78" text-anchor="middle" font-size="10" font-weight="bold" fill="#22303f">Community</text>
+  <text x="632" y="94" text-anchor="middle" font-size="10" font-weight="bold" fill="#22303f">Integration</text>
+  <text x="632" y="113" text-anchor="middle" font-size="10" fill="#22303f">伙伴集成服务</text>
+  <rect x="60" y="190" width="600" height="50" rx="7" fill="#1f4e79" stroke="#1f4e79"/>
+  <text x="360" y="220" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">Enterprise Service Bus · 标准消息 · 路由寻址 · 数据与协议转换</text>
+  <line x1="80" y1="125" x2="80" y2="182" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="80,187 75.5,179 84.5,179" fill="#1f4e79"/>
+  <line x1="218" y1="125" x2="218" y2="182" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="218,187 213.5,179 222.5,179" fill="#1f4e79"/>
+  <line x1="356" y1="125" x2="356" y2="182" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="356,187 351.5,179 360.5,179" fill="#1f4e79"/>
+  <line x1="494" y1="125" x2="494" y2="182" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="494,187 489.5,179 498.5,179" fill="#1f4e79"/>
+  <line x1="632" y1="125" x2="632" y2="182" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="632,187 627.5,179 636.5,179" fill="#1f4e79"/>
+  <rect x="160" y="300" width="170" height="50" rx="6" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.5"/>
+  <rect x="390" y="300" width="170" height="50" rx="6" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.5"/>
+  <text x="245" y="330" text-anchor="middle" font-size="13" font-weight="bold" fill="#4a6130">Enterprise Application</text>
+  <text x="475" y="330" text-anchor="middle" font-size="13" font-weight="bold" fill="#4a6130">Enterprise Data</text>
+  <line x1="245" y1="240" x2="245" y2="292" stroke="#8aa15c" stroke-width="1.5" fill="none"/>
+  <polygon points="245,297 240.5,289 249.5,289" fill="#8aa15c"/>
+  <line x1="475" y1="240" x2="475" y2="292" stroke="#8aa15c" stroke-width="1.5" fill="none"/>
+  <polygon points="475,297 470.5,289 479.5,289" fill="#8aa15c"/>
+  <text x="360" y="377" text-anchor="middle" font-size="11" fill="#6b7a8a">组件只面向总线发送标准消息，无需了解其他组件的位置与交互协议</text>
+</svg>
+<figcaption>ESB连接各类服务与企业资产（教材图15-6重绘）</figcaption></figure><h4>15.8.3 SynchroESB 案例</h4><p>SynchroESB 以 ESB 为底层，采用<b>分布式架构、集中式管理、事件驱动</b>，支持粗粒度可复用组件和可视化流程构建。自下而上为：服务总线层 → 数据转换与适配器层 → 流程整合层 → 用户交互层。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 410" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f4e79">SynchroESB 四层结构：分布式接入，集中式管理</text>
+  <rect x="40" y="55" width="170" height="65" rx="6" fill="#fdf0e6" stroke="#c05621" stroke-width="1.5"/>
+  <text x="125" y="82" text-anchor="middle" font-size="13" font-weight="bold" fill="#c05621">用户交互 /</text>
+  <text x="125" y="103" text-anchor="middle" font-size="13" font-weight="bold" fill="#c05621">应用工具层</text>
+  <rect x="230" y="55" width="450" height="65" rx="6" fill="#fdf0e6" stroke="#c05621" stroke-width="1.5"/>
+  <rect x="255" y="72" width="190" height="32" rx="4" fill="#ffffff" stroke="#c05621"/>
+  <rect x="465" y="72" width="190" height="32" rx="4" fill="#ffffff" stroke="#c05621"/>
+  <text x="350" y="93" text-anchor="middle" font-size="11" fill="#22303f">Process Orchestration 流程编排</text>
+  <text x="560" y="93" text-anchor="middle" font-size="11" fill="#22303f">ESB 集中管理</text>
+  <rect x="40" y="135" width="170" height="65" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="125" y="162" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f4e79">流程整合 /</text>
+  <text x="125" y="183" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f4e79">流程控制层</text>
+  <rect x="230" y="135" width="450" height="65" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="455" y="163" text-anchor="middle" font-size="13" font-weight="bold" fill="#22303f">连接应用系统 · 协同工作</text>
+  <text x="455" y="185" text-anchor="middle" font-size="11" fill="#6b7a8a">流程设计 · 流程监控 · 流程规划</text>
+  <rect x="40" y="215" width="170" height="65" rx="6" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.5"/>
+  <text x="125" y="242" text-anchor="middle" font-size="13" font-weight="bold" fill="#4a6130">数据转换与</text>
+  <text x="125" y="263" text-anchor="middle" font-size="13" font-weight="bold" fill="#4a6130">适配器层</text>
+  <rect x="230" y="215" width="450" height="65" rx="6" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.5"/>
+  <rect x="255" y="232" width="190" height="32" rx="4" fill="#ffffff" stroke="#8aa15c"/>
+  <rect x="465" y="232" width="190" height="32" rx="4" fill="#ffffff" stroke="#8aa15c"/>
+  <text x="350" y="253" text-anchor="middle" font-size="12" fill="#22303f">适配器 · 应用接入</text>
+  <text x="560" y="253" text-anchor="middle" font-size="12" fill="#22303f">数据转换 · 接口映射</text>
+  <rect x="40" y="295" width="170" height="65" rx="6" fill="#1f4e79" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="125" y="335" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">服务总线层</text>
+  <rect x="230" y="295" width="450" height="65" rx="6" fill="#1f4e79" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="455" y="323" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">ESB · JMS · 事件驱动消息</text>
+  <text x="455" y="346" text-anchor="middle" font-size="11" fill="#eaf1f8">为整个 EAI 应用环境提供底层支持</text>
+  <text x="360" y="392" text-anchor="middle" font-size="11" fill="#6b7a8a">自下而上：总线支撑 → 异构接入 → 流程协同 → 统一信息入口</text>
+</svg>
+<figcaption>SynchroESB层次结构（教材图15-7重绘）</figcaption></figure><h4>15.8.4 微服务模式 ⭐【高频考点】</h4><p>微服务围绕业务领域拆分应用，每个服务独立开发、测试、部署、管理和迭代，主要收益有：复杂应用解耦、独立发布、技术选型灵活、故障隔离与容错、按需独立扩展。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f4e79">单体架构与微服务架构：整体部署 vs 独立部署</text>
+  <rect x="35" y="55" width="280" height="285" rx="9" fill="#fdf0e6" stroke="#c05621" stroke-width="1.5"/>
+  <text x="175" y="79" text-anchor="middle" font-size="15" font-weight="bold" fill="#c05621">单体应用架构</text>
+  <rect x="95" y="94" width="160" height="35" rx="5" fill="#ffffff" stroke="#c05621"/>
+  <text x="175" y="117" text-anchor="middle" font-size="12" fill="#22303f">统一展示层</text>
+  <rect x="95" y="145" width="160" height="35" rx="5" fill="#ffffff" stroke="#c05621"/>
+  <rect x="95" y="190" width="160" height="35" rx="5" fill="#ffffff" stroke="#c05621"/>
+  <rect x="95" y="235" width="160" height="35" rx="5" fill="#ffffff" stroke="#c05621"/>
+  <text x="175" y="168" text-anchor="middle" font-size="12" fill="#22303f">服务 A（同一应用）</text>
+  <text x="175" y="213" text-anchor="middle" font-size="12" fill="#22303f">服务 B（同一应用）</text>
+  <text x="175" y="258" text-anchor="middle" font-size="12" fill="#22303f">服务 C（同一应用）</text>
+  <rect x="95" y="288" width="160" height="35" rx="5" fill="#ffffff" stroke="#c05621"/>
+  <text x="175" y="311" text-anchor="middle" font-size="12" fill="#22303f">共享数据库</text>
+  <rect x="355" y="55" width="330" height="285" rx="9" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.5"/>
+  <text x="520" y="79" text-anchor="middle" font-size="15" font-weight="bold" fill="#4a6130">微服务架构</text>
+  <rect x="375" y="95" width="60" height="35" rx="4" fill="#ffffff" stroke="#8aa15c"/>
+  <rect x="455" y="95" width="60" height="35" rx="4" fill="#ffffff" stroke="#8aa15c"/>
+  <rect x="535" y="95" width="60" height="35" rx="4" fill="#ffffff" stroke="#8aa15c"/>
+  <rect x="615" y="95" width="60" height="35" rx="4" fill="#ffffff" stroke="#8aa15c"/>
+  <text x="405" y="117" text-anchor="middle" font-size="11" fill="#22303f">展示层</text>
+  <text x="485" y="117" text-anchor="middle" font-size="11" fill="#22303f">展示层</text>
+  <text x="565" y="117" text-anchor="middle" font-size="11" fill="#22303f">展示层</text>
+  <text x="645" y="117" text-anchor="middle" font-size="11" fill="#22303f">展示层</text>
+  <rect x="375" y="160" width="60" height="55" rx="4" fill="#ffffff" stroke="#8aa15c"/>
+  <rect x="455" y="160" width="60" height="55" rx="4" fill="#ffffff" stroke="#8aa15c"/>
+  <rect x="535" y="160" width="60" height="55" rx="4" fill="#ffffff" stroke="#8aa15c"/>
+  <rect x="615" y="160" width="60" height="55" rx="4" fill="#ffffff" stroke="#8aa15c"/>
+  <text x="405" y="184" text-anchor="middle" font-size="12" font-weight="bold" fill="#22303f">服务 A</text>
+  <text x="485" y="184" text-anchor="middle" font-size="12" font-weight="bold" fill="#22303f">服务 B</text>
+  <text x="565" y="184" text-anchor="middle" font-size="12" font-weight="bold" fill="#22303f">服务 C</text>
+  <text x="645" y="184" text-anchor="middle" font-size="12" font-weight="bold" fill="#22303f">服务 D</text>
+  <text x="405" y="202" text-anchor="middle" font-size="9" fill="#4a6130">独立进程</text>
+  <text x="485" y="202" text-anchor="middle" font-size="9" fill="#4a6130">独立进程</text>
+  <text x="565" y="202" text-anchor="middle" font-size="9" fill="#4a6130">独立进程</text>
+  <text x="645" y="202" text-anchor="middle" font-size="9" fill="#4a6130">独立进程</text>
+  <rect x="375" y="255" width="60" height="40" rx="4" fill="#ffffff" stroke="#8aa15c"/>
+  <rect x="455" y="255" width="60" height="40" rx="4" fill="#ffffff" stroke="#8aa15c"/>
+  <rect x="535" y="255" width="60" height="40" rx="4" fill="#ffffff" stroke="#8aa15c"/>
+  <rect x="615" y="255" width="60" height="40" rx="4" fill="#ffffff" stroke="#8aa15c"/>
+  <text x="405" y="279" text-anchor="middle" font-size="10" fill="#22303f">数据库 A</text>
+  <text x="485" y="279" text-anchor="middle" font-size="10" fill="#22303f">数据库 B</text>
+  <text x="565" y="279" text-anchor="middle" font-size="10" fill="#22303f">数据库 C</text>
+  <text x="645" y="279" text-anchor="middle" font-size="10" fill="#22303f">数据库 D</text>
+  <line x1="405" y1="130" x2="405" y2="152" stroke="#8aa15c" stroke-width="1.5" fill="none"/>
+  <polygon points="405,157 400.5,149 409.5,149" fill="#8aa15c"/>
+  <line x1="485" y1="130" x2="485" y2="152" stroke="#8aa15c" stroke-width="1.5" fill="none"/>
+  <polygon points="485,157 480.5,149 489.5,149" fill="#8aa15c"/>
+  <line x1="565" y1="130" x2="565" y2="152" stroke="#8aa15c" stroke-width="1.5" fill="none"/>
+  <polygon points="565,157 560.5,149 569.5,149" fill="#8aa15c"/>
+  <line x1="645" y1="130" x2="645" y2="152" stroke="#8aa15c" stroke-width="1.5" fill="none"/>
+  <polygon points="645,157 640.5,149 649.5,149" fill="#8aa15c"/>
+  <line x1="405" y1="215" x2="405" y2="247" stroke="#8aa15c" stroke-width="1.5" fill="none"/>
+  <polygon points="405,252 400.5,244 409.5,244" fill="#8aa15c"/>
+  <line x1="485" y1="215" x2="485" y2="247" stroke="#8aa15c" stroke-width="1.5" fill="none"/>
+  <polygon points="485,252 480.5,244 489.5,244" fill="#8aa15c"/>
+  <line x1="565" y1="215" x2="565" y2="247" stroke="#8aa15c" stroke-width="1.5" fill="none"/>
+  <polygon points="565,252 560.5,244 569.5,244" fill="#8aa15c"/>
+  <line x1="645" y1="215" x2="645" y2="247" stroke="#8aa15c" stroke-width="1.5" fill="none"/>
+  <polygon points="645,252 640.5,244 649.5,244" fill="#8aa15c"/>
+  <text x="175" y="366" text-anchor="middle" font-size="11" fill="#c05621">整体编译发布 · 整体扩展 · 故障易扩散</text>
+  <text x="520" y="366" text-anchor="middle" font-size="11" fill="#4a6130">独立开发部署 · 按需扩展 · 故障隔离</text>
+</svg>
+<figcaption>单体架构与微服务架构（教材图15-8重绘）</figcaption></figure><table class="tbl"><thead><tr><th>设计模式</th><th>调用方式与用途</th><th>关键限制/辨析</th></tr></thead><tbody><tr><td>聚合器</td><td>调用多个服务，聚合数据后直接展示，或加工后发布为高层组合服务</td><td>聚合器可有独立缓存和数据库</td></tr><tr><td>代理</td><td>按业务选择并委派给不同服务，只做请求委派和数据转换</td><td>是聚合器变种，不在客户端聚合业务数据</td></tr><tr><td>链式</td><td>A 调 B、B 调 C，逐级合并结果返回</td><td>同步调用会阻塞，调用链不宜过长</td></tr><tr><td>分支</td><td>同时调用两条相互独立的服务链</td><td>聚合器的扩展，两条链互不影响</td></tr><tr><td>数据共享</td><td>过渡阶段允许多个强耦合服务共享缓存或数据库</td><td>违背完全自治，只宜作为单体迁移的过渡方案</td></tr><tr><td>异步消息传递</td><td>用消息队列代替不必要的同步 REST 请求</td><td>提升响应速度，但增加复杂性并可能影响可用性</td></tr></tbody></table><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f4e79">典型微服务调用模式：聚合、链式、分支、异步</text>
+  <rect x="30" y="55" width="310" height="190" rx="8" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="185" y="78" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f4e79">聚合器模式</text>
+  <rect x="45" y="91" width="75" height="34" rx="4" fill="#ffffff" stroke="#1f4e79"/>
+  <rect x="155" y="91" width="150" height="34" rx="4" fill="#ffffff" stroke="#1f4e79"/>
+  <text x="82" y="113" text-anchor="middle" font-size="11" fill="#22303f">客户端</text>
+  <text x="230" y="113" text-anchor="middle" font-size="11" fill="#22303f">聚合器 / 组合服务</text>
+  <line x1="120" y1="108" x2="147" y2="108" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="152,108 144,103.5 144,112.5" fill="#1f4e79"/>
+  <rect x="45" y="165" width="80" height="38" rx="4" fill="#ffffff" stroke="#1f4e79"/>
+  <rect x="145" y="165" width="80" height="38" rx="4" fill="#ffffff" stroke="#1f4e79"/>
+  <rect x="245" y="165" width="80" height="38" rx="4" fill="#ffffff" stroke="#1f4e79"/>
+  <text x="85" y="189" text-anchor="middle" font-size="11" fill="#22303f">服务 A</text>
+  <text x="185" y="189" text-anchor="middle" font-size="11" fill="#22303f">服务 B</text>
+  <text x="285" y="189" text-anchor="middle" font-size="11" fill="#22303f">服务 C</text>
+  <line x1="180" y1="125" x2="180" y2="140" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="180" y1="140" x2="85" y2="140" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="85" y1="140" x2="85" y2="157" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="85,162 80.5,154 89.5,154" fill="#1f4e79"/>
+  <line x1="230" y1="125" x2="230" y2="140" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="230" y1="140" x2="185" y2="140" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="185" y1="140" x2="185" y2="157" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="185,162 180.5,154 189.5,154" fill="#1f4e79"/>
+  <line x1="280" y1="125" x2="280" y2="140" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="280" y1="140" x2="285" y2="140" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <line x1="285" y1="140" x2="285" y2="157" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="285,162 280.5,154 289.5,154" fill="#1f4e79"/>
+  <text x="185" y="228" text-anchor="middle" font-size="10" fill="#6b7a8a">调用多个服务并合并结果，可再发布为高层服务</text>
+  <rect x="380" y="55" width="310" height="190" rx="8" fill="#fdf0e6" stroke="#c05621" stroke-width="1.5"/>
+  <text x="535" y="78" text-anchor="middle" font-size="14" font-weight="bold" fill="#c05621">链式模式</text>
+  <rect x="392" y="105" width="62" height="45" rx="4" fill="#ffffff" stroke="#c05621"/>
+  <rect x="474" y="105" width="62" height="45" rx="4" fill="#ffffff" stroke="#c05621"/>
+  <rect x="556" y="105" width="52" height="45" rx="4" fill="#ffffff" stroke="#c05621"/>
+  <rect x="628" y="105" width="52" height="45" rx="4" fill="#ffffff" stroke="#c05621"/>
+  <text x="423" y="132" text-anchor="middle" font-size="10" fill="#22303f">客户端</text>
+  <text x="505" y="132" text-anchor="middle" font-size="11" fill="#22303f">服务 A</text>
+  <text x="582" y="132" text-anchor="middle" font-size="11" fill="#22303f">服务 B</text>
+  <text x="654" y="132" text-anchor="middle" font-size="11" fill="#22303f">服务 C</text>
+  <line x1="454" y1="127" x2="466" y2="127" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <polygon points="471,127 463,122.5 463,131.5" fill="#c05621"/>
+  <line x1="536" y1="127" x2="548" y2="127" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <polygon points="553,127 545,122.5 545,131.5" fill="#c05621"/>
+  <line x1="608" y1="127" x2="620" y2="127" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <polygon points="625,127 617,122.5 617,131.5" fill="#c05621"/>
+  <text x="535" y="181" text-anchor="middle" font-size="11" fill="#c05621">同步调用 · 逐级合并响应</text>
+  <text x="535" y="204" text-anchor="middle" font-size="10" fill="#6b7a8a">调用完成前持续阻塞，链不宜过长</text>
+  <text x="535" y="226" text-anchor="middle" font-size="10" fill="#6b7a8a">响应逐级返回上游</text>
+  <rect x="30" y="275" width="310" height="210" rx="8" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.5"/>
+  <text x="185" y="299" text-anchor="middle" font-size="14" font-weight="bold" fill="#4a6130">分支模式</text>
+  <rect x="45" y="315" width="75" height="34" rx="4" fill="#ffffff" stroke="#8aa15c"/>
+  <rect x="155" y="315" width="150" height="34" rx="4" fill="#ffffff" stroke="#8aa15c"/>
+  <text x="82" y="337" text-anchor="middle" font-size="11" fill="#22303f">客户端</text>
+  <text x="230" y="337" text-anchor="middle" font-size="11" fill="#22303f">分支服务</text>
+  <line x1="120" y1="332" x2="147" y2="332" stroke="#8aa15c" stroke-width="1.5" fill="none"/>
+  <polygon points="152,332 144,327.5 144,336.5" fill="#8aa15c"/>
+  <rect x="55" y="395" width="100" height="42" rx="4" fill="#ffffff" stroke="#8aa15c"/>
+  <rect x="215" y="395" width="100" height="42" rx="4" fill="#ffffff" stroke="#8aa15c"/>
+  <text x="105" y="421" text-anchor="middle" font-size="11" fill="#22303f">服务链 A1 → A2</text>
+  <text x="265" y="421" text-anchor="middle" font-size="11" fill="#22303f">服务链 B1 → B2</text>
+  <line x1="195" y1="349" x2="195" y2="368" stroke="#8aa15c" stroke-width="1.5" fill="none"/>
+  <line x1="195" y1="368" x2="105" y2="368" stroke="#8aa15c" stroke-width="1.5" fill="none"/>
+  <line x1="105" y1="368" x2="105" y2="387" stroke="#8aa15c" stroke-width="1.5" fill="none"/>
+  <polygon points="105,392 100.5,384 109.5,384" fill="#8aa15c"/>
+  <line x1="265" y1="349" x2="265" y2="387" stroke="#8aa15c" stroke-width="1.5" fill="none"/>
+  <polygon points="265,392 260.5,384 269.5,384" fill="#8aa15c"/>
+  <text x="185" y="465" text-anchor="middle" font-size="10" fill="#4a6130">两条独立服务链可并行调用、互不影响</text>
+  <rect x="380" y="275" width="310" height="210" rx="8" fill="#f4f6f8" stroke="#6b7a8a" stroke-width="1.5"/>
+  <text x="535" y="299" text-anchor="middle" font-size="14" font-weight="bold" fill="#22303f">异步消息传递模式</text>
+  <rect x="400" y="320" width="80" height="38" rx="4" fill="#ffffff" stroke="#6b7a8a"/>
+  <rect x="510" y="315" width="150" height="48" rx="4" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="440" y="344" text-anchor="middle" font-size="11" fill="#22303f">请求者</text>
+  <text x="585" y="336" text-anchor="middle" font-size="11" font-weight="bold" fill="#c05621">消息队列</text>
+  <text x="585" y="353" text-anchor="middle" font-size="9" fill="#6b7a8a">写入后立即响应</text>
+  <line x1="480" y1="339" x2="502" y2="339" stroke="#c05621" stroke-width="1.5" fill="none"/>
+  <polygon points="507,339 499,334.5 499,343.5" fill="#c05621"/>
+  <rect x="510" y="410" width="150" height="42" rx="4" fill="#ffffff" stroke="#6b7a8a"/>
+  <text x="585" y="436" text-anchor="middle" font-size="11" fill="#22303f">消费者异步处理</text>
+  <line x1="585" y1="363" x2="585" y2="402" stroke="#6b7a8a" stroke-width="1.5" fill="none"/>
+  <polygon points="585,407 580.5,399 589.5,399" fill="#6b7a8a"/>
+  <text x="535" y="474" text-anchor="middle" font-size="10" fill="#6b7a8a">削峰解耦、加快响应，但增加系统复杂性</text>
+</svg>
+<figcaption>典型微服务调用模式</figcaption></figure><p><b>微服务挑战【易错】</b>：分布式通信使服务发现和调用链跟踪更困难；分区数据库受 CAP 约束，常以最终一致性替代强一致性；集成测试需准备依赖服务；监控、管理、分发、扩容成本上升。只有当架构扩展瓶颈、业务变化和组织能力匹配时，微服务收益才可能大于成本。</p></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>16</td><td>微服务模式</td><td>链式同步阻塞；分支并行两链；异步用消息队列</td><td>数据共享模式只是迁移过渡，不是自治目标</td></tr><tr><td>15</td><td>注册表</td><td>注册、位置查询、绑定，并管理合同、策略和元数据</td><td>UDDI 是注册环境之一，不是唯一注册表产品</td></tr><tr><td>17</td><td>微服务代价</td><td>分布式跟踪、最终一致性、测试和运维更复杂</td><td>不应脱离团队能力和业务规模盲目拆微服务</td></tr><tr><td>5</td><td>ESB 定位</td><td>总线式架构模式，提供中介、路由、转换、注册和 QoS</td><td>不能把 ESB 等同某个具体中间件产品</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>4.</b> 在 IBM WebSphere 业务集成参考架构中，负责提供服务间连接、路由、转换和动态选择的是（ ）。</p></div><div class="quiz"><p class="q"><b>7.</b> 某长周期业务流程涉及多个服务，教材建议保证事务性的常用方式是（ ）。</p></div><div class="quiz"><p class="q"><b>10.</b> 服务 A 同步调用服务 B，服务 B 再同步调用服务 C，结果逐级合并返回，且调用完成前客户端一直等待。该模式是（ ）。</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>4.</b> <b>B</b>。连接服务以 ESB 为核心，提供路由、转换、发现、匹配和选择等中介能力。</p><p><b>7.</b> <b>B</b>。短流程常用两阶段提交，长流程通常以补偿机制处理事务失败。</p><p><b>10.</b> <b>B</b>。链式模式逐级同步调用并合并响应，链过长会导致客户端长时间阻塞。</p></div></details></section>
+  <footer>第 15 章 · 15.8 SOA 的设计模式 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="15.7SOA 的设计原则精讲.html">15.7SOA 的设计原则</a>　下一讲：<a href="15.9构建 SOA 架构时应注意的问题精讲.html">15.9构建 SOA 架构时应注意的问题</a></footer>
+</div>
+</body>
+</html>

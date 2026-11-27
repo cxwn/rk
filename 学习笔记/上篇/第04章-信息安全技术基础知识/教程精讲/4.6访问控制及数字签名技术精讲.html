@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4.6 访问控制及数字签名技术 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#7e22ce;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#581c87 0%,#7e22ce 55%,#a855f7 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 04 章 · 第 6 讲</div>
+    <h1>4.6 访问控制及数字签名技术</h1>
+    <p class="sub">访问控制基本模型（主体、客体、控制策略）与实现技术（矩阵、ACL、能力表、授权关系表）；数字签名定义和条件、身份认证分类、对称/公开密钥签名原理 4.6.1～4.6.2</p>
+    <div class="tags"><span class="tag">考点精讲</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">4.6</span>访问控制及数字签名技术</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><p><b>1. 访问控制基本模型（4.6.1）</b> ⭐【重点】</p><ul class="list"><li>三要素：<b>主体 S</b>（主动实体：用户、用户组、终端、进程等）、<b>客体 O</b>（被动实体：信息、文件、记录、硬件等）、<b>控制策略 KS</b>（主体对客体的操作行为集和约束条件集，即访问规则集）。</li><li>【易错】主体与客体是<b>相对角色</b>：一个实体被访问时就是客体，主动访问时就是主体，二者可相互转化。</li><li>访问控制包括三方面：<b>认证</b>（双向识别）、<b>控制策略实现</b>（防非法用户、防越权、防敏感信息泄露）、<b>审计</b>（记录管理员授权等行为，形成威慑）。</li></ul><p><b>2. 访问控制实现技术</b> ⭐【高频考点】 访问矩阵以主体为行、客体为列，元素是访问方式集合（R 读、W 写、O 管理）。大型系统中矩阵大且多空值，实际不保存整个矩阵：</p><table class="tbl"><thead><tr><th>实现技术</th><th>保存方式</th><th>优势</th><th>短板/适用</th></tr></thead><tbody><tr><td>访问控制表 ACL</td><td>按列：每个客体一张表</td><td>查某客体的访问权限、删除客体权限方便；最流行</td><td>查/删一个主体对所有客体的权限要遍历所有表</td></tr><tr><td>能力表 CL</td><td>按行：每个主体一张表</td><td>查某主体的全部权限方便</td><td>查某客体的被授权主体困难；现代 OS 少用，分布式系统可与 ACL 结合</td></tr><tr><td>授权关系表</td><td>只存矩阵非空元素，每行一个（主体，客体，权限）</td><td>按主体排序得能力表效率，按客体排序得 ACL 效率</td><td>安全数据库系统常用</td></tr></tbody></table><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 315" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f4e79">访问控制矩阵及其实现技术</text>
+  <rect x="60" y="60" width="250" height="34" fill="#eaf1f8"/>
+  <rect x="60" y="60" width="250" height="136" fill="none" stroke="#6b7a8a" stroke-width="1.2"/>
+  <line x1="130" y1="60" x2="130" y2="196" stroke="#6b7a8a" stroke-width="0.8"/>
+  <line x1="190" y1="60" x2="190" y2="196" stroke="#6b7a8a" stroke-width="0.8"/>
+  <line x1="250" y1="60" x2="250" y2="196" stroke="#6b7a8a" stroke-width="0.8"/>
+  <line x1="60" y1="94" x2="310" y2="94" stroke="#6b7a8a" stroke-width="0.8"/>
+  <line x1="60" y1="128" x2="310" y2="128" stroke="#6b7a8a" stroke-width="0.8"/>
+  <line x1="60" y1="162" x2="310" y2="162" stroke="#6b7a8a" stroke-width="0.8"/>
+  <text x="95" y="82" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1f4e79">主体/客体</text>
+  <text x="160" y="82" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1f4e79">O1</text>
+  <text x="220" y="82" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1f4e79">O2</text>
+  <text x="280" y="82" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1f4e79">O3</text>
+  <text x="95" y="116" text-anchor="middle" font-size="11" fill="#22303f">S1 张三</text>
+  <text x="95" y="150" text-anchor="middle" font-size="11" fill="#22303f">S2 李四</text>
+  <text x="95" y="184" text-anchor="middle" font-size="10.5" fill="#22303f">S3 管理员</text>
+  <text x="160" y="116" text-anchor="middle" font-size="11.5" fill="#22303f">R,W</text>
+  <text x="220" y="116" text-anchor="middle" font-size="11.5" fill="#22303f">R</text>
+  <text x="280" y="116" text-anchor="middle" font-size="11.5" fill="#6b7a8a">—</text>
+  <text x="160" y="150" text-anchor="middle" font-size="11.5" fill="#22303f">R</text>
+  <text x="220" y="150" text-anchor="middle" font-size="11.5" fill="#22303f">R,W</text>
+  <text x="280" y="150" text-anchor="middle" font-size="11.5" fill="#6b7a8a">—</text>
+  <text x="160" y="184" text-anchor="middle" font-size="11.5" fill="#22303f">O</text>
+  <text x="220" y="184" text-anchor="middle" font-size="11.5" fill="#22303f">O</text>
+  <text x="280" y="184" text-anchor="middle" font-size="11.5" fill="#22303f">O</text>
+  <rect x="380" y="70" width="300" height="56" rx="5" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="395" y="92" font-size="12.5" font-weight="bold" fill="#1f4e79">访问控制表 ACL（按列）</text>
+  <text x="395" y="114" font-size="11" fill="#22303f">每个客体一张表：查「谁能访问它」方便</text>
+  <rect x="380" y="146" width="300" height="56" rx="5" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="395" y="168" font-size="12.5" font-weight="bold" fill="#1f4e79">能力表 CL（按行）</text>
+  <text x="395" y="190" font-size="11" fill="#22303f">每个主体一张表：查「它能访问什么」方便</text>
+  <rect x="380" y="222" width="300" height="56" rx="5" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="395" y="244" font-size="12.5" font-weight="bold" fill="#1f4e79">授权关系表（非空元素）</text>
+  <text x="395" y="266" font-size="11" fill="#22303f">按主体排序≈能力表；按客体排序≈ACL</text>
+  <text x="343" y="88" text-anchor="middle" font-size="11" fill="#6b7a8a">按列</text>
+  <line x1="310" y1="98" x2="369" y2="98" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="377,98 369,93.5 369,102.5" fill="#1f4e79"/>
+  <text x="343" y="164" text-anchor="middle" font-size="11" fill="#6b7a8a">按行</text>
+  <line x1="310" y1="174" x2="369" y2="174" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="377,174 369,169.5 369,178.5" fill="#1f4e79"/>
+  <text x="280" y="240" text-anchor="middle" font-size="11" fill="#6b7a8a">非空元素</text>
+  <polyline points="190,196 190,250 369,250" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="377,250 369,245.5 369,254.5" fill="#1f4e79"/>
+  <text x="360" y="296" text-anchor="middle" font-size="11.5" fill="#6b7a8a">R=读、W=写、O=管理；矩阵大且稀疏，实际按列（ACL）、按行（能力表）或非空元素（授权关系表）保存</text>
+</svg>
+<figcaption>访问控制矩阵及其三种实现技术</figcaption></figure><div class="card mnemonic"><p><span class="tagline">助记</span>　「ACL 围着资源转（列），能力表跟着用户走（行），授权关系表两头兼顾（排序定效率）」。</p></div><p><b>3. 数字签名（4.6.2）</b> ⭐【重点】【高频考点】 A 向 B 发送签名消息 P 要达到：B 能验证 P 确实来自 A（<b>认证</b>）；A 事后不能否认（<b>不可抵赖</b>）；B 不能编造或改变 P（<b>完整性</b>）。 可用数字签名的 5 个条件：签名可信、不可伪造、不可重用（不能移到别的文件上）、签名后文件不可改变、不可抵赖。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 240" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f4e79">基于对称密钥的数字签名（可信仲裁人 BB）</text>
+  <rect x="60" y="45" width="100" height="40" rx="4" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="110" y="70" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f4e79">发送方 A</text>
+  <rect x="310" y="45" width="100" height="40" rx="4" fill="#fdf0e6" stroke="#c05621" stroke-width="1.5"/>
+  <text x="360" y="70" text-anchor="middle" font-size="13" font-weight="bold" fill="#c05621">仲裁人 BB</text>
+  <rect x="560" y="45" width="100" height="40" rx="4" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="610" y="70" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f4e79">接收方 B</text>
+  <line x1="110" y1="85" x2="110" y2="180" stroke="#6b7a8a" stroke-width="1" fill="none"/>
+  <line x1="360" y1="85" x2="360" y2="180" stroke="#6b7a8a" stroke-width="1" fill="none"/>
+  <line x1="610" y1="85" x2="610" y2="180" stroke="#6b7a8a" stroke-width="1" fill="none"/>
+  <text x="235" y="106" text-anchor="middle" font-size="11" fill="#22303f">① A‖KA(B,RA,t,P)</text>
+  <line x1="110" y1="115" x2="349" y2="115" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="357,115 349,110.5 349,119.5" fill="#1f4e79"/>
+  <text x="485" y="146" text-anchor="middle" font-size="11" fill="#22303f">② KB(A,RA,t,P,KBB(A,t,P))</text>
+  <line x1="360" y1="155" x2="599" y2="155" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="607,155 599,150.5 599,159.5" fill="#1f4e79"/>
+  <text x="360" y="200" text-anchor="middle" font-size="11.5" fill="#6b7a8a">KA、KB 为 A、B 各自与 BB 共享的密钥；KBB 只有仲裁人 BB 掌握，t 为时间戳</text>
+  <text x="360" y="222" text-anchor="middle" font-size="11.5" fill="#6b7a8a">B 保存证据 KBB(A,t,P)：A 不能抵赖、B 不能篡改（仲裁时 BB 可当场解密验证）</text>
+</svg>
+<figcaption>基于对称密钥的数字签名（教材图 4-6）</figcaption></figure><ul class="list"><li>对称密钥签名必须引入<b>可信仲裁人 BB</b>：A、B 分别与 BB 共享密钥，BB 用只有自己掌握的密钥生成签名证据 K_BB(A,t,P)；B 保存证据，A 无法抵赖、B 无法篡改（仲裁时 BB 可当场解密验证）。</li></ul><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f4e79">基于公钥的数字签名</text>
+  <text x="30" y="58" font-size="12" font-weight="bold" fill="#1f4e79">发送方 A</text>
+  <rect x="40" y="70" width="70" height="36" rx="4" fill="#ffffff" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="75" y="93" text-anchor="middle" font-size="12" fill="#22303f">明文 P</text>
+  <rect x="140" y="70" width="110" height="36" rx="4" fill="#fdf0e6" stroke="#c05621" stroke-width="1.2"/>
+  <text x="195" y="93" text-anchor="middle" font-size="11.5" fill="#c05621">A 私钥 D_A 签名</text>
+  <rect x="280" y="70" width="100" height="36" rx="4" fill="#ffffff" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="330" y="93" text-anchor="middle" font-size="11.5" fill="#22303f">签名 D_A(P)</text>
+  <rect x="410" y="70" width="110" height="36" rx="4" fill="#ffffff" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="465" y="93" text-anchor="middle" font-size="11.5" fill="#22303f">B 公钥 E_B 加密</text>
+  <rect x="550" y="70" width="120" height="36" rx="4" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="610" y="93" text-anchor="middle" font-size="11.5" fill="#22303f">E_B(D_A(P))</text>
+  <line x1="110" y1="88" x2="129" y2="88" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="137,88 129,83.5 129,92.5" fill="#1f4e79"/>
+  <line x1="250" y1="88" x2="269" y2="88" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="277,88 269,83.5 269,92.5" fill="#1f4e79"/>
+  <line x1="380" y1="88" x2="399" y2="88" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="407,88 399,83.5 399,92.5" fill="#1f4e79"/>
+  <line x1="520" y1="88" x2="539" y2="88" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="547,88 539,83.5 539,92.5" fill="#1f4e79"/>
+  <line x1="610" y1="106" x2="610" y2="169" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="610,177 605.5,169 614.5,169" fill="#1f4e79"/>
+  <text x="30" y="168" font-size="12" font-weight="bold" fill="#1f4e79">接收方 B</text>
+  <rect x="550" y="180" width="120" height="36" rx="4" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="610" y="203" text-anchor="middle" font-size="12" fill="#22303f">密文</text>
+  <rect x="410" y="180" width="110" height="36" rx="4" fill="#ffffff" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="465" y="203" text-anchor="middle" font-size="11.5" fill="#22303f">B 私钥 D_B 解密</text>
+  <rect x="280" y="180" width="100" height="36" rx="4" fill="#ffffff" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="330" y="203" text-anchor="middle" font-size="11.5" fill="#22303f">D_A(P)</text>
+  <rect x="140" y="180" width="110" height="36" rx="4" fill="#fdf0e6" stroke="#c05621" stroke-width="1.2"/>
+  <text x="195" y="203" text-anchor="middle" font-size="11.5" fill="#c05621">A 公钥 E_A 验证</text>
+  <rect x="40" y="180" width="70" height="36" rx="4" fill="#ffffff" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="75" y="203" text-anchor="middle" font-size="12" fill="#22303f">明文 P</text>
+  <line x1="550" y1="198" x2="531" y2="198" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="523,198 531,193.5 531,202.5" fill="#1f4e79"/>
+  <line x1="410" y1="198" x2="391" y2="198" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="383,198 391,193.5 391,202.5" fill="#1f4e79"/>
+  <line x1="280" y1="198" x2="261" y2="198" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="253,198 261,193.5 261,202.5" fill="#1f4e79"/>
+  <line x1="140" y1="198" x2="121" y2="198" stroke="#1f4e79" stroke-width="1.5" fill="none"/>
+  <polygon points="113,198 121,193.5 121,202.5" fill="#1f4e79"/>
+  <text x="360" y="248" text-anchor="middle" font-size="11.5" fill="#6b7a8a">A 私钥签名＝来源认证＋不可抵赖，B 公钥加密＝传输保密</text>
+  <text x="360" y="270" text-anchor="middle" font-size="11.5" fill="#6b7a8a">实际对长文件只对单向 Hash 摘要签名，提高效率、减少存储</text>
+</svg>
+<figcaption>基于公钥的数字签名（教材图 4-7）</figcaption></figure><ul class="list"><li>公钥签名：A 用自己的<b>私钥</b> D_A 签名，再用 B 的<b>公钥</b> E_B 加密；B 用自己的私钥解密后，保留 D_A(P)，随时可用 A 的公钥验证来源。A 若否认，B 出示 D_A(P) 并用 A 公钥解出 P 即可证明；B 若篡改，则拿不出与新内容对应的签名。</li><li>【高频】长文件直接公钥签名效率太低，实际与<b>单向 Hash 函数</b>结合：<b>只对文件的 Hash 摘要签名</b>，速度快，签名与文件可分开保存，存储量也大大降低。</li></ul></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>12</td><td>访问控制实现</td><td>ACL 按列（每客体一表）、能力表按行（每主体一表）、授权关系表存非空元素</td><td>授权关系表按主体排序≈能力表，按客体排序≈ACL</td></tr><tr><td>13</td><td>数字签名</td><td>认证+不可抵赖+不可篡改；长文件只对 Hash 摘要签名</td><td>对称签名必须依赖可信仲裁人 BB</td></tr><tr><td>3</td><td>安全措施目标</td><td>访问控制、认证、完整性、审计、保密</td><td>「审计」对应不可抵赖性，不是查账那么窄</td></tr><tr><td>1</td><td>信息安全五要素</td><td>机密性、完整性、可用性、可控性、可审查性</td><td>别只答 CIA 三要素，漏掉可控、可审查</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>8.</b> 在访问控制的实现技术中，「每个客体一张表、按列保存访问矩阵，查询谁能访问某客体很方便」描述的是（ ）。</p></div><div class="quiz"><p class="q"><b>9.</b> 实际数字签名协议常与单向 Hash 函数结合使用，其主要目的是（ ）。</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>8.</b> B。ACL 按列保存、每个客体一张表；能力表按行保存、每个主体一张表；授权关系表只存非空元素。</p><p><b>9.</b> B。长文件直接公钥签名效率太低，只对 Hash 摘要签名可提速、减少存储，且签名与文件可分开保存。</p></div></details></section>
+  <footer>第 04 章 · 4.6 访问控制及数字签名技术 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="4.5密钥管理技术精讲.html">4.5密钥管理技术</a>　下一讲：<a href="4.7信息安全的抗攻击技术精讲.html">4.7信息安全的抗攻击技术</a></footer>
+</div>
+</body>
+</html>

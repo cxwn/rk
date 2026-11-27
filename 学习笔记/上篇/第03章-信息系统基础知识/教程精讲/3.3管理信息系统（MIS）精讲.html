@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3.3 管理信息系统（MIS） · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#059669;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#065f46 0%,#059669 55%,#10b981 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 03 章 · 第 3 讲</div>
+    <h1>3.3 管理信息系统（MIS）</h1>
+    <p class="sub">概念、功能、组成 3.3 四部件、开闭环、金字塔、七子系统</p>
+    <div class="tags"><span class="tag">考点精讲</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">3.3</span>管理信息系统（MIS）</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><h4>3.3.1 概念、总体结构与开闭环</h4><p>MIS 在 TPS 基础上引入管理方法，对企业整体信息进行处理，用于预测、控制、计划和辅助全面管理，是高度集成的人机信息系统。 ⭐【重点】四大部件：<b>信息源、信息处理器、信息用户、信息管理者</b>。信息源提供数据，处理器完成加工，用户使用信息，管理者负责组织协调。</p><table class="tbl"><thead><tr><th>结构</th><th>决策过程中是否持续收集并反馈信息</th><th>例子</th></tr></thead><tbody><tr><td>开环</td><td>不依据执行过程的新信息调整本次决策，事后评价供以后参考</td><td>月初固定排产，中途不调整</td></tr><tr><td>闭环</td><td>不断收集反馈并调整决策，最终决策可能不同于最初设想</td><td>根据销量和库存动态调整排产</td></tr></tbody></table><p>教材概括为：计算机实时处理系统通常属于闭环，批处理系统通常属于开环；但较长决策过程中的批处理也能构成闭环，不能绝对化。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 490" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="490" fill="#ffffff"/>
+  <text x="360" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#22303f">MIS 四大部件与开闭环结构</text>
+  <rect x="30" y="52" width="660" height="193" rx="10" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="50" y="78" font-size="15" font-weight="bold" fill="#1f4e79">总体结构：信息源、信息处理器、信息用户、信息管理者</text>
+  <g text-anchor="middle">
+    <rect x="65" y="105" width="130" height="55" rx="7" fill="#ffffff" stroke="#1f4e79"/><text x="130" y="139" font-size="16">信息源</text>
+    <rect x="295" y="105" width="130" height="55" rx="7" fill="#ffffff" stroke="#1f4e79"/><text x="360" y="139" font-size="16">信息处理器</text>
+    <rect x="525" y="105" width="130" height="55" rx="7" fill="#ffffff" stroke="#1f4e79"/><text x="590" y="139" font-size="16">信息用户</text>
+    <rect x="245" y="185" width="230" height="42" rx="7" fill="#f3f6ee" stroke="#8aa15c"/><text x="360" y="212" font-size="15" fill="#4a6130">信息管理者：组织与协调</text>
+  </g>
+  <g stroke="#1f4e79" stroke-width="1.5" fill="none">
+    <line x1="195" y1="132" x2="284" y2="132"/><line x1="425" y1="132" x2="514" y2="132"/>
+    <line x1="360" y1="185" x2="360" y2="170"/>
+  </g>
+  <polygon points="292,132 284,127.5 284,136.5" fill="#1f4e79"/><polygon points="522,132 514,127.5 514,136.5" fill="#1f4e79"/>
+  <polygon points="360,163 355.5,171 364.5,171" fill="#1f4e79"/>
+  <rect x="30" y="270" width="315" height="185" rx="10" fill="#f8fafc" stroke="#6b7a8a"/>
+  <text x="187.5" y="297" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f4e79">开环：本次决策不反馈调整</text>
+  <g text-anchor="middle" font-size="13">
+    <rect x="48" y="325" width="80" height="52" rx="6" fill="#eaf1f8" stroke="#1f4e79"/><text x="88" y="356">识别记录</text>
+    <rect x="153" y="325" width="85" height="52" rx="6" fill="#eaf1f8" stroke="#1f4e79"/><text x="195.5" y="356">变换决策</text>
+    <rect x="263" y="325" width="65" height="52" rx="6" fill="#eaf1f8" stroke="#1f4e79"/><text x="295.5" y="356">行动结果</text>
+  </g>
+  <line x1="128" y1="351" x2="142" y2="351" stroke="#1f4e79" stroke-width="1.5"/><line x1="238" y1="351" x2="252" y2="351" stroke="#1f4e79" stroke-width="1.5"/>
+  <polygon points="150,351 142,346.5 142,355.5" fill="#1f4e79"/><polygon points="260,351 252,346.5 252,355.5" fill="#1f4e79"/>
+  <text x="187.5" y="416" text-anchor="middle" font-size="12" fill="#6b7a8a">事后评价只供以后决策参考</text>
+  <rect x="375" y="270" width="315" height="185" rx="10" fill="#f3f6ee" stroke="#8aa15c"/>
+  <text x="532.5" y="297" text-anchor="middle" font-size="16" font-weight="bold" fill="#4a6130">闭环：持续反馈并调整本次决策</text>
+  <g text-anchor="middle" font-size="13">
+    <rect x="393" y="325" width="80" height="52" rx="6" fill="#ffffff" stroke="#8aa15c"/><text x="433" y="356">识别记录</text>
+    <rect x="498" y="325" width="85" height="52" rx="6" fill="#ffffff" stroke="#8aa15c"/><text x="540.5" y="356">变换决策</text>
+    <rect x="608" y="325" width="65" height="52" rx="6" fill="#ffffff" stroke="#8aa15c"/><text x="640.5" y="356">行动结果</text>
+  </g>
+  <line x1="473" y1="351" x2="487" y2="351" stroke="#4a6130" stroke-width="1.5"/><line x1="583" y1="351" x2="597" y2="351" stroke="#4a6130" stroke-width="1.5"/>
+  <polygon points="495,351 487,346.5 487,355.5" fill="#4a6130"/><polygon points="605,351 597,346.5 597,355.5" fill="#4a6130"/>
+  <polyline points="640,377 640,407 433,407 433,387" stroke="#4a6130" stroke-width="1.5" fill="none"/>
+  <polygon points="433,380 428.5,388 437.5,388" fill="#4a6130"/>
+  <text x="536" y="434" text-anchor="middle" font-size="12" fill="#4a6130">反馈信息使最终决策可能不同于最初设想</text>
+</svg>
+<figcaption>MIS 四大部件与开闭环结构</figcaption></figure><h4>3.3.2 功能结构与金字塔</h4><p>管理层次通常为<b>战略计划、管理控制、运行控制</b>，底部是业务处理；管理职能可包括销售市场、生产、后勤、人事、财务会计、信息处理、高层管理。下层处理量大，上层处理量小，形成纵横交织的金字塔。 ⭐【易错】横向综合是<b>按层</b>划分子系统，纵向综合是<b>按条（职能）</b>划分；纵横综合则可跨层、跨职能组合。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 840" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <rect width="720" height="840" fill="#ffffff"/>
+  <text x="360" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#22303f">MIS 金字塔、功能结构与功能—过程</text>
+  <text x="195" y="62" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f4e79">管理层次：越往下处理量越大</text>
+  <polygon points="195,78 250,140 140,140" fill="#fdf0e6" stroke="#c05621" stroke-width="1.5"/>
+  <text x="195" y="126" text-anchor="middle" font-size="14" font-weight="bold" fill="#c05621">战略计划</text>
+  <polygon points="140,150 250,150 290,220 100,220" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.5"/>
+  <text x="195" y="190" text-anchor="middle" font-size="14" font-weight="bold" fill="#4a6130">管理控制</text>
+  <polygon points="100,230 290,230 325,300 65,300" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="195" y="270" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f4e79">运行控制</text>
+  <polygon points="65,310 325,310 355,380 35,380" fill="#eaf1f8" stroke="#6b7a8a" stroke-width="1.5"/>
+  <text x="195" y="350" text-anchor="middle" font-size="14" font-weight="bold" fill="#22303f">业务处理</text>
+  <text x="195" y="412" text-anchor="middle" font-size="13" fill="#6b7a8a">下层数据量大，上层数据量小</text>
+  <text x="195" y="438" text-anchor="middle" font-size="13" fill="#6b7a8a">职能条与管理层次纵横交织</text>
+  <rect x="385" y="52" width="310" height="402" rx="10" fill="#f8fafc" stroke="#6b7a8a"/>
+  <text x="540" y="80" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f4e79">功能／层次矩阵（简化）</text>
+  <g stroke="#6b7a8a" stroke-width="1" fill="#ffffff">
+    <rect x="400" y="105" width="100" height="52"/><rect x="500" y="105" width="60" height="52"/><rect x="560" y="105" width="60" height="52"/><rect x="620" y="105" width="60" height="52"/>
+    <rect x="400" y="157" width="100" height="52"/><rect x="500" y="157" width="60" height="52"/><rect x="560" y="157" width="60" height="52"/><rect x="620" y="157" width="60" height="52"/>
+    <rect x="400" y="209" width="100" height="52"/><rect x="500" y="209" width="60" height="52"/><rect x="560" y="209" width="60" height="52"/><rect x="620" y="209" width="60" height="52"/>
+    <rect x="400" y="261" width="100" height="52"/><rect x="500" y="261" width="60" height="52"/><rect x="560" y="261" width="60" height="52"/><rect x="620" y="261" width="60" height="52"/>
+    <rect x="400" y="313" width="100" height="52"/><rect x="500" y="313" width="60" height="52"/><rect x="560" y="313" width="60" height="52"/><rect x="620" y="313" width="60" height="52"/>
+  </g>
+  <g text-anchor="middle" font-size="12" fill="#22303f">
+    <text x="450" y="136" font-weight="bold">管理层次</text><text x="530" y="136">销售</text><text x="590" y="136">生产</text><text x="650" y="136">财务</text>
+    <text x="450" y="188">战略计划</text><text x="530" y="188">新市场</text><text x="590" y="188">自动化</text><text x="650" y="188">长期财务</text>
+    <text x="450" y="240">管理控制</text><text x="530" y="240">计划比较</text><text x="590" y="240">成本进度</text><text x="650" y="240">预算成本</text>
+    <text x="450" y="292">运行控制</text><text x="530" y="292">日常调度</text><text x="590" y="292">实际进度</text><text x="650" y="292">异常报告</text>
+    <text x="450" y="344">业务处理</text><text x="530" y="344">销售订单</text><text x="590" y="344">工时票</text><text x="650" y="344">会计凭证</text>
+  </g>
+  <rect x="410" y="390" width="260" height="40" rx="6" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="540" y="415" text-anchor="middle" font-size="14" font-weight="bold" fill="#c05621">横向按层｜纵向按职能条</text>
+  <text x="360" y="492" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f4e79">功能结构：按管理职能划分子系统</text>
+  <rect x="260" y="515" width="200" height="45" rx="7" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="360" y="543" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f4e79">管理信息系统</text>
+  <g stroke="#1f4e79" stroke-width="1.4" fill="none">
+    <polyline points="280,560 280,578 80,578 80,607"/>
+    <polyline points="320,560 320,585 220,585 220,607"/>
+    <line x1="360" y1="560" x2="360" y2="607"/>
+    <polyline points="400,560 400,585 500,585 500,607"/>
+    <polyline points="440,560 440,578 640,578 640,607"/>
+  </g>
+  <g fill="#1f4e79">
+    <polygon points="80,617 75.5,609 84.5,609"/><polygon points="220,617 215.5,609 224.5,609"/>
+    <polygon points="360,617 355.5,609 364.5,609"/><polygon points="500,617 495.5,609 504.5,609"/>
+    <polygon points="640,617 635.5,609 644.5,609"/>
+  </g>
+  <g text-anchor="middle" font-size="14" fill="#22303f">
+    <rect x="30" y="620" width="100" height="55" rx="6" fill="#f3f6ee" stroke="#8aa15c"/><text x="80" y="654">市场子系统</text>
+    <rect x="170" y="620" width="100" height="55" rx="6" fill="#f3f6ee" stroke="#8aa15c"/><text x="220" y="654">财会子系统</text>
+    <rect x="310" y="620" width="100" height="55" rx="6" fill="#f3f6ee" stroke="#8aa15c"/><text x="360" y="654">人事子系统</text>
+    <rect x="450" y="620" width="100" height="55" rx="6" fill="#f3f6ee" stroke="#8aa15c"/><text x="500" y="654">生产子系统</text>
+    <rect x="590" y="620" width="100" height="55" rx="6" fill="#f3f6ee" stroke="#8aa15c"/><text x="640" y="654">供运子系统</text>
+  </g>
+  <text x="360" y="714" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f4e79">功能—过程结构：职能通过逻辑相关活动落地（简化）</text>
+  <g text-anchor="middle" font-size="12" fill="#22303f">
+    <rect x="30" y="740" width="95" height="55" rx="6" fill="#eaf1f8" stroke="#1f4e79"/><text x="77.5" y="773">主计划</text>
+    <rect x="143" y="740" width="95" height="55" rx="6" fill="#eaf1f8" stroke="#1f4e79"/><text x="190.5" y="773">采购进货</text>
+    <rect x="256" y="740" width="95" height="55" rx="6" fill="#eaf1f8" stroke="#1f4e79"/><text x="303.5" y="773">库存管理</text>
+    <rect x="369" y="740" width="95" height="55" rx="6" fill="#fdf0e6" stroke="#c05621"/><text x="416.5" y="773">制造计划</text>
+    <rect x="482" y="740" width="95" height="55" rx="6" fill="#fdf0e6" stroke="#c05621"/><text x="529.5" y="762">工作令</text><text x="529.5" y="783">监督执行</text>
+    <rect x="595" y="740" width="95" height="55" rx="6" fill="#f3f6ee" stroke="#8aa15c"/><text x="642.5" y="773">包装运出</text>
+  </g>
+  <g stroke="#1f4e79" stroke-width="1.4" fill="none">
+    <line x1="125" y1="767" x2="132" y2="767"/><line x1="238" y1="767" x2="245" y2="767"/>
+    <line x1="351" y1="767" x2="358" y2="767"/><line x1="464" y1="767" x2="471" y2="767"/>
+    <line x1="577" y1="767" x2="584" y2="767"/>
+  </g>
+  <g fill="#1f4e79">
+    <polygon points="140,767 132,762.5 132,771.5"/><polygon points="253,767 245,762.5 245,771.5"/>
+    <polygon points="366,767 358,762.5 358,771.5"/><polygon points="479,767 471,762.5 471,771.5"/>
+    <polygon points="592,767 584,762.5 584,771.5"/>
+  </g>
+  <text x="360" y="824" text-anchor="middle" font-size="12" fill="#6b7a8a">过程是逻辑上相关活动的集合；各职能子系统经信息流相互联系</text>
+</svg>
+<figcaption>MIS 金字塔、功能结构与功能—过程结构</figcaption></figure><p>功能结构中的子系统以管理职能命名，而非以计算机设备命名；「过程」是逻辑上相关活动的集合，功能—过程结构用于说明职能如何经由业务流程落地。</p><h4>3.3.3 七个基本子系统与软件结构</h4><table class="tbl"><thead><tr><th>子系统</th><th>核心职能</th><th>战略层关注示例</th></tr></thead><tbody><tr><td>销售市场</td><td>销售、推销、市场分析</td><td>新市场开发、顾客与竞争者分析</td></tr><tr><td>生产</td><td>设计、设备、调度、质量、工时</td><td>加工方法与自动化</td></tr><tr><td>后勤</td><td>采购、收货、库存、分发</td><td>自制或外购、分配方案</td></tr><tr><td>人事</td><td>雇用、培训、考核、工资、离职</td><td>雇用战略、工资与培训规划</td></tr><tr><td>财务会计</td><td>资金保障、核算、预算与成本</td><td>长期财务、税收与预算计划</td></tr><tr><td>信息处理</td><td>数据处理、设备与程序、信息需求</td><td>集中或分散、总体架构与规划</td></tr><tr><td>高层管理</td><td>查询、决策支持、文件与指令</td><td>企业方向、综合资源和外部信息</td></tr></tbody></table><p>软件结构可理解为：面向各职能和管理层次的应用软件，建立在公用应用程序、模型库、数据库管理系统及专用/公用数据文件之上，体现共享与集成。</p></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>11</td><td>MIS 开闭环</td><td>闭环在执行中持续反馈并调整</td><td>批处理并非绝对不能构成闭环</td></tr><tr><td>1</td><td>信息系统组成</td><td>硬件、网络通信、软件、信息资源、用户、规章制度</td><td>不等同于计算机或软件</td></tr><tr><td>14</td><td>DSS 两库</td><td>数据库、模型库，另有对话子系统</td><td>两库结构不等于总共两个部件</td></tr><tr><td>5</td><td>生命周期</td><td>产生、开发、运行、消亡；开发含规分设实施验</td><td>系统分析出逻辑模型，设计出实施方案</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>1.</b> 某信息系统能够自动校验录入数据、限制越权操作并监控报表输出，这最直接体现其哪项基本功能？</p></div><div class="quiz"><p class="q"><b>3.</b> 在信息系统开发阶段中，为系统设计提供逻辑模型的是哪项工作？</p></div><div class="quiz"><p class="q"><b>6.</b> 某生产系统在排产执行中持续收集销量和库存，并据此调整本次排产方案，该 MIS 结构属于哪种？</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>1.</b> <b>C</b>。校验、权限约束与环节监控属于控制功能。</p><p><b>3.</b> <b>B</b>。系统分析以业务流程等分析为基础，输出逻辑模型供系统设计使用。</p><p><b>6.</b> <b>B</b>。执行过程中持续反馈并调整本次决策是闭环结构。</p></div></details></section>
+  <footer>第 03 章 · 3.3 管理信息系统（MIS） 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="3.2业务处理系统（TPS）精讲.html">3.2业务处理系统（TPS）</a>　下一讲：<a href="3.4决策支持系统（DSS）精讲.html">3.4决策支持系统（DSS）</a></footer>
+</div>
+</body>
+</html>

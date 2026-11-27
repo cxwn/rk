@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>12.4.3 以服务为中心的企业整合 · 章节精讲</title>
+<style>
+  :root{
+    --blue:#2563eb; --deep:#1d4ed8; --ink:#1e293b; --gray:#64748b;
+    --orange:#f59e0b; --green:#16a34a; --red:#dc2626;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --theme:#0e7490;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px;}
+  .wrap{max-width:1010px; margin:0 auto; padding:26px 18px 70px}
+  a{color:var(--deep); text-decoration:none} a:hover{text-decoration:underline}
+  .hero{background:linear-gradient(135deg,#164e63 0%,#0e7490 55%,#06b6d4 100%);
+    color:#fff; border-radius:16px; padding:30px 34px 26px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22);}
+  .hero .crumb{font-size:13px; opacity:.85; letter-spacing:.5px}
+  .hero h1{margin:6px 0 8px; font-size:30px; letter-spacing:1px}
+  .hero p.sub{margin:0 0 14px; font-size:14.5px; opacity:.92}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px}
+  .hero .tag{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    border-radius:999px; padding:3px 13px; font-size:12.5px;}
+  nav.toc{position:sticky; top:0; z-index:50; margin:18px 0 22px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    display:flex; flex-wrap:wrap; gap:8px; box-shadow:0 3px 12px rgba(15,23,42,.08);}
+  nav.toc a{font-size:13.5px; color:var(--ink); background:#f1f5f9;
+    border:1px solid var(--line); border-radius:999px; padding:4px 14px;}
+  nav.toc a:hover{background:#e2e8f0; text-decoration:none}
+  nav.toc a.hot{background:#fff7ed; border-color:#fdba74; color:#b45309}
+  section.sec{background:var(--card); border-radius:14px; padding:26px 30px 30px;
+    margin:20px 0; box-shadow:0 3px 14px rgba(15,23,42,.07);}
+  h2.sec-title{display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+    padding-bottom:12px; border-bottom:2px solid #e8edf5;}
+  h2.sec-title .no{background:var(--theme); color:#fff; border-radius:10px;
+    font-size:15px; padding:4px 12px; white-space:nowrap;}
+  .sec-sub{color:var(--gray); font-size:13.5px; margin:2px 0 16px}
+  h4{font-size:15.5px; margin:20px 0 8px; color:#334155}
+  .sec h3{font-size:17px; margin:24px 0 10px; color:var(--theme);
+    border-left:4px solid var(--theme); padding-left:10px}
+  .card{border-radius:10px; padding:13px 18px; margin:14px 0; font-size:14.2px}
+  .card p{margin:6px 0}
+  .example{background:#fff7ed; border:1px solid #fdba74; border-left:5px solid var(--orange)}
+  .mnemonic{background:#f0fdf4; border:1px solid #86efac; border-left:5px solid var(--green)}
+  .quote{background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid var(--blue)}
+  .warn{background:#fef2f2; border:1px solid #fca5a5; border-left:5px solid var(--red)}
+  .card .tagline{font-weight:bold; font-size:13px; letter-spacing:1px}
+  table.tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px}
+  table.tbl th{background:var(--theme); color:#fff; padding:9px 10px; text-align:center;
+    border:1px solid #cbd5e1; font-size:13.5px;}
+  table.tbl td{border:1px solid var(--line); padding:8px 11px; vertical-align:top}
+  table.tbl tbody tr:nth-child(even){background:#f8fafc}
+  figure.fig{background:#fbfdff; border:1px solid #dbe7f7; border-radius:12px;
+    padding:14px 12px 10px; margin:16px 0;}
+  figure.fig svg{width:100%; height:auto; display:block}
+  figure.fig figcaption{text-align:center; color:var(--gray); font-size:12.8px; margin-top:9px}
+  ul.list, ol.list{padding-left:24px; margin:10px 0} ul.list li, ol.list li{margin:7px 0; font-size:14.3px}
+  ol.pit{padding-left:22px; margin:10px 0} ol.pit li{margin:9px 0; font-size:14.4px}
+  ol.pit li b{color:#b91c1c}
+  .quiz{background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px;
+    padding:12px 18px; margin:12px 0}
+  .quiz .q{font-size:14.3px; margin:4px 0} .quiz .opts{color:#475569; font-size:13.6px; margin:2px 0 4px}
+  details{background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 16px; margin:10px 0}
+  details summary{cursor:pointer; font-weight:bold; color:var(--deep); font-size:14px}
+  details .ans{font-size:13.8px; margin-top:8px} details .ans p{margin:6px 0}
+  footer{color:var(--gray); text-align:center; font-size:12.5px; margin-top:26px}
+  code{background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:13px}
+  @media (max-width:640px){.wrap{padding:14px 10px 50px} section.sec{padding:18px 16px 22px}
+    .hero h1{font-size:24px} nav.toc{justify-content:center}}
+  @media print{body{background:#fff} nav.toc{display:none}
+    section.sec{box-shadow:none; border:1px solid #ddd; break-inside:avoid-page}
+    figure.fig{break-inside:avoid} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crumb">软考「系统架构设计师（第二版）」备考 · 第 12 章 · 第 11 讲</div>
+    <h1>12.4.3 以服务为中心的企业整合</h1>
+    <p class="sub">本页内容出自《系统架构设计师教程（第 2 版）》第 12 章 12.4.3 小节，由主笔记整理。</p>
+    <div class="tags"><span class="tag">考点精讲</span></div>
+  </header>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <section class="sec" id="content"><h2 class="sec-title"><span class="no">12.4.3</span>以服务为中心的企业整合</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><p>航空公司案例的痛点具有代表性：主机 Information Hub 难向开放系统开放、事件点到点流转导致强耦合、跨系统业务协作硬编码导致自动化成本高和复用差。</p><table class="tbl"><thead><tr><th>案例步骤</th><th>关键活动</th><th>本章示范结果</th></tr></thead><tbody><tr><td>业务环境分析</td><td>比较多类航班流程，找共享业务活动</td><td>把机位、卸货、装货、推出检查抽象为可复用服务</td></tr><tr><td>服务建模</td><td>建业务组件、服务与流程模型</td><td>Flight Management 输出 Retrieve Flight BO；Ramp Control 输出流程和检查服务</td></tr><tr><td>IT 环境分析</td><td>调研外围应用、接口、交互类型和数据格式</td><td>识别乘务、机务、订票、航班调度四类交互</td></tr><tr><td>高层架构设计</td><td>将服务映射为信息、流程、事件、人工、传输等服务</td><td>以 ESB 和适配机制连接新旧系统，降低耦合</td></tr><tr><td>开发与演进</td><td>选择当前实现方式，保持服务契约稳定</td><td>人工服务未来可替换为自动服务，流程无需整体重写</td></tr></tbody></table><p>Retrieve Flight BO 是<b>信息服务</b>，聚合乘务、机务、订票数据形成粗粒度 Flight BO；Ramp Coordination 是<b>流程服务</b>，由 BPEL4WS 执行并编排共享活动；航班到达由<b>事件服务</b>经 MQ、Message Broker 和 JMS 发布/订阅分发；人工检查是 <b>Staff Service</b>。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 530" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
+  <text x="360" y="26" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f4e79">以服务为中心的企业整合：流程编排与 ESB 接入</text>
+  <text x="360" y="52" text-anchor="middle" font-size="13" font-weight="bold" fill="#c05621">Ramp Coordination：把共享业务活动抽象为可复用服务</text>
+  <rect x="20" y="72" width="120" height="58" rx="6" fill="#fdf0e6" stroke="#c05621" stroke-width="1.3"/>
+  <text x="80" y="96" text-anchor="middle" font-size="12" font-weight="bold" fill="#c05621">提取航班 BO</text>
+  <text x="80" y="116" text-anchor="middle" font-size="10" fill="#22303f">信息服务</text>
+  <rect x="162" y="72" width="120" height="58" rx="6" fill="#f3f6ee" stroke="#4a6130" stroke-width="1.3"/>
+  <text x="222" y="96" text-anchor="middle" font-size="12" font-weight="bold" fill="#4a6130">检查机位</text>
+  <text x="222" y="116" text-anchor="middle" font-size="10" fill="#22303f">人工服务</text>
+  <rect x="304" y="72" width="120" height="58" rx="6" fill="#f3f6ee" stroke="#4a6130" stroke-width="1.3"/>
+  <text x="364" y="96" text-anchor="middle" font-size="12" font-weight="bold" fill="#4a6130">检查卸货</text>
+  <text x="364" y="116" text-anchor="middle" font-size="10" fill="#22303f">人工服务</text>
+  <rect x="446" y="72" width="120" height="58" rx="6" fill="#f3f6ee" stroke="#4a6130" stroke-width="1.3"/>
+  <text x="506" y="96" text-anchor="middle" font-size="12" font-weight="bold" fill="#4a6130">检查推出</text>
+  <text x="506" y="116" text-anchor="middle" font-size="10" fill="#22303f">人工服务</text>
+  <rect x="588" y="72" width="112" height="58" rx="6" fill="#f3f6ee" stroke="#4a6130" stroke-width="1.3"/>
+  <text x="644" y="96" text-anchor="middle" font-size="12" font-weight="bold" fill="#4a6130">检查装货</text>
+  <text x="644" y="116" text-anchor="middle" font-size="10" fill="#22303f">人工服务</text>
+  <line x1="140" y1="101" x2="151" y2="101" stroke="#1f4e79" stroke-width="1.4" fill="none"/>
+  <polygon points="159,101 151,96.5 151,105.5" fill="#1f4e79"/>
+  <line x1="282" y1="101" x2="293" y2="101" stroke="#1f4e79" stroke-width="1.4" fill="none"/>
+  <polygon points="301,101 293,96.5 293,105.5" fill="#1f4e79"/>
+  <line x1="424" y1="101" x2="435" y2="101" stroke="#1f4e79" stroke-width="1.4" fill="none"/>
+  <polygon points="443,101 435,96.5 435,105.5" fill="#1f4e79"/>
+  <line x1="566" y1="101" x2="577" y2="101" stroke="#1f4e79" stroke-width="1.4" fill="none"/>
+  <polygon points="585,101 577,96.5 577,105.5" fill="#1f4e79"/>
+  <rect x="20" y="162" width="680" height="344" rx="9" fill="#fbfdff" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="360" y="188" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f4e79">高层架构：业务分析 → 服务建模 → IT 环境分析 → 架构设计</text>
+  <rect x="48" y="216" width="180" height="68" rx="6" fill="#fdf0e6" stroke="#c05621" stroke-width="1.4"/>
+  <text x="138" y="242" text-anchor="middle" font-size="13" font-weight="bold" fill="#c05621">信息服务</text>
+  <text x="138" y="263" text-anchor="middle" font-size="10" fill="#22303f">聚合为粗粒度 Flight BO</text>
+  <rect x="270" y="216" width="180" height="68" rx="6" fill="#f3f6ee" stroke="#4a6130" stroke-width="1.4"/>
+  <text x="360" y="242" text-anchor="middle" font-size="13" font-weight="bold" fill="#4a6130">流程服务 + 人工服务</text>
+  <text x="360" y="263" text-anchor="middle" font-size="10" fill="#22303f">BPEL 编排共享业务活动</text>
+  <rect x="492" y="216" width="180" height="68" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.4"/>
+  <text x="582" y="242" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f4e79">事件服务</text>
+  <text x="582" y="263" text-anchor="middle" font-size="10" fill="#22303f">MQ · Broker · JMS 发布/订阅</text>
+  <line x1="138" y1="284" x2="138" y2="332" stroke="#c05621" stroke-width="1.4" fill="none"/>
+  <polygon points="138,340 133.5,332 142.5,332" fill="#c05621"/>
+  <line x1="360" y1="284" x2="360" y2="332" stroke="#4a6130" stroke-width="1.4" fill="none"/>
+  <polygon points="360,340 355.5,332 364.5,332" fill="#4a6130"/>
+  <line x1="582" y1="284" x2="582" y2="332" stroke="#1f4e79" stroke-width="1.4" fill="none"/>
+  <polygon points="582,340 577.5,332 586.5,332" fill="#1f4e79"/>
+  <rect x="80" y="343" width="560" height="52" rx="6" fill="#1f4e79" stroke="#1f4e79"/>
+  <text x="360" y="365" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">企业服务总线 ESB</text>
+  <text x="360" y="385" text-anchor="middle" font-size="10" fill="#ffffff">传输服务 · 协议适配 · 事件分发 · 服务连接</text>
+  <rect x="38" y="448" width="140" height="42" rx="5" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="108" y="474" text-anchor="middle" font-size="11" fill="#22303f">乘务人员管理系统</text>
+  <rect x="206" y="448" width="140" height="42" rx="5" fill="#f3f6ee" stroke="#4a6130"/>
+  <text x="276" y="474" text-anchor="middle" font-size="11" fill="#22303f">机务人员管理系统</text>
+  <rect x="374" y="448" width="140" height="42" rx="5" fill="#fdf0e6" stroke="#c05621"/>
+  <text x="444" y="474" text-anchor="middle" font-size="11" fill="#22303f">订票系统</text>
+  <rect x="542" y="448" width="140" height="42" rx="5" fill="#eaf1f8" stroke="#1f4e79"/>
+  <text x="612" y="474" text-anchor="middle" font-size="11" fill="#22303f">航班调度系统</text>
+  <line x1="108" y1="448" x2="145" y2="406" stroke="#1f4e79" stroke-width="1.4" fill="none"/>
+  <polygon points="149,398 139,403 147,411" fill="#1f4e79"/>
+  <line x1="276" y1="448" x2="270" y2="406" stroke="#4a6130" stroke-width="1.4" fill="none"/>
+  <polygon points="269,398 265,407 274,406" fill="#4a6130"/>
+  <line x1="444" y1="448" x2="450" y2="406" stroke="#c05621" stroke-width="1.4" fill="none"/>
+  <polygon points="451,398 445,406 454,407" fill="#c05621"/>
+  <line x1="612" y1="448" x2="575" y2="406" stroke="#1f4e79" stroke-width="1.4" fill="none"/>
+  <polygon points="571,398 573,409 581,403" fill="#1f4e79"/>
+  <text x="360" y="522" text-anchor="middle" font-size="11" fill="#6b7a8a">服务契约保持稳定，人工服务可平滑替换为自动服务，流程无需整体重写</text>
+</svg>
+<figcaption>以服务为中心的企业整合：流程编排与 ESB 接入</figcaption></figure><p>⭐【案例启示】粗粒度业务对象提高旧系统连接的通用性；ESB 发布/订阅替代点到点事件连接；流程编排复用业务活动；服务可替换性支持平滑演进。案例答题要把这些机制对应到题干痛点，而不是罗列产品名。</p></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>20</td><td>HL7 与企业集成</td><td>适配器处理 SOAP/传输确认，业务逻辑处理 HL7 业务规则；ESB 事件解耦</td><td>HL7 标准化消息不等于直接给出完整应用实现</td></tr><tr><td>11</td><td>企业总体框架</td><td>战略第一层；业务与应用同第二层；基础设施第三层</td><td>业务系统和应用系统不是上下两层</td></tr><tr><td>18</td><td>数据与流程导向</td><td>数据导向重模型质量，流程导向重端到端整合；MDM 与 SOA 互补</td><td>不是二选一，流程中传递的仍是数据</td></tr><tr><td>8</td><td>MVC</td><td>视图展示、控制器协调、模型承载数据或业务逻辑</td><td>MVC 目标是视图与模型分离，不是三者完全无交互</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>11.</b> 自上而下识别企业过程和数据，经过程/数据类矩阵分析后再自下而上设计系统的方法的是（ ）。</p></div><div class="quiz"><p class="q"><b>12.</b> 航空公司案例中，用 ESB 的事件发布/订阅替代点到点事件流转，主要目的是（ ）。</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>11.</b> D。BSP 的典型特征是自上而下识别、过程/数据类矩阵分析和自下而上设计。</p><p><b>12.</b> B。发布/订阅让事件生产者和消费者不必点到点直连，从而降低耦合并增强复用。</p></div></details></section><section class="sec" id="quiz-all"><h2 class="sec-title"><span class="no">全章</span>全章练习与参考答案</h2><div class="quiz"><p class="q"><b>1.</b> 下列内容中，通常不属于信息系统架构关注的是（ ）。</p></div><div class="quiz"><p class="q"><b>2.</b> 关于分布式信息系统结构，下列说法错误的是（ ）。</p></div><div class="quiz"><p class="q"><b>3.</b> 典型两层 C/S 结构中，「胖客户端」的主要含义是（ ）。</p></div><div class="quiz"><p class="q"><b>4.</b> 关于 B/S 模式，下列说法正确的是（ ）。</p></div><div class="quiz"><p class="q"><b>5.</b> 在多层 C/S 中引入中间件/应用层，下列哪项不是其主要作用（ ）。</p></div><div class="quiz"><p class="q"><b>6.</b> MVC 中负责接收请求、连接不同模型和视图的是（ ）。</p></div><div class="quiz"><p class="q"><b>7.</b> 区分 SOA 多服务结构与多层单点应用的关键是（ ）。</p></div><div class="quiz"><p class="q"><b>8.</b> TOGAF ADM 中，确定主要信息类型及处理这些信息的应用系统属于（ ）。</p></div><div class="quiz"><p class="q"><b>9.</b> 在 ADM 全生命周期中，识别、存储需求并处理其变更影响，贯穿所有阶段的是（ ）。</p></div><div class="quiz"><p class="q"><b>10.</b> 关于信息化建设生命周期，下列对应正确的是（ ）。</p></div><div class="quiz"><p class="q"><b>11.</b> 自上而下识别企业过程和数据，经过程/数据类矩阵分析后再自下而上设计系统的方法的是（ ）。</p></div><div class="quiz"><p class="q"><b>12.</b> 航空公司案例中，用 ESB 的事件发布/订阅替代点到点事件流转，主要目的是（ ）。</p></div><details><summary>点开核对全章参考答案</summary><div class="ans"><p><b>1.</b> D。架构强调元素、外部可见属性和关系，纯内部算法实现通常被抽象掉。</p><p><b>2.</b> C。分布式的特点之一是单结点故障通常不会导致整个系统停止，但协调管理更复杂。</p><p><b>3.</b> B。两层 C/S 常把前台界面与相关业务逻辑集成在客户端，后台主要提供数据库服务。</p><p><b>4.</b> C。B/S 仍以 TCP/IP 为基础，只是用浏览器作通用客户端并在应用层采用 HTTP。</p><p><b>5.</b> D。中间件用于伸缩、业务处理和数据库隔离，公开数据库与安全性目标相反。</p><p><b>6.</b> B。Controller 接收请求并协调模型和视图；View 展示，Model 承载数据或业务逻辑。</p><p><b>7.</b> C。SOA 中每个服务可看作独立完整应用，服务之间通过消息或 RPC 协作。</p><p><b>8.</b> C。阶段 C 包含数据架构和应用架构，二者可顺序开发，也可并行开发。</p><p><b>9.</b> D。需求管理位于 ADM 中心，维护需求基线并评估变更对各阶段的影响。</p><p><b>10.</b> A。系统分析形成逻辑模型，系统设计再回答「怎么做」并形成物理模型。</p><p><b>11.</b> D。BSP 的典型特征是自上而下识别、过程/数据类矩阵分析和自下而上设计。</p><p><b>12.</b> B。发布/订阅让事件生产者和消费者不必点到点直连，从而降低耦合并增强复用。</p></div></details></section>
+  <footer>第 12 章 · 12.4.3 以服务为中心的企业整合 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="12.4.2Web 服务在 HL7 上的应用精讲.html">12.4.2Web 服务在 HL7 上的应用</a></footer>
+</div>
+</body>
+</html>
