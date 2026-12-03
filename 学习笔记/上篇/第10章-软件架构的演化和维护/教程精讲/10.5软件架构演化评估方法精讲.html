@@ -85,7 +85,7 @@
     <p class="sub">已知过程的版本度量与质量属性距离；未知过程的逆向推测评估 10.5.1～10.5.2</p>
     <div class="tags"><span class="tag">考点精讲</span></div>
   </header>
-  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="index.html">本章目录</a></nav>
   <section class="sec" id="content"><h2 class="sec-title"><span class="no">10.5</span>软件架构演化评估方法</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><h4>1. 演化过程已知</h4><p>把完整演化拆成原子操作序列，得到 <code>A0,A1,…,An</code>；逐版本度量得到 <code>Q0,Q1,…,Qn</code>，再算质量属性距离。可维护性的 <code>Qi</code> 是 CCN、FFC、CBO、RFC、TCC、LCC 构成的六元组，可靠性的 <code>Qi</code> 是表示潜在风险率的实数。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
   <text x="360" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f4e79">演化过程已知的架构评估</text>
   <text x="360" y="58" text-anchor="middle" font-size="14" fill="#6b7a8a">完整演化拆为原子操作序列，每步形成一个中间版本</text>
@@ -179,8 +179,8 @@
   <rect x="220" y="578" width="280" height="42" rx="7" fill="#f3f6ee" stroke="#8aa15c" stroke-width="1.5"/>
   <text x="360" y="605" text-anchor="middle" font-size="16" font-weight="bold" fill="#4a6130">判断质量变化是否符合预期</text>
 </svg>
-<figcaption>图10-12 演化过程未知的逆向评估流程</figcaption></figure><p>举例：若重构目标是提高可维护性，度量显示圈复杂度下降、耦合度降低，说明演化符合预期；若复杂度反升，则原问题未解决或引入了新质量问题。</p></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>14</td><td>质量距离</td><td>衡量同一架构版本间质量差异，不可累加</td><td>不用于推断两个不同软件的结构相似度</td></tr><tr><td>15</td><td>已知/未知评估</td><td>已知追踪中间版本；未知由前后度量逆向推测</td><td>未知过程并非不能评估</td></tr><tr><td>3</td><td>对象演化</td><td>影响动态行为的对象操作是 AO、DO</td><td>接口等自身属性变化不直接列为对象动态行为演化</td></tr><tr><td>8</td><td>静态演化</td><td>停机更新；理解→析需→计划→重构→测试</td><td>原子操作是逻辑粒度最小，不是物理不可分</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>8.</b> 关于架构质量属性距离，下列说法正确的是（ ）。</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>8.</b> <b>C</b>。质量属性距离衡量同一架构版本间质量差异，不具有累加性，也不等同于结构相似度。</p></div></details></section>
-  <footer>第 10 章 · 10.5 软件架构演化评估方法 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="10.4软件架构可持续演化原则精讲.html">10.4软件架构可持续演化原则</a>　下一讲：<a href="10.6大型网站系统架构演化实例精讲.html">10.6大型网站系统架构演化实例</a></footer>
+<figcaption>图10-12 演化过程未知的逆向评估流程</figcaption></figure><p>举例：若重构目标是提高可维护性，度量显示圈复杂度下降、耦合度降低，说明演化符合预期；若复杂度反升，则原问题未解决或引入了新质量问题。</p></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>14</td><td>质量距离</td><td>衡量同一架构版本间质量差异，不可累加</td><td>不用于推断两个不同软件的结构相似度</td></tr><tr><td>15</td><td>已知/未知评估</td><td>已知追踪中间版本；未知由前后度量逆向推测</td><td>未知过程并非不能评估</td></tr><tr><td>3</td><td>对象演化</td><td>影响动态行为的对象操作是 AO、DO</td><td>接口等自身属性变化不直接列为对象动态行为演化</td></tr><tr><td>8</td><td>静态演化</td><td>停机更新；理解→析需→计划→重构→测试</td><td>原子操作是逻辑粒度最小，不是物理不可分</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>8.</b> 关于架构质量属性距离，下列说法正确的是（ ）。</p><p class="opts">A. 任意两个软件都可据此判断结构相似度  B. 总距离必等于各相邻距离之和  C. 距离越大表示版本间对应质量差异越大  D. 可靠性距离是六元组距离</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>8.</b> <b>C</b>。质量属性距离衡量同一架构版本间质量差异，不具有累加性，也不等同于结构相似度。</p></div></details></section>
+  <footer>第 10 章 · 10.5 软件架构演化评估方法 精讲页 · 本章目录：<a href="index.html">教程精讲目录</a> 上一讲：<a href="10.4软件架构可持续演化原则精讲.html">10.4软件架构可持续演化原则</a>　下一讲：<a href="10.6大型网站系统架构演化实例精讲.html">10.6大型网站系统架构演化实例</a></footer>
 </div>
 </body>
 </html>

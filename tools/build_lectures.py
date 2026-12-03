@@ -305,10 +305,19 @@ def split_sections(md_text: str):
 
     q_lines = lines[zones.get("四、练习与真题", 0): zones.get("五、疑问与查漏补缺", zones.get("六、参考答案", len(lines)))]
     quizzes = []
+    cur = None
     for ln in q_lines:
-        m = re.match(r"^\*\*(\d+)\.\*\*\s*(.*)$", ln.strip())
+        s = ln.strip()
+        m = re.match(r"^\*\*(\d+)\.\*\*\s*(.*)$", s)
         if m:
-            quizzes.append({"no": int(m.group(1)), "text": m.group(2)})
+            if cur:
+                quizzes.append(cur)
+            cur = {"no": int(m.group(1)), "text": m.group(2), "opts": []}
+            continue
+        if cur and re.match(r"^[A-F][\.、．]", s):
+            cur["opts"].append(s)
+    if cur:
+        quizzes.append(cur)
 
     a_lines = lines[zones.get("六、参考答案", len(lines)):]
     answers = {}
@@ -335,6 +344,13 @@ def clean_title(raw: str) -> str:
     t = t.replace("/", "、").replace("\\", "、").replace("?", "").replace("*", "")
     t = t.strip(" .-　")
     return t or raw.strip()
+
+
+def quiz_card(q) -> str:
+    opts = ""
+    if q.get("opts"):
+        opts = '<p class="opts">' + "<br>".join(md_inline(o) for o in q["opts"]) + "</p>"
+    return f'<div class="quiz"><p class="q"><b>{q["no"]}.</b> {md_inline(q["text"])}</p>{opts}</div>'
 
 
 def build_page(chapter_dir: Path, sec, meta, outline_rows, pitfalls, quizzes, answers,
@@ -401,11 +417,7 @@ def build_page(chapter_dir: Path, sec, meta, outline_rows, pitfalls, quizzes, an
         scored.sort(key=lambda x: -x[0])
         picked = sorted([q for _, q in scored[:3]], key=lambda q: q["no"])
         if picked:
-            qcards = []
-            for q in picked:
-                ans = answers.get(q["no"], "（参见主笔记参考答案）")
-                qcards.append(
-                    f'<div class="quiz"><p class="q"><b>{q["no"]}.</b> {md_inline(q["text"])}</p></div>')
+            qcards = [quiz_card(q) for q in picked]
             ans_items = "".join(
                 f'<p><b>{q["no"]}.</b> {md_inline(answers.get(q["no"], ""))}</p>' for q in picked)
             quiz_html = (f'<section class="sec" id="quiz"><h2 class="sec-title">'
@@ -416,9 +428,7 @@ def build_page(chapter_dir: Path, sec, meta, outline_rows, pitfalls, quizzes, an
 
     # 章末全量练习（最后一讲）
     if sec_index == total - 1 and quizzes:
-        qcards = "".join(
-            f'<div class="quiz"><p class="q"><b>{q["no"]}.</b> {md_inline(q["text"])}</p></div>'
-            for q in quizzes)
+        qcards = "".join(quiz_card(q) for q in quizzes)
         ans_items = "".join(f'<p><b>{no}.</b> {md_inline(a)}</p>' for no, a in sorted(answers.items()))
         quiz_html += (f'<section class="sec" id="quiz-all"><h2 class="sec-title">'
                       f'<span class="no">全章</span>全章练习与参考答案</h2>{qcards}'
@@ -432,13 +442,13 @@ def build_page(chapter_dir: Path, sec, meta, outline_rows, pitfalls, quizzes, an
         nav += f' 上一讲：<a href="{prev_page}">{Path(prev_page).stem.replace("精讲", "")}</a>'
     if next_page:
         nav += ('　' if nav else '') + f'下一讲：<a href="{next_page}">{Path(next_page).stem.replace("精讲", "")}</a>'
-    footer = (f'第 {chapter_no} 章 · {num} {escape(title)} 精讲页 · 依据《系统架构设计师教程（第 2 版）》'
-              f'与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a>{nav}')
+    footer = (f'第 {chapter_no} 章 · {num} {escape(title)} 精讲页'
+              f' · 本章目录：<a href="index.html">教程精讲目录</a>{nav}')
 
     toc = (f'<a href="#content">本节精讲</a>'
            + ('<a href="#pitfalls" class="hot">相关易错</a>' if pit_html else '')
            + ('<a href="#quiz" class="hot">相关练习</a>' if quiz_html else '')
-           + f'<a href="README.md">本章目录</a>')
+           + f'<a href="index.html">本章目录</a>')
 
     css = CSS.replace("{c0}", c0).replace("{c1}", c1).replace("{c2}", c2)
     html_out = PAGE.format(
@@ -455,6 +465,47 @@ def build_page(chapter_dir: Path, sec, meta, outline_rows, pitfalls, quizzes, an
         footer=footer,
     )
     return page_name, html_out
+
+
+def page_sort_key(name: str):
+    """按文件名前缀的小节号数值排序，如 9.10 排在 9.2 之后"""
+    m = re.match(r"^(\d+(?:\.\d+)*)", name)
+    if not m:
+        return ((0,), name)
+    return (tuple(int(x) for x in m.group(1).split(".")), "")
+
+
+def build_index_page(chapter_dir: Path, name: str, palette, chapter_no: str):
+    """生成本章教程精讲 HTML 目录页 index.html（列出目录下全部精讲页）"""
+    out_dir = chapter_dir / "教程精讲"
+    pages = sorted((p.name for p in out_dir.glob("*.html") if p.name != "index.html"),
+                   key=page_sort_key)
+    if not pages:
+        return False
+    c0, c1, c2 = palette
+    rows = "".join(
+        f'<tr><td style="text-align:center">{i + 1}</td>'
+        f'<td><a href="{escape(p)}">{escape(Path(p).stem.replace("精讲", ""))}</a></td></tr>'
+        for i, p in enumerate(pages))
+    css = CSS.replace("{c0}", c0).replace("{c1}", c1).replace("{c2}", c2)
+    body = (f'<section class="sec" id="catalog"><h2 class="sec-title">'
+            f'<span class="no">目录</span>本章精讲页索引（共 {len(pages)} 讲）</h2>'
+            f'<p class="sec-sub">点击小节进入对应精讲页；页面单文件自包含、SVG 内嵌，'
+            f'可本地浏览器直接打开，或在本目录启动 <code>python3 -m http.server 8066</code> 浏览</p>'
+            f'<table class="tbl"><thead><tr><th style="width:18%">讲次</th><th>小节</th></tr></thead>'
+            f'<tbody>{rows}</tbody></table></section>')
+    html_out = PAGE.format(
+        title=f"第 {chapter_no} 章 教程精讲目录",
+        css=css,
+        crumb=f'软考「系统架构设计师（第二版）」备考 · 第 {chapter_no} 章 · {escape(name)}',
+        sub=f"本章各小节精讲页 HTML 索引（数据源：主笔记 README.md；Markdown 版索引见同目录 README.md）",
+        tags='<span class="tag">本章目录</span>',
+        toc=f'<a href="../README.md">本章主笔记</a><a href="#catalog" class="hot">精讲页索引</a>',
+        body=body,
+        footer=f'第 {chapter_no} 章 · 教程精讲目录',
+    )
+    (out_dir / "index.html").write_text(html_out, encoding="utf-8")
+    return True
 
 
 def build_chapter(chapter_dir: Path, force=False, quiet=False):
@@ -483,12 +534,19 @@ def build_chapter(chapter_dir: Path, force=False, quiet=False):
     else:
         todo = [s for s in sections if s["num"] not in SKIP_SECTIONS or name != "第02章-计算机系统基础知识"]
 
-    all_page_names = []
-    for s in todo:
-        all_page_names.append(f"{s['num']}{clean_title(s['title'])}精讲.html")
+    # 导航序列：待生成小节 + 目录中已存在的手工页（如第02章 2.5），保证页间互链不断档
+    todo_nums = {s["num"] for s in todo}
+    nav_pages = []
+    for s in sections:
+        page = f"{s['num']}{clean_title(s['title'])}精讲.html"
+        if s["num"] in todo_nums or (out_dir / page).exists():
+            nav_pages.append((s["num"], page))
+    all_page_names = [p for _, p in nav_pages]
+    pos = {num: i for i, (num, _) in enumerate(nav_pages)}
 
     written = []
-    for idx, sec in enumerate(todo):
+    for sec in todo:
+        idx = pos[sec["num"]]
         page_name = all_page_names[idx]
         target = out_dir / page_name
         if target.exists() and not force:
@@ -496,7 +554,7 @@ def build_chapter(chapter_dir: Path, force=False, quiet=False):
         sec_grams = grams("\n".join(sec["lines"]))
         page_name, html_out = build_page(
             chapter_dir, sec, meta, outline_rows, pitfalls, quizzes, answers,
-            idx, len(todo), palette, sec_grams, all_page_names)
+            idx, len(all_page_names), palette, sec_grams, all_page_names)
         target = out_dir / page_name
         target.write_text(html_out, encoding="utf-8")
         written.append(page_name)
@@ -504,19 +562,26 @@ def build_chapter(chapter_dir: Path, force=False, quiet=False):
     # 章目录 README：汇总目录下实际存在的精讲页（手工章节保留其手工目录，不覆盖）
     existing = []
     if name not in SKIP_CHAPTERS:
-        existing = sorted(p.name for p in out_dir.glob("*.html"))
+        existing = sorted((p.name for p in out_dir.glob("*.html") if p.name != "index.html"),
+                          key=page_sort_key)
         rows = "".join(
             f"| {i + 1} | [{escape(p)}]({escape(p)}) |\n" for i, p in enumerate(existing))
         toc_md = (
             f"# 教程精讲（{name}）\n\n"
             f"本章各小节精讲页面（每小节一个 `.html` 文件，单文件自包含、SVG 内嵌，"
             f"可直接用浏览器打开，或在本目录启动 `python3 -m http.server 8066` 浏览）。\n\n"
+            f"**HTML 版目录**：浏览器打开 [`index.html`](index.html) 可点选进入各讲"
+            f"（精讲页内「本章目录」即指向该页）。\n\n"
             f"| 讲次 | 页面 |\n| --- | --- |\n{rows}\n"
             f"## 页面规范\n\n"
             f"- 命名规范：`<小节号><主题>精讲.html`\n"
             f"- 内容结构：主笔记小节内容精讲（表格、举例、助记口诀）→ 内嵌 SVG 图示 → 相关易错 → 相关练习（答案折叠）\n"
             f"- 内容以本章主笔记 `README.md` 为数据源，可用 `python tools/build_lectures.py <章节目录>` 重新生成。\n")
         (out_dir / "README.md").write_text(toc_md, encoding="utf-8")
+
+    # HTML 版章目录：所有章节（含手工章节）均生成
+    chapter_no = name.split("-")[0].replace("第", "").replace("章", "")
+    build_index_page(chapter_dir, name, palette, chapter_no)
     if not quiet:
         print(f"[ok] {name}: 小节 {len(todo)} 讲，已有 {len(existing)} 页，本次生成 {len(written)} 页")
     return written

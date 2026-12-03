@@ -85,7 +85,7 @@
     <p class="sub">本页内容出自《系统架构设计师教程（第 2 版）》第 12 章 12.4.1 小节，由主笔记整理。</p>
     <div class="tags"><span class="tag">考点精讲</span></div>
   </header>
-  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="README.md">本章目录</a></nav>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="index.html">本章目录</a></nav>
   <section class="sec" id="content"><h2 class="sec-title"><span class="no">12.4.1</span>价值驱动的体系结构</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><p>系统存在的目的是为干系人创造价值。价值模型把「想要什么」和环境限制联系起来，帮助架构师优先解决最有价值的架构挑战。</p><table class="tbl"><thead><tr><th>价值驱动因素</th><th>含义</th><th>例子</th></tr></thead><tbody><tr><td>价值期望值</td><td>对功能、质量及不同质量级别实用性的期望</td><td>高峰期提交订单仍需 2 秒响应</td></tr><tr><td>反作用力</td><td>实际环境中实现期望的难度</td><td>请求量放大百倍、数据同步开销</td></tr><tr><td>变革催化剂</td><td>使期望或结果发生变化的环境事件/限制</td><td>大促开始、法规或部署地点变化</td></tr></tbody></table><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 410" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
   <text x="360" y="26" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f4e79">从价值驱动因素到体系结构策略</text>
   <rect x="25" y="55" width="210" height="88" rx="7" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>
@@ -119,7 +119,7 @@
   <text x="360" y="402" text-anchor="middle" font-size="11" fill="#6b7a8a">策略应简短、可理解，并在系统生存期内保持相对稳定</text>
 </svg>
 <figcaption>从价值驱动因素到体系结构策略</figcaption></figure><p>反作用力与变革催化剂合称<b>限制因素</b>。体系结构挑战是限制因素使价值期望更难满足；确定优先级时权衡<b>重要性、程度、后果、隔离</b>。最终策略从组织、操作、可变性、演变四方面给出简短、稳定且可理解的指导原则。</p></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>19</td><td>价值驱动</td><td>期望值、反作用力、变革催化剂；后两者为限制因素</td><td>优先级要看重要性、程度、后果、隔离</td></tr><tr><td>1</td><td>ISA 定义</td><td>元素 + 外部可见属性 + 关系；架构可包含多个结构</td><td>纯内部实现细节不属于架构，文档不等于架构本身</td></tr><tr><td>2</td><td>物理与逻辑结构</td><td>物理看空间分布；逻辑看功能子系统综合</td><td>多终端共享主机仍是集中式</td></tr><tr><td>7</td><td>多层中间件</td><td>伸缩并发、请求转发/业务处理、数据库访问隔离</td><td>中间件不是简单增加一台 Web 服务器</td></tr></tbody></table></section>
-  <footer>第 12 章 · 12.4.1 价值驱动的体系结构 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="12.3.2信息化总体架构方法精讲.html">12.3.2信息化总体架构方法</a>　下一讲：<a href="12.4.2Web 服务在 HL7 上的应用精讲.html">12.4.2Web 服务在 HL7 上的应用</a></footer>
+  <footer>第 12 章 · 12.4.1 价值驱动的体系结构 精讲页 · 本章目录：<a href="index.html">教程精讲目录</a> 上一讲：<a href="12.3.2信息化总体架构方法精讲.html">12.3.2信息化总体架构方法</a>　下一讲：<a href="12.4.2Web 服务在 HL7 上的应用精讲.html">12.4.2Web 服务在 HL7 上的应用</a></footer>
 </div>
 </body>
 </html>

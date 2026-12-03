@@ -85,9 +85,9 @@
     <p class="sub">失效严重程度（按成本影响）的等级分类 9.1.3、表9-1～9-3 严重程度类；用可靠度、故障强度、MTTF 描述目标</p>
     <div class="tags"><span class="tag">考点精讲</span></div>
   </header>
-  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="README.md">本章目录</a></nav>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="index.html">本章目录</a></nav>
   <section class="sec" id="content"><h2 class="sec-title"><span class="no">9.1.3</span>可靠性目标</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><p><b>失效严重程度类</b>就是对用户具有相同程度影响的失效集合。分级常按对成本的影响或对系统能力的影响，通常用数量级划分等级。</p><table class="tbl"><thead><tr><th>划分标准</th><th>分级示例（教材表9-1/9-2）</th><th>适用系统</th></tr></thead><tbody><tr><td>按成本影响（5 级）</td><td>1 级＞100 万；2 级 10～100 万；3 级 1～10 万；4 级 0.1～1 万；5 级＜0.1 万</td><td>某电子商务运营系统</td></tr><tr><td>按系统能力影响（4 级）</td><td>1 级系统崩溃、重要数据不可恢复；2 级停止响应、重要数据可恢复；3 级重要操作无响应、可恢复；4 级部分操作无响应、可用其他方式替代</td><td>某电信实时计费系统</td></tr></tbody></table><p>可靠性目标指客户对软件性能满意程度的期望，通常用<b>可靠度、故障强度、MTTF</b> 等指标描述。建立定量指标需在可靠性、交付时间和成本之间平衡，步骤为：确定系统运行模式 → 定义故障严重性等级 → 确定故障强度目标。 ⭐【易错】教材表 9-3 的趋势要记：<b>失效严重程度类越高，可靠性要求越高、允许的失效强度越低</b>——1 级要求 99.9999%（平均无失效时间约 114 年），2 级 99.99%（约 417 天），3 级 99%（约 4 天），4 级 90%（约 9 小时）。</p></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>6</td><td>失效严重程度类</td><td>对用户影响程度相同的失效集合，可按成本/系统能力分级</td><td>等级越高可靠性要求越高（99.9999% 对 114 年）</td></tr><tr><td>16</td><td>可靠性评价</td><td>选模型→收数据→评估预测</td><td>无失效≠可靠度 1.0；数据不准误差或超模型一个数量级</td></tr><tr><td>1</td><td>可靠性定义</td><td>规定条件＋规定时间＋规定功能，缺一不可</td><td>「规定时间」不是单指日历时间</td></tr><tr><td>8</td><td>模型三假设</td><td>代表性、独立性、相同性</td><td>相同性＝不区分失效严重等级，勿与独立性混淆</td></tr></tbody></table></section>
-  <footer>第 09 章 · 9.1.3 可靠性目标 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="9.1.2软件可靠性的定量描述精讲.html">9.1.2软件可靠性的定量描述</a>　下一讲：<a href="9.1.4可靠性测试的意义精讲.html">9.1.4可靠性测试的意义</a></footer>
+  <footer>第 09 章 · 9.1.3 可靠性目标 精讲页 · 本章目录：<a href="index.html">教程精讲目录</a> 上一讲：<a href="9.1.2软件可靠性的定量描述精讲.html">9.1.2软件可靠性的定量描述</a>　下一讲：<a href="9.1.4可靠性测试的意义精讲.html">9.1.4可靠性测试的意义</a></footer>
 </div>
 </body>
 </html>

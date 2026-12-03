@@ -85,7 +85,7 @@
     <p class="sub">模型基本组成、假设的局限性、重要特性 9.2.2 4 组成；3 共同假设；好模型 5 特性</p>
     <div class="tags"><span class="tag">考点精讲</span></div>
   </header>
-  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="README.md">本章目录</a></nav>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="#quiz" class="hot">相关练习</a><a href="index.html">本章目录</a></nav>
   <section class="sec" id="content"><h2 class="sec-title"><span class="no">9.2.2</span>软件可靠性的建模方法</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 445" width="720" height="445" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
   <rect width="720" height="445" fill="#ffffff"/>
   <text x="360" y="32" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f4e79">可靠性模型的 4 个组成部分与 3 个共同假设</text>
@@ -117,8 +117,8 @@
   <text x="535" y="374" text-anchor="middle" font-size="12" fill="#22303f">只看发生时刻，不分严重等级</text>
   <text x="360" y="428" text-anchor="middle" font-size="12.5" fill="#22303f">好模型的特性：假设可靠、简单、计算有用的量、能映射未来失效行为、可广泛应用</text>
 </svg>
-<figcaption>模型组成与三大共同假设</figcaption></figure><p>⭐【易错】<b>估计</b>与<b>预测</b>的区别：估计是通过收集到的失效数据进行统计分析、归纳出模型参数；预测是使用软件产品自身属性和开发过程确定参数，可在开始执行程序前完成。预测未来失效行为时，若发现引入了新错误或修复使新故障不断发生，应<b>停止预测</b>，等足够多的故障出现后重新估计参数。模型一般以「固定运行环境中运行不变的程序」为估测实体，代码或运行剖面变化时应分段处理。</p></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>16</td><td>可靠性评价</td><td>选模型→收数据→评估预测</td><td>无失效≠可靠度 1.0；数据不准误差或超模型一个数量级</td></tr><tr><td>5</td><td>软硬件区别</td><td>软件无物理退化，设计错误是失效主因</td><td>软件唯一性使概率方法不如硬件领域成功</td></tr><tr><td>14</td><td>运行剖面</td><td>马尔可夫链：状态＋弧＋转换概率</td><td>起飞降落占比小故障多，关键操作须单独剖面</td></tr><tr><td>7</td><td>广义/狭义测试</td><td>狭义＝软件可靠性试验，面向缺陷获取数据</td><td>广义还包含建模、分析与可靠性评价</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>5.</b> 为获取可靠性数据，按预先确定的测试用例在软件预期使用环境中实施的测试，称为（ ）。</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>5.</b> A。狭义的软件可靠性测试也叫「软件可靠性试验」，面向缺陷、以用户使用方式测试以获取可靠性数据。</p></div></details></section>
-  <footer>第 09 章 · 9.2.2 软件可靠性的建模方法 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="9.2.1影响软件可靠性的因素精讲.html">9.2.1影响软件可靠性的因素</a>　下一讲：<a href="9.2.3软件的可靠性模型分类精讲.html">9.2.3软件的可靠性模型分类</a></footer>
+<figcaption>模型组成与三大共同假设</figcaption></figure><p>⭐【易错】<b>估计</b>与<b>预测</b>的区别：估计是通过收集到的失效数据进行统计分析、归纳出模型参数；预测是使用软件产品自身属性和开发过程确定参数，可在开始执行程序前完成。预测未来失效行为时，若发现引入了新错误或修复使新故障不断发生，应<b>停止预测</b>，等足够多的故障出现后重新估计参数。模型一般以「固定运行环境中运行不变的程序」为估测实体，代码或运行剖面变化时应分段处理。</p></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>16</td><td>可靠性评价</td><td>选模型→收数据→评估预测</td><td>无失效≠可靠度 1.0；数据不准误差或超模型一个数量级</td></tr><tr><td>5</td><td>软硬件区别</td><td>软件无物理退化，设计错误是失效主因</td><td>软件唯一性使概率方法不如硬件领域成功</td></tr><tr><td>14</td><td>运行剖面</td><td>马尔可夫链：状态＋弧＋转换概率</td><td>起飞降落占比小故障多，关键操作须单独剖面</td></tr><tr><td>7</td><td>广义/狭义测试</td><td>狭义＝软件可靠性试验，面向缺陷获取数据</td><td>广义还包含建模、分析与可靠性评价</td></tr></tbody></table></section><section class="sec" id="quiz"><h2 class="sec-title"><span class="no">自测</span>相关练习（先做后看）</h2><div class="quiz"><p class="q"><b>5.</b> 为获取可靠性数据，按预先确定的测试用例在软件预期使用环境中实施的测试，称为（ ）。</p><p class="opts">A. 软件可靠性试验  B. 覆盖测试  C. 可靠性增长测试  D. 随机测试</p></div><details><summary>点开核对参考答案</summary><div class="ans"><p><b>5.</b> A。狭义的软件可靠性测试也叫「软件可靠性试验」，面向缺陷、以用户使用方式测试以获取可靠性数据。</p></div></details></section>
+  <footer>第 09 章 · 9.2.2 软件可靠性的建模方法 精讲页 · 本章目录：<a href="index.html">教程精讲目录</a> 上一讲：<a href="9.2.1影响软件可靠性的因素精讲.html">9.2.1影响软件可靠性的因素</a>　下一讲：<a href="9.2.3软件的可靠性模型分类精讲.html">9.2.3软件的可靠性模型分类</a></footer>
 </div>
 </body>
 </html>

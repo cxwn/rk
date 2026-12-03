@@ -85,9 +85,9 @@
     <p class="sub">本页内容出自《系统架构设计师教程（第 2 版）》第 17 章 17.1 小节，由主笔记整理。</p>
     <div class="tags"><span class="tag">考点精讲</span></div>
   </header>
-  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="README.md">本章目录</a></nav>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="index.html">本章目录</a></nav>
   <section class="sec" id="content"><h2 class="sec-title"><span class="no">17.1</span>通信系统概述</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><ul class="list"><li><b>通信系统（通信网络）</b>：利用通信线路把地理上分散、独立功能的计算机系统和通信设备连接起来，依靠网络软件及通信协议实现<b>资源共享和信息传递</b>的系统。演进趋势（了解）：接入侧从拨号到光纤/无线/5G，核心接口从 GE/10GE 到 40GE/100GE/400GE，结构异构多层次化，移动网元走向<b>虚拟化、服务化</b>。</li></ul></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>13</td><td>层次化模型</td><td>核心高速转发忌高开销功能；汇聚路由汇总+策略；接入认证计费；<b>从接入层开始设计</b></td><td>核心层不是功能越多越好；禁止跨层私接</td></tr><tr><td>1</td><td>局域网四架构</td><td>单核心省投资有单点故障；双核心热切换；环型 RPR <b>50ms 自愈</b>；层次易扩展</td><td>双核心是「VLAN 间访问经两台核心」，接入仅二层转发；RPR <b>多环间只能经业务接口互通</b></td></tr><tr><td>12</td><td>需求分析</td><td>业务/用户/应用/计算机平台/网络 5 项 → 网络需求规格说明书</td><td>大纲只列 4 项（无应用需求），<b>考试以教材 5 项为准</b>；网络需求是最后一项</td></tr><tr><td>15</td><td>高可用指标与绿色网络</td><td>核心&lt;500ms、汇聚&lt;1s、双主控&lt;200ms、链路&lt;500ms、聚合&lt;1s；绿色四原则「标集虚智」</td><td>双主控切换最快（200ms）；绿色是「方案级」四原则+安全可靠，不只是设备节能</td></tr></tbody></table></section>
-  <footer>第 17 章 · 17.1 通信系统概述 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a>下一讲：<a href="17.2通信系统网络架构精讲.html">17.2通信系统网络架构</a></footer>
+  <footer>第 17 章 · 17.1 通信系统概述 精讲页 · 本章目录：<a href="index.html">教程精讲目录</a>下一讲：<a href="17.2通信系统网络架构精讲.html">17.2通信系统网络架构</a></footer>
 </div>
 </body>
 </html>

@@ -85,7 +85,7 @@
     <p class="sub">大型网站架构的 10 个演化阶段 10.6.1～10.6.10</p>
     <div class="tags"><span class="tag">考点精讲</span></div>
   </header>
-  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="README.md">本章目录</a></nav>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="index.html">本章目录</a></nav>
   <section class="sec" id="content"><h2 class="sec-title"><span class="no">10.6</span>大型网站系统架构演化实例</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><p>⭐【高频考点】十阶段的主线是<b>瓶颈驱动演化</b>，不是任何网站必须机械照搬的固定路线。</p><table class="tbl"><thead><tr><th>阶段</th><th>主要瓶颈</th><th>核心演化手段与结果</th></tr></thead><tbody><tr><td>1 单体架构</td><td>初期访问量小</td><td>应用、数据库、文件同机，简单但资源互相争用</td></tr><tr><td>2 垂直架构</td><td>单机性能与存储不足</td><td>应用、文件、数据库分服务器，按角色配置硬件</td></tr><tr><td>3 缓存</td><td>数据库访问压力大</td><td>本地缓存＋远程分布式缓存，利用“80% 访问集中于 20% 数据”</td></tr><tr><td>4 服务集群</td><td>单应用服务器连接与处理能力有限</td><td>负载均衡＋应用服务器集群，提高并发与可伸缩性</td></tr><tr><td>5 数据库读写分离</td><td>缓存未命中读及全部写仍压数据库</td><td>写主库、读从库、主从复制，数据访问模块屏蔽差异</td></tr><tr><td>6 反向代理和 CDN</td><td>地域网络差异、响应慢</td><td>二者均靠缓存尽早返回数据，加速并减轻后端压力</td></tr><tr><td>7 分布式文件与数据库</td><td>单库、单文件系统到极限</td><td>文件和数据分布式；数据库拆分是最后手段，优先业务分库</td></tr><tr><td>8 NoSQL 和搜索引擎</td><td>存储与检索需求复杂</td><td>引入可伸缩的非关系存储和检索，统一数据访问模块管理多源</td></tr><tr><td>9 业务拆分</td><td>业务场景复杂</td><td>按产品线拆应用、独立部署，以链接、消息队列或共享存储关联</td></tr><tr><td>10 分布式服务</td><td>应用与存储连接过多、公共业务重复</td><td>抽取共用业务独立部署，应用专注界面并远程调用服务</td></tr></tbody></table><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 500" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
   <text x="360" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f4e79">大型网站演化：第 1～5 阶段</text>
   <rect x="25" y="55" width="145" height="66" rx="6" fill="#eaf1f8" stroke="#1f4e79"/>
@@ -225,7 +225,7 @@
   <text x="360" y="486" text-anchor="middle" font-size="13" fill="#6b7a8a">演化动因：从响应与数据瓶颈，逐步转向业务复杂度与连接复杂度</text>
 </svg>
 <figcaption>图10-14 大型网站演化第6～10阶段</figcaption></figure><table class="tbl"><thead><tr><th>易混技术</th><th>部署位置与特点</th></tr></thead><tbody><tr><td>本地缓存</td><td>应用服务器内，速度快但容量有限，并与应用争内存</td></tr><tr><td>远程分布式缓存</td><td>独立缓存服务器集群，容量可扩展，需网络访问</td></tr><tr><td>CDN</td><td>网络提供商机房，用户就近获取缓存数据</td></tr><tr><td>反向代理</td><td>网站中心机房，请求先到达代理，命中缓存就直接返回</td></tr></tbody></table></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>16</td><td>网站演化</td><td>缓存→集群→读写分离→CDN/代理→分布式→业务与服务拆分</td><td>CDN 在网络商机房，反向代理在中心机房</td></tr><tr><td>11</td><td>DSA/DR</td><td>DSA 修改自身架构；DR 修改部署后配置</td><td>二者是不同侧面，不是严格互斥分类</td></tr><tr><td>2</td><td>架构三要素</td><td>组件、连接件、约束</td><td>约束不是连接件本身</td></tr><tr><td>3</td><td>对象演化</td><td>影响动态行为的对象操作是 AO、DO</td><td>接口等自身属性变化不直接列为对象动态行为演化</td></tr></tbody></table></section>
-  <footer>第 10 章 · 10.6 大型网站系统架构演化实例 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="10.5软件架构演化评估方法精讲.html">10.5软件架构演化评估方法</a>　下一讲：<a href="10.7软件架构维护精讲.html">10.7软件架构维护</a></footer>
+  <footer>第 10 章 · 10.6 大型网站系统架构演化实例 精讲页 · 本章目录：<a href="index.html">教程精讲目录</a> 上一讲：<a href="10.5软件架构演化评估方法精讲.html">10.5软件架构演化评估方法</a>　下一讲：<a href="10.7软件架构维护精讲.html">10.7软件架构维护</a></footer>
 </div>
 </body>
 </html>

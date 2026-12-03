@@ -85,7 +85,7 @@
     <p class="sub">本页内容出自《系统架构设计师教程（第 2 版）》第 12 章 12.2.2 小节，由主笔记整理。</p>
     <div class="tags"><span class="tag">考点精讲</span></div>
   </header>
-  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="README.md">本章目录</a></nav>
+  <nav class="toc"><a href="#content">本节精讲</a><a href="#pitfalls" class="hot">相关易错</a><a href="index.html">本章目录</a></nav>
   <section class="sec" id="content"><h2 class="sec-title"><span class="no">12.2.2</span>信息系统架构分类</h2><p class="sec-sub">内容出自本章主笔记「知识点笔记」，图示内嵌自 figs/ 插图源文件</p><p>⭐【重点】物理结构看<b>硬件资源的空间分布</b>，逻辑结构看<b>功能子系统的综合体</b>，二者分类维度不同。</p><table class="tbl"><thead><tr><th>对比项</th><th>集中式结构</th><th>分布式结构</th></tr></thead><tbody><tr><td>资源配置</td><td>软件、数据、设备集中；多终端共享主机也属集中式</td><td>网络连接不同地点的软硬件和数据，可统一管理，也可本地独立运行</td></tr><tr><td>优点</td><td>便于管理、资源利用率较高</td><td>按需配置、扩展方便、应变能力强；单结点故障一般不致全系统停止</td></tr><tr><td>局限</td><td>规模扩大后维护困难；主机故障易形成单点风险</td><td>标准不易统一、协调困难、整体资源规划管理复杂</td></tr><tr><td>典型形态</td><td>单机、多用户主机终端</td><td>一般分布式、客户机/服务器；已成为主流</td></tr><tr><td>逻辑结构综合</td><td>综合对象</td><td>例子</td></tr><tr><td>横向综合</td><td>同一管理层次的多种职能</td><td>运行控制层的人事和工资子系统一体化</td></tr><tr><td>纵向综合</td><td>同一职能的不同管理层次</td><td>工厂会计系统与公司会计系统贯通</td></tr><tr><td>纵横综合</td><td>信息模型和处理模型</td><td>建公共数据库、统一处理系统，提取通用模块</td></tr></tbody></table><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390" font-family="Microsoft YaHei, 微软雅黑, sans-serif">
   <text x="360" y="26" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f4e79">物理结构对比与逻辑结构综合</text>
   <rect x="35" y="48" width="310" height="174" rx="8" fill="#fdf0e6" stroke="#c05621" stroke-width="1.5"/>
@@ -122,7 +122,7 @@
   <text x="360" y="382" text-anchor="middle" font-size="11" fill="#6b7a8a">整体优良不等于各子系统简单相加，必须统一规划子系统之间的关系</text>
 </svg>
 <figcaption>物理结构对比与逻辑结构综合</figcaption></figure><p>⭐【易错】各子系统单独性能优良，不保证整体性能优良；必须统一规划子系统间关系，强调整体协调。</p></section><section class="sec" id="pitfalls"><h2 class="sec-title"><span class="no">易错</span>相关重点与易错</h2><table class="tbl"><tbody><tr><td>2</td><td>物理与逻辑结构</td><td>物理看空间分布；逻辑看功能子系统综合</td><td>多终端共享主机仍是集中式</td></tr><tr><td>4</td><td>三种逻辑综合</td><td>横向同层跨职能；纵向同职能跨层；纵横综合信息与处理模型</td><td>横向、纵向的分类维度不要对调</td></tr><tr><td>3</td><td>集中式与分布式</td><td>分布式扩展和容错较好，但标准协调与整体管理更难</td><td>分布式不等于没有故障或无需统一管理</td></tr><tr><td>16</td><td>生命周期</td><td>分析回答做什么、形成逻辑模型；设计回答怎么做、形成物理模型</td><td>系统说明书属分析，系统设计说明书属设计</td></tr></tbody></table></section>
-  <footer>第 12 章 · 12.2.2 信息系统架构分类 精讲页 · 依据《系统架构设计师教程（第 2 版）》与主笔记 README 整理 · 本章目录：<a href="README.md">教程精讲目录</a> 上一讲：<a href="12.2.1架构风格精讲.html">12.2.1架构风格</a>　下一讲：<a href="12.2.3信息系统架构的一般原理精讲.html">12.2.3信息系统架构的一般原理</a></footer>
+  <footer>第 12 章 · 12.2.2 信息系统架构分类 精讲页 · 本章目录：<a href="index.html">教程精讲目录</a> 上一讲：<a href="12.2.1架构风格精讲.html">12.2.1架构风格</a>　下一讲：<a href="12.2.3信息系统架构的一般原理精讲.html">12.2.3信息系统架构的一般原理</a></footer>
 </div>
 </body>
 </html>
